@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -63,7 +64,7 @@ import net.apocalypse.careunite.procedures.AbyssalDropTombProcedure;
 import net.apocalypse.careunite.procedures.NetherseaDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
-public class GuideAbyssalEntity extends Monster implements GeoEntity {
+public class GuideAbyssalEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(GuideAbyssalEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(GuideAbyssalEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(GuideAbyssalEntity.class, EntityDataSerializers.STRING);
@@ -74,6 +75,7 @@ public class GuideAbyssalEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public GuideAbyssalEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.GUIDE_ABYSSAL.get(), world);

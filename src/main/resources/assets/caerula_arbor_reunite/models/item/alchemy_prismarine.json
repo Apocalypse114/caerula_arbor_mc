@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/alchemy_prismarine",
+  "parent": "caerula_arbor_reunite:block/alchemy_prismarine",
   "display": {
     "thirdperson": {
       "rotation": [

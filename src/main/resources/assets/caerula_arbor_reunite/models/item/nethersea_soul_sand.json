@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/nethersea_soul_sand",
+  "parent": "caerula_arbor_reunite:block/nethersea_soul_sand",
   "display": {
     "thirdperson": {
       "rotation": [

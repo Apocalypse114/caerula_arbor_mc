@@ -14,12 +14,13 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.apocalypse.careunite.CaerulaEvents;
+import net.apocalypse.careunite.core.CaerulaEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 

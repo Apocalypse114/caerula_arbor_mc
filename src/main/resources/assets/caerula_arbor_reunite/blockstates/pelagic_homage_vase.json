@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/pelagic_homage_vase"
+      "model": "caerula_arbor_reunite:block/pelagic_homage_vase"
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 4,
+  "ingredient": {
+    "item": "caerula_arbor_reunite:ocean_chitin"
+  },
+  "result": "caerula_arbor_reunite:chitin_powder"
+}

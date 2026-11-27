@@ -8,6 +8,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import javax.annotation.Nullable;

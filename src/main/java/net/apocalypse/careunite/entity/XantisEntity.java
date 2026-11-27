@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -61,7 +62,7 @@ import java.util.List;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.sounds.SoundEvents;
 
-public class XantisEntity extends TamableAnimal implements GeoEntity {
+public class XantisEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(XantisEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(XantisEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(XantisEntity.class, EntityDataSerializers.STRING);
@@ -72,6 +73,7 @@ public class XantisEntity extends TamableAnimal implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public XantisEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.XANTIS.get(), world);

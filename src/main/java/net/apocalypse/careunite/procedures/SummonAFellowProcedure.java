@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 public class SummonAFellowProcedure {

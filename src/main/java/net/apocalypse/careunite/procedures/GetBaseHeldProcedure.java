@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.procedures;
 
 import net.minecraft.world.entity.Entity;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 
 public class GetBaseHeldProcedure {
 	public static double execute(Entity entity, boolean set, double num) {

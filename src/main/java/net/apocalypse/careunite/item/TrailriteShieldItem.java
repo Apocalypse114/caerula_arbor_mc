@@ -20,6 +20,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.tags.DamageTypeTags;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Rarity;
@@ -101,7 +102,7 @@ public class TrailriteShieldItem extends ShieldItem {
         super.inventoryTick(itemstack, world, entity, slot, selected);
         if (!shouldFunc(itemstack)) return;
         if (entity instanceof LivingEntity living) {
-            AttributeInstance defense_instance = living.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get());
+            AttributeInstance defense_instance = living.getAttribute(BabelAttributes.DEFENSE.get());
             AttributeInstance armor_instance = living.getAttribute(Attributes.ARMOR);
             if (defense_instance != null && armor_instance != null){
                 defense_instance.removeModifier(addDefense);

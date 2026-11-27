@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:the_abandoned",
+    "#caerula_arbor_reunite:homo_sapiens",
+    "caerula_arbor_reunite:damage_tester",
+    "#caerula_arbor_reunite:hunters",
+    "caerula_arbor_reunite:iberia_monstrosity"
+  ]
+}

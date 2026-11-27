@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:cooked_peduncle"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:nethersea_rice"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:peduncle_rice",
+    "count": 1
+  }
+}

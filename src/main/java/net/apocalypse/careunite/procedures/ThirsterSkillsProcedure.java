@@ -5,6 +5,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.ThirsterEntity;
 import net.apocalypse.careunite.CaerulaArborMod;

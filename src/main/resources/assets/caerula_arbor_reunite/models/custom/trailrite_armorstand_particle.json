@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/trairite_armorstand",
+  "parent": "caerula_arbor_reunite:displaysettings/trairite_armorstand",
   "textures": {
-    "particle": "caerula_arbor:block/trailrte_armorstand"
+    "particle": "caerula_arbor_reunite:block/trailrte_armorstand"
   }
 }

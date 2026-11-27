@@ -17,7 +17,7 @@ import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.IzumikEntity;
-import net.apocalypse.careunite.EntitySpawnHelper;
+import net.apocalypse.careunite.core.EntitySpawnHelper;
 
 import java.util.List;
 import java.util.Comparator;

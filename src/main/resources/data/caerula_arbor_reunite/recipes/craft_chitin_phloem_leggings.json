@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "a a",
+    "bcb",
+    "a a"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:ocean_chitin"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:chitin_ingot"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:sealeather_leggings"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:sealeather_chitin_leggings",
+    "count": 1
+  }
+}

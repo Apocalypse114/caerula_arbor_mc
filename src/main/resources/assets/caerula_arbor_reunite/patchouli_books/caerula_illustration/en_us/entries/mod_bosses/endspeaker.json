@@ -1,7 +1,7 @@
 {
   "name": "屠谕者",
-  "icon": "caerula_arbor:endspeaker_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:endspeaker_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 3,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "屠谕者",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/endspeaker.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/endspeaker.png"
       ],
       "text": "$(o)神谕传达不到子嗣的耳中，族群的命运依旧能悄然流转。"
     },
@@ -52,15 +52,15 @@
     {
       "type": "text",
       "title": "战舰残骸",
-      "text": "注册名：caerula_arbor:golden_age$(br2)伊比利亚损毁的舰队中的一艘，会出现在深海海面。"
+      "text": "注册名：caerula_arbor_reunite:golden_age$(br2)伊比利亚损毁的舰队中的一艘，会出现在深海海面。"
     },
     {
       "type": "relations",
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/ocarina",
-        "caerula_arbor:mod_items/whirl_eye"
+        "caerula_arbor_reunite:mod_items/ocarina",
+        "caerula_arbor_reunite:mod_items/whirl_eye"
       ]
     }
   ]

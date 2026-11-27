@@ -1,7 +1,7 @@
 {
-  "parent": "caerula_arbor:custom/poineer",
+  "parent": "caerula_arbor_reunite:custom/poineer",
   "textures": {
-    "0": "caerula_arbor:block/path_poineer",
-    "particle": "caerula_arbor:item/path_poineer"
+    "0": "caerula_arbor_reunite:block/path_poineer",
+    "particle": "caerula_arbor_reunite:item/path_poineer"
   }
 }

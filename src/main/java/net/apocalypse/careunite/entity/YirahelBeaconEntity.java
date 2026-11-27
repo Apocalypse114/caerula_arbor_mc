@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -53,7 +54,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.procedures.OnBeaconTickProcedure;
@@ -85,6 +86,7 @@ public class YirahelBeaconEntity extends AlchemyCreation implements RangedAttack
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.PROGRESS);
 
 	public YirahelBeaconEntity(PlayMessages.SpawnEntity packet, Level world) {

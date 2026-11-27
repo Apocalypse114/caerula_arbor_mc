@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:transform_cell"
+    },
+    "title": {
+      "translate": "advancements.they_shall_welcome.title"
+    },
+    "description": {
+      "translate": "advancements.they_shall_welcome.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "they_shall_welcome_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:cluster_cells",
+      "caerula_arbor_reunite:cluster_brocell",
+      "caerula_arbor_reunite:decluster_cells",
+      "caerula_arbor_reunite:decluster_brocell",
+      "caerula_arbor_reunite:cook_cell",
+      "caerula_arbor_reunite:cook_celll",
+      "caerula_arbor_reunite:smoke_cell",
+      "caerula_arbor_reunite:smoke_celll",
+      "caerula_arbor_reunite:campfire_cell",
+      "caerula_arbor_reunite:campfire_celll",
+      "caerula_arbor_reunite:fix_cell",
+      "caerula_arbor_reunite:fix_cell_block",
+      "caerula_arbor_reunite:change_cell",
+      "caerula_arbor_reunite:craft_base_egg",
+      "caerula_arbor_reunite:make_reaper_egg",
+      "caerula_arbor_reunite:fry_egg",
+      "caerula_arbor_reunite:smoke_egg",
+      "caerula_arbor_reunite:camp_egg",
+      "caerula_arbor_reunite:craft_leath_legg",
+      "caerula_arbor_reunite:cookfakeegg",
+      "caerula_arbor_reunite:smokefakegg",
+      "caerula_arbor_reunite:campfire_fakeegg",
+      "caerula_arbor_reunite:tulip_medic",
+      "caerula_arbor_reunite:craft_oil",
+      "caerula_arbor_reunite:craft_immunosupp"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:infinite_growth"
+}

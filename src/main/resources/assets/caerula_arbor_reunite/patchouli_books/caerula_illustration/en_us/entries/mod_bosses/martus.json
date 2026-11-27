@@ -1,7 +1,7 @@
 {
   "name": "玛利图斯，“海嗣”",
-  "icon": "caerula_arbor:martus_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:martus_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 4,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "玛利图斯",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/martus.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/martus.png"
       ],
       "text": "$(o)玛利图斯，先哲，叛徒，伟人，罪人。"
     },
@@ -39,7 +39,7 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/whirl_eye"
+        "caerula_arbor_reunite:mod_items/whirl_eye"
       ]
     }
   ]

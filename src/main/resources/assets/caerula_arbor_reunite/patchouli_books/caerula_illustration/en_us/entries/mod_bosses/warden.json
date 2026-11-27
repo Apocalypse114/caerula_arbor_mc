@@ -1,7 +1,7 @@
 {
   "name": "幽域守望者",
-  "icon": "caerula_arbor:oceanized_warden_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:oceanized_warden_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 25,
   "pages": [
@@ -10,8 +10,8 @@
       "title": "幽域守望者",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/warden.png",
-        "caerula_arbor:patchouli_books/image_sets/wardenis.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/warden.png",
+        "caerula_arbor_reunite:patchouli_books/image_sets/wardenis.png"
       ],
       "text": "$(o)由监守者转化而成。$()"
     },
@@ -35,7 +35,7 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/catalyst"
+        "caerula_arbor_reunite:mod_items/catalyst"
       ]
     }
   ]

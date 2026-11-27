@@ -41,25 +41,6 @@ public class PlayerLogInProcedure {
 		String notice = "";
 		if (entity.getPersistentData().getBoolean("caerula_firstLoginDone")) {
 			entity.getPersistentData().putBoolean("caerula_firstLoginDone", true);
-			if (CaerulaConfigsConfiguration.RELIC_BAN.get()) {
-				if (!(entity instanceof ServerPlayer _plr3 && _plr3.level() instanceof ServerLevel
-						&& _plr3.getAdvancements().getOrStartProgress(_plr3.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:ban_relic_notice"))).isDone())) {
-					if (entity instanceof ServerPlayer _player) {
-						Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:ban_relic_notice"));
-						AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
-						if (!_ap.isDone()) {
-							for (String criteria : _ap.getRemainingCriteria())
-								_player.getAdvancements().award(_adv, criteria);
-						}
-					}
-					if (entity instanceof Player _player && !_player.level().isClientSide())
-						_player.displayClientMessage(Component.literal((Component.translatable("gameplay.relic_ban.notice.0").getString())), false);
-					if (entity instanceof Player _player && !_player.level().isClientSide())
-						_player.displayClientMessage(Component.literal((Component.translatable("gameplay.relic_ban.notice.1").getString())), false);
-					if (entity instanceof Player _player && !_player.level().isClientSide())
-						_player.displayClientMessage(Component.literal((Component.translatable("gameplay.relic_ban.notice.2").getString())), false);
-				}
-			}
 			if (!(entity instanceof ServerPlayer _plr11 && _plr11.level() instanceof ServerLevel
 					&& _plr11.getAdvancements().getOrStartProgress(_plr11.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:surging_waves_notice"))).isDone())) {
 				if (entity instanceof ServerPlayer _player) {
@@ -90,21 +71,6 @@ public class PlayerLogInProcedure {
 							capability.syncPlayerVariables(entity);
 						});
 					}
-				}
-				nowLvl = Math.min(Math.max(1, (double) CaerulaConfigsConfiguration.LP_LIMIT.get()), Math.max((double) CaerulaConfigsConfiguration.LP_INIT.get(), 1));
-				{
-					double _setval = nowLvl;
-					entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-						capability.player_maxlive = _setval;
-						capability.syncPlayerVariables(entity);
-					});
-				}
-				{
-					double _setval = nowLvl;
-					entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-						capability.player_lives = _setval;
-						capability.syncPlayerVariables(entity);
-					});
 				}
 			}
 		}

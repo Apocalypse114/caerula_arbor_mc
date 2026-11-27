@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.TideChimeraEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -27,10 +28,10 @@ public class InitChimeraProcedure {
 					.setBaseValue(((entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
 							? _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
 							: 0) + 4));
-		if (entity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-			_livingEntity3.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).setBaseValue(50);
-		if (entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-			_livingEntity4.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).setBaseValue(45);
+		if (entity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+			_livingEntity3.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(50);
+		if (entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+			_livingEntity4.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(45);
 		if (entity instanceof TideChimeraEntity) {
 			((TideChimeraEntity) entity).setAnimation("animation.super_apocata.start");
 		}

@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -19,7 +20,7 @@ import java.util.ArrayList;
 public class AddDefPerclyTinyMobEffect extends MobEffect {
 	public AddDefPerclyTinyMobEffect() {
 		super(MobEffectCategory.BENEFICIAL, -1);
-		this.addAttributeModifier(CaerulaArborModAttributes.GENERAL_DEFENSE.get(), "932ea917-0899-3600-9b3f-78b376f74b5d", 0.05, AttributeModifier.Operation.MULTIPLY_BASE);
+		this.addAttributeModifier(BabelAttributes.DEFENSE.get(), "932ea917-0899-3600-9b3f-78b376f74b5d", 0.05, AttributeModifier.Operation.MULTIPLY_BASE);
 	}
 
 	@Override

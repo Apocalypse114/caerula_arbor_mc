@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/trail_plank_stair",
+  "parent": "caerula_arbor_reunite:block/trail_plank_stair",
   "display": {
     "thirdperson": {
       "rotation": [

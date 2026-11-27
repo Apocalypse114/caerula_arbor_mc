@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/heteropic_block",
+  "parent": "caerula_arbor_reunite:block/heteropic_block",
   "display": {
     "thirdperson": {
       "rotation": [

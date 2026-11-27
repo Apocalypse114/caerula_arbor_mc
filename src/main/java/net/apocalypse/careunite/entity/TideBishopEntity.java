@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -86,6 +87,7 @@ public class TideBishopEntity extends Monster implements RangedAttackMob, GeoEnt
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.NOTCHED_6);
 
 	public TideBishopEntity(PlayMessages.SpawnEntity packet, Level world) {

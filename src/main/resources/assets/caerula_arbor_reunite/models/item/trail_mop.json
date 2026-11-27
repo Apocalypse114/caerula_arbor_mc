@@ -1,7 +1,7 @@
 {
-  "parent": "caerula_arbor:custom/mop",
+  "parent": "caerula_arbor_reunite:custom/mop",
   "textures": {
-    "0": "caerula_arbor:block/mop",
-    "particle": "caerula_arbor:item/mop"
+    "0": "caerula_arbor_reunite:block/mop",
+    "particle": "caerula_arbor_reunite:item/mop"
   }
 }

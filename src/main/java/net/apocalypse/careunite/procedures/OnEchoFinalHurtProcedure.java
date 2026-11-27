@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.LifePointUtils;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -19,7 +20,7 @@ public class OnEchoFinalHurtProcedure {
 		double ddd = 0;
 		double migGrow = 0;
 		if (GetEchoSpindlingProcedure.execute(entity) != 0 && world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.TARGET_LIFE_FUNCTION)) {
-			ddd = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).damage_count;
+			ddd = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).damage_count;
 			ddd = ddd + amount;
 			{
 				double _setval = ddd;
@@ -29,7 +30,7 @@ public class OnEchoFinalHurtProcedure {
 				});
 			}
 			if (ddd >= Math.max(0.025 * (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)
-					* ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_maxlive + 9), 20)) {
+					* LifePointUtils.getMaxLifePoint(entity), 20)) {
 				{
 					double _setval = 0;
 					entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {

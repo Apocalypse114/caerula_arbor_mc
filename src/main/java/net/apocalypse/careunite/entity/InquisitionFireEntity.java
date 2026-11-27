@@ -18,6 +18,7 @@ import net.minecraft.network.protocol.Packet;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.nbt.CompoundTag;

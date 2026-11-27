@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:nethersea_bread"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_bread"
+    },
+    {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    },
+    {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    },
+    {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    },
+    {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:caramel_bread",
+    "count": 2
+  }
+}

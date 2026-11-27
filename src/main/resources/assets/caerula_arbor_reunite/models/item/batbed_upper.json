@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/batbed_upper",
+  "parent": "caerula_arbor_reunite:block/batbed_upper",
   "display": {
     "thirdperson": {
       "rotation": [

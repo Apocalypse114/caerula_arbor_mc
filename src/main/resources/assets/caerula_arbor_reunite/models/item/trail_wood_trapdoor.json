@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/trail_wood_trapdoor",
+  "parent": "caerula_arbor_reunite:block/trail_wood_trapdoor",
   "display": {
     "thirdperson": {
       "rotation": [

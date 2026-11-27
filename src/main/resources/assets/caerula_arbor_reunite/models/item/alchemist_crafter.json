@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/alchemist_crafter",
+  "parent": "caerula_arbor_reunite:block/alchemist_crafter",
   "display": {
     "thirdperson": {
       "rotation": [

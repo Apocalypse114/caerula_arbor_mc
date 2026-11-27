@@ -1,10 +1,10 @@
 {
   "parent": "block/stairs",
   "textures": {
-    "particle": "caerula_arbor:block/trailbrick",
-    "bottom": "caerula_arbor:block/trailbrick",
-    "top": "caerula_arbor:block/trailbrick",
-    "side": "caerula_arbor:block/trailbrick"
+    "particle": "caerula_arbor_reunite:block/trailbrick",
+    "bottom": "caerula_arbor_reunite:block/trailbrick",
+    "top": "caerula_arbor_reunite:block/trailbrick",
+    "side": "caerula_arbor_reunite:block/trailbrick"
   },
   "render_type": "solid"
 }

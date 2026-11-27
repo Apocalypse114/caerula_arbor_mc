@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -60,7 +61,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
 
-public class ChitinGolemEntity extends IronGolem implements GeoEntity {
+public class ChitinGolemEntity extends IronGolem implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ChitinGolemEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ChitinGolemEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ChitinGolemEntity.class, EntityDataSerializers.STRING);
@@ -72,6 +73,7 @@ public class ChitinGolemEntity extends IronGolem implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public ChitinGolemEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.CHITIN_GOLEM.get(), world);

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/tide_observation",
+  "parent": "caerula_arbor_reunite:block/tide_observation",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,7 +1,7 @@
 {
   "name": "咏叹的“深海猎人”",
-  "icon": "caerula_arbor:corrupted_heart_spawner",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:corrupted_heart_spawner",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 6,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "腐化之心",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/corrupted.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/corrupted.png"
       ],
       "text": "$(o)被伊莎玛拉的血肉侵染的深海猎人。"
     },
@@ -37,15 +37,15 @@
     {
       "type": "text",
       "title": "陵潮安息地",
-      "text": "注册名：caerula_arbor:isharmlacemetery$(br2)存放伊莎玛拉遗骸的地方，会出现在海面。"
+      "text": "注册名：caerula_arbor_reunite:isharmlacemetery$(br2)存放伊莎玛拉遗骸的地方，会出现在海面。"
     },
     {
       "type": "relations",
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/whirl_eye",
-        "caerula_arbor:mod_bosses/isharmla"
+        "caerula_arbor_reunite:mod_items/whirl_eye",
+        "caerula_arbor_reunite:mod_bosses/isharmla"
       ]
     }
   ]

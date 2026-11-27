@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:canned_peduncle"
+    },
+    {
+      "item": "caerula_arbor_reunite:elite_peduncle"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_cutin"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:canned_peduncle_elite",
+    "count": 1
+  }
+}

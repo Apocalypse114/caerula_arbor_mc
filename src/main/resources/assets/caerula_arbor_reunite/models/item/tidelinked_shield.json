@@ -1,15 +1,15 @@
 {
-  "parent": "caerula_arbor:custom/tide_shield",
+  "parent": "caerula_arbor_reunite:custom/tide_shield",
   "textures": {
-    "0": "caerula_arbor:block/tide_shield",
-    "particle": "caerula_arbor:item/tide_shield"
+    "0": "caerula_arbor_reunite:block/tide_shield",
+    "particle": "caerula_arbor_reunite:item/tide_shield"
   },
   "overrides": [
     {
       "predicate": {
         "blocking": 1
       },
-      "model": "caerula_arbor:item/tidelinked_shield_0"
+      "model": "caerula_arbor_reunite:item/tidelinked_shield_0"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/allay_block",
+  "parent": "caerula_arbor_reunite:block/allay_block",
   "display": {
     "thirdperson": {
       "rotation": [

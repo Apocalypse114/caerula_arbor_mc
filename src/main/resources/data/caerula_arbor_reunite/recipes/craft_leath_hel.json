@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aaa",
+    "a a"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:ocean_phloem"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:sealeather_helmet",
+    "count": 1
+  }
+}

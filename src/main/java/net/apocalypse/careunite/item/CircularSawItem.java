@@ -31,7 +31,7 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.apocalypse.careunite.procedures.SawMobsProcedure;
 import net.apocalypse.careunite.procedures.CutWoodProcedure;
 import net.apocalypse.careunite.item.renderer.CircularSawItemRenderer;
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 import java.util.function.Consumer;
 import java.util.List;
@@ -44,6 +44,7 @@ import net.minecraft.world.entity.player.Player;
 public class CircularSawItem extends AxeItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public CircularSawItem() {
 		super(CaerulaTiers.AEGIR, 0, -2.4f, new Item.Properties().fireResistant());

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/trailrite_block",
+  "parent": "caerula_arbor_reunite:block/trailrite_block",
   "display": {
     "thirdperson": {
       "rotation": [

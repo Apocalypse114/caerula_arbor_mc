@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -66,7 +67,7 @@ import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import javax.annotation.Nullable;
 
-public class BishopFishEntity extends Monster implements GeoEntity {
+public class BishopFishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.STRING);
@@ -82,6 +83,7 @@ public class BishopFishEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.NOTCHED_10);
 
 	public BishopFishEntity(PlayMessages.SpawnEntity packet, Level world) {
@@ -196,7 +198,6 @@ public class BishopFishEntity extends Monster implements GeoEntity {
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		BishopHurtProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
 		if (source.is(DamageTypes.FALL))
 			return false;
 		if (source.is(DamageTypes.DROWN))
@@ -205,7 +206,9 @@ public class BishopFishEntity extends Monster implements GeoEntity {
 			return false;
 		if (source.is(DamageTypes.FALLING_ANVIL))
 			return false;
-		return super.hurt(source, amount);
+		boolean flag = super.hurt(source, amount);
+		if (flag) BishopHurtProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		return flag;
 	}
 
 	@Override

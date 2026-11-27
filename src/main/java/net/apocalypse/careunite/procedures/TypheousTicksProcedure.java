@@ -15,6 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.TyphoeusEntity;
 
@@ -56,8 +57,8 @@ public class TypheousTicksProcedure {
 						if (entity instanceof TyphoeusEntity) {
 							((TyphoeusEntity) entity).setAnimation("quit_afloat");
 						}
-						if (entity instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-							_livingEntity12.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).setBaseValue(0);
+						if (entity instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+							_livingEntity12.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(0);
 					}
 				}
 			} else {
@@ -78,8 +79,8 @@ public class TypheousTicksProcedure {
 						_datEntSetI.getEntityData().set(TyphoeusEntity.DATA_SKILL_COOLDOWN_1, 300);
 					dura = 30;
 					skill1t = 30;
-					if (entity instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-						_livingEntity19.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).setBaseValue(60);
+					if (entity instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+						_livingEntity19.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(60);
 					if (entity instanceof TyphoeusEntity) {
 						((TyphoeusEntity) entity).setAnimation("to_afloat");
 					}

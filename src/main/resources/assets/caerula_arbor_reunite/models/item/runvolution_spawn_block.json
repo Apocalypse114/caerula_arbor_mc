@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/runvolution_spawn_block",
+  "parent": "caerula_arbor_reunite:block/runvolution_spawn_block",
   "display": {
     "thirdperson": {
       "rotation": [

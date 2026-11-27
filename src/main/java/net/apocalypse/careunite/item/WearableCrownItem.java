@@ -39,6 +39,7 @@ import java.util.List;
 public class WearableCrownItem extends ArmorItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public WearableCrownItem(ArmorItem.Type type, Item.Properties properties) {
 		super(new ArmorMaterial() {

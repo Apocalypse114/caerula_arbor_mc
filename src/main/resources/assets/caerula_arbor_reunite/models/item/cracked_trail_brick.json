@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/cracked_trail_brick",
+  "parent": "caerula_arbor_reunite:block/cracked_trail_brick",
   "display": {
     "thirdperson": {
       "rotation": [

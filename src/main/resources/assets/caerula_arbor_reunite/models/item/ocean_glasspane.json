@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:block/oceanglasspane"
+    "layer0": "caerula_arbor_reunite:block/oceanglasspane"
   },
   "render_type": "translucent"
 }

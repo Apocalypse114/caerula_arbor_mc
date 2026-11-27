@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:trail_cake_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_cake_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_cake_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_cake_piece"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:trail_cake",
+    "count": 1
+  }
+}

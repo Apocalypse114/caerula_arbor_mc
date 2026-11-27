@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -56,6 +57,7 @@ import net.apocalypse.careunite.procedures.CanIshmaelActionProcedure;
 import net.apocalypse.careunite.procedures.IshmaelAttackProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -102,6 +104,7 @@ public class IshmaelEntity extends TamableAnimal implements RangedAttackMob, Geo
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public IshmaelEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.ISHMAEL.get(), world);
@@ -447,7 +450,7 @@ public class IshmaelEntity extends TamableAnimal implements RangedAttackMob, Geo
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		AttributeInstance ins = this.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get());
+		AttributeInstance ins = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
 		if(ins != null)
 			ins.setBaseValue(ins.getBaseValue() + 40);
 		return retval;
@@ -497,7 +500,7 @@ public class IshmaelEntity extends TamableAnimal implements RangedAttackMob, Geo
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 12);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 27);
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 0.5);
-		//builder = builder.add(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), 45);
+		//builder = builder.add(BabelAttributes.MAGIC_RESISTANCE.get(), 45);
 		return builder;
 	}
 

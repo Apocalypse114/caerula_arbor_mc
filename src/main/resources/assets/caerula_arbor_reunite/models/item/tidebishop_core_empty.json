@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/tidebishop_core_empty",
+  "parent": "caerula_arbor_reunite:block/tidebishop_core_empty",
   "display": {
     "thirdperson": {
       "rotation": [

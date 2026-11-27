@@ -30,6 +30,7 @@ import java.util.function.Consumer;
 public class PhloemBowItem extends Item implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public PhloemBowItem() {
 		super(new Item.Properties().durability(768).rarity(Rarity.COMMON));

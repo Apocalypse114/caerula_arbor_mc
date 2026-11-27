@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:ocean_glass"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:ocean_glasspane",
+    "count": 16
+  }
+}

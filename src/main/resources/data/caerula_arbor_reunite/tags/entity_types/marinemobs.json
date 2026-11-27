@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:collector_prokaryote",
+    "caerula_arbor_reunite:bone_fish",
+    "caerula_arbor_reunite:apostle_prokaryote",
+    "caerula_arbor_reunite:floater_prokaryote",
+    "caerula_arbor_reunite:accumulator_prokaryote",
+    "caerula_arbor_reunite:feeder_prokaryote",
+    "caerula_arbor_reunite:nucleic_maleficent",
+    "caerula_arbor_reunite:depositer_prokaryote",
+    "caerula_arbor_reunite:nautilus_headhunter",
+    "caerula_arbor_reunite:run_fish",
+    "caerula_arbor_reunite:shooter_fish",
+    "caerula_arbor_reunite:slider_fish",
+    "caerula_arbor_reunite:promoted_squid",
+    "caerula_arbor_reunite:promoted_axolotl"
+  ]
+}

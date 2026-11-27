@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/sea_prairie_bomb"
+      "model": "caerula_arbor_reunite:block/sea_prairie_bomb"
     }
   }
 }

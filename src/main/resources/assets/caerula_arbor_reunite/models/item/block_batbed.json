@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/itembatbed"
+    "layer0": "caerula_arbor_reunite:item/itembatbed"
   },
   "render_type": "translucent"
 }

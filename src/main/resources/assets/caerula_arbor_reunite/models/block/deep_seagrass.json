@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/deep_seagrass_motion",
+  "parent": "caerula_arbor_reunite:custom/deep_seagrass_motion",
   "textures": {
-    "all": "caerula_arbor:block/deep_seagrass_bottom",
-    "particle": "caerula_arbor:block/deep_seagrass_bottom",
-    "1": "caerula_arbor:block/deep_seagrass_top_m"
+    "all": "caerula_arbor_reunite:block/deep_seagrass_bottom",
+    "particle": "caerula_arbor_reunite:block/deep_seagrass_bottom",
+    "1": "caerula_arbor_reunite:block/deep_seagrass_top_m"
   },
   "render_type": "cutout"
 }

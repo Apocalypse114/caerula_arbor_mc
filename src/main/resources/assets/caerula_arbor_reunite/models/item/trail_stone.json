@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/trail_stone",
+  "parent": "caerula_arbor_reunite:block/trail_stone",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/saltwind_sandstone"
+      "model": "caerula_arbor_reunite:block/saltwind_sandstone"
     }
   }
 }

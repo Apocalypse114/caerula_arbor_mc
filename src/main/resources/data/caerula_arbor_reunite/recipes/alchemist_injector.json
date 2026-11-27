@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab ",
+    "cde",
+    " bb"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:complex_chitin"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:chitin_ingot"
+    },
+    "c": {
+      "item": "minecraft:copper_ingot"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:alchemy_base_item"
+    },
+    "e": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:alchemist_injector",
+    "count": 1
+  }
+}

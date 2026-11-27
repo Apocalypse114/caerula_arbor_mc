@@ -1,7 +1,7 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "caerula_arbor:item/complex_chitin_shield"
+    "layer0": "caerula_arbor_reunite:item/complex_chitin_shield"
   },
   "display": {
     "thirdperson_righthand": {

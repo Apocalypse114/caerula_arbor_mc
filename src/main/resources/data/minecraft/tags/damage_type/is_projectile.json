@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:highmore_attack",
-    "caerula_arbor:hand_firework",
-    "caerula_arbor:puncture_attack"
+    "caerula_arbor_reunite:highmore_attack",
+    "caerula_arbor_reunite:hand_firework",
+    "caerula_arbor_reunite:puncture_attack"
   ]
 }

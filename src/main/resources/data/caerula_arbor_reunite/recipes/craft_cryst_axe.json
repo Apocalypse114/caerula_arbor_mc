@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "aa",
+    "ab",
+    " b"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:ocean_crystal"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:cutin_stick"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:axe_ocean_crystal",
+    "count": 1
+  }
+}

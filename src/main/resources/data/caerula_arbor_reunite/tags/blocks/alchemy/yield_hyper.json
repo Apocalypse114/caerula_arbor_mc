@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:sea_trail_solid",
+    "caerula_arbor_reunite:trail_pulse",
+    "caerula_arbor_reunite:heteropic_block",
+    "caerula_arbor_reunite:nethersea_emerald_block",
+    "minecraft:emerald_block",
+    "minecraft:diamond_block",
+    "caerula_arbor_reunite:nethersea_soul_sand",
+    "minecraft:gold_block",
+    "minecraft:ochre_froglight",
+    "minecraft:verdant_froglight",
+    "minecraft:pearlescent_froglight",
+    "caerula_arbor_reunite:ocean_ovary",
+    "caerula_arbor_reunite:red_ovary",
+    "minecraft:amethyst_block"
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "parent": "caerula_arbor:custom/last_knight_long_sword",
+  "parent": "caerula_arbor_reunite:custom/last_knight_long_sword",
   "textures": {
-    "0": "caerula_arbor:block/last_knight_long_sword",
-    "particle": "caerula_arbor:item/last_knight_long_sword"
+    "0": "caerula_arbor_reunite:block/last_knight_long_sword",
+    "particle": "caerula_arbor_reunite:item/last_knight_long_sword"
   }
 }

@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:ocean_fibre",
-    "caerula_arbor:cooked_fibre",
-    "caerula_arbor:ocean_peduncle",
-    "caerula_arbor:elite_peduncle",
-    "caerula_arbor:cooked_peduncle",
-    "caerula_arbor:collector_meat",
-    "caerula_arbor:cooked_collector",
+    "caerula_arbor_reunite:ocean_fibre",
+    "caerula_arbor_reunite:cooked_fibre",
+    "caerula_arbor_reunite:ocean_peduncle",
+    "caerula_arbor_reunite:elite_peduncle",
+    "caerula_arbor_reunite:cooked_peduncle",
+    "caerula_arbor_reunite:collector_meat",
+    "caerula_arbor_reunite:cooked_collector",
     "#minecraft:meat"
   ]
 }

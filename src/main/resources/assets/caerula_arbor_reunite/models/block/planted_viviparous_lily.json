@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/crop_cross",
+  "parent": "caerula_arbor_reunite:custom/crop_cross",
   "textures": {
-    "all": "caerula_arbor:block/vivi_lily_seed",
-    "particle": "caerula_arbor:block/vivi_lily_seed",
-    "0": "caerula_arbor:block/vivi_lily_seed"
+    "all": "caerula_arbor_reunite:block/vivi_lily_seed",
+    "particle": "caerula_arbor_reunite:block/vivi_lily_seed",
+    "0": "caerula_arbor_reunite:block/vivi_lily_seed"
   },
   "render_type": "cutout"
 }

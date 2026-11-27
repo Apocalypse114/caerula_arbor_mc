@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.ComposterBlock;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;

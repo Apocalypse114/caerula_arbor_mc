@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:trail_mushroom"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "caerula_arbor_reunite:caffeine"
+    },
+    {
+      "item": "caerula_arbor_reunite:cell_cluster"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "caerula_arbor_reunite:caffeine"
+    },
+    {
+      "item": "caerula_arbor_reunite:caffeine"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_mushroom"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:immunosuppressor",
+    "count": 2
+  }
+}

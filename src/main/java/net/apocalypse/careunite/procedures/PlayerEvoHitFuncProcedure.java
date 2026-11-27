@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.EPUtils;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -35,7 +36,7 @@ public class PlayerEvoHitFuncProcedure {
 		double e = 0;
 		double finalValue = 0;
 		double lll = 0;
-		if (sourceentity instanceof Player && CanPlayerEvoProcedure.execute(sourceentity)) {
+		if (sourceentity instanceof Player && CanPlayerEvoProcedure.execute(sourceentity) && entity instanceof LivingEntity living) {
 			rate = 1;
 			e = GetNodeAddDamageProcedure.execute(sourceentity);
 			isIndirect = damagesource.isIndirect();
@@ -87,7 +88,7 @@ public class PlayerEvoHitFuncProcedure {
 				for (int index0 = 0; index0 < (int) e; index0++) {
 					GiveLessArmorProcedure.execute(entity, lll);
 				}
-				if ((entity instanceof LivingEntity _livEnt && _livEnt.hasEffect(CaerulaArborModMobEffects.LESS_ARMOR.get()) ? _livEnt.getEffect(CaerulaArborModMobEffects.LESS_ARMOR.get()).getAmplifier() : 0) >= lll) {
+				if (EPUtils.isCorrosionBursting(living)) {
 					if (rate > 1) {
 						finalValue = finalValue * rate;
 					}

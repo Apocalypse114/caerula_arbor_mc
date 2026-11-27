@@ -1,7 +1,7 @@
 {
   "name": "伊莎玛拉，腐化之心",
-  "icon": "caerula_arbor:isharmla_spawner",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:isharmla_spawner",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 7,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "腐化之心",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/isharmla.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/isharmla.png"
       ],
       "text": "$(o)她不再歌唱，它为大群发声。"
     },
@@ -44,8 +44,8 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/whirl_eye",
-        "caerula_arbor:mod_bosses/corrupted"
+        "caerula_arbor_reunite:mod_items/whirl_eye",
+        "caerula_arbor_reunite:mod_bosses/corrupted"
       ]
     }
   ]

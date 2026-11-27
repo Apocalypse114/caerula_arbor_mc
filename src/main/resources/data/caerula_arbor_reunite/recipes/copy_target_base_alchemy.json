@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:hyper_alchemy_base"
+    },
+    {
+      "tag": "caerula_arbor_reunite:moist_item"
+    },
+    {
+      "item": "caerula_arbor_reunite:hyper_alchemy_base"
+    },
+    {
+      "item": "caerula_arbor_reunite:targeted_base"
+    },
+    {
+      "item": "caerula_arbor_reunite:cell_cluster"
+    },
+    {
+      "item": "caerula_arbor_reunite:targeted_base"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:targeted_base",
+    "count": 3
+  }
+}

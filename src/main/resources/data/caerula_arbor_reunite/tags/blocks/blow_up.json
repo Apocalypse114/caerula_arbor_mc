@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:sea_trail_init",
+    "caerula_arbor_reunite:sea_trail_growing",
+    "caerula_arbor_reunite:sea_trail_grown",
+    "caerula_arbor_reunite:sea_trail_solid",
+    "caerula_arbor_reunite:ocean_ovary",
+    "caerula_arbor_reunite:trail_leave",
+    "caerula_arbor_reunite:sea_trail_stop"
+  ]
+}

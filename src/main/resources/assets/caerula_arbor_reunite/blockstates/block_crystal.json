@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "caerula_arbor:block/block_crystal"
+      "model": "caerula_arbor_reunite:block/block_crystal"
     },
     "facing=east": {
-      "model": "caerula_arbor:block/block_crystal",
+      "model": "caerula_arbor_reunite:block/block_crystal",
       "y": 90
     },
     "facing=south": {
-      "model": "caerula_arbor:block/block_crystal",
+      "model": "caerula_arbor_reunite:block/block_crystal",
       "y": 180
     },
     "facing=west": {
-      "model": "caerula_arbor:block/block_crystal",
+      "model": "caerula_arbor_reunite:block/block_crystal",
       "y": 270
     }
   }

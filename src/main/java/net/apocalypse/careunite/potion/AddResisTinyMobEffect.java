@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -19,7 +20,7 @@ import java.util.ArrayList;
 public class AddResisTinyMobEffect extends MobEffect {
 	public AddResisTinyMobEffect() {
 		super(MobEffectCategory.BENEFICIAL, -1);
-		this.addAttributeModifier(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), "e95139e4-f64a-36b7-b1a2-8602faf4fc57", 3, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.MAGIC_RESISTANCE.get(), "e95139e4-f64a-36b7-b1a2-8602faf4fc57", 3, AttributeModifier.Operation.ADDITION);
 	}
 
 	@Override

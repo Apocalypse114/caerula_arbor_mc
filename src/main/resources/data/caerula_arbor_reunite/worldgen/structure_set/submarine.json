@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "caerula_arbor_reunite:submarine",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:deep_reef",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:anchor_ruin",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:tide_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 55,
+    "separation": 16,
+    "salt": 1895955932
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/open_sea_remain_lamp",
+  "parent": "caerula_arbor_reunite:block/open_sea_remain_lamp",
   "display": {
     "thirdperson": {
       "rotation": [

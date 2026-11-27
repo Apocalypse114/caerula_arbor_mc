@@ -1,10 +1,10 @@
 {
   "variants": {
     "blockstate=0": {
-      "model": "caerula_arbor:custom/highmore_spawning_block_particle"
+      "model": "caerula_arbor_reunite:custom/highmore_spawning_block_particle"
     },
     "blockstate=1": {
-      "model": "caerula_arbor:block/highmore_spawning_block_blockstate_0"
+      "model": "caerula_arbor_reunite:block/highmore_spawning_block_blockstate_0"
     }
   }
 }

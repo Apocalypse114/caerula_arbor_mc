@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/isharmla_slab",
+  "parent": "caerula_arbor_reunite:block/isharmla_slab",
   "display": {
     "thirdperson": {
       "rotation": [

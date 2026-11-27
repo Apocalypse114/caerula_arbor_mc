@@ -9,7 +9,7 @@ public class RejectionCurseEnchantment extends Enchantment {
 //			item -> Ingredient.of(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:enchantable/sanity_defend"))).test(new ItemStack(item)));
 
 	public RejectionCurseEnchantment() {
-		super(Enchantment.Rarity.VERY_RARE, SanityDefendEnchantment.ENCHANTMENT_CATEGORY, new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET});
+		super(Enchantment.Rarity.VERY_RARE, FlexibilityEnchantment.ENCHANTMENT_CATEGORY, new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET});
 	}
 
 	@Override

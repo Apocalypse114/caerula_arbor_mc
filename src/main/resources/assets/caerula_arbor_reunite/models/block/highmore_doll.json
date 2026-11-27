@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/highmore_doll",
+  "parent": "caerula_arbor_reunite:custom/highmore_doll",
   "textures": {
-    "all": "caerula_arbor:block/highmore_doll",
-    "particle": "caerula_arbor:block/highmore_doll",
-    "0": "caerula_arbor:block/highmore_doll"
+    "all": "caerula_arbor_reunite:block/highmore_doll",
+    "particle": "caerula_arbor_reunite:block/highmore_doll",
+    "0": "caerula_arbor_reunite:block/highmore_doll"
   },
   "render_type": "cutout"
 }

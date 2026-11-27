@@ -8,6 +8,6 @@ public class GetEchoVissiProcedure {
 	public static double execute(Entity entity) {
 		if (entity == null)
 			return 0;
-		return (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).ECHO_VISSIS / 2400;
+		return (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).ECHO_VISSIS / 2400;
 	}
 }

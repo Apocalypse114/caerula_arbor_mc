@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -68,7 +69,7 @@ import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 
 import java.util.List;
 
-public class CreeperPetEntity extends TamableAnimal implements GeoEntity {
+public class CreeperPetEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(CreeperPetEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(CreeperPetEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CreeperPetEntity.class, EntityDataSerializers.STRING);
@@ -81,6 +82,7 @@ public class CreeperPetEntity extends TamableAnimal implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public CreeperPetEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.CREEPER_PET.get(), world);

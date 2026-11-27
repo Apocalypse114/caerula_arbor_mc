@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "wither",
+    "wither_skull",
+    "explosion",
+    "player_explosion",
+    "fireworks",
+    "falling_stalactite",
+    "stalagmite",
+    "falling_anvil",
+    "lava",
+    "sonic_boom",
+    "dragon_breath",
+    "caerula_arbor_reunite:warden_sonic",
+    "caerula_arbor_reunite:warden_attack",
+    "caerula_arbor_reunite:izumik_normal_attack",
+    "caerula_arbor_reunite:izumik_skill",
+    "caerula_arbor_reunite:golem_attack"
+  ]
+}

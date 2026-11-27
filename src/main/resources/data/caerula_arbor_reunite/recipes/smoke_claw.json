@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "experience": 1,
+  "cookingtime": 100,
+  "ingredient": {
+    "item": "caerula_arbor_reunite:claw"
+  },
+  "result": "caerula_arbor_reunite:cooked_claw"
+}

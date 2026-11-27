@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/crisp_box"
+    "layer0": "caerula_arbor_reunite:item/crisp_box"
   }
 }

@@ -1,0 +1,53 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:caerula_recorder"
+    },
+    "title": {
+      "translate": "advancements.to_witness_the_tide.title"
+    },
+    "description": {
+      "translate": "advancements.to_witness_the_tide.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "to_witness_the_tide_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:caerula_recorder"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:craft_crystal_sword",
+      "caerula_arbor_reunite:craft_cryst_pick",
+      "caerula_arbor_reunite:craft_cryst_hoe",
+      "caerula_arbor_reunite:craft_cryst_shovel",
+      "caerula_arbor_reunite:craft_cryst_axe",
+      "caerula_arbor_reunite:blocked_oceancry",
+      "caerula_arbor_reunite:dessemble_blockcry",
+      "caerula_arbor_reunite:craft_tide_observe",
+      "caerula_arbor_reunite:craft_anchor_ingot",
+      "caerula_arbor_reunite:smith_anchor",
+      "caerula_arbor_reunite:craft_hand_anchor",
+      "caerula_arbor_reunite:craft_tidelinked_shield"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:sparkling_shell"
+}

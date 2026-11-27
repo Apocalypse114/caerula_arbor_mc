@@ -1,0 +1,49 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:treaty_empty"
+    },
+    "title": {
+      "translate": "advancements.lifetime_employment.title"
+    },
+    "description": {
+      "translate": "advancements.lifetime_employment.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lifetime_employment_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:treaty_empty"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:inquisition_template",
+      "caerula_arbor_reunite:inquisition_coat",
+      "caerula_arbor_reunite:inquisition_pant",
+      "caerula_arbor_reunite:inquisition_shoe",
+      "caerula_arbor_reunite:inquisitor_hat",
+      "caerula_arbor_reunite:inquisitor_chestplate",
+      "caerula_arbor_reunite:inquisitor_leggings",
+      "caerula_arbor_reunite:inquisitor_boots"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:unified_battle"
+}

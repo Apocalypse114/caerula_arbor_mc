@@ -1,7 +1,7 @@
 {
   "name": "昆图斯",
-  "icon": "caerula_arbor:quintus_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:quintus_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 2,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "昆图斯",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/quintus.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/quintus.png"
       ],
       "text": "$(o)深海教会成员之一，追求着个体的完美姿态，却根本无法参透海洋的意愿。"
     },
@@ -37,15 +37,15 @@
     {
       "type": "text",
       "title": "积水潮窟",
-      "text": "注册名：caerula_arbor:bishop_cave$(br2)昆图斯匿身的洞穴，会出现在深海群系的地下。"
+      "text": "注册名：caerula_arbor_reunite:bishop_cave$(br2)昆图斯匿身的洞穴，会出现在深海群系的地下。"
     },
     {
       "type": "relations",
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/ocarina",
-        "caerula_arbor:mod_items/whirl_eye"
+        "caerula_arbor_reunite:mod_items/ocarina",
+        "caerula_arbor_reunite:mod_items/whirl_eye"
       ]
     }
   ]

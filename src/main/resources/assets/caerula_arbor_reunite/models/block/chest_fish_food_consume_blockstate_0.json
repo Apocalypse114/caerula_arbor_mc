@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/chestfish_food",
+  "parent": "caerula_arbor_reunite:custom/chestfish_food",
   "textures": {
-    "all": "caerula_arbor:block/chest_fish_without_ped",
-    "particle": "caerula_arbor:block/chest_fish",
-    "0": "caerula_arbor:block/chest_fish_without_ped"
+    "all": "caerula_arbor_reunite:block/chest_fish_without_ped",
+    "particle": "caerula_arbor_reunite:block/chest_fish",
+    "0": "caerula_arbor_reunite:block/chest_fish_without_ped"
   },
   "render_type": "cutout"
 }

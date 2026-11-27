@@ -22,7 +22,7 @@ public class GiveEchoRewardProcedure {
 		double perc = 0;
 		double migEvo = 0;
 		double lll = 0;
-		lll = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reward_limit;
+		lll = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reward_limit;
 		if (lll > 0) {
 			for (int index0 = 0; index0 < 4; index0++) {
 				reward = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:echo_reward"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();

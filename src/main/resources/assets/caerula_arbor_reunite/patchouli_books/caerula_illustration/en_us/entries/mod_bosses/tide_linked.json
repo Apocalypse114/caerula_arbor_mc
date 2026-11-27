@@ -1,7 +1,7 @@
 {
   "name": "接潮主教",
-  "icon": "caerula_arbor:tide_bishop_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:tide_bishop_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 1,
   "pages": [
@@ -10,8 +10,8 @@
       "title": "接潮主教",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/tidelinked_boss_1.png",
-        "caerula_arbor:patchouli_books/image_sets/tidelinked_boss_2.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/tidelinked_boss_1.png",
+        "caerula_arbor_reunite:patchouli_books/image_sets/tidelinked_boss_2.png"
       ],
       "text": "$(o)这位主教的生命形态已发生变化，一部分表现为人类，而另一部分……$()"
     },
@@ -38,15 +38,15 @@
     {
       "type": "text",
       "title": "失落的教堂",
-      "text": "注册名：caerula_arbor:church$(br2)深海教徒的活动场所之一。多见于平原。"
+      "text": "注册名：caerula_arbor_reunite:church$(br2)深海教徒的活动场所之一。多见于平原。"
     },
     {
       "type": "relations",
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/ocarina",
-        "caerula_arbor:mod_items/whirl_eye"
+        "caerula_arbor_reunite:mod_items/ocarina",
+        "caerula_arbor_reunite:mod_items/whirl_eye"
       ]
     }
   ]

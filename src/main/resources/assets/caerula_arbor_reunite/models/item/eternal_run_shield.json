@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/eternal_run_shield",
+  "parent": "caerula_arbor_reunite:block/eternal_run_shield",
   "display": {
     "thirdperson": {
       "rotation": [

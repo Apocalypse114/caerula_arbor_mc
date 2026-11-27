@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.AbsorberLimbEntity;
 

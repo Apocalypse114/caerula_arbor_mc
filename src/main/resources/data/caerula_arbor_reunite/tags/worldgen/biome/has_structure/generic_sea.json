@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#caerula_arbor_reunite:has_structure/generic_deepsea",
+    "#caerula_arbor_reunite:has_structure/generic_shallow_sea",
+    "#minecraft:is_ocean"
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:phloem_bow",
-    "caerula_arbor:tide_wand",
-    "caerula_arbor:chitin_bow",
-    "caerula_arbor:tidelinked_wand",
-    "caerula_arbor:dragon_wand",
-    "caerula_arbor:complex_chitin_bow",
-    "caerula_arbor:trailrite_bow"
+    "caerula_arbor_reunite:phloem_bow",
+    "caerula_arbor_reunite:tide_wand",
+    "caerula_arbor_reunite:chitin_bow",
+    "caerula_arbor_reunite:tidelinked_wand",
+    "caerula_arbor_reunite:dragon_wand",
+    "caerula_arbor_reunite:complex_chitin_bow",
+    "caerula_arbor_reunite:trailrite_bow"
   ]
 }

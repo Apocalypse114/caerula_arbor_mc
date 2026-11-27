@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/saltsand",
+  "parent": "caerula_arbor_reunite:block/saltsand",
   "display": {
     "thirdperson": {
       "rotation": [

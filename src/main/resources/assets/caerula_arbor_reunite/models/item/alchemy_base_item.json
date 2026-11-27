@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/alchemy_base_item"
+    "layer0": "caerula_arbor_reunite:item/alchemy_base_item"
   }
 }

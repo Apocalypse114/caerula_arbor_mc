@@ -24,6 +24,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.client.model.Modelinquisition_suit;
 
@@ -99,9 +100,9 @@ public abstract class InquisitionSuitItem extends ArmorItem {
         String name = "inquisition_attribute_modifier";
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.MISSRATE.get(),
+            map.put(BabelAttributes.PHYSICAL_MISS_RATE.get(),
                     new AttributeModifier(uuid, name , 3f, AttributeModifier.Operation.ADDITION));
-            map.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(),
+            map.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 5f, AttributeModifier.Operation.ADDITION));
         }
         return map;

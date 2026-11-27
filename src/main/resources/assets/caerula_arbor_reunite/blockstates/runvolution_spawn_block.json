@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/runvolution_spawn_block"
+      "model": "caerula_arbor_reunite:block/runvolution_spawn_block"
     }
   }
 }

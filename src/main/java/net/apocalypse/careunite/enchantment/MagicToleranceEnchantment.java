@@ -13,7 +13,7 @@ public class MagicToleranceEnchantment extends Enchantment {
 //			item -> Ingredient.of(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:enchantable/sanity_defend"))).test(new ItemStack(item)));
 
 	public MagicToleranceEnchantment() {
-		super(Enchantment.Rarity.COMMON, SanityDefendEnchantment.ENCHANTMENT_CATEGORY, new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET});
+		super(Enchantment.Rarity.COMMON, FlexibilityEnchantment.ENCHANTMENT_CATEGORY, new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET});
 	}
 
 	@Override

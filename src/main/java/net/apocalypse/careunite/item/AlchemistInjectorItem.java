@@ -13,7 +13,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.ChatFormatting;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/alchemy_base_block",
+  "parent": "caerula_arbor_reunite:block/alchemy_base_block",
   "display": {
     "thirdperson": {
       "rotation": [

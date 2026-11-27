@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:chitin_block",
-    "caerula_arbor:ocean_crystal_block",
-    "caerula_arbor:complex_chitin_block",
-    "caerula_arbor:trailrite_block",
-    "caerula_arbor:heteropic_block"
+    "caerula_arbor_reunite:chitin_block",
+    "caerula_arbor_reunite:ocean_crystal_block",
+    "caerula_arbor_reunite:complex_chitin_block",
+    "caerula_arbor_reunite:trailrite_block",
+    "caerula_arbor_reunite:heteropic_block"
   ]
 }

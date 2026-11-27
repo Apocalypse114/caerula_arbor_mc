@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:trailrite"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:trailrite_nugget",
+    "count": 9
+  }
+}

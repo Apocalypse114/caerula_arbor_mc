@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/extension",
+  "parent": "caerula_arbor_reunite:custom/extension",
   "textures": {
-    "all": "caerula_arbor:block/extension",
-    "particle": "caerula_arbor:block/itenext",
-    "0": "caerula_arbor:block/extension"
+    "all": "caerula_arbor_reunite:block/extension",
+    "particle": "caerula_arbor_reunite:block/itenext",
+    "0": "caerula_arbor_reunite:block/extension"
   },
   "render_type": "cutout_mipped"
 }

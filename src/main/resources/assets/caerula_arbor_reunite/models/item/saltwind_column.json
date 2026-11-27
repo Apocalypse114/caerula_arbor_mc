@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/saltwind_column",
+  "parent": "caerula_arbor_reunite:block/saltwind_column",
   "display": {
     "thirdperson": {
       "rotation": [

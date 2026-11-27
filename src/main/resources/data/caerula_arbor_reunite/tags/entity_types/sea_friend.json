@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "glow_squid",
+    "squid",
+    "elder_guardian",
+    "guardian",
+    "axolotl",
+    "panda",
+    "dolphin",
+    "tadpole",
+    "pufferfish",
+    "creeper",
+    "ghast",
+    "turtle",
+    "tropical_fish",
+    "salmon",
+    "cod",
+    "caerula_arbor_reunite:apocata",
+    "caerula_arbor_reunite:little_helper",
+    "caerula_arbor_reunite:al_1_s_helper",
+    "armor_stand",
+    "caerula_arbor_reunite:moist_dragon_breath",
+    "caerula_arbor_reunite:spike_chest",
+    "caerula_arbor_reunite:izumil_doll",
+    "caerula_arbor_reunite:aegir_mortar",
+    "caerula_arbor_reunite:skeleton_slash",
+    "caerula_arbor_reunite:mega_stonecutter"
+  ]
+}

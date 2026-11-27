@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:trail_powder",
+    "minecraft:gunpowder",
+    "minecraft:blaze_powder"
+  ]
+}

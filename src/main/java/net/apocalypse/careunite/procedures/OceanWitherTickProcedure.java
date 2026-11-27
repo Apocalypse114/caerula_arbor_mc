@@ -23,6 +23,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.OceanizedWitherEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -158,10 +159,10 @@ public class OceanWitherTickProcedure {
 			if (entity instanceof LivingEntity _livingEntity54 && _livingEntity54.getAttributes().hasAttribute(Attributes.ARMOR))
 				_livingEntity54.getAttribute(Attributes.ARMOR)
 						.setBaseValue(((entity instanceof LivingEntity _livingEntity53 && _livingEntity53.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity53.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
-			if (entity instanceof LivingEntity _livingEntity56 && _livingEntity56.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-				_livingEntity56.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity55 && _livingEntity55.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								? _livingEntity55.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+			if (entity instanceof LivingEntity _livingEntity56 && _livingEntity56.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+				_livingEntity56.getAttribute(BabelAttributes.DEFENSE.get())
+						.setBaseValue(((entity instanceof LivingEntity _livingEntity55 && _livingEntity55.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+								? _livingEntity55.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 								: 0) * 1.5));
 			if (entity instanceof LivingEntity _livingEntity58 && _livingEntity58.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
 				_livingEntity58.getAttribute(Attributes.ATTACK_DAMAGE)

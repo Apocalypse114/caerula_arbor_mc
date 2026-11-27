@@ -30,7 +30,7 @@ public class TriggerEchoProcedure {
 		if (world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.NATURAL_GAIN_CALL_OF_WE_MANY)) {
 			ttt = world.dayTime();
 			if (ttt % 24000 == 13500) {
-				light = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_light;
+				light = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light;
 				if (light < 85) {
 					rate = 0.15;
 					if (light < 1) {

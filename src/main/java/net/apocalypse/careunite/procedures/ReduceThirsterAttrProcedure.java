@@ -6,6 +6,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.ThirsterEntity;
 
@@ -20,15 +21,15 @@ public class ReduceThirsterAttrProcedure {
 			}
 		}.compareDistOf(x, y, z)).findFirst().orElse(null);
 		if (!(thirster == null)) {
-			if (thirster instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-				_livingEntity3.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-						.setBaseValue(Math.max((thirster instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								? _livingEntity2.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+			if (thirster instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+				_livingEntity3.getAttribute(BabelAttributes.DEFENSE.get())
+						.setBaseValue(Math.max((thirster instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+								? _livingEntity2.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 								: 0) - 1, 0));
-			if (thirster instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-				_livingEntity5.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-						.setBaseValue(Math.max((thirster instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-								? _livingEntity4.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+			if (thirster instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+				_livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+						.setBaseValue(Math.max((thirster instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+								? _livingEntity4.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
 								: 0) - 5, 0));
 		}
 	}

@@ -61,14 +61,14 @@ public class GivePlayerReserveProcedure {
 			} else {
 				if ((entity instanceof Player _plr ? _plr.experienceLevel : 0) >= exp || creative) {
 					{
-						double _setval = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reserve_quantity + r;
+						double _setval = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quantity + r;
 						entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
 							capability.reserve_quantity = _setval;
 							capability.syncPlayerVariables(entity);
 						});
 					}
 					{
-						double _setval = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reserve_quality + r_a;
+						double _setval = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quality + r_a;
 						entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
 							capability.reserve_quality = _setval;
 							capability.syncPlayerVariables(entity);

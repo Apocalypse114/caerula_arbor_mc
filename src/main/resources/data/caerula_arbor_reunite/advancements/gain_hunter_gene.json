@@ -1,0 +1,55 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:hunter_gene"
+    },
+    "title": {
+      "translate": "advancements.gain_hunter_gene.title"
+    },
+    "description": {
+      "translate": "advancements.gain_hunter_gene.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gain_hunter_gene_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:hunter_gene"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:craft_skadi_kit",
+      "caerula_arbor_reunite:craft_ulpians_kit",
+      "caerula_arbor_reunite:craft_gladiia_kit",
+      "caerula_arbor_reunite:craft_trageted_base",
+      "caerula_arbor_reunite:craft_base_kit",
+      "caerula_arbor_reunite:craft_lancet",
+      "caerula_arbor_reunite:smith_anchor",
+      "caerula_arbor_reunite:smith_gladiia_weapon",
+      "caerula_arbor_reunite:craft_unfinished_beauty",
+      "caerula_arbor_reunite:craft_aegir_sword",
+      "caerula_arbor_reunite:smith_skadi_sword",
+      "caerula_arbor_reunite:craft_moist_bag",
+      "caerula_arbor_reunite:copy_hunter_gene",
+      "caerula_arbor_reunite:craft_hunter_template"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+}

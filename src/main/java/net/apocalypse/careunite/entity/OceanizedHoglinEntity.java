@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -63,7 +64,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 
-public class OceanizedHoglinEntity extends Monster implements GeoEntity {
+public class OceanizedHoglinEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.STRING);
@@ -73,6 +74,7 @@ public class OceanizedHoglinEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public OceanizedHoglinEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.OCEANIZED_HOGLIN.get(), world);
@@ -120,7 +122,7 @@ public class OceanizedHoglinEntity extends Monster implements GeoEntity {
 		this.targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
 		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.goalSelector.addGoal(5, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.CRIMSON_TREATY.get()), false));
+		//this.goalSelector.addGoal(5, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.CRIMSON_TREATY.get()), false));
 		this.goalSelector.addGoal(6, new TemptGoal(this, 1, Ingredient.of(Blocks.CRIMSON_FUNGUS.asItem()), false));
 		this.goalSelector.addGoal(7, new TemptGoal(this, 1, Ingredient.of(Blocks.WARPED_FUNGUS.asItem()), true));
 		this.goalSelector.addGoal(8, new RandomStrollGoal(this, 1));

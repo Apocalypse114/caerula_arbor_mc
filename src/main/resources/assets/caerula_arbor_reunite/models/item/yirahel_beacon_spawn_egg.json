@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/beacon_spawn_egg"
+    "layer0": "caerula_arbor_reunite:item/beacon_spawn_egg"
   }
 }

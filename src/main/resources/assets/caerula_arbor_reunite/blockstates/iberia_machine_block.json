@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/iberia_machine_block"
+      "model": "caerula_arbor_reunite:block/iberia_machine_block"
     }
   }
 }

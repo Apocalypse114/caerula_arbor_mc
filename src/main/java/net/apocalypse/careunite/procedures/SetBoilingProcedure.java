@@ -28,19 +28,6 @@ public class SetBoilingProcedure {
 			} else {
 				valid = true;
 			}
-		} else {
-			for (String stringiterator : CaerulaConfigsConfiguration.BOIL_WATER.get()) {
-				if ((ForgeRegistries.BLOCKS.getKey(lower.getBlock()).toString()).equals(stringiterator)) {
-					if ((ForgeRegistries.BLOCKS.getKey(lower.getBlock()).toString()).equals("create:blaze_burner")) {
-						if (!((lower.getBlock().getStateDefinition().getProperty("blaze") instanceof EnumProperty _getep10 ? lower.getValue(_getep10).toString() : "").equals("smouldering"))) {
-							valid = true;
-						}
-					} else {
-						valid = true;
-					}
-					break;
-				}
-			}
 		}
 		if (valid) {
 			{

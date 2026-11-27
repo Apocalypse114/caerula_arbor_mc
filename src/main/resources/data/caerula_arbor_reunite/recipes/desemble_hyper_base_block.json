@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:hyper_base_block"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:hyper_alchemy_base",
+    "count": 4
+  }
+}

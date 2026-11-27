@@ -50,7 +50,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.entity.TribunalHealerEntity;
 import net.apocalypse.careunite.entity.OceanizedLlamaEntity;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.Seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 import java.util.function.Predicate;
 import java.util.Set;
 import com.mojang.datafixers.util.Pair;

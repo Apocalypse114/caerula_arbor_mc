@@ -47,53 +47,6 @@ import java.util.function.Predicate;
 public class CaerulaUtil {
 	
 	public static class PlayerData{
-		public static boolean giveLifePoint(Player player, int amount, String reason){
-			return ChangePlayerLPOrShieldProcedure.execute(player.level(), player, true, (double)amount, reason);
-		}
-		public static boolean giveShieldPoint(Player player, int amount, String reason){
-			return ChangePlayerLPOrShieldProcedure.execute(player.level(), player, false, (double)amount, reason);
-		}
-		public static int getLifePoint(Player player){
-			return (int) player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-			.orElse(new CaerulaArborModVariables.PlayerVariables()).player_lives;
-		}
-		public static void setLifePoint(Player player, int value){
-			if(value < 1) return;
-			int maxPoint = Math.min(getMaxLifePoint(player), CaerulaConfigsConfiguration.LP_LIMIT.get().intValue());
-			player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-			.ifPresent(c -> {
-				c.player_lives = (double) Math.min(value,maxPoint);
-				c.syncPlayerVariables(player);
-			});
-		}
-		public static int getMaxLifePoint(Player player){
-			return (int) player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-			.orElse(new CaerulaArborModVariables.PlayerVariables()).player_maxlive;
-		}
-		public static void setMaxLifePoint(Player player, int value){
-			if(value < 1) return;
-			final int fValue = Math.min(value, CaerulaConfigsConfiguration.LP_LIMIT.get().intValue());
-			player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-			.ifPresent(c -> {
-				c.player_maxlive = (double) fValue;
-				c.syncPlayerVariables(player);
-			});
-			if (value < getLifePoint(player)) setLifePoint(player, value);
-		}
-		public static int getShieldPoint(Player player){
-			return (int) player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-			.orElse(new CaerulaArborModVariables.PlayerVariables()).player_shield;
-		}
-		public static void setShieldPoint(Player player, int value){
-			if(value < 0) return;
-			final int fvalue = Math.min(value, CaerulaConfigsConfiguration.SHIELD_LIMIT.get().intValue());
-			player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-			.ifPresent(c -> {
-				c.player_shield = (double) fvalue;
-				c.syncPlayerVariables(player);
-			});
-		}
-
 		public static double getLights(Player player){
 			return player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
 			.orElse(new CaerulaArborModVariables.PlayerVariables()).player_light;

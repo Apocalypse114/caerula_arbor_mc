@@ -1,6 +1,6 @@
 {
   "parent": "item/crossbow",
   "textures": {
-    "layer0": "caerula_arbor:item/chitin_crossbow_seaarrow"
+    "layer0": "caerula_arbor_reunite:item/chitin_crossbow_seaarrow"
   }
 }

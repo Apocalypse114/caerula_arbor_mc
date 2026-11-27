@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:custom/swarmcaller_doll_particle"
+      "model": "caerula_arbor_reunite:custom/swarmcaller_doll_particle"
     }
   }
 }

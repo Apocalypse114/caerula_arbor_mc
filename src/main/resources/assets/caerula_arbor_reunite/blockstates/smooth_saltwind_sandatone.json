@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/smooth_saltwind_sandatone"
+      "model": "caerula_arbor_reunite:block/smooth_saltwind_sandatone"
     }
   }
 }

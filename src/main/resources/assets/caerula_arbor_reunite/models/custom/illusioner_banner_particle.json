@@ -1,7 +1,7 @@
 
 {
-  "parent": "caerula_arbor:displaysettings/oceanized_banner",
+  "parent": "caerula_arbor_reunite:displaysettings/oceanized_banner",
   "textures": {
-    "particle": "caerula_arbor:block/illusioner_banner"
+    "particle": "caerula_arbor_reunite:block/illusioner_banner"
   }
 }

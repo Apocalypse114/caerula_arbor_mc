@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:chitin_trident",
+    "caerula_arbor_reunite:chitin_trident",
     "minecraft:trident",
-    "caerula_arbor:complex_chitin_trident",
-    "caerula_arbor:trailrite_trident"
+    "caerula_arbor_reunite:complex_chitin_trident",
+    "caerula_arbor_reunite:trailrite_trident"
   ]
 }

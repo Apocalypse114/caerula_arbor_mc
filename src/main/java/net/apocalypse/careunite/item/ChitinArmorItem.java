@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.ResourceLocation;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -73,7 +74,7 @@ public abstract class ChitinArmorItem extends ArmorItem {
         String name = "caerula_arbor_reunite_attribute_modifier";
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(),
+            map.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 7.5f, AttributeModifier.Operation.ADDITION));
         }
         return map;

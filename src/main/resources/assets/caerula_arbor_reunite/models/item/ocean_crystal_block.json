@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/ocean_crystal_block",
+  "parent": "caerula_arbor_reunite:block/ocean_crystal_block",
   "display": {
     "thirdperson": {
       "rotation": [

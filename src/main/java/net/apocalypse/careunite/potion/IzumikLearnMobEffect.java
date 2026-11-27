@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class IzumikLearnMobEffect extends MobEffect {
 	public IzumikLearnMobEffect() {
 		super(MobEffectCategory.NEUTRAL, -13071);
 		this.addAttributeModifier(Attributes.ATTACK_DAMAGE, "5f69212e-9a33-3b80-b50a-f95638380bd1", 0.2, AttributeModifier.Operation.MULTIPLY_BASE);
-		this.addAttributeModifier(CaerulaArborModAttributes.GENERAL_DEFENSE.get(), "c12bfa0e-843d-3ac9-b2d8-47fd4cf397e3", 0.5, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.DEFENSE.get(), "c12bfa0e-843d-3ac9-b2d8-47fd4cf397e3", 0.5, AttributeModifier.Operation.ADDITION);
 	}
 
 	@Override

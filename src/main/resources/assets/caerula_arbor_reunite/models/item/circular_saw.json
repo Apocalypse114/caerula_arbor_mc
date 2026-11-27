@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/circular_saw",
+  "parent": "caerula_arbor_reunite:displaysettings/circular_saw",
   "textures": {
-    "layer0": "caerula_arbor:item/saw"
+    "layer0": "caerula_arbor_reunite:item/saw"
   }
 }

@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -52,7 +53,7 @@ import net.apocalypse.careunite.procedures.ApocataPlayDieSoundProcedure;
 import net.apocalypse.careunite.procedures.ApocataDurationDeletionProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
-public class ApocataEntity extends PathfinderMob implements GeoEntity {
+public class ApocataEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ApocataEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ApocataEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ApocataEntity.class, EntityDataSerializers.STRING);
@@ -62,6 +63,7 @@ public class ApocataEntity extends PathfinderMob implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public ApocataEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.APOCATA.get(), world);

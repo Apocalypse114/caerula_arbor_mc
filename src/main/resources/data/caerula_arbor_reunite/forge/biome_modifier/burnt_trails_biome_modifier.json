@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "caerula_arbor_reunite:branded_land",
+  "features": "caerula_arbor_reunite:burnt_trails",
+  "step": "surface_structures"
+}

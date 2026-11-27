@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcb",
+    "ddd"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:cooked_mor"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:real_egg"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:item_nethersea_wheat"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:caramel_cake",
+    "count": 1
+  }
+}

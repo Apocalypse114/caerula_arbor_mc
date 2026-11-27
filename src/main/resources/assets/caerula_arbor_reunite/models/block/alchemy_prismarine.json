@@ -2,7 +2,7 @@
   "parent": "block/cube",
   "textures": {
     "down": "minecraft:block/prismarine_bricks",
-    "up": "caerula_arbor:block/alchemy_prismarine",
+    "up": "caerula_arbor_reunite:block/alchemy_prismarine",
     "north": "minecraft:block/prismarine_bricks",
     "east": "minecraft:block/prismarine_bricks",
     "south": "minecraft:block/prismarine_bricks",

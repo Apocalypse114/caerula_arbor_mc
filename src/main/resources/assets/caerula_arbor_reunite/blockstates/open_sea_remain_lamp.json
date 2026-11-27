@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/open_sea_remain_lamp"
+      "model": "caerula_arbor_reunite:block/open_sea_remain_lamp"
     }
   }
 }

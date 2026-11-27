@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/bomb_trailer"
+      "model": "caerula_arbor_reunite:block/bomb_trailer"
     }
   }
 }

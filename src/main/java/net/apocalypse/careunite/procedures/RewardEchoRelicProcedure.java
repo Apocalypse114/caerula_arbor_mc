@@ -20,14 +20,15 @@ public class RewardEchoRelicProcedure {
 			return;
 		ItemStack rrr = ItemStack.EMPTY;
 		double lll = 0;
-		lll = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reward_limit;
+		lll = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reward_limit;
 		if (lll > 0) {
-			for (int index0 = 0; index0 < 9; index0++) {
-				rrr = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:relic_generic"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();
-				if (!rrr.is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:relic_advanced")))) {
-					break;
-				}
-			}
+			//TODO 改为Babel藏品
+//			for (int index0 = 0; index0 < 9; index0++) {
+//				rrr = new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:relic_generic"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))).copy();
+//				if (!rrr.is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:relic_advanced")))) {
+//					break;
+//				}
+//			}
 			if (world instanceof ServerLevel _level) {
 				ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, rrr);
 				entityToSpawn.setPickUpDelay(10);

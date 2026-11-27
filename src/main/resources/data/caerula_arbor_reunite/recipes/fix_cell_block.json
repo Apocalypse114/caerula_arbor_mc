@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:broken_cell_cluster"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_solid"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:cell_cluster",
+    "count": 2
+  }
+}

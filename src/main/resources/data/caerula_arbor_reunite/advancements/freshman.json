@@ -1,0 +1,66 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:alchemy_base_item"
+    },
+    "title": {
+      "translate": "advancements.freshman.title"
+    },
+    "description": {
+      "translate": "advancements.freshman.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "freshman_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:alchemy_base_item"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:merge_alchemy_base",
+      "caerula_arbor_reunite:copy_alchemy_base",
+      "caerula_arbor_reunite:copy_many_alchemy_base",
+      "caerula_arbor_reunite:alchemist_wand",
+      "caerula_arbor_reunite:copy_target_base_alchemy",
+      "caerula_arbor_reunite:alchemist_injector",
+      "caerula_arbor_reunite:alchemist_extractor",
+      "caerula_arbor_reunite:alchemist_reverter",
+      "caerula_arbor_reunite:alchemy_prismarine",
+      "caerula_arbor_reunite:alchemist_injector_ii",
+      "caerula_arbor_reunite:magnificent_art_basin",
+      "caerula_arbor_reunite:open_sea_remain_lamp",
+      "caerula_arbor_reunite:tame_sea_handbow",
+      "caerula_arbor_reunite:eternal_run_shield",
+      "caerula_arbor_reunite:desemble_alchemy_base",
+      "caerula_arbor_reunite:merge_alchemy_base_block",
+      "caerula_arbor_reunite:desemble_alchemy_base_block",
+      "caerula_arbor_reunite:alchemist_crafter",
+      "caerula_arbor_reunite:pelagic_homage_base",
+      "caerula_arbor_reunite:censer_of_sincerity",
+      "caerula_arbor_reunite:atone_hollow_armor",
+      "caerula_arbor_reunite:master_alchemist_helm",
+      "caerula_arbor_reunite:master_alchemist_chestplate",
+      "caerula_arbor_reunite:master_alchemist_leggings",
+      "caerula_arbor_reunite:master_alchemist_boots"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+}

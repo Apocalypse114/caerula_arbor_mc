@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/saltwind_smooth_stair",
+  "parent": "caerula_arbor_reunite:block/saltwind_smooth_stair",
   "display": {
     "thirdperson": {
       "rotation": [

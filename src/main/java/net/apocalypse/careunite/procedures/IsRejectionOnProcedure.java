@@ -9,7 +9,7 @@ public class IsRejectionOnProcedure {
 		if (entity == null)
 			return false;
 		double rej = 0;
-		rej = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).disoclusion;
+		rej = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion;
 		if (rej < 0) {
 			return false;
 		}

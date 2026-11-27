@@ -21,6 +21,7 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SkadiCorruptedEntity;
 
@@ -154,10 +155,10 @@ public class SkadiCorruptedSkillsProcedure {
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_deal, 0);
 				if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_duration, 80);
-				if (entity instanceof LivingEntity _livingEntity45 && _livingEntity45.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-					_livingEntity45.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity44 && _livingEntity44.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-									? _livingEntity44.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity45 && _livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+					_livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity44 && _livingEntity44.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+									? _livingEntity44.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
 									: 0) + 50));
 				if (entity instanceof LivingEntity _livingEntity47 && _livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
 					_livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(

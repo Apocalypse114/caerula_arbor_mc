@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aca"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:anchor_shard"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:water_logged_pearl"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:targeted_transmitter_ulpians"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:anchor_forge_ingot",
+    "count": 1
+  }
+}

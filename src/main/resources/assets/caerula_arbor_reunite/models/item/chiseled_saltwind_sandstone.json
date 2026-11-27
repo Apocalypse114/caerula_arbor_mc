@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/chiseled_saltwind_sandstone",
+  "parent": "caerula_arbor_reunite:block/chiseled_saltwind_sandstone",
   "display": {
     "thirdperson": {
       "rotation": [

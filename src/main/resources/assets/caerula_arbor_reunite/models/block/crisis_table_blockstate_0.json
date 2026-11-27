@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:custom/crisis_table_particle",
+  "parent": "caerula_arbor_reunite:custom/crisis_table_particle",
   "textures": {
-    "particle": "caerula_arbor:block/item_crisis_table"
+    "particle": "caerula_arbor_reunite:block/item_crisis_table"
   }
 }

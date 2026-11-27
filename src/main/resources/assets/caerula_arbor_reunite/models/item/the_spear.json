@@ -1,7 +1,7 @@
 {
-  "parent": "caerula_arbor:custom/spearlong",
+  "parent": "caerula_arbor_reunite:custom/spearlong",
   "textures": {
-    "0": "caerula_arbor:block/longspear",
-    "particle": "caerula_arbor:item/longspear"
+    "0": "caerula_arbor_reunite:block/longspear",
+    "particle": "caerula_arbor_reunite:item/longspear"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "caerula_arbor:block/nethersea_popato_plant"
+    "layer0": "caerula_arbor_reunite:block/nethersea_popato_plant"
   }
 }

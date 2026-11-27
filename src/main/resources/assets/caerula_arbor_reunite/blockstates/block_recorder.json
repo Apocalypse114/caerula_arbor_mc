@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "caerula_arbor:block/block_recorder"
+      "model": "caerula_arbor_reunite:block/block_recorder"
     },
     "facing=east": {
-      "model": "caerula_arbor:block/block_recorder",
+      "model": "caerula_arbor_reunite:block/block_recorder",
       "y": 90
     },
     "facing=south": {
-      "model": "caerula_arbor:block/block_recorder",
+      "model": "caerula_arbor_reunite:block/block_recorder",
       "y": 180
     },
     "facing=west": {
-      "model": "caerula_arbor:block/block_recorder",
+      "model": "caerula_arbor_reunite:block/block_recorder",
       "y": 270
     }
   }

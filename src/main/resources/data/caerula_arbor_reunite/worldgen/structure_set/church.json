@@ -1,0 +1,50 @@
+{
+  "structures": [
+    {
+      "structure": "caerula_arbor_reunite:church",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:branded_town",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:safe_house",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:lighthouse",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:believer_home",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:inquisition_outpost",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:rhodes_site",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:watchtower",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:sadness_church",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:sea_nest",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 12,
+    "salt": 1559158881
+  }
+}

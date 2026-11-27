@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:nethersea_wood",
+    "caerula_arbor_reunite:stripped_nethersea_wood",
+    "caerula_arbor_reunite:trail_log",
+    "caerula_arbor_reunite:stripped_trail_log"
+  ]
+}

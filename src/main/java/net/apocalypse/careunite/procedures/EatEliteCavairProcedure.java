@@ -23,7 +23,7 @@ public class EatEliteCavairProcedure {
 		RemoveRandomOnRejectionProcedure.execute(entity);
 		RemoveRandomOnRejectionProcedure.execute(entity);
 		{
-			double _setval = Math.min((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_light + 10, 100);
+			double _setval = Math.min((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light + 10, 100);
 			entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
 				capability.player_light = _setval;
 				capability.syncPlayerVariables(entity);

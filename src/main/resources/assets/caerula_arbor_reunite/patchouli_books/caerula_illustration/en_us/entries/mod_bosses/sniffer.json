@@ -1,7 +1,7 @@
 {
   "name": "觅岸探古兽 ",
-  "icon": "caerula_arbor:oceanized_sniffer_spawn_egg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:oceanized_sniffer_spawn_egg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 22,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "觅岸探古兽",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/sniffer.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/sniffer.png"
       ],
       "text": "$(o)嗅探兽蛋在溟痕上孵化而成。$()"
     },
@@ -39,7 +39,7 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:lead_in/nethersea_brand"
+        "caerula_arbor_reunite:lead_in/nethersea_brand"
       ]
     }
   ]

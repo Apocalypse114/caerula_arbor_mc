@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/anchor_lower",
+  "parent": "caerula_arbor_reunite:block/anchor_lower",
   "display": {
     "thirdperson": {
       "rotation": [

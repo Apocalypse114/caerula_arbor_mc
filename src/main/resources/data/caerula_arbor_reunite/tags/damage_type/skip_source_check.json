@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:ocean_magic",
+    "caerula_arbor_reunite:ocean_counter",
+    "caerula_arbor_reunite:ocean_real",
+    "explosion",
+    "player_explosion"
+  ]
+}

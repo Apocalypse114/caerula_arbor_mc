@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:base_egg"
+    },
+    {
+      "item": "caerula_arbor_reunite:dna_chiesler"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:stone_cutter_egg",
+    "count": 1
+  }
+}

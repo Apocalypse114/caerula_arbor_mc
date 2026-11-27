@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/highmore_spawnblock",
+  "parent": "caerula_arbor_reunite:displaysettings/highmore_spawnblock",
   "textures": {
-    "particle": "caerula_arbor:block/highmore_spawnblock"
+    "particle": "caerula_arbor_reunite:block/highmore_spawnblock"
   }
 }

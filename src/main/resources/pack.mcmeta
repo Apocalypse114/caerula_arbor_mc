@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "caerula_arbor_reunite resources",
-    "pack_format": 15
+    "pack_format": 15,
+    "description": "From game Arknights and using Babel lib"
   }
 }

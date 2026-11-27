@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/emergency_aid_building"
+      "model": "caerula_arbor_reunite:block/emergency_aid_building"
     }
   }
 }

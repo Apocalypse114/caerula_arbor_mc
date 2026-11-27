@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/planted_fake_egg",
+  "parent": "caerula_arbor_reunite:block/planted_fake_egg",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "indirect_magic",
+    "magic",
+    "caerula_arbor_reunite:izumik_normal_attack",
+    "caerula_arbor_reunite:izumik_skill",
+    "caerula_arbor_reunite:hand_of_choker",
+    "caerula_arbor_reunite:super_cat_attack",
+    "#minecraft:bypasses_armor",
+    "#forge:is_magic"
+  ]
+}

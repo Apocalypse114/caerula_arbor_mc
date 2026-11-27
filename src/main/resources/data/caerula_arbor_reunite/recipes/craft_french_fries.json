@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:nethersea_baked_potato"
+    },
+    {
+      "item": "caerula_arbor_reunite:paper_bag"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_cutin"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_cutin"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:french_fries",
+    "count": 1
+  }
+}

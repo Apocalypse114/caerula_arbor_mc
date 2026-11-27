@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/magnicifent_art_basin",
+  "parent": "caerula_arbor_reunite:block/magnicifent_art_basin",
   "display": {
     "thirdperson": {
       "rotation": [

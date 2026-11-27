@@ -1,0 +1,57 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:broken_ocean_cell"
+    },
+    "title": {
+      "translate": "advancements.infinite_growth.title"
+    },
+    "description": {
+      "translate": "advancements.infinite_growth.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "infinite_growth_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:cell_cluster"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:craft_base_egg",
+      "caerula_arbor_reunite:craft_trageted_base",
+      "caerula_arbor_reunite:cluster_cells",
+      "caerula_arbor_reunite:cluster_brocell",
+      "caerula_arbor_reunite:decluster_cells",
+      "caerula_arbor_reunite:decluster_brocell",
+      "caerula_arbor_reunite:cook_cell",
+      "caerula_arbor_reunite:cook_celll",
+      "caerula_arbor_reunite:smoke_cell",
+      "caerula_arbor_reunite:smoke_celll",
+      "caerula_arbor_reunite:campfire_cell",
+      "caerula_arbor_reunite:campfire_celll",
+      "caerula_arbor_reunite:fix_cell",
+      "caerula_arbor_reunite:fix_cell_block",
+      "caerula_arbor_reunite:change_cell",
+      "caerula_arbor_reunite:dictationless_chapter"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+}

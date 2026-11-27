@@ -1,14 +1,14 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:hand_firework",
-    "caerula_arbor:highmore_attack",
-    "caerula_arbor:hunter_attack",
-    "caerula_arbor:izumik_normal_attack",
-    "caerula_arbor:izumik_skill",
-    "caerula_arbor:ocean_magic",
-    "caerula_arbor:repeller_attack",
-    "caerula_arbor:sanity_break",
-    "caerula_arbor:wipe_magic"
+    "caerula_arbor_reunite:hand_firework",
+    "caerula_arbor_reunite:highmore_attack",
+    "caerula_arbor_reunite:hunter_attack",
+    "caerula_arbor_reunite:izumik_normal_attack",
+    "caerula_arbor_reunite:izumik_skill",
+    "caerula_arbor_reunite:ocean_magic",
+    "caerula_arbor_reunite:repeller_attack",
+    "caerula_arbor_reunite:sanity_break",
+    "caerula_arbor_reunite:wipe_magic"
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/caketrail1",
+  "parent": "caerula_arbor_reunite:custom/caketrail1",
   "textures": {
-    "all": "caerula_arbor:block/trailcake",
-    "particle": "caerula_arbor:block/caramelcake",
-    "0": "caerula_arbor:block/caramelcake"
+    "all": "caerula_arbor_reunite:block/trailcake",
+    "particle": "caerula_arbor_reunite:block/caramelcake",
+    "0": "caerula_arbor_reunite:block/caramelcake"
   },
   "render_type": "solid"
 }

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "caerula_arbor_reunite:burnable_items"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:magma_cream"
+    },
+    {
+      "item": "caerula_arbor_reunite:empty_can"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:oil_and_cream",
+    "count": 1
+  }
+}

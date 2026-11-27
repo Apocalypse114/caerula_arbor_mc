@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:redstone_ingot"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:redstonium",
+    "count": 1
+  }
+}

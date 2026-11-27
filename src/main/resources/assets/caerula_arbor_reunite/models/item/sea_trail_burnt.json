@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/sea_trail_burnt",
+  "parent": "caerula_arbor_reunite:block/sea_trail_burnt",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/sea_prairie_bomb",
+  "parent": "caerula_arbor_reunite:block/sea_prairie_bomb",
   "display": {
     "thirdperson": {
       "rotation": [

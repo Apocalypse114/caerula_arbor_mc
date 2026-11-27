@@ -1,7 +1,7 @@
 {
-  "parent": "caerula_arbor:custom/trailrite_trident",
+  "parent": "caerula_arbor_reunite:custom/trailrite_trident",
   "textures": {
-    "1": "caerula_arbor:block/trident_trailrite",
-    "particle": "caerula_arbor:item/trailrite_trident"
+    "1": "caerula_arbor_reunite:block/trident_trailrite",
+    "particle": "caerula_arbor_reunite:item/trailrite_trident"
   }
 }

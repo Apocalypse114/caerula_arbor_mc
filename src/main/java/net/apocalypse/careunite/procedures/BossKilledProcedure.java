@@ -16,6 +16,7 @@ import net.minecraft.advancements.Advancement;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.RouteShaperEntity;
 import net.apocalypse.careunite.entity.MartusEntity;
@@ -89,10 +90,10 @@ public class BossKilledProcedure {
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
 					if (entity instanceof IzumikEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IzumikEntity.DATA_phase, 1);
-					if (entity instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-						_livingEntity22.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-										? _livingEntity21.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+					if (entity instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+						_livingEntity22.getAttribute(BabelAttributes.DEFENSE.get())
+								.setBaseValue(((entity instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+										? _livingEntity21.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 										: 0) + 2));
 				} else if ((entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) == 1 && CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 3) {
 					if (event != null && event.isCancelable()) {
@@ -104,10 +105,10 @@ public class BossKilledProcedure {
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 					if (entity instanceof IzumikEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IzumikEntity.DATA_phase, 2);
-					if (entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-						_livingEntity28.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-										? _livingEntity27.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+					if (entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+						_livingEntity28.getAttribute(BabelAttributes.DEFENSE.get())
+								.setBaseValue(((entity instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+										? _livingEntity27.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 										: 0) + 2));
 				} else {
 					for (Entity entityiterator : new ArrayList<>(world.players())) {

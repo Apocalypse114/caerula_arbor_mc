@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/cooked_fibre_block",
+  "parent": "caerula_arbor_reunite:block/cooked_fibre_block",
   "display": {
     "thirdperson": {
       "rotation": [

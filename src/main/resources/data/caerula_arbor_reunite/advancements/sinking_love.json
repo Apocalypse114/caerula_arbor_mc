@@ -1,0 +1,59 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:trailrite"
+    },
+    "title": {
+      "translate": "advancements.sinking_love.title"
+    },
+    "description": {
+      "translate": "advancements.sinking_love.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sinking_love_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:trailrite"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:craft_trailrite",
+      "caerula_arbor_reunite:assemble_trailrite",
+      "caerula_arbor_reunite:dessemble_trailrite",
+      "caerula_arbor_reunite:smith_trailrite_helm",
+      "caerula_arbor_reunite:smith_trailrite_chest",
+      "caerula_arbor_reunite:smith_trailrite_leg",
+      "caerula_arbor_reunite:smith_trailrite_boots",
+      "caerula_arbor_reunite:smith_trailrite_pick",
+      "caerula_arbor_reunite:smith_trailrite_hoe",
+      "caerula_arbor_reunite:smith_trailrite_shovel",
+      "caerula_arbor_reunite:smith_trailrite_bow",
+      "caerula_arbor_reunite:dessemble_trail_ingot",
+      "caerula_arbor_reunite:assemble_trail_ingot",
+      "caerula_arbor_reunite:smith_trailrite_shield",
+      "caerula_arbor_reunite:sea_prairie_bomb",
+      "caerula_arbor_reunite:craft_trailrite_arrow",
+      "caerula_arbor_reunite:trailrite_crossbow",
+      "caerula_arbor_reunite:trailrite_trident"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:hidden_blue"
+}

@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/golden_cup"
+    "layer0": "caerula_arbor_reunite:item/golden_cup"
   },
   "render_type": "translucent"
 }

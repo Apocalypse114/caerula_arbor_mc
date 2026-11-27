@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:tide_hunet_template"
+  },
+  "base": {
+    "item": "minecraft:iron_boots"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:knight_corpse"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:knight_iron_boots"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/nethersea_bugged_stone"
+      "model": "caerula_arbor_reunite:block/nethersea_bugged_stone"
     }
   }
 }

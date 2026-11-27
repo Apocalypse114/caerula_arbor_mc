@@ -14,6 +14,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.network.chat.Component;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -82,7 +83,7 @@ public abstract class SealeatherItem extends ArmorItem {
         String name = "caerula_arbor_reunite_attribute_modifier";
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.MISSRATE.get(),
+            map.put(BabelAttributes.PHYSICAL_MISS_RATE.get(),
                     new AttributeModifier(uuid, name , 5.0f, AttributeModifier.Operation.ADDITION));
         }
         return map;

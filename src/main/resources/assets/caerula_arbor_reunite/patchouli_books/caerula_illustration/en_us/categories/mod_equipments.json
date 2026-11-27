@@ -1,6 +1,6 @@
 {
   "name": "装备",
   "description": "抵御这片大地的危机",
-  "icon": "caerula_arbor:complex_chitin_sword",
+  "icon": "caerula_arbor_reunite:complex_chitin_sword",
   "sortnum": 5
 }

@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -64,6 +65,7 @@ import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.procedures.IllusionRoundOwnerProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import javax.annotation.Nullable;
@@ -80,6 +82,7 @@ public class OceanIllusionEntity extends Monster implements RangedAttackMob, Geo
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public OceanIllusionEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.OCEAN_ILLUSION.get(), world);
@@ -292,8 +295,8 @@ public class OceanIllusionEntity extends Monster implements RangedAttackMob, Geo
 		IllusionRoundOwnerProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
 		if (!this.level().isClientSide() && this.hasEffect(CaerulaArborModMobEffects.MUTE.get())) this.discard();
         forceZeroAttr(this.getAttribute(Attributes.ARMOR));
-        forceZeroAttr(this.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()));
-        forceZeroAttr(this.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()));
+        forceZeroAttr(this.getAttribute(BabelAttributes.DEFENSE.get()));
+        forceZeroAttr(this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()));
 		this.refreshDimensions();
 	}
 

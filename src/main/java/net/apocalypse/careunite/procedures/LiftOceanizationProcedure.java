@@ -20,7 +20,7 @@ public class LiftOceanizationProcedure {
 		if (entity == null)
 			return;
 		double ocean = 0;
-		ocean = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_oceanization;
+		ocean = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization;
 		if (ocean < 2.9) {
 			DeductPlayerSanityProcedure.execute(entity, (ocean + 1) * 40);
 			entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanize_damage")))), (float) (3 * (ocean + 1)));

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:accumulator_prokaryote",
+    "caerula_arbor_reunite:apostle_prokaryote",
+    "caerula_arbor_reunite:collector_prokaryote",
+    "caerula_arbor_reunite:depositer_prokaryote",
+    "caerula_arbor_reunite:feeder_prokaryote",
+    "caerula_arbor_reunite:floater_prokaryote",
+    "caerula_arbor_reunite:nucleic_maleficent",
+    "caerula_arbor_reunite:martus",
+    "caerula_arbor_reunite:the_abandoned"
+  ]
+}

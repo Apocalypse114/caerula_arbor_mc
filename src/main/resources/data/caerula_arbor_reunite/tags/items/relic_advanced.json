@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "#caerula_arbor_reunite:king_relics",
+    "#caerula_arbor_reunite:archfiend_relics",
+    "caerula_arbor_reunite:survivor_contract",
+    "caerula_arbor_reunite:chitin_knife",
+    "caerula_arbor_reunite:unripe_yearning",
+    "caerula_arbor_reunite:crimson_treaty",
+    "#caerula_arbor_reunite:hand_relics",
+    "caerula_arbor_reunite:proof_of_longevity"
+  ]
+}

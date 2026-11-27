@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -53,7 +54,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 
-public class SliderBallHugeEntity extends PathfinderMob implements GeoEntity {
+public class SliderBallHugeEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SliderBallHugeEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SliderBallHugeEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SliderBallHugeEntity.class, EntityDataSerializers.STRING);
@@ -64,6 +65,7 @@ public class SliderBallHugeEntity extends PathfinderMob implements GeoEntity {
 	private long lastSwing;
 	public Entity mostRecentAttacker = null;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public SliderBallHugeEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.SLIDER_BALL_HUGE.get(), world);

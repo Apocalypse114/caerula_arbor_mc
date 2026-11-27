@@ -9,6 +9,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 public class EndspeakerTickFuncProcedure {
@@ -55,8 +56,8 @@ public class EndspeakerTickFuncProcedure {
 						|| entity instanceof LivingEntity _livEnt23 && _livEnt23.hasEffect(MobEffects.SLOW_FALLING)) {
 					missR = 0;
 				}
-				if (entity instanceof LivingEntity _livingEntity24 && _livingEntity24.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-					_livingEntity24.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).setBaseValue(missR);
+				if (entity instanceof LivingEntity _livingEntity24 && _livingEntity24.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+					_livingEntity24.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(missR);
 			}
 		}
 	}

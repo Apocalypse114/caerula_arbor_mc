@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aa ",
+    "abc",
+    " cd"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:cutin_stick"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:ocean_glass"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:ocean_crystal"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:ocean_chitin"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:ocean_extractor",
+    "count": 1
+  }
+}

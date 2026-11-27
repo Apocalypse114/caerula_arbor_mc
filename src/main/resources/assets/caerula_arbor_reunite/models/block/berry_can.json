@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/berrycan",
+  "parent": "caerula_arbor_reunite:custom/berrycan",
   "textures": {
-    "all": "caerula_arbor:block/cannedberry",
-    "particle": "caerula_arbor:block/cherrycan",
-    "0": "caerula_arbor:block/cannedberry"
+    "all": "caerula_arbor_reunite:block/cannedberry",
+    "particle": "caerula_arbor_reunite:block/cherrycan",
+    "0": "caerula_arbor_reunite:block/cannedberry"
   },
   "render_type": "cutout"
 }

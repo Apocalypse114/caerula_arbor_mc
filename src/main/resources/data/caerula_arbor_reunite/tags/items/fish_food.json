@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:sea_trail_mor",
+    "caerula_arbor_reunite:ocean_fibre",
+    "caerula_arbor_reunite:cooked_mor",
+    "caerula_arbor_reunite:broken_cell_cluster",
+    "caerula_arbor_reunite:cell_cluster",
+    "caerula_arbor_reunite:caramel_mor",
+    "caerula_arbor_reunite:ocean_peduncle",
+    "caerula_arbor_reunite:elite_peduncle",
+    "caerula_arbor_reunite:cooked_fibre",
+    "caerula_arbor_reunite:cooked_broken_cell_cluster",
+    "caerula_arbor_reunite:cooked_cell_cluster",
+    "caerula_arbor_reunite:cooked_peduncle",
+    "caerula_arbor_reunite:fake_egg",
+    "caerula_arbor_reunite:real_egg",
+    "caerula_arbor_reunite:cooked_fakeegg",
+    "caerula_arbor_reunite:collector_meat",
+    "caerula_arbor_reunite:cooked_collector",
+    "caerula_arbor_reunite:claw",
+    "caerula_arbor_reunite:cooked_claw"
+  ]
+}

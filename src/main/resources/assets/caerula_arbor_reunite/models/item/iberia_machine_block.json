@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/iberia_machine_block",
+  "parent": "caerula_arbor_reunite:block/iberia_machine_block",
   "display": {
     "thirdperson": {
       "rotation": [

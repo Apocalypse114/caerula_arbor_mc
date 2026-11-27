@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.EPUtils;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -15,6 +16,7 @@ import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import javax.annotation.Nullable;
@@ -43,8 +45,8 @@ public class ShieldFuncProcedure {
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (sourceentity.getX()), (sourceentity.getY() + 0.5), (sourceentity.getZ()), 8, 0.5, 0.5, 0.5, 0.1);
 		} else if (shield.getItem() == CaerulaArborModItems.TIDELINKED_SHIELD.get()) {
-			if (sourceentity instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.LESS_ARMOR.get())) {
-				amplifi = (sourceentity instanceof LivingEntity _livEnt && _livEnt.hasEffect(CaerulaArborModMobEffects.LESS_ARMOR.get()) ? _livEnt.getEffect(CaerulaArborModMobEffects.LESS_ARMOR.get()).getAmplifier() : 0) + 1;
+			if (sourceentity instanceof LivingEntity _livEnt7 && entity instanceof LivingEntity living && EPUtils.isCorrosionBursting(living)) {
+				amplifi = 0;
 				(entity instanceof LivingEntity _entUseItem10 ? _entUseItem10.getUseItem() : ItemStack.EMPTY).setDamageValue((int) (shield.getDamageValue() - amplifi));
 				if (entity.isAlive() && (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
 					LivingHeal1Procedure.execute(entity, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * amplifi * 0.01);

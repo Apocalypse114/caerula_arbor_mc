@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.particles.ParticleTypes;
 import net.apocalypse.careunite.CaerulaArborMod;
 
-import net.apocalypse.careunite.EntitySpawnHelper;
+import net.apocalypse.careunite.core.EntitySpawnHelper;
 
 public class IzumikChangeFromDamageProcedure {
     public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {

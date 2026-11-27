@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:brute_axe",
-    "caerula_arbor:complex_chitin_axe",
-    "caerula_arbor:axe_ocean_crystal",
-    "caerula_arbor:chitin_axe",
-    "caerula_arbor:path_inaugurator",
-    "caerula_arbor:circular_saw",
-    "caerula_arbor:unfinished_beauty",
-    "caerula_arbor:trailrite_axe"
+    "caerula_arbor_reunite:brute_axe",
+    "caerula_arbor_reunite:complex_chitin_axe",
+    "caerula_arbor_reunite:axe_ocean_crystal",
+    "caerula_arbor_reunite:chitin_axe",
+    "caerula_arbor_reunite:path_inaugurator",
+    "caerula_arbor_reunite:circular_saw",
+    "caerula_arbor_reunite:unfinished_beauty",
+    "caerula_arbor_reunite:trailrite_axe"
   ]
 }

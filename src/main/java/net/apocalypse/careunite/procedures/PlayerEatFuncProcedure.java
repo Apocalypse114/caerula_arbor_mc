@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.LifePointUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -77,11 +78,8 @@ public class PlayerEatFuncProcedure {
 						str = Component.translatable("gameplay.life_point.revive.0").getString();
 					}
 					life = Mth.nextInt(_plr.getRandom(), 1, (int) most);
-					CaerulaArborModVariables.PlayerVariables vars = entity
-						.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-						.orElseGet(CaerulaArborModVariables.PlayerVariables::new);
-					maxLife = vars.player_maxlive;
-					curLife = vars.player_lives;
+					maxLife = LifePointUtils.getMaxLifePoint(_plr);
+					curLife = LifePointUtils.getLifePoint(_plr);
 					if (curLife < maxLife) {
 						ChangePlayerLPOrShieldProcedure.execute(entity.level(), entity, true, life, "food.saturation");
 						_plr.displayClientMessage(Component.literal(("\u00A7a" + str.replace("{num}", "" + Math.round(life)))), true);

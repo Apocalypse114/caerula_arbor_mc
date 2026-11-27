@@ -1,7 +1,7 @@
 {
   "name": "神经丰度",
-  "icon": "caerula_arbor:adv_item",
-  "category": "caerula_arbor:lead_in",
+  "icon": "caerula_arbor_reunite:adv_item",
+  "category": "caerula_arbor_reunite:lead_in",
   "read_by_default": true,
   "sortnum": 0,
   "pages": [
@@ -25,7 +25,7 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:lead_in/lights"
+        "caerula_arbor_reunite:lead_in/lights"
       ]
     }
   ]

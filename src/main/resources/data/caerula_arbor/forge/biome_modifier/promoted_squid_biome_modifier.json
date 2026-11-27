@@ -1,5 +1,0 @@
-{
-  "type": "forge:remove_spawns",
-  "biomes": "the_void",
-  "entity_types": "caerula_arbor:pumpkin_carriage"
-}

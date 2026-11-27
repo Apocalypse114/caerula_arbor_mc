@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/bomb_copper",
+  "parent": "caerula_arbor_reunite:block/bomb_copper",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -18,6 +18,7 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.advancements.Advancement;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.OceanizedShulkerEntity;
 
@@ -35,20 +36,20 @@ public class ConstructShulkerProcedure {
 				if (entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ARMOR))
 					_livingEntity7.getAttribute(Attributes.ARMOR)
 							.setBaseValue(((entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity6.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
-				if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-					_livingEntity9.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-									? _livingEntity8.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+					_livingEntity9.getAttribute(BabelAttributes.DEFENSE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+									? _livingEntity8.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 									: 0) + 5));
-				if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-					_livingEntity11.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-									? _livingEntity10.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+					_livingEntity11.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+									? _livingEntity10.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
 									: 0) + 35));
-				if (entity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get()))
-					_livingEntity13.getAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get())
-									? _livingEntity12.getAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
+					_livingEntity13.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
+									? _livingEntity12.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).getBaseValue()
 									: 0) + 35));
 				(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
 				if (world instanceof Level _level) {
@@ -79,20 +80,20 @@ public class ConstructShulkerProcedure {
 				if (entity instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(Attributes.ARMOR))
 					_livingEntity27.getAttribute(Attributes.ARMOR)
 							.setBaseValue(((entity instanceof LivingEntity _livingEntity26 && _livingEntity26.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity26.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 10));
-				if (entity instanceof LivingEntity _livingEntity29 && _livingEntity29.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-					_livingEntity29.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-									? _livingEntity28.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity29 && _livingEntity29.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+					_livingEntity29.getAttribute(BabelAttributes.DEFENSE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+									? _livingEntity28.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 									: 0) + 32767));
-				if (entity instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-					_livingEntity31.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-									? _livingEntity30.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+					_livingEntity31.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+									? _livingEntity30.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
 									: 0) + 100));
-				if (entity instanceof LivingEntity _livingEntity33 && _livingEntity33.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get()))
-					_livingEntity33.getAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity32 && _livingEntity32.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get())
-									? _livingEntity32.getAttribute(CaerulaArborModAttributes.SANITY_RESISTANCE.get()).getBaseValue()
+				if (entity instanceof LivingEntity _livingEntity33 && _livingEntity33.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
+					_livingEntity33.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
+							.setBaseValue(((entity instanceof LivingEntity _livingEntity32 && _livingEntity32.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
+									? _livingEntity32.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).getBaseValue()
 									: 0) + 100));
 				(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
 				if (entity instanceof LivingEntity _entity)

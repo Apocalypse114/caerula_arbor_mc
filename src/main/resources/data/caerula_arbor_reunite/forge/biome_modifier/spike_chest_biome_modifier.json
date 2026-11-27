@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": [
+    "snowy_beach",
+    "snowy_plains",
+    "caerula_arbor_reunite:branded_land"
+  ],
+  "spawners": {
+    "type": "caerula_arbor_reunite:spike_chest",
+    "weight": 1,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

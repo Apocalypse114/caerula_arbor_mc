@@ -1,0 +1,40 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:record_undertides"
+    },
+    "title": {
+      "translate": "advancements.unlock_calamity.title"
+    },
+    "description": {
+      "translate": "advancements.unlock_calamity.descr"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "unlock_calamity_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:isharmla_core",
+      "caerula_arbor_reunite:isharmla_bottom",
+      "caerula_arbor_reunite:craft_isharmla_brick",
+      "caerula_arbor_reunite:chiesle_isharmla_brick",
+      "caerula_arbor_reunite:pillar_isharmla_brick",
+      "caerula_arbor_reunite:gild_isharmla_brick",
+      "caerula_arbor_reunite:stair_isharmla_brick",
+      "caerula_arbor_reunite:slab_isharmla_brick",
+      "caerula_arbor_reunite:wall_isharmla_chiesle",
+      "caerula_arbor_reunite:wall_isharmla_gilded",
+      "caerula_arbor_reunite:craft_isharmla_milk",
+      "caerula_arbor_reunite:craft_biscuit_isharmla"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:whirling_whisper"
+}

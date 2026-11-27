@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:base_egg"
+    },
+    {
+      "item": "caerula_arbor_reunite:dna_creeper"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:pet_creeper_egg",
+    "count": 1
+  }
+}

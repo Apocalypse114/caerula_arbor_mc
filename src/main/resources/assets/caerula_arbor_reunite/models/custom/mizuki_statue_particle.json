@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/mizuki",
+  "parent": "caerula_arbor_reunite:displaysettings/mizuki",
   "textures": {
-    "particle": "caerula_arbor:block/mizuki"
+    "particle": "caerula_arbor_reunite:block/mizuki"
   }
 }

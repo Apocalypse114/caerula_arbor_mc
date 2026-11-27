@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:caffeine"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    },
+    {
+      "item": "caerula_arbor_reunite:paper_bag"
+    },
+    {
+      "item": "caerula_arbor_reunite:paper_bag"
+    },
+    {
+      "item": "caerula_arbor_reunite:paper_bag"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:coffee_candy",
+    "count": 3
+  }
+}

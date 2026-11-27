@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/chitin_block"
+      "model": "caerula_arbor_reunite:block/chitin_block"
     }
   }
 }

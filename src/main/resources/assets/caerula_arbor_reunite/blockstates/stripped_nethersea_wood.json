@@ -1,15 +1,15 @@
 {
   "variants": {
     "axis=x": {
-      "model": "caerula_arbor:block/stripped_nethersea_wood",
+      "model": "caerula_arbor_reunite:block/stripped_nethersea_wood",
       "x": 90,
       "y": 90
     },
     "axis=y": {
-      "model": "caerula_arbor:block/stripped_nethersea_wood"
+      "model": "caerula_arbor_reunite:block/stripped_nethersea_wood"
     },
     "axis=z": {
-      "model": "caerula_arbor:block/stripped_nethersea_wood",
+      "model": "caerula_arbor_reunite:block/stripped_nethersea_wood",
       "x": 90
     }
   }

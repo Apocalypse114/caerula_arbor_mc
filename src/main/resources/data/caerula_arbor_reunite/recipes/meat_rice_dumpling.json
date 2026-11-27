@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "caerula_arbor_reunite:cooked_mor"
+    },
+    {
+      "item": "caerula_arbor_reunite:cooked_mor"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:nethersea_rice_dumpling",
+    "count": 1
+  }
+}

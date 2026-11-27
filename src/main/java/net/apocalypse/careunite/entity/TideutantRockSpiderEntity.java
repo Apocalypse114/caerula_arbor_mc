@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -65,9 +66,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.core.registries.Registries;
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.Seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
-public class TideutantRockSpiderEntity extends Monster implements GeoEntity, Seaborn {
+public class TideutantRockSpiderEntity extends Monster implements IMCRSyncable, Seaborn {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TideutantRockSpiderEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(TideutantRockSpiderEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(TideutantRockSpiderEntity.class, EntityDataSerializers.STRING);
@@ -77,6 +78,7 @@ public class TideutantRockSpiderEntity extends Monster implements GeoEntity, Sea
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public TideutantRockSpiderEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.TIDUTANT_ROCK_SPIDER.get(), world);

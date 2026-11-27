@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/living_armorstand",
+  "parent": "caerula_arbor_reunite:displaysettings/living_armorstand",
   "textures": {
-    "particle": "caerula_arbor:block/flamarine_armorstand"
+    "particle": "caerula_arbor_reunite:block/flamarine_armorstand"
   }
 }

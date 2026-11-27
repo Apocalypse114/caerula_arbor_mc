@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/nethersea_bugged_stone",
+  "parent": "caerula_arbor_reunite:block/nethersea_bugged_stone",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -37,7 +38,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.apocalypse.careunite.procedures.ValerioFireExplodeProcedure;
 import net.apocalypse.careunite.procedures.AllAttackFireProcedure;
 
-public class UnquenchableFireEntity extends PathfinderMob implements GeoEntity {
+public class UnquenchableFireEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(UnquenchableFireEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(UnquenchableFireEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(UnquenchableFireEntity.class, EntityDataSerializers.STRING);
@@ -47,6 +48,7 @@ public class UnquenchableFireEntity extends PathfinderMob implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public UUID ownerUUID = null;
 	public UUID linkedUUID = null;

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/originium_iris"
+    "layer0": "caerula_arbor_reunite:item/originium_iris"
   }
 }

@@ -24,6 +24,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.client.model.Modelmaster_alchemist;
 import net.apocalypse.careunite.procedures.IsAlchemistSuitProcedure;
@@ -100,9 +101,9 @@ public abstract class MasterAlchemistItem extends ArmorItem {
         String name = "caerula_arbor_reunite_attribute_modifier";
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap .create(map);
-            map.put(CaerulaArborModAttributes.MISSRATE.get(),
+            map.put(BabelAttributes.PHYSICAL_MISS_RATE.get(),
                     new AttributeModifier(uuid, name , 1.5f, AttributeModifier.Operation.ADDITION));
-            map.put(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(),
+            map.put(BabelAttributes.MAGIC_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 8f, AttributeModifier.Operation.ADDITION));
         }
         return map;

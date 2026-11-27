@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "caerula_arbor_reunite:penduncle_noodle"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_mushroom"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_mushroom"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:mushroom_noodle",
+    "count": 1
+  }
+}

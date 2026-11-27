@@ -88,7 +88,7 @@ public class DamagedByNethseabrandProcedure {
 					if (Math.random() < 0.2 * lvl + 0.05 * lvl1) {
 						return;
 					}
-					if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_oceanization >= 3) {
+					if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization >= 3) {
 						return;
 					}
 				}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:hunter_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:hand_anchor"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:anchor_forge_ingot"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:unambiguous_direction"
+  }
+}

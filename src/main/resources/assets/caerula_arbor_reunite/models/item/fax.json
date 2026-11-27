@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/fax",
+  "parent": "caerula_arbor_reunite:block/fax",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/block_crystal",
+  "parent": "caerula_arbor_reunite:block/block_crystal",
   "display": {
     "thirdperson": {
       "rotation": [

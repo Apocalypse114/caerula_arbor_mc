@@ -32,10 +32,6 @@ public class CaerulaArborModBrewingRecipes implements IModPlugin {
 		ItemStack potion2 = new ItemStack(Items.POTION);
 		List<ItemStack> ingredientStack = new ArrayList<>();
 		List<ItemStack> inputStack = new ArrayList<>();
-		ingredientStack.add(new ItemStack(Items.SWEET_BERRIES));
-		PotionUtils.setPotion(potion, Potions.AWKWARD);
-		brewingRecipes.add(factory.createBrewingRecipe(List.copyOf(ingredientStack), potion.copy(), new ItemStack(CaerulaArborModItems.CANNED_CHERRY.get())));
-		ingredientStack.clear();
 		ingredientStack.add(new ItemStack(CaerulaArborModBlocks.TRAIL_MUSHROOM.get()));
 		PotionUtils.setPotion(potion, Potions.AWKWARD);
 		PotionUtils.setPotion(potion2, CaerulaArborModPotions.INST_SANITY.get());

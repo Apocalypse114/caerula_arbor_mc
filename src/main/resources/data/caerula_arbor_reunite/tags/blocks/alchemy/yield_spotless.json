@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:redstonium_block",
+    "minecraft:redstone_block",
+    "minecraft:tnt",
+    "minecraft:respawn_anchor",
+    "caerula_arbor_reunite:bomb_trailer",
+    "caerula_arbor_reunite:bomb_copper",
+    "caerula_arbor_reunite:sea_prairie_bomb",
+    "caerula_arbor_reunite:kings_armor",
+    "caerula_arbor_reunite:block_crown",
+    "caerula_arbor_reunite:block_spear",
+    "caerula_arbor_reunite:block_extension",
+    "caerula_arbor_reunite:block_crystal",
+    "caerula_arbor_reunite:block_fate",
+    "caerula_arbor_reunite:complex_chitin_block",
+    "minecraft:beacon"
+  ]
+}

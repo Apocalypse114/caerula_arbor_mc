@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/enderina_core"
+      "model": "caerula_arbor_reunite:block/enderina_core"
     }
   }
 }

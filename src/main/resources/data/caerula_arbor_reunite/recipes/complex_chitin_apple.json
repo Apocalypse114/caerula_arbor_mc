@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:complex_chitin"
+    },
+    {
+      "item": "caerula_arbor_reunite:chitin_apple"
+    },
+    {
+      "tag": "caerula_arbor_reunite:moist_item"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:complex_chitin_apple",
+    "count": 1
+  }
+}

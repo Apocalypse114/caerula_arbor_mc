@@ -1,0 +1,30 @@
+{
+  "structures": [
+    {
+      "structure": "caerula_arbor_reunite:chitin_factory",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:chest_museum",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:oddfactory",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:crawler_lab_room",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:air_base",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 58,
+    "separation": 18,
+    "salt": 940612460
+  }
+}

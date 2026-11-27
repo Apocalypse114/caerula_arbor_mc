@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "caerula_arbor:item/common_anchor"
+    "layer0": "caerula_arbor_reunite:item/common_anchor"
   }
 }

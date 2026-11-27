@@ -7,6 +7,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.OceanizedIllusionerEntity;
 
@@ -36,7 +37,7 @@ public class IllusionRoundOwnerProcedure {
 			}
 			IllusionToOwnerProcedure.execute(entity, illusioner);
 		}
-		if (entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-			_livingEntity7.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).setBaseValue(0);
+		if (entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+			_livingEntity7.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(0);
 	}
 }

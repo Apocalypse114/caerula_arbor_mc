@@ -46,11 +46,7 @@ public class KillFuncProcedure {
 	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)
 			return;
-		boolean validweapon = false;
-		double dama = 0;
-		ItemStack weapon = ItemStack.EMPTY;
-		String rname = "";
-		Entity sourceent = null;
+		Entity sourceent;
 		if (!event.isCanceled()) {
 			sourceent = damagesource.getEntity();
 			if (IsSeabornProcedure.execute(entity)) {
@@ -68,26 +64,6 @@ public class KillFuncProcedure {
 							UpgradeBreedProcedure.execute(world);
 							UpgradeSilenceProcedure.execute(world, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.1);
 							UpgradeSublimationProcedure.execute(world, GetPointFromHeightProcedure.execute(entity, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.1));
-						}
-					}
-				}
-			}
-			if (IsSeanornEliteProcedure.execute(entity)) {
-				if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-					if (Math.random() < 0.1) {
-						if (world instanceof Level _level) {
-							if (!_level.isClientSide()) {
-								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.amethyst_cluster.break")), SoundSource.AMBIENT, 1, 1);
-							} else {
-								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.amethyst_cluster.break")), SoundSource.AMBIENT, 1, 1, false);
-							}
-						}
-						if (world instanceof ServerLevel _level) {
-							ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z,
-									new ItemStack((ForgeRegistries.ITEMS.tags().getTag(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:common_relics"))).getRandomElement(RandomSource.create()).orElseGet(() -> Items.AIR))));
-							entityToSpawn.setPickUpDelay(10);
-							entityToSpawn.setUnlimitedLifetime();
-							_level.addFreshEntity(entityToSpawn);
 						}
 					}
 				}

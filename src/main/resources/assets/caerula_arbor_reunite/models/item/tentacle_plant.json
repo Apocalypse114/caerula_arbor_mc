@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/peduncle"
+    "layer0": "caerula_arbor_reunite:item/peduncle"
   },
   "render_type": "translucent"
 }

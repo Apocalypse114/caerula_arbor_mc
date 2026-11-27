@@ -10,6 +10,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
 import net.apocalypse.careunite.procedures.OnTrappedTickProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public class TrappedMobEffect extends MobEffect {
 	public TrappedMobEffect() {
 		super(MobEffectCategory.HARMFUL, -26113);
 		this.addAttributeModifier(Attributes.MOVEMENT_SPEED, "10f96171-1a53-3a1b-b8aa-3fb515934964", -1, AttributeModifier.Operation.MULTIPLY_TOTAL);
-		this.addAttributeModifier(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), "b17e0e24-6b28-3617-a763-7b5e4a61dc7f", -15, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.MAGIC_RESISTANCE.get(), "b17e0e24-6b28-3617-a763-7b5e4a61dc7f", -15, AttributeModifier.Operation.ADDITION);
 	}
 
 	@Override

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:tide_hunet_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:iron_sword_of_knight_corpus"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:knight_corpse"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:long_sword_of_knight_corpus"
+  }
+}

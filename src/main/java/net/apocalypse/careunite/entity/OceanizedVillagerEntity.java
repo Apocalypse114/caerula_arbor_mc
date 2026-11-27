@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -70,11 +71,11 @@ import net.apocalypse.careunite.procedures.IllagersDoHurtTargetProcedure;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.Seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
 import javax.annotation.Nullable;
 
-public class OceanizedVillagerEntity extends Monster implements GeoEntity, Seaborn {
+public class OceanizedVillagerEntity extends Monster implements IMCRSyncable, Seaborn {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedVillagerEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedVillagerEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedVillagerEntity.class, EntityDataSerializers.STRING);
@@ -83,6 +84,7 @@ public class OceanizedVillagerEntity extends Monster implements GeoEntity, Seabo
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public OceanizedVillagerEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.OCEANIZED_VILLAGER.get(), world);

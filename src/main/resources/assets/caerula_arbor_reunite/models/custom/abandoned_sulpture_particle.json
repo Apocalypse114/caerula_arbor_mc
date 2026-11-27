@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/abandoned_sulpture",
+  "parent": "caerula_arbor_reunite:displaysettings/abandoned_sulpture",
   "textures": {
-    "particle": "caerula_arbor:block/theabandoned_sculpture"
+    "particle": "caerula_arbor_reunite:block/theabandoned_sculpture"
   }
 }

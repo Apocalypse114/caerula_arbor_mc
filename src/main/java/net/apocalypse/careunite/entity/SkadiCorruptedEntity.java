@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -57,6 +58,7 @@ import net.apocalypse.careunite.procedures.IsCorruptedDurativeProcedure;
 import net.apocalypse.careunite.procedures.CurruptedConvertProcedure;
 import net.apocalypse.careunite.procedures.CorruptedDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
@@ -68,7 +70,7 @@ import net.minecraft.tags.DamageTypeTags;
 
 import javax.annotation.Nullable;
 
-public class SkadiCorruptedEntity extends Monster implements GeoEntity {
+public class SkadiCorruptedEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SkadiCorruptedEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SkadiCorruptedEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SkadiCorruptedEntity.class, EntityDataSerializers.STRING);
@@ -83,6 +85,7 @@ public class SkadiCorruptedEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.RED, ServerBossEvent.BossBarOverlay.NOTCHED_6);
 
 	public SkadiCorruptedEntity(PlayMessages.SpawnEntity packet, Level world) {
@@ -346,7 +349,7 @@ public class SkadiCorruptedEntity extends Monster implements GeoEntity {
 		builder = builder.add(Attributes.FOLLOW_RANGE, 36);
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 10);
 		builder = builder.add(CaerulaArborModAttributes.SANITY_MODIFIER.get(), 0.02);
-		builder = builder.add(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), 30);
+		builder = builder.add(BabelAttributes.MAGIC_RESISTANCE.get(), 30);
 		return builder;
 	}
 

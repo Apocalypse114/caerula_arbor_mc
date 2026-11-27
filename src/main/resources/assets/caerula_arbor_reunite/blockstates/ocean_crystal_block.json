@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/ocean_crystal_block"
+      "model": "caerula_arbor_reunite:block/ocean_crystal_block"
     }
   }
 }

@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -42,7 +43,7 @@ import net.apocalypse.careunite.procedures.VaseTicksProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 import java.util.EnumSet;
@@ -61,6 +62,7 @@ public class UsherVaseEntity extends AlchemyCreation implements RangedAttackMob,
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public Entity tgt = null;
 
 	public UsherVaseEntity(PlayMessages.SpawnEntity packet, Level world) {

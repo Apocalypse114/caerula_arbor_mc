@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:sculk_catalyst"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_tinter"
+    },
+    {
+      "item": "minecraft:sculk_catalyst"
+    },
+    {
+      "item": "caerula_arbor_reunite:transform_cell"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_golden_apple"
+    },
+    {
+      "item": "caerula_arbor_reunite:transform_cell"
+    },
+    {
+      "item": "minecraft:sculk_catalyst"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_tinter"
+    },
+    {
+      "item": "minecraft:sculk_catalyst"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:oceanize_catalyst",
+    "count": 4
+  }
+}

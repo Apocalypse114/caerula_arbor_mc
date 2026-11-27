@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.EPUtils;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 
@@ -10,6 +11,6 @@ public class ClearPlayerLessArmorProcedure {
 		if (entity == null)
 			return;
 		if (entity instanceof LivingEntity _entity)
-			_entity.removeEffect(CaerulaArborModMobEffects.LESS_ARMOR.get());
+			EPUtils.healCorrosion(_entity, 9999);
 	}
 }

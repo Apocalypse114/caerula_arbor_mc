@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/ocean_glass"
+      "model": "caerula_arbor_reunite:block/ocean_glass"
     }
   }
 }

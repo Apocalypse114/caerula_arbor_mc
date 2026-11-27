@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SaintValerioEntity;
 
@@ -36,10 +37,10 @@ public class ValerioNextPhaseProcedure {
 			if (entity instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(Attributes.ARMOR))
 				_livingEntity12.getAttribute(Attributes.ARMOR)
 						.setBaseValue(((entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity11.getAttribute(Attributes.ARMOR).getBaseValue() : 0) - 6));
-			if (entity instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-				_livingEntity14.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-								? _livingEntity13.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+			if (entity instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+				_livingEntity14.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+						.setBaseValue(((entity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+								? _livingEntity13.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
 								: 0) + 50));
 			return true;
 		}

@@ -58,6 +58,7 @@ repositories {
 
 dependencies {
   implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9')
+    implementation fg.deobf("curse.maven:babel-1813906:9678670")
 }
 
 minecraft {

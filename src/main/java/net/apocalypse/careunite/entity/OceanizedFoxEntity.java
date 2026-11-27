@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -66,7 +67,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
 
-public class OceanizedFoxEntity extends Monster implements GeoEntity {
+public class OceanizedFoxEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.STRING);
@@ -79,6 +80,7 @@ public class OceanizedFoxEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public OceanizedFoxEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.OCEANIZED_FOX.get(), world);
@@ -154,7 +156,7 @@ public class OceanizedFoxEntity extends Monster implements GeoEntity {
 		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Salmon.class, true, true));
 		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, TropicalFish.class, true, true));
 		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Pufferfish.class, true, true));
-		this.goalSelector.addGoal(9, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.CANNED_CHERRY.get()), false));
+		//this.goalSelector.addGoal(9, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.CANNED_CHERRY.get()), false));
 		this.goalSelector.addGoal(10, new RemoveBlockGoal(Blocks.SWEET_BERRY_BUSH, this, 1, (int) 3));
 		this.goalSelector.addGoal(11, new RandomStrollGoal(this, 1) {
 			@Override

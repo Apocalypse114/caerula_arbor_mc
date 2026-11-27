@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -43,7 +44,7 @@ import net.apocalypse.careunite.procedures.ValerioNextPhaseProcedure;
 import net.apocalypse.careunite.procedures.DoElementalBurnProcedure;
 import net.apocalypse.careunite.procedures.DealZhixuBurnProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.minecraft.tags.DamageTypeTags;
@@ -65,7 +66,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.sounds.SoundEvent;
 
-public class SaintValerioEntity extends AlchemyCreation implements GeoEntity {
+public class SaintValerioEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SaintValerioEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SaintValerioEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SaintValerioEntity.class, EntityDataSerializers.STRING);
@@ -83,6 +84,7 @@ public class SaintValerioEntity extends AlchemyCreation implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public float[] yaws;
 	public float[] pitches;

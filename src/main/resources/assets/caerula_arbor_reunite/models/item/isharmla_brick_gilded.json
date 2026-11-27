@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/isharmla_brick_gilded",
+  "parent": "caerula_arbor_reunite:block/isharmla_brick_gilded",
   "display": {
     "thirdperson": {
       "rotation": [

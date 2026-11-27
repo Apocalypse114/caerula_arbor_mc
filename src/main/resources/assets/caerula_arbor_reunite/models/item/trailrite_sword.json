@@ -1,7 +1,7 @@
 {
-  "parent": "caerula_arbor:custom/trailrite_sword",
+  "parent": "caerula_arbor_reunite:custom/trailrite_sword",
   "textures": {
-    "0": "caerula_arbor:block/trailrite_sword",
-    "particle": "caerula_arbor:item/trailrite_sword"
+    "0": "caerula_arbor_reunite:block/trailrite_sword",
+    "particle": "caerula_arbor_reunite:item/trailrite_sword"
   }
 }

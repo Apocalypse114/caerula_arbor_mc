@@ -27,12 +27,12 @@ public class PlayerRejectionFuncProcedure {
 		double per = 0;
 		double rejection = 0;
 		double light = 0;
-		if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_oceanization > 2) {
+		if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization > 2) {
 			return;
 		}
 		if (entity instanceof Player && IsSeabornProcedure.execute(sourceentity)) {
-			light = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_light;
-			if (light < 85 && (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).disoclusion < 15) {
+			light = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light;
+			if (light < 85 && (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion < 15) {
 				per = Math.min(amount / (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1), 1);
 				rate = 0.0025 + 0.0125 * per;
 				if (light < 1) {

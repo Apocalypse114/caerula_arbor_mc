@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
 import net.apocalypse.careunite.procedures.ReviveSanityProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -16,7 +17,7 @@ import java.util.ArrayList;
 public class SanityImmueMobEffect extends MobEffect {
 	public SanityImmueMobEffect() {
 		super(MobEffectCategory.BENEFICIAL, -3342337);
-		this.addAttributeModifier(CaerulaArborModAttributes.SANITY_RESISTANCE.get(), "25ed2265-a53a-32f6-8c94-a83714a7ad23", 200, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.ELEMENTAL_RESISTANCE.get(), "25ed2265-a53a-32f6-8c94-a83714a7ad23", 200, AttributeModifier.Operation.ADDITION);
 	}
 
 	@Override

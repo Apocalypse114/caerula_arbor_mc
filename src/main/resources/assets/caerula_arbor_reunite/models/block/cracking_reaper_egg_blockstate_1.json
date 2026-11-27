@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/reaperegg",
+  "parent": "caerula_arbor_reunite:custom/reaperegg",
   "textures": {
-    "all": "caerula_arbor:block/block_reaperegg2",
-    "particle": "caerula_arbor:block/block_reaperegg",
-    "0": "caerula_arbor:block/block_reaperegg2"
+    "all": "caerula_arbor_reunite:block/block_reaperegg2",
+    "particle": "caerula_arbor_reunite:block/block_reaperegg",
+    "0": "caerula_arbor_reunite:block/block_reaperegg2"
   },
   "render_type": "solid"
 }

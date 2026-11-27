@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/censer_of_sincerity",
+  "parent": "caerula_arbor_reunite:block/censer_of_sincerity",
   "display": {
     "thirdperson": {
       "rotation": [

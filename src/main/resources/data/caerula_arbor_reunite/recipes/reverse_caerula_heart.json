@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:leviathan_animus"
+    },
+    {
+      "item": "caerula_arbor_reunite:tear_isharmla"
+    },
+    {
+      "item": "caerula_arbor_reunite:tear_isharmla"
+    },
+    {
+      "item": "caerula_arbor_reunite:tear_isharmla"
+    },
+    {
+      "item": "caerula_arbor_reunite:tear_isharmla"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:caerula_heart",
+    "count": 1
+  }
+}

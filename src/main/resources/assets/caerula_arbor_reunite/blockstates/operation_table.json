@@ -1,33 +1,33 @@
 {
   "variants": {
     "facing=north,blockstate=0": {
-      "model": "caerula_arbor:block/operation_table"
+      "model": "caerula_arbor_reunite:block/operation_table"
     },
     "facing=east,blockstate=0": {
-      "model": "caerula_arbor:block/operation_table",
+      "model": "caerula_arbor_reunite:block/operation_table",
       "y": 90
     },
     "facing=south,blockstate=0": {
-      "model": "caerula_arbor:block/operation_table",
+      "model": "caerula_arbor_reunite:block/operation_table",
       "y": 180
     },
     "facing=west,blockstate=0": {
-      "model": "caerula_arbor:block/operation_table",
+      "model": "caerula_arbor_reunite:block/operation_table",
       "y": 270
     },
     "facing=north,blockstate=1": {
-      "model": "caerula_arbor:block/manned_operation_table_blockstate_0"
+      "model": "caerula_arbor_reunite:block/manned_operation_table_blockstate_0"
     },
     "facing=east,blockstate=1": {
-      "model": "caerula_arbor:block/manned_operation_table_blockstate_0",
+      "model": "caerula_arbor_reunite:block/manned_operation_table_blockstate_0",
       "y": 90
     },
     "facing=south,blockstate=1": {
-      "model": "caerula_arbor:block/manned_operation_table_blockstate_0",
+      "model": "caerula_arbor_reunite:block/manned_operation_table_blockstate_0",
       "y": 180
     },
     "facing=west,blockstate=1": {
-      "model": "caerula_arbor:block/manned_operation_table_blockstate_0",
+      "model": "caerula_arbor_reunite:block/manned_operation_table_blockstate_0",
       "y": 270
     }
   }

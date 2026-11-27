@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/caerula_book_shelf",
+  "parent": "caerula_arbor_reunite:block/caerula_book_shelf",
   "display": {
     "thirdperson": {
       "rotation": [

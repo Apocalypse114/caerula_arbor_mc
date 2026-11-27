@@ -33,6 +33,7 @@ import net.minecraft.client.model.HumanoidModel;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.client.renderer.KnightIronArmorRenderer;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -46,6 +47,7 @@ import java.util.UUID;
 public class KnightIronItem extends ArmorItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public KnightIronItem(ArmorItem.Type type, Item.Properties properties) {
 		super(new ArmorMaterial() {
@@ -98,7 +100,7 @@ public class KnightIronItem extends ArmorItem implements GeoItem {
         UUID uuid = new UUID(slot.toString().hashCode(), 0);
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.GENERAL_DEFENSE.get(),
+            map.put(BabelAttributes.DEFENSE.get(),
                     new AttributeModifier(uuid, name , 1.5f, AttributeModifier.Operation.ADDITION));
         }
         return map;

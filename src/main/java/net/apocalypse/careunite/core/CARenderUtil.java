@@ -2,7 +2,6 @@ package net.apocalypse.careunite.core;
 
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.procedures.GetSanityPercentageProcedure;
 import net.minecraft.client.renderer.RenderType;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -11,14 +10,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.world.entity.Entity;
 
-import net.apocalypse.careunite.procedures.GetSanityPercentageProcedure;
-import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.renderer.LightTexture;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -29,7 +24,7 @@ public class CARenderUtil {
 
 	public static void renderLayeredBarrier(LivingEntity entityIn, PoseStack poseStack, MultiBufferSource bufferSource){
 		if (entityIn == Minecraft.getInstance().player) return;
-		float alpha = CaerulaConfigsConfiguration.SANITY_ALPHA.get().floatValue();
+		float alpha = CaerulaConfigsConfiguration.BARR_ALPHA.get().floatValue();
 		if (alpha <= 0) return;
 		AttributeInstance ins = entityIn.getAttribute(CaerulaArborModAttributes.LAYERED_BARRIER.get());
 		if (ins == null) return;
@@ -41,20 +36,6 @@ public class CARenderUtil {
 			int corY = layered / 3;
 			renderBillboard(poseStack, bufferSource, LAYER, 36, 36, 0, entityIn.getBbHeight() * 0.5f, 0, alpha, 
 				corX * 12, corY * 12, 12, 12, entityIn.getBbWidth() * 0.75f, LightTexture.FULL_BRIGHT, -0.375f, 0.375f);
-		}
-	}
-
-	public static void renderSanity(Entity entityIn, PoseStack poseStack, MultiBufferSource bufferSource, int light){
-		if (entityIn == Minecraft.getInstance().player) return;
-		float p = (float) GetSanityPercentageProcedure.execute(entityIn);
-		if (p >= 0 && p < 1){
-			float dy = entityIn.getBbHeight() + CaerulaConfigsConfiguration.SANITY_DY.get().floatValue();
-			float len = 24 * p;
-			Double alpha = CaerulaConfigsConfiguration.SANITY_ALPHA.get();
-			renderBillboard(poseStack, bufferSource, SANITY_BAR, 25, 4, 0, dy + 0.1875f, 0, 
-				alpha.floatValue(), 0, 0, 25, 2, 0, light, -0.75f, 0);
-			renderBillboard(poseStack, bufferSource, SANITY_BAR, 25, 4, 0, dy + 0.1875f, 0, 
-				alpha.floatValue(), 0, 2, len, 2, 0.01f, LightTexture.FULL_BRIGHT, -0.75f, 0);
 		}
 	}
 

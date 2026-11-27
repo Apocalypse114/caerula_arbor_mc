@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/pholemnbow",
+  "parent": "caerula_arbor_reunite:displaysettings/pholemnbow",
   "textures": {
-    "layer0": "caerula_arbor:item/combinedarrow"
+    "layer0": "caerula_arbor_reunite:item/combinedarrow"
   }
 }

@@ -40,6 +40,7 @@ import com.google.common.collect.ImmutableMultimap;
 public class HighmoreScytheItem extends Item implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public HighmoreScytheItem() {
 		super(new Item.Properties().durability(8480).fireResistant().rarity(Rarity.UNCOMMON));

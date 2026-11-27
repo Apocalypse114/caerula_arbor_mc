@@ -13,7 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.InteractionHand;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.minecraftforge.items.ItemHandlerHelper;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import org.jetbrains.annotations.NotNull;

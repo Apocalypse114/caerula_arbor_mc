@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/tidebishop_core_empty"
+      "model": "caerula_arbor_reunite:block/tidebishop_core_empty"
     }
   }
 }

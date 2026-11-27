@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:nethersea_emerald",
-    "caerula_arbor:kings_crystal",
-    "caerula_arbor:redstonium"
+    "caerula_arbor_reunite:nethersea_emerald",
+    "caerula_arbor_reunite:kings_crystal",
+    "caerula_arbor_reunite:redstonium"
   ]
 }

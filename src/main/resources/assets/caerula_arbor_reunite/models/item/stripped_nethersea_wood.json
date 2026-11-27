@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/stripped_nethersea_wood",
+  "parent": "caerula_arbor_reunite:block/stripped_nethersea_wood",
   "display": {
     "thirdperson": {
       "rotation": [

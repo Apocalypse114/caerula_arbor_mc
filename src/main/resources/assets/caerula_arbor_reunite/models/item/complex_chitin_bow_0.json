@@ -1,6 +1,6 @@
 {
   "parent": "item/bow",
   "textures": {
-    "layer0": "caerula_arbor:item/complex_chitin_bow_1"
+    "layer0": "caerula_arbor_reunite:item/complex_chitin_bow_1"
   }
 }

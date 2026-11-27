@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/lengdendaryspear",
+  "parent": "caerula_arbor_reunite:displaysettings/lengdendaryspear",
   "textures": {
-    "layer0": "caerula_arbor:item/superchitinspear"
+    "layer0": "caerula_arbor_reunite:item/superchitinspear"
   }
 }

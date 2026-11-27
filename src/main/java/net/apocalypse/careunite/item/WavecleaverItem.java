@@ -28,7 +28,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 import net.apocalypse.careunite.procedures.CleaverSkillProcedure;
 import net.apocalypse.careunite.procedures.Add60ReachProcedure;
@@ -44,6 +44,7 @@ import net.minecraft.world.item.SwordItem;
 public class WavecleaverItem extends SwordItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public WavecleaverItem() {
 		super(CaerulaTiers.AEGIR, 16, -2.8f, new Item.Properties().fireResistant().rarity(Rarity.EPIC));

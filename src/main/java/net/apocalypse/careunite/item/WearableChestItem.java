@@ -18,8 +18,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.procedures.GainRelicARMORProcedure;
-
 import com.google.common.collect.Iterables;
 
 public abstract class WearableChestItem extends ArmorItem {
@@ -86,14 +84,6 @@ public abstract class WearableChestItem extends ArmorItem {
 		@Override
 		public boolean makesPiglinsNeutral(ItemStack itemstack, LivingEntity entity) {
 			return true;
-		}
-
-		@Override
-		public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-			super.inventoryTick(itemstack, world, entity, slot, selected);
-			if (entity instanceof Player player && Iterables.contains(player.getArmorSlots(), itemstack)) {
-				GainRelicARMORProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity, itemstack);
-			}
 		}
 	}
 }

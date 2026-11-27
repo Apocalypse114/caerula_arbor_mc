@@ -32,8 +32,8 @@ public class CheckNodesProcedure {
 		double quantity_cost = 0;
 		double quality_cost = 0;
 		double add_def = 0;
-		quantity = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reserve_quantity;
-		quality = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reserve_quality;
+		quantity = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quantity;
+		quality = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quality;
 		title = entity.getPersistentData().getString("showcasingEvoNode");
 		if (!IsNexusNoRejectionSelectedProcedure.execute(entity) && (title).equals("nexus.no_rejection") && quality >= 1) {
 			{

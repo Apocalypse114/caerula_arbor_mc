@@ -1,10 +1,10 @@
 {
   "parent": "block/outer_stairs",
   "textures": {
-    "particle": "caerula_arbor:block/saltwind_frametop",
-    "bottom": "caerula_arbor:block/saltwind_frametop",
-    "top": "caerula_arbor:block/saltwind_frametop",
-    "side": "caerula_arbor:block/com_saltwind"
+    "particle": "caerula_arbor_reunite:block/saltwind_frametop",
+    "bottom": "caerula_arbor_reunite:block/saltwind_frametop",
+    "top": "caerula_arbor_reunite:block/saltwind_frametop",
+    "side": "caerula_arbor_reunite:block/com_saltwind"
   },
   "render_type": "solid"
 }

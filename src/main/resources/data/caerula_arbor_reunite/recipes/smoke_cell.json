@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "experience": 4,
+  "cookingtime": 80,
+  "ingredient": {
+    "item": "caerula_arbor_reunite:broken_cell_cluster"
+  },
+  "result": "caerula_arbor_reunite:cooked_broken_cell_cluster"
+}

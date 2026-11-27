@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -45,7 +46,7 @@ import net.minecraft.core.BlockPos;
 import net.apocalypse.careunite.procedures.BellTicksProcedure;
 import net.apocalypse.careunite.procedures.BellDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.item.ItemStack;
@@ -55,7 +56,7 @@ import net.minecraft.world.entity.Entity;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 
-public class ShakingBellEntity extends AlchemyCreation implements GeoEntity {
+public class ShakingBellEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ShakingBellEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ShakingBellEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ShakingBellEntity.class, EntityDataSerializers.STRING);
@@ -66,6 +67,7 @@ public class ShakingBellEntity extends AlchemyCreation implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public ShakingBellEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.SHAKING_BELL.get(), world);

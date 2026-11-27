@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -39,7 +40,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 import javax.annotation.Nullable;
@@ -55,6 +56,7 @@ public class TuitionHandbowEntity extends AlchemyCreation implements RangedAttac
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public TuitionHandbowEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.TUITION_HANDBOW.get(), world);

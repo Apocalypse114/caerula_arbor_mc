@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/trail_debris"
+      "model": "caerula_arbor_reunite:block/trail_debris"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/enderina_core",
+  "parent": "caerula_arbor_reunite:block/enderina_core",
   "display": {
     "thirdperson": {
       "rotation": [

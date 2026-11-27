@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "caerula_arbor_reunite:treaty_empty"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_powder"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstone_ingot"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstone_ingot"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstonium"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:treaty_diamond",
+    "count": 1
+  }
+}

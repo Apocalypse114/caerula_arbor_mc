@@ -33,7 +33,7 @@ import net.apocalypse.careunite.procedures.SmashMobsProcedure;
 import net.apocalypse.careunite.procedures.GainLessSpeedProcedure;
 import net.apocalypse.careunite.procedures.CutManyWoodProcedure;
 import net.apocalypse.careunite.item.renderer.UninishedBeautyItemRenderer;
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 import java.util.function.Consumer;
 import java.util.List;
@@ -48,6 +48,7 @@ import net.minecraft.world.entity.player.Player;
 public class UninishedBeautyItem extends AxeItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public UninishedBeautyItem() {
 		super(CaerulaTiers.AEGIR, 10, -3, new Item.Properties().fireResistant().rarity(Rarity.EPIC));

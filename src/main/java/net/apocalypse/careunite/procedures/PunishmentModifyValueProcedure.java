@@ -18,7 +18,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 
 @Mod.EventBusSubscriber
 public class PunishmentModifyValueProcedure {

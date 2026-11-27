@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 public class OceanthornPickaxeItem extends PickaxeItem {
 	public OceanthornPickaxeItem() {

@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.LifePointUtils;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerXpEvent;
@@ -22,9 +23,7 @@ public class OnPlayerLevelChangeProcedure {
         if(event.isCanceled()) return;
         Player player = event.getEntity();
 
-        CaerulaArborModVariables.PlayerVariables V = player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null)
-    		.orElse(new CaerulaArborModVariables.PlayerVariables());
-    	double lp = V.player_lives, lpm = V.player_maxlive;
+    	double lp = LifePointUtils.getLifePoint(player), lpm = LifePointUtils.getMaxLifePoint(player);
 
 		if(lp >= lpm) return; 
 

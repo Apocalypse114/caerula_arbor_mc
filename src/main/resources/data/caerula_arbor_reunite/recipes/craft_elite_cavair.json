@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:ocean_cavair"
+    },
+    {
+      "item": "caerula_arbor_reunite:cell_cluster"
+    },
+    {
+      "item": "caerula_arbor_reunite:fermented_ocean_eye"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_peduncle"
+    },
+    {
+      "item": "caerula_arbor_reunite:deep_seagrass"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "caerula_arbor_reunite:cooked_fakeegg"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:elite_cavair",
+    "count": 1
+  }
+}

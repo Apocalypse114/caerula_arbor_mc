@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " ab",
+    "cda",
+    "de "
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:ocean_crystal"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:trail_powder_core"
+    },
+    "c": {
+      "item": "minecraft:leather"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:cutin_stick"
+    },
+    "e": {
+      "item": "caerula_arbor_reunite:ocean_phloem"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:circular_saw",
+    "count": 1
+  }
+}

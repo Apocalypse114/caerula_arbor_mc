@@ -1,10 +1,10 @@
 {
   "variants": {
     "blockstate=0": {
-      "model": "caerula_arbor:block/deep_seagrass"
+      "model": "caerula_arbor_reunite:block/deep_seagrass"
     },
     "blockstate=1": {
-      "model": "caerula_arbor:block/seagrass_bottom_blockstate_0"
+      "model": "caerula_arbor_reunite:block/seagrass_bottom_blockstate_0"
     }
   }
 }

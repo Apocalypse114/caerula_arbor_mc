@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/dragon_brand",
+  "parent": "caerula_arbor_reunite:block/dragon_brand",
   "display": {
     "thirdperson": {
       "rotation": [

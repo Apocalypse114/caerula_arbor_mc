@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/kings_armor",
+  "parent": "caerula_arbor_reunite:block/kings_armor",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,8 +1,8 @@
 {
   "parent": "block/cube_all",
   "textures": {
-    "all": "caerula_arbor:block/trail_stone",
-    "particle": "caerula_arbor:block/trail_stone"
+    "all": "caerula_arbor_reunite:block/trail_stone",
+    "particle": "caerula_arbor_reunite:block/trail_stone"
   },
   "render_type": "solid"
 }

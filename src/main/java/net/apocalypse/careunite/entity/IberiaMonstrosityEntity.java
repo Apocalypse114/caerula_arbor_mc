@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -60,7 +61,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.animal.AbstractGolem;
 import net.minecraft.tags.DamageTypeTags;
 
-public class IberiaMonstrosityEntity extends AbstractGolem implements GeoEntity {
+public class IberiaMonstrosityEntity extends AbstractGolem implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IberiaMonstrosityEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(IberiaMonstrosityEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(IberiaMonstrosityEntity.class, EntityDataSerializers.STRING);
@@ -75,6 +76,7 @@ public class IberiaMonstrosityEntity extends AbstractGolem implements GeoEntity 
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public static final EntityDataAccessor<Float> GUN_X = SynchedEntityData.defineId(IberiaMonstrosityEntity.class, EntityDataSerializers.FLOAT);
 	public static final EntityDataAccessor<Float> GUN_Y = SynchedEntityData.defineId(IberiaMonstrosityEntity.class, EntityDataSerializers.FLOAT);

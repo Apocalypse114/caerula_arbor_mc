@@ -1,7 +1,7 @@
 {
   "name": "大群的呼唤",
-  "icon": "caerula_arbor:echo_starter",
-  "category": "caerula_arbor:lead_in",
+  "icon": "caerula_arbor_reunite:echo_starter",
+  "category": "caerula_arbor_reunite:lead_in",
   "read_by_default": true,
   "sortnum": 7,
   "pages": [
@@ -10,7 +10,7 @@
       "title": "大群的呼唤",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/echos.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/echos.png"
       ],
       "text": "夜晚不再安宁。"
     },
@@ -21,21 +21,21 @@
     },
     {
       "type": "crafting",
-      "recipe":"caerula_arbor:echo_starter",
-      "recipe2":"caerula_arbor:craft_echo_starter_gold"
+      "recipe":"caerula_arbor_reunite:echo_starter",
+      "recipe2":"caerula_arbor_reunite:craft_echo_starter_gold"
     },
     {
       "type": "crafting",
-      "recipe":"caerula_arbor:craft_echo_ender",
-      "recipe2":"caerula_arbor:craft_echo_ender_gold"
+      "recipe":"caerula_arbor_reunite:craft_echo_ender",
+      "recipe2":"caerula_arbor_reunite:craft_echo_ender_gold"
     },
     {
       "type": "relations",
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:lead_in/lights",
-        "caerula_arbor:mod_items/caerula_recorder"
+        "caerula_arbor_reunite:lead_in/lights",
+        "caerula_arbor_reunite:mod_items/caerula_recorder"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/chitin_block",
+  "parent": "caerula_arbor_reunite:block/chitin_block",
   "display": {
     "thirdperson": {
       "rotation": [

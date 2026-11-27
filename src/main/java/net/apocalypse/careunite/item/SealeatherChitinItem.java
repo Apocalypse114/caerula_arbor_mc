@@ -24,6 +24,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.Level;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -126,9 +127,9 @@ public abstract class SealeatherChitinItem extends ArmorItem {
         String name = "caerula_arbor_reunite_attribute_modifier";
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.MISSRATE.get(),
+            map.put(BabelAttributes.PHYSICAL_MISS_RATE.get(),
                     new AttributeModifier(uuid, name , 4f, AttributeModifier.Operation.ADDITION));
-            map.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(),
+            map.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 8f, AttributeModifier.Operation.ADDITION));
         }
         return map;

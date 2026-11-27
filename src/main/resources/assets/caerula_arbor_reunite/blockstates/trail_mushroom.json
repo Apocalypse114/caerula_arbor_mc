@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/trail_mushroom"
+      "model": "caerula_arbor_reunite:block/trail_mushroom"
     }
   }
 }

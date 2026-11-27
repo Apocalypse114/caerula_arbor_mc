@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/undertide_table"
+      "model": "caerula_arbor_reunite:block/undertide_table"
     }
   }
 }

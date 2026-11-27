@@ -11,6 +11,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -19,7 +20,7 @@ import java.util.ArrayList;
 public class AddMissRateMobEffect extends MobEffect {
 	public AddMissRateMobEffect() {
 		super(MobEffectCategory.BENEFICIAL, -1);
-		this.addAttributeModifier(CaerulaArborModAttributes.MISSRATE.get(), "ae39a82e-2827-3751-b7be-e78803da3770", 0.5, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.PHYSICAL_MISS_RATE.get(), "ae39a82e-2827-3751-b7be-e78803da3770", 0.5, AttributeModifier.Operation.ADDITION);
 	}
 
 	@Override

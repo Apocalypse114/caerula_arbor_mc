@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:hunter_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:circular_saw"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:diorite_sculpture"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:unfinished_beauty"
+  }
+}

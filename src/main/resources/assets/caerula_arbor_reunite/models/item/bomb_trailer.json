@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/bomb_trailer",
+  "parent": "caerula_arbor_reunite:block/bomb_trailer",
   "display": {
     "thirdperson": {
       "rotation": [

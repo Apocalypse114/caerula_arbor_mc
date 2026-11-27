@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/aegir_glass_deco",
+  "parent": "caerula_arbor_reunite:block/aegir_glass_deco",
   "display": {
     "thirdperson": {
       "rotation": [

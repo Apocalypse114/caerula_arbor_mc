@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -59,7 +60,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.List;
 import net.minecraft.world.phys.Vec3;
 
-public class AegirMortarEntity extends Mob implements GeoEntity {
+public class AegirMortarEntity extends Mob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(AegirMortarEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(AegirMortarEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AegirMortarEntity.class, EntityDataSerializers.STRING);
@@ -79,6 +80,7 @@ public class AegirMortarEntity extends Mob implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public AegirMortarEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.AEGIR_MORTAR.get(), world);

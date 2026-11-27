@@ -41,6 +41,7 @@ import com.google.common.collect.ImmutableMultimap;
 public class LegendarySpearItem extends Item implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public LegendarySpearItem() {
 		super(new Item.Properties().durability(7445).fireResistant().rarity(Rarity.RARE));

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:base_operation_kit"
+    },
+    {
+      "item": "caerula_arbor_reunite:targeted_transmitter_specter"
+    },
+    {
+      "item": "caerula_arbor_reunite:targeted_transmitter_specter"
+    },
+    {
+      "item": "caerula_arbor_reunite:circular_saw"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:operation_kit_specter",
+    "count": 1
+  }
+}

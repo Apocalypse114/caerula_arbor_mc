@@ -22,6 +22,7 @@ import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.IzumikEntity;
 
@@ -93,10 +94,10 @@ public class IzumikShokedProcedure {
 						if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 160, 0, false, false));
 					}
-					if (entity instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-						_livingEntity18.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								.setBaseValue(Math.min((entity instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-										? _livingEntity16.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+					if (entity instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+						_livingEntity18.getAttribute(BabelAttributes.DEFENSE.get())
+								.setBaseValue(Math.min((entity instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+										? _livingEntity16.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 										: 0) + 0.25, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05));
 					if ((entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) >= 2) {
 						if (Math.random() < 0.33) {

@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:axes",
+    "#minecraft:swords",
+    "caerula_arbor_reunite:unambiguous_direction",
+    "caerula_arbor_reunite:unfinished_beauty",
+    "caerula_arbor_reunite:wavecleaver",
+    "#minecraft:enchantable/weapon"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:emerald_treaty"
+    },
+    {
+      "item": "minecraft:emerald"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_powder_square"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_powder_square"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstone_ingot"
+    },
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstone_ingot"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstone_ingot"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:enchanted_emerald_treaty",
+    "count": 1
+  }
+}

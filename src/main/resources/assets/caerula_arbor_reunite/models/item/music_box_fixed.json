@@ -1,14 +1,14 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/musicbox"
+    "layer0": "caerula_arbor_reunite:item/musicbox"
   },
   "overrides": [
     {
       "predicate": {
-        "caerula_arbor:music_box_fixed_playing": 1
+        "caerula_arbor_reunite:music_box_fixed_playing": 1
       },
-      "model": "caerula_arbor:item/music_box_fixed_0"
+      "model": "caerula_arbor_reunite:item/music_box_fixed_0"
     }
   ]
 }

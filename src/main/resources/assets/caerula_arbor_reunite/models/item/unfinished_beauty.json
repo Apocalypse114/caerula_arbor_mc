@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/unfinished_beautuy",
+  "parent": "caerula_arbor_reunite:displaysettings/unfinished_beautuy",
   "textures": {
-    "layer0": "caerula_arbor:item/undone_beauty"
+    "layer0": "caerula_arbor_reunite:item/undone_beauty"
   }
 }

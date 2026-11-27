@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "minecraft:blaze_powder",
-    "minecraft:coal",
-    "minecraft:charcoal",
-    "caerula_arbor:trail_powder"
-  ]
-}

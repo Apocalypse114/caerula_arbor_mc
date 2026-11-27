@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -63,7 +64,7 @@ import javax.annotation.Nullable;
 
 import java.util.List;
 
-public class SpecterEntity extends TamableAnimal implements GeoEntity {
+public class SpecterEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SpecterEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SpecterEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SpecterEntity.class, EntityDataSerializers.STRING);
@@ -75,6 +76,7 @@ public class SpecterEntity extends TamableAnimal implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public SpecterEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.SPECTER.get(), world);

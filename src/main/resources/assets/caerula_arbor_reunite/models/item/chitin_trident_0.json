@@ -1,15 +1,15 @@
 {
-  "parent": "caerula_arbor:custom/chitin_trident_in_hand",
+  "parent": "caerula_arbor_reunite:custom/chitin_trident_in_hand",
   "textures": {
-    "0": "caerula_arbor:block/trident_chitin",
-    "particle": "caerula_arbor:item/chitin_trident"
+    "0": "caerula_arbor_reunite:block/trident_chitin",
+    "particle": "caerula_arbor_reunite:item/chitin_trident"
   },
   "overrides": [
     {
       "predicate": {
-        "caerula_arbor:chitin_trident_throw": 1
+        "caerula_arbor_reunite:chitin_trident_throw": 1
       },
-      "model": "caerula_arbor:custom/chitin_trident_throwing"
+      "model": "caerula_arbor_reunite:custom/chitin_trident_throwing"
     }
   ]
 }

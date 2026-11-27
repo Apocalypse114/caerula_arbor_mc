@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/alchemy_base_block"
+      "model": "caerula_arbor_reunite:block/alchemy_base_block"
     }
   }
 }

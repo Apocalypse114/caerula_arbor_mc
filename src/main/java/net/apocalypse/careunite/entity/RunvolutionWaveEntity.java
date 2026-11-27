@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -33,7 +34,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 
-public class RunvolutionWaveEntity extends Mob implements GeoEntity {
+public class RunvolutionWaveEntity extends Mob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(RunvolutionWaveEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(RunvolutionWaveEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(RunvolutionWaveEntity.class, EntityDataSerializers.STRING);
@@ -43,6 +44,7 @@ public class RunvolutionWaveEntity extends Mob implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public RunvolutionWaveEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.RUNVOLUTION_WAVE.get(), world);

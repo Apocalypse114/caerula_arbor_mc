@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:chitin_cookie_done"
+    },
+    {
+      "item": "caerula_arbor_reunite:chitin_cookie_done"
+    },
+    {
+      "item": "caerula_arbor_reunite:colourfull_jelly"
+    },
+    {
+      "item": "caerula_arbor_reunite:colourfull_jelly"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:mizuki_biscuit",
+    "count": 1
+  }
+}

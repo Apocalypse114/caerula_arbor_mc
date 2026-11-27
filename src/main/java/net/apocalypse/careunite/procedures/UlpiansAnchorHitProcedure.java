@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.EPUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.phys.Vec3;
@@ -25,6 +26,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -91,8 +93,8 @@ public class UlpiansAnchorHitProcedure {
 			_entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
 		if (entity instanceof LivingEntity _entity)
 			_entity.removeEffect(MobEffects.DIG_SLOWDOWN);
-		if (entity instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY.get()))
-			_livingEntity31.getAttribute(CaerulaArborModAttributes.SANITY.get()).setBaseValue(1000);
+		if (entity instanceof LivingEntity _livingEntity31)
+			EPUtils.healSanity(_livingEntity31, 9999);
 		if (world instanceof ServerLevel _level)
 			_level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, noeX, nowY, nowZ, 72, 3, 3, 3, 0.5);
 		if (world instanceof Level _level) {

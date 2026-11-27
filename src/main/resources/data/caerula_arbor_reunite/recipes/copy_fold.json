@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:ocean_eye"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_fibre"
+    },
+    {
+      "item": "caerula_arbor_reunite:whirl_eye"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_fibre"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_cell"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:whirl_eye",
+    "count": 2
+  }
+}

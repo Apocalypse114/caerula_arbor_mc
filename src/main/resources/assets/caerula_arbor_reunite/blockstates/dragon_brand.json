@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/dragon_brand"
+      "model": "caerula_arbor_reunite:block/dragon_brand"
     }
   }
 }

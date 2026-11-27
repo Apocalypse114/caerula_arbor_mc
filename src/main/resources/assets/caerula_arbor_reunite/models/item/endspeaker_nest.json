@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/endspeaker_nest",
+  "parent": "caerula_arbor_reunite:block/endspeaker_nest",
   "display": {
     "thirdperson": {
       "rotation": [

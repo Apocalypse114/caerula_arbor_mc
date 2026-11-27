@@ -124,6 +124,6 @@
     }
   },
   "textures": {
-    "particle": "caerula_arbor:item/flamarine_armorstand"
+    "particle": "caerula_arbor_reunite:item/flamarine_armorstand"
   }
 }

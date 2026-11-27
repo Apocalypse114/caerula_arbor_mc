@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:chitin_cookie_done"
+    },
+    {
+      "item": "caerula_arbor_reunite:chitin_cookie_done"
+    },
+    {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    },
+    {
+      "item": "caerula_arbor_reunite:caramel_mor"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:caramel_biscuit",
+    "count": 1
+  }
+}

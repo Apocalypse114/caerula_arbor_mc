@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
 import net.apocalypse.careunite.procedures.SwitchShwostatsProcedure;
 import net.apocalypse.careunite.procedures.SwitchShowPtcProcedure;
-import net.apocalypse.careunite.procedures.OpenRelicshowcseProcedure;
+//import net.apocalypse.careunite.procedures.OpenRelicshowcseProcedure;
 import net.apocalypse.careunite.procedures.OpenRejectionShowProcedure;
 import net.apocalypse.careunite.procedures.OpenPlayerEvolutionProcedure;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -73,10 +73,6 @@ public class CaerulaRecordGUIButtonMessage {
 		if (buttonID == 1) {
 
 			SwitchShowPtcProcedure.execute(entity);
-		}
-		if (buttonID == 2) {
-
-			OpenRelicshowcseProcedure.execute(world, x, y, z, entity);
 		}
 		if (buttonID == 3) {
 

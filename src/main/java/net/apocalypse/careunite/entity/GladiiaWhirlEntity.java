@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -45,7 +46,7 @@ import net.minecraft.world.phys.Vec3;
 import javax.annotation.Nullable;
 import org.jetbrains.annotations.NotNull;
 
-public class GladiiaWhirlEntity extends PathfinderMob implements GeoEntity {
+public class GladiiaWhirlEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(GladiiaWhirlEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(GladiiaWhirlEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(GladiiaWhirlEntity.class, EntityDataSerializers.STRING);
@@ -54,6 +55,7 @@ public class GladiiaWhirlEntity extends PathfinderMob implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public GladiiaWhirlEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.GLADIIA_WHIRL.get(), world);

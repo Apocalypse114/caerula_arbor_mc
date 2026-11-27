@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/redstoneiris_seeding"
+      "model": "caerula_arbor_reunite:block/redstoneiris_seeding"
     }
   }
 }

@@ -8,6 +8,6 @@ public class LightIsBrightProcedure {
 	public static boolean execute(Entity entity) {
 		if (entity == null)
 			return false;
-		return 85 <= (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_light;
+		return 85 <= (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light;
 	}
 }

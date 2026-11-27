@@ -23,6 +23,7 @@ import net.minecraft.network.chat.Component;
 import net.apocalypse.careunite.procedures.LanternBurnTrailsProcedure;
 import net.apocalypse.careunite.procedures.FlameSeabornsProcedure;
 import net.apocalypse.careunite.procedures.CeaseDizinessProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -76,15 +77,15 @@ public class LanternJudgementItem extends Item {
 		if (equipmentSlot == EquipmentSlot.MAINHAND) {
 			builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Item modifier", 3d, AttributeModifier.Operation.ADDITION));
 			builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Item modifier", -2.4, AttributeModifier.Operation.ADDITION));
-			builder.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(), 
+			builder.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(), 
 				new AttributeModifier(SANITY_UUID, "Item modifier", 35, AttributeModifier.Operation.ADDITION));
-			builder.put(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), 
+			builder.put(BabelAttributes.MAGIC_RESISTANCE.get(), 
 				new AttributeModifier(MAGIC_UUID, "Item modifier", 7.5, AttributeModifier.Operation.ADDITION));
 		}
 		if (equipmentSlot == EquipmentSlot.OFFHAND){
-			builder.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(), 
+			builder.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(), 
 				new AttributeModifier(SANITY_UUID, "Item modifier", 35, AttributeModifier.Operation.ADDITION));
-			builder.put(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), 
+			builder.put(BabelAttributes.MAGIC_RESISTANCE.get(), 
 				new AttributeModifier(MAGIC_UUID, "Item modifier", 7.5, AttributeModifier.Operation.ADDITION));
 		}
 		return builder.build();

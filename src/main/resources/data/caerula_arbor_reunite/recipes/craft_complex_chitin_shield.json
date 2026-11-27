@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:ocean_trim_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:chitin_shield"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:complex_chitin"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:complex_chitin_shield"
+  }
+}

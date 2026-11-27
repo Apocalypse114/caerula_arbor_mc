@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:ocean_phloem",
+    "caerula_arbor_reunite:ocean_fibre",
+    "caerula_arbor_reunite:ocean_eye",
+    "caerula_arbor_reunite:ocean_crystal",
+    "caerula_arbor_reunite:ocean_cutin",
+    "caerula_arbor_reunite:ocean_chitin",
+    "#caerula_arbor_reunite:fish_food",
+    "#caerula_arbor_reunite:moist_item",
+    "caerula_arbor_reunite:heteropic_piece",
+    "caerula_arbor_reunite:broken_ocean_cell",
+    "caerula_arbor_reunite:broken_cell_cluster",
+    "caerula_arbor_reunite:ocean_cell",
+    "caerula_arbor_reunite:cell_cluster"
+  ]
+}

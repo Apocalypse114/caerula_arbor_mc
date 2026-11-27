@@ -1,7 +1,7 @@
 {
   "name": "后记",
-  "icon": "caerula_arbor:nurture_gene_set",
-  "category": "caerula_arbor:postscript",
+  "icon": "caerula_arbor_reunite:nurture_gene_set",
+  "category": "caerula_arbor_reunite:postscript",
   "read_by_default": true,
   "sortnum": 0,
   "pages": [

@@ -1,7 +1,7 @@
 {
   "name": "灯火",
   "icon": "minecraft:soul_lantern",
-  "category": "caerula_arbor:lead_in",
+  "category": "caerula_arbor_reunite:lead_in",
   "read_by_default": true,
   "sortnum": 2,
   "pages": [
@@ -25,12 +25,12 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/caerula_recorder",
-        "caerula_arbor:lead_in/life_point",
-        "caerula_arbor:lead_in/nervous_density",
-        "caerula_arbor:lead_in/relics",
-        "caerula_arbor:lead_in/rejections",
-        "caerula_arbor:lead_in/call_of_wemany"
+        "caerula_arbor_reunite:mod_items/caerula_recorder",
+        "caerula_arbor_reunite:lead_in/life_point",
+        "caerula_arbor_reunite:lead_in/nervous_density",
+        "caerula_arbor_reunite:lead_in/relics",
+        "caerula_arbor_reunite:lead_in/rejections",
+        "caerula_arbor_reunite:lead_in/call_of_wemany"
       ]
     }
   ]

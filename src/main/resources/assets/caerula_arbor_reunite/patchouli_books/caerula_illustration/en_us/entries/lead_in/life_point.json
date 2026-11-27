@@ -1,7 +1,7 @@
 {
   "name": "目标生命",
-  "icon": "caerula_arbor:piglin_diary",
-  "category": "caerula_arbor:lead_in",
+  "icon": "caerula_arbor_reunite:piglin_diary",
+  "category": "caerula_arbor_reunite:lead_in",
   "read_by_default": true,
   "sortnum": 1,
   "pages": [
@@ -25,8 +25,8 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:lead_in/lights",
-        "caerula_arbor:lead_in/relics"
+        "caerula_arbor_reunite:lead_in/lights",
+        "caerula_arbor_reunite:lead_in/relics"
       ]
     }
   ]

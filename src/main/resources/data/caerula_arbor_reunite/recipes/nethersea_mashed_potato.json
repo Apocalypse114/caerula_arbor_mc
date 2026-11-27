@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_baked_potato"
+    },
+    {
+      "item": "caerula_arbor_reunite:fluore_berries"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:mashed_nethersea_potato",
+    "count": 1
+  }
+}

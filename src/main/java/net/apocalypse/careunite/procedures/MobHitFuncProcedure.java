@@ -32,6 +32,7 @@ import net.minecraft.advancements.Advancement;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SpikeChestEntity;
 import net.apocalypse.careunite.entity.HighmoreEntity;
@@ -79,7 +80,7 @@ public class MobHitFuncProcedure {
 			}
 			if (IsSeabornProcedure.execute(entity) && !IsSeabornProcedure.execute(sourceentity) && !IsSeabornPetProcedure.execute(entity) && !IsSkilMigrationProcedure.execute(entity)) {
 				if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration > 0
-						&& (sourceentity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_oceanization < 3) {
+						&& (sourceentity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization < 3) {
 					if (!(new Object() {
 						public boolean checkGamemode(Entity _ent) {
 							if (_ent instanceof ServerPlayer _serverPlayer) {
@@ -113,7 +114,7 @@ public class MobHitFuncProcedure {
 					}
 				}
 			}
-			if (entity instanceof Player && (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_oceanization >= 3) {
+			if (entity instanceof Player && (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization >= 3) {
 				if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration > 0 && !IsSeabornProcedure.execute(sourceentity)) {
 					for (Entity entityiterator : world.getEntities(entity,
 							new AABB((x - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)), (y - 16), (z - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)),

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/durin_diary"
+    "layer0": "caerula_arbor_reunite:item/durin_diary"
   }
 }

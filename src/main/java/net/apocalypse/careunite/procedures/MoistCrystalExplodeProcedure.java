@@ -22,6 +22,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
 
@@ -79,8 +80,6 @@ public class MoistCrystalExplodeProcedure {
 					(float) ((enderina instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 0.25));
 		} else {
 			LivingHeal1Procedure.execute(enderina, (enderina instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05);
-			if (enderina instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY.get()))
-				_livingEntity18.getAttribute(CaerulaArborModAttributes.SANITY.get()).setBaseValue(1000);
 		}
 	}
 }

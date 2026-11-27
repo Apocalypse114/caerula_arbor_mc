@@ -1,13 +1,13 @@
 {
   "variants": {
     "blockstate=0": {
-      "model": "caerula_arbor:block/planted_cell"
+      "model": "caerula_arbor_reunite:block/planted_cell"
     },
     "blockstate=1": {
-      "model": "caerula_arbor:block/cell_plant_blockstate_0"
+      "model": "caerula_arbor_reunite:block/cell_plant_blockstate_0"
     },
     "blockstate=2": {
-      "model": "caerula_arbor:block/cell_plant_blockstate_1"
+      "model": "caerula_arbor_reunite:block/cell_plant_blockstate_1"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "parent": "block/template_wall_side",
   "textures": {
-    "wall": "caerula_arbor:block/com_saltwind",
-    "particle": "caerula_arbor:block/com_saltwind"
+    "wall": "caerula_arbor_reunite:block/com_saltwind",
+    "particle": "caerula_arbor_reunite:block/com_saltwind"
   },
   "render_type": "solid"
 }

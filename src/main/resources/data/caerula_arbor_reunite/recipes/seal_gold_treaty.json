@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "caerula_arbor_reunite:treaty_empty"
+    },
+    {
+      "item": "caerula_arbor_reunite:redstonium"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:treaty_gold",
+    "count": 1
+  }
+}

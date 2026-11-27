@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/block_chestfish",
+  "parent": "caerula_arbor_reunite:block/block_chestfish",
   "display": {
     "thirdperson": {
       "rotation": [

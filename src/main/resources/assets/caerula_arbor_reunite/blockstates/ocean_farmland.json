@@ -1,10 +1,10 @@
 {
   "variants": {
     "blockstate=0": {
-      "model": "caerula_arbor:block/ocean_farmland"
+      "model": "caerula_arbor_reunite:block/ocean_farmland"
     },
     "blockstate=1": {
-      "model": "caerula_arbor:block/moist_farmland_blockstate_0"
+      "model": "caerula_arbor_reunite:block/moist_farmland_blockstate_0"
     }
   }
 }

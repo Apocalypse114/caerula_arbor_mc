@@ -1,8 +1,9 @@
 
 package net.apocalypse.careunite.command;
 
-import org.checkerframework.checker.units.qual.s;
-
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandSource;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
@@ -24,11 +25,9 @@ import net.apocalypse.careunite.procedures.BestowAllAbilitiesProcedure;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 
-@Mod.EventBusSubscriber
 public class CaerulaArborEndspeakerCommand {
-	@SubscribeEvent
-	public static void registerCommand(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("caerula_arbor_reunite:endspeaker").requires(s -> s.hasPermission(2)).then(Commands.literal("inquiry").executes(arguments -> {
+	public static LiteralArgumentBuilder<CommandSourceStack> registerCommand() {
+		 return Commands.literal("endspeaker").requires(s -> s.hasPermission(2)).then(Commands.literal("inquiry").executes(arguments -> {
 			Level world = arguments.getSource().getUnsidedLevel();
 			double x = arguments.getSource().getPosition().x();
 			double y = arguments.getSource().getPosition().y();
@@ -112,6 +111,6 @@ public class CaerulaArborEndspeakerCommand {
 
 			SwitchEndspeakerSummonProcedure.execute(world, arguments);
 			return 0;
-		}))));
+		})));
 	}
 }

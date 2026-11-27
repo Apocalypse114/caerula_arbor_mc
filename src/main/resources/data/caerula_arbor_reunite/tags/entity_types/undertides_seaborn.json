@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:bishop_fish",
+    "caerula_arbor_reunite:creeper_fish",
+    "caerula_arbor_reunite:fly_fish",
+    "caerula_arbor_reunite:pregnant_fish",
+    "caerula_arbor_reunite:puncture_fish",
+    "caerula_arbor_reunite:reaper_fish",
+    "caerula_arbor_reunite:run_fish",
+    "caerula_arbor_reunite:shooter_fish",
+    "caerula_arbor_reunite:slider_fish"
+  ]
+}

@@ -124,6 +124,6 @@
     }
   },
   "textures": {
-    "particle": "caerula_arbor:item/trailrte_armorstand"
+    "particle": "caerula_arbor_reunite:item/trailrte_armorstand"
   }
 }

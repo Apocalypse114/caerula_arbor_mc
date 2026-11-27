@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/centrifuger",
+  "parent": "caerula_arbor_reunite:displaysettings/centrifuger",
   "textures": {
-    "particle": "caerula_arbor:block/centrifuger"
+    "particle": "caerula_arbor_reunite:block/centrifuger"
   }
 }

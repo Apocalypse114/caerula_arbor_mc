@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/block_spear",
+  "parent": "caerula_arbor_reunite:block/block_spear",
   "display": {
     "thirdperson": {
       "rotation": [

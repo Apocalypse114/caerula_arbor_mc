@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:redstone_ingot",
-    "caerula_arbor:trailrite"
+    "caerula_arbor_reunite:redstone_ingot",
+    "caerula_arbor_reunite:trailrite"
   ]
 }

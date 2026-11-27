@@ -7,6 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffectInstance;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.IsharmlaEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -44,8 +45,8 @@ public class IsharmlaSkillsProcedure {
 		canAttack = !(enemy == null) && enemy.isAlive();
 		if (isMonster) {
 			IsharmlaRimProcedure.execute(world, x, y, z, entity);
-			if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-				_livingEntity11.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).setBaseValue(0);
+			if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+				_livingEntity11.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(0);
 			if (sklp1 > 0) {
 				if (entity instanceof IsharmlaEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_SKILLP_1, (int) (sklp1 - 1));
@@ -89,8 +90,8 @@ public class IsharmlaSkillsProcedure {
 				}
 			}
 		} else {
-			if (entity instanceof LivingEntity _livingEntity25 && _livingEntity25.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-				_livingEntity25.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).setBaseValue(33);
+			if (entity instanceof LivingEntity _livingEntity25 && _livingEntity25.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+				_livingEntity25.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(33);
 			healP = entity instanceof IsharmlaEntity _datEntI ? _datEntI.getEntityData().get(IsharmlaEntity.DATA_HEAL_P) : 0;
 			if (healP > 0) {
 				if (entity instanceof IsharmlaEntity _datEntSetI)

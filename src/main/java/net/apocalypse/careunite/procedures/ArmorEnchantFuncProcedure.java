@@ -49,20 +49,6 @@ public class ArmorEnchantFuncProcedure {
 		legg = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.LEGS) : ItemStack.EMPTY).copy();
 		boot = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.FEET) : ItemStack.EMPTY).copy();
 		if (entity.tickCount % 10 == 0) {
-			lvl = helm.getEnchantmentLevel(CaerulaArborModEnchantments.FLEXIBILITY.get()) + chest.getEnchantmentLevel(CaerulaArborModEnchantments.FLEXIBILITY.get()) + legg.getEnchantmentLevel(CaerulaArborModEnchantments.FLEXIBILITY.get())
-					+ boot.getEnchantmentLevel(CaerulaArborModEnchantments.FLEXIBILITY.get());
-			if (lvl > 0) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FLEXIBILITY_BUFF.get(), 10, (int) Math.min(lvl - 1, 16), false, false));
-			}
-			lvl = helm.getEnchantmentLevel(CaerulaArborModEnchantments.MAGIC_TOLERANCE.get()) + chest.getEnchantmentLevel(CaerulaArborModEnchantments.MAGIC_TOLERANCE.get()) + legg.getEnchantmentLevel(CaerulaArborModEnchantments.MAGIC_TOLERANCE.get())
-					+ boot.getEnchantmentLevel(CaerulaArborModEnchantments.MAGIC_TOLERANCE.get());
-			if (lvl > 0) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MAGIC_RESIS_BUFF.get(), 10, (int) Math.min(lvl - 1, 16), false, false));
-			}
-			lvl = helm.getEnchantmentLevel(CaerulaArborModEnchantments.SANITY_INJURY_CURSE.get()) + chest.getEnchantmentLevel(CaerulaArborModEnchantments.SANITY_INJURY_CURSE.get())
-					+ legg.getEnchantmentLevel(CaerulaArborModEnchantments.SANITY_INJURY_CURSE.get()) + boot.getEnchantmentLevel(CaerulaArborModEnchantments.SANITY_INJURY_CURSE.get());
 			if (lvl > 0) {
 				DeductPlayerSanityProcedure.execute(entity, lvl * 2);
 			}

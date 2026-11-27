@@ -23,7 +23,7 @@ public class PokePlayerProcedure {
 		if (mainhand.is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:nethersea_protective")))) {
 			return;
 		}
-		if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_oceanization < 2.85) {
+		if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization < 2.85) {
 			DeductPlayerSanityProcedure.execute(entity, Mth.nextInt(RandomSource.create(), 32, 96));
 		}
 		if (world instanceof ServerLevel _level)

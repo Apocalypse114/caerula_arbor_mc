@@ -1,0 +1,17 @@
+{
+  "name": "caerula_arbor_reunite:tide_station_aaa",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "caerula_arbor_reunite:abyssal_lab_2",
+        "projection": "rigid",
+        "processors": {
+          "processors": []
+        }
+      }
+    }
+  ]
+}

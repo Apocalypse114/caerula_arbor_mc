@@ -14,6 +14,7 @@ import net.minecraft.client.gui.GuiGraphics;
 
 import net.apocalypse.careunite.procedures.ReviveSanityLightProcedure;
 import net.apocalypse.careunite.procedures.FuncByHalfscdProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;

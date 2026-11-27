@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/planted_cell",
+  "parent": "caerula_arbor_reunite:block/planted_cell",
   "display": {
     "thirdperson": {
       "rotation": [

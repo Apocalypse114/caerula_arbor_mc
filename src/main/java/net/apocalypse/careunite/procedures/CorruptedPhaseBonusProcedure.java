@@ -11,6 +11,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SkadiCorruptedEntity;
 
@@ -64,10 +65,10 @@ public class CorruptedPhaseBonusProcedure {
 								_livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
 										((entityiterator instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)
 												+ ddd * 0.4));
-							if (entityiterator instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-								_livingEntity12.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-										.setBaseValue(((entityiterator instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-												? _livingEntity11.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+							if (entityiterator instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+								_livingEntity12.getAttribute(BabelAttributes.DEFENSE.get())
+										.setBaseValue(((entityiterator instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+												? _livingEntity11.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 												: 0) + ddd * 0.4));
 							entityiterator.getPersistentData().putBoolean("corruptedBonus1", true);
 						}

@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/magnificent_art_basin",
+  "parent": "caerula_arbor_reunite:custom/magnificent_art_basin",
   "textures": {
-    "all": "caerula_arbor:block/magnificent_art_basin",
-    "particle": "caerula_arbor:block/magnificent_art_basin",
-    "pot": "caerula_arbor:block/magnificent_art_basin",
+    "all": "caerula_arbor_reunite:block/magnificent_art_basin",
+    "particle": "caerula_arbor_reunite:block/magnificent_art_basin",
+    "pot": "caerula_arbor_reunite:block/magnificent_art_basin",
     "water": "minecraft:block/lava_still"
   },
   "render_type": "cutout"

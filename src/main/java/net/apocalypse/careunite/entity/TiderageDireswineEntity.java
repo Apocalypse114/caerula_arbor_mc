@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -46,7 +47,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 
-public class TiderageDireswineEntity extends Monster implements GeoEntity {
+public class TiderageDireswineEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TiderageDireswineEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(TiderageDireswineEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(TiderageDireswineEntity.class, EntityDataSerializers.STRING);
@@ -56,6 +57,7 @@ public class TiderageDireswineEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public TiderageDireswineEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.TIDERAGE_DIRESWINE.get(), world);

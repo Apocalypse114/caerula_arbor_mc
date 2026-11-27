@@ -1,6 +1,8 @@
 
 package net.apocalypse.careunite.command;
 
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.commands.CommandSourceStack;
 import org.checkerframework.checker.units.qual.s;
 
 import net.minecraftforge.fml.common.Mod;
@@ -37,11 +39,9 @@ import net.apocalypse.careunite.procedures.DisableSilenceProcedure;
 
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 
-@Mod.EventBusSubscriber
 public class EvolutionCommand {
-	@SubscribeEvent
-	public static void registerCommand(RegisterCommandsEvent event) {
-		event.getDispatcher().register(Commands.literal("caerula_arbor_reunite:evolution").requires(s -> s.hasPermission(2)).then(Commands.literal("common").then(Commands.literal("grow").then(Commands.literal("update").executes(arguments -> {
+	public static LiteralArgumentBuilder<CommandSourceStack> registerCommand() {
+		return Commands.literal("evolution").requires(s -> s.hasPermission(2)).then(Commands.literal("common").then(Commands.literal("grow").then(Commands.literal("update").executes(arguments -> {
 			Level world = arguments.getSource().getUnsidedLevel();
 			double x = arguments.getSource().getPosition().x();
 			double y = arguments.getSource().getPosition().y();
@@ -321,6 +321,6 @@ public class EvolutionCommand {
 
 			EvoLvlSublimationProcedure.execute(world, x, y, z, arguments);
 			return 0;
-		})))));
+		}))));
 	}
 }

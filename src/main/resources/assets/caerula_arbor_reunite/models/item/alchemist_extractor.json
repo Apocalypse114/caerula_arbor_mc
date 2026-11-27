@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "caerula_arbor:item/alchemist_extracter"
+    "layer0": "caerula_arbor_reunite:item/alchemist_extracter"
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "寂海枯灵",
-  "icon": "caerula_arbor:oceanized_wither_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:oceanized_wither_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 24,
   "pages": [
@@ -10,8 +10,8 @@
       "title": "寂海枯灵",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/wither.png",
-        "caerula_arbor:patchouli_books/image_sets/witheria.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/wither.png",
+        "caerula_arbor_reunite:patchouli_books/image_sets/witheria.png"
       ],
       "text": "$(o)溟痕与灵魂沙中的魂魄产生了交集……$()"
     },
@@ -40,7 +40,7 @@
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:tutorial/block_convert"
+        "caerula_arbor_reunite:tutorial/block_convert"
       ]
     }
   ]

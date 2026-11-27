@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/sea_trail_init"
+      "model": "caerula_arbor_reunite:block/sea_trail_init"
     }
   }
 }

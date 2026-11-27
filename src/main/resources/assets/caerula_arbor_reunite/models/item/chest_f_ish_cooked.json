@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/chest_fish_cooked"
+    "layer0": "caerula_arbor_reunite:item/chest_fish_cooked"
   },
   "render_type": "translucent"
 }

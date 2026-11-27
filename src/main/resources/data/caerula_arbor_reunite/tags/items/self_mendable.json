@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:complex_chitin_sword",
+    "caerula_arbor_reunite:complex_chitin_pickaxe",
+    "caerula_arbor_reunite:complex_chitin_axe",
+    "caerula_arbor_reunite:complex_chitin_shovel",
+    "caerula_arbor_reunite:complex_chitin_hoe",
+    "caerula_arbor_reunite:legendary_spear",
+    "caerula_arbor_reunite:trailed_wooden_sword",
+    "caerula_arbor_reunite:trailed_stone_sword",
+    "caerula_arbor_reunite:trailed_iron_sword",
+    "caerula_arbor_reunite:trailed_diamond_sword",
+    "caerula_arbor_reunite:trailed_netherite_sword",
+    "caerula_arbor_reunite:trailed_golden_sword",
+    "caerula_arbor_reunite:phloem_bow",
+    "caerula_arbor_reunite:trailrite_axe",
+    "caerula_arbor_reunite:trailrite_sword",
+    "caerula_arbor_reunite:path_inaugurator",
+    "caerula_arbor_reunite:complex_chitin_bow",
+    "caerula_arbor_reunite:complex_chitin_crossbow",
+    "caerula_arbor_reunite:complex_chitin_trident",
+    "caerula_arbor_reunite:trailrite_pickaxe",
+    "caerula_arbor_reunite:trailrite_hoe",
+    "caerula_arbor_reunite:trailrite_shovel",
+    "caerula_arbor_reunite:trailrite_bow",
+    "caerula_arbor_reunite:trailrite_crossbow",
+    "caerula_arbor_reunite:trailrite_trident"
+  ]
+}

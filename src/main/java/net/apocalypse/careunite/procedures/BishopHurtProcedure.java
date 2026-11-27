@@ -29,6 +29,7 @@ import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SonsEntity;
 import net.apocalypse.careunite.entity.BishopFishEntity;
@@ -47,6 +48,18 @@ public class BishopHurtProcedure {
 			if ((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_sklp) : 0) <= 0) {
 				if (entity instanceof BishopFishEntity) {
 					((BishopFishEntity) entity).setAnimation("animation.bishop.skill");
+				}
+				if (entity instanceof LivingEntity _livEnt28 && _livEnt28.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get())) {
+					if ((entity instanceof LivingEntity _livEnt && _livEnt.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()) ? _livEnt.getEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()).getAmplifier() : 0) >= 1) {
+						if (entity instanceof BishopFishEntity _datEntSetI)
+							_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 100);
+					} else {
+						if (entity instanceof BishopFishEntity _datEntSetI)
+							_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 300);
+					}
+				} else {
+					if (entity instanceof BishopFishEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 500);
 				}
 				if (entity instanceof BishopFishEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(BishopFishEntity.DATA_duration, (int) ((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_duration) : 0) + 20));
@@ -115,18 +128,6 @@ public class BishopHurtProcedure {
 						if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 60, 0, false, false));
 					}
-				}
-				if (entity instanceof LivingEntity _livEnt28 && _livEnt28.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get())) {
-					if ((entity instanceof LivingEntity _livEnt && _livEnt.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()) ? _livEnt.getEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()).getAmplifier() : 0) >= 1) {
-						if (entity instanceof BishopFishEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 100);
-					} else {
-						if (entity instanceof BishopFishEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 300);
-					}
-				} else {
-					if (entity instanceof BishopFishEntity _datEntSetI)
-						_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 500);
 				}
 			}
 			if ((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_summonp) : 0) <= 0) {

@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/wavelceaver",
+  "parent": "caerula_arbor_reunite:displaysettings/wavelceaver",
   "textures": {
-    "layer0": "caerula_arbor:item/weavecleaver"
+    "layer0": "caerula_arbor_reunite:item/weavecleaver"
   }
 }

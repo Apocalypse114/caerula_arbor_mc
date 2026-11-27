@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:sword_ocean_crystal"
+    },
+    {
+      "tag": "caerula_arbor_reunite:endspeaker_chapter"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:lanc_xiao",
+    "count": 1
+  }
+}

@@ -13,6 +13,7 @@ import net.apocalypse.careunite.procedures.ResetImmortalProcedure;
 import net.apocalypse.careunite.procedures.PunishImmortaledEntityProcedure;
 import net.apocalypse.careunite.procedures.ImmortalSummonPtcProcedure;
 import net.apocalypse.careunite.procedures.FUncBy2TickProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -21,7 +22,7 @@ import java.util.ArrayList;
 public class ImmortalMobEffect extends MobEffect {
 	public ImmortalMobEffect() {
 		super(MobEffectCategory.NEUTRAL, -4648944);
-		this.addAttributeModifier(CaerulaArborModAttributes.SANITY_RESISTANCE.get(), "bcdd0e0f-6ece-3c18-9266-a804849cd8fc", 100, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.ELEMENTAL_RESISTANCE.get(), "bcdd0e0f-6ece-3c18-9266-a804849cd8fc", 100, AttributeModifier.Operation.ADDITION);
 		this.addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, "7626f02f-92bf-3575-935f-e06e87d78bd1", 10, AttributeModifier.Operation.ADDITION);
 	}
 

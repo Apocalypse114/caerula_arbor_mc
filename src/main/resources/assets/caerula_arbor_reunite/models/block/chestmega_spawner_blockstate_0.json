@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:custom/chestmega_spawner_particle",
+  "parent": "caerula_arbor_reunite:custom/chestmega_spawner_particle",
   "textures": {
-    "particle": "caerula_arbor:block/item_megachest"
+    "particle": "caerula_arbor_reunite:block/item_megachest"
   }
 }

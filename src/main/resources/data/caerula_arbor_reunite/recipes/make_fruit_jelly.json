@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:colourfull_jelly"
+    },
+    {
+      "item": "caerula_arbor_reunite:colourfull_jelly"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "caerula_arbor_reunite:fluore_berries"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:fruit_jelly",
+    "count": 1
+  }
+}

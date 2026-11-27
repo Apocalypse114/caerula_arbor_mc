@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "experience": 13.5,
+  "cookingtime": 320,
+  "ingredient": {
+    "item": "caerula_arbor_reunite:fibre_block"
+  },
+  "result": "caerula_arbor_reunite:cooked_fibre_block"
+}

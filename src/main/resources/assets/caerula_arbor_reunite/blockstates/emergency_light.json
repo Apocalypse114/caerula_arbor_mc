@@ -1,13 +1,13 @@
 {
   "variants": {
     "blockstate=0": {
-      "model": "caerula_arbor:block/emergency_light"
+      "model": "caerula_arbor_reunite:block/emergency_light"
     },
     "blockstate=1": {
-      "model": "caerula_arbor:block/emerg_light_wall_blockstate_0"
+      "model": "caerula_arbor_reunite:block/emerg_light_wall_blockstate_0"
     },
     "blockstate=2": {
-      "model": "caerula_arbor:block/emerg_light_wall_blockstate_1"
+      "model": "caerula_arbor_reunite:block/emerg_light_wall_blockstate_1"
     }
   }
 }

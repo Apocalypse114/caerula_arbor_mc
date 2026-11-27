@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:the_last_knight",
-    "caerula_arbor:mega_chest",
-    "caerula_arbor:last_knight_and_horse",
-    "caerula_arbor:oceanized_fox",
-    "caerula_arbor:oceanized_polar_bear"
+    "caerula_arbor_reunite:the_last_knight",
+    "caerula_arbor_reunite:mega_chest",
+    "caerula_arbor_reunite:last_knight_and_horse",
+    "caerula_arbor_reunite:oceanized_fox",
+    "caerula_arbor_reunite:oceanized_polar_bear"
   ]
 }

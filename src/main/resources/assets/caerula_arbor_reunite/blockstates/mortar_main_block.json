@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/mortar_main_block"
+      "model": "caerula_arbor_reunite:block/mortar_main_block"
     }
   }
 }

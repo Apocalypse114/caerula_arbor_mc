@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:dragon_brand"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    "c": {
+      "tag": "caerula_arbor_reunite:moist_item"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:ocean_machine"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:enderina_core",
+    "count": 1
+  }
+}

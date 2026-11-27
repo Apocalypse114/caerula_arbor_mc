@@ -1,7 +1,7 @@
 {
   "name": "“偏执泡影”",
-  "icon": "caerula_arbor:highmore_spawnegg",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:highmore_spawnegg",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 5,
   "pages": [
@@ -10,8 +10,8 @@
       "title": "偏执泡影",
       "border": true,
       "images": [
-        "caerula_arbor:patchouli_books/image_sets/highmore_1.png",
-        "caerula_arbor:patchouli_books/image_sets/highmore_2.png"
+        "caerula_arbor_reunite:patchouli_books/image_sets/highmore_1.png",
+        "caerula_arbor_reunite:patchouli_books/image_sets/highmore_2.png"
       ],
       "text": "$(o)力量将她溺没，她正在变成自己曾经最为痛恨的模样。"
     },
@@ -38,15 +38,15 @@
     {
       "type": "text",
       "title": "覆雪实验室",
-      "text": "注册名：caerula_arbor:abyssal_lab$(br2)偏执泡影诞生的实验室，会出现在雪原和积雪针叶林的地下。"
+      "text": "注册名：caerula_arbor_reunite:abyssal_lab$(br2)偏执泡影诞生的实验室，会出现在雪原和积雪针叶林的地下。"
     },
     {
       "type": "relations",
       "title": "相关链接",
       "text": "本条目提到的其它概念链接如上",
       "entries": [
-        "caerula_arbor:mod_items/ocarina",
-        "caerula_arbor:mod_items/whirl_eye"
+        "caerula_arbor_reunite:mod_items/ocarina",
+        "caerula_arbor_reunite:mod_items/whirl_eye"
       ]
     }
   ]

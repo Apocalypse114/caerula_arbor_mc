@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/cursed_emelight"
+    "layer0": "caerula_arbor_reunite:item/cursed_emelight"
   },
   "render_type": "translucent"
 }

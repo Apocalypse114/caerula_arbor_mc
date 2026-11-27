@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ab ",
+    "bcd",
+    " de"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:complex_chitin"
+    },
+    "b": {
+      "item": "minecraft:copper_ingot"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:alchemy_base_item"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:chitin_ingot"
+    },
+    "e": {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:alchemist_extractor",
+    "count": 1
+  }
+}

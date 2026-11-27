@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/injectorremake",
+  "parent": "caerula_arbor_reunite:custom/injectorremake",
   "textures": {
-    "all": "caerula_arbor:block/injector",
-    "particle": "caerula_arbor:block/injector",
-    "0": "caerula_arbor:block/injector"
+    "all": "caerula_arbor_reunite:block/injector",
+    "particle": "caerula_arbor_reunite:block/injector",
+    "0": "caerula_arbor_reunite:block/injector"
   },
   "render_type": "cutout"
 }

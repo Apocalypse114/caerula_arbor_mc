@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:fake_egg",
+    "caerula_arbor_reunite:real_egg",
+    "caerula_arbor_reunite:base_egg",
+    "caerula_arbor_reunite:nethersea_sniffer_egg",
+    "caerula_arbor_reunite:stone_cutter_egg",
+    "caerula_arbor_reunite:pet_reaper_egg",
+    "caerula_arbor_reunite:pet_creeper_egg",
+    "caerula_arbor_reunite:drifter_ball"
+  ]
+}

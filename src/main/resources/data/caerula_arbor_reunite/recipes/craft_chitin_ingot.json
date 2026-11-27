@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:ocean_chitin"
+    },
+    {
+      "item": "caerula_arbor_reunite:ocean_chitin"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:chitin_ingot",
+    "count": 1
+  }
+}

@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/kettle_lay",
+  "parent": "caerula_arbor_reunite:custom/kettle_lay",
   "textures": {
-    "all": "caerula_arbor:block/kettle",
-    "particle": "caerula_arbor:block/kettle",
-    "0": "caerula_arbor:block/blockkettle"
+    "all": "caerula_arbor_reunite:block/kettle",
+    "particle": "caerula_arbor_reunite:block/kettle",
+    "0": "caerula_arbor_reunite:block/blockkettle"
   },
   "render_type": "solid"
 }

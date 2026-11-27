@@ -10,6 +10,6 @@ public class GetQuantityReserveProcedure {
 		if (entity == null)
 			return "";
 		return Component.translatable("p_evo.caerula_arbor_reunite.quantity_reserve").getString() + ""
-				+ (int) ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reserve_quantity);
+				+ (int) ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quantity);
 	}
 }

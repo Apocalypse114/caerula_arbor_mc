@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:chitin_armor_helmet",
-    "caerula_arbor:sealeather_helmet",
-    "caerula_arbor:complexchitin_armor_helmet",
-    "caerula_arbor:wearable_crown_helmet",
+    "caerula_arbor_reunite:chitin_armor_helmet",
+    "caerula_arbor_reunite:sealeather_helmet",
+    "caerula_arbor_reunite:complexchitin_armor_helmet",
+    "caerula_arbor_reunite:wearable_crown_helmet",
     "minecraft:leather_helmet",
     "minecraft:chainmail_helmet",
     "minecraft:turtle_helmet",
@@ -12,8 +12,8 @@
     "minecraft:golden_helmet",
     "minecraft:diamond_helmet",
     "minecraft:netherite_helmet",
-    "caerula_arbor:sealeather_chitin_helmet",
-    "caerula_arbor:trailrite_armor_helmet",
-    "caerula_arbor:knight_iron_helmet"
+    "caerula_arbor_reunite:sealeather_chitin_helmet",
+    "caerula_arbor_reunite:trailrite_armor_helmet",
+    "caerula_arbor_reunite:knight_iron_helmet"
   ]
 }

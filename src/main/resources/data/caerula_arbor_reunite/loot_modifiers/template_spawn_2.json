@@ -1,0 +1,10 @@
+{
+  "type": "caerula_arbor_reunite:caerula_arbor_loot_modifier",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/underwater_ruin_big"
+    }
+  ],
+  "lootTable": "caerula_arbor_reunite:chests/shipwreck_map"
+}

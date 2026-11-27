@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/redstonium_block"
+      "model": "caerula_arbor_reunite:block/redstonium_block"
     }
   }
 }

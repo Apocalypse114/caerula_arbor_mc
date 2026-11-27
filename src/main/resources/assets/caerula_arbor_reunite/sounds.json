@@ -2,7 +2,7 @@
   "target_damaged": {
     "sounds": [
       {
-        "name": "caerula_arbor:damaged",
+        "name": "caerula_arbor_reunite:damaged",
         "stream": false
       }
     ]
@@ -11,7 +11,7 @@
     "subtitle": "subtitles.pceanwish",
     "sounds": [
       {
-        "name": "caerula_arbor:oceanwish",
+        "name": "caerula_arbor_reunite:oceanwish",
         "stream": true
       }
     ]
@@ -20,7 +20,7 @@
     "subtitle": "subtitles.flutesong",
     "sounds": [
       {
-        "name": "caerula_arbor:flutesong",
+        "name": "caerula_arbor_reunite:flutesong",
         "stream": true
       }
     ]
@@ -28,7 +28,7 @@
   "bloodywolf_openmouth": {
     "sounds": [
       {
-        "name": "caerula_arbor:mouthopen",
+        "name": "caerula_arbor_reunite:mouthopen",
         "stream": true
       }
     ]
@@ -37,7 +37,7 @@
     "subtitle": "subtitles.grow1",
     "sounds": [
       {
-        "name": "caerula_arbor:grow1",
+        "name": "caerula_arbor_reunite:grow1",
         "stream": false
       }
     ]
@@ -46,7 +46,7 @@
     "subtitle": "subtitles.grow2",
     "sounds": [
       {
-        "name": "caerula_arbor:grow2",
+        "name": "caerula_arbor_reunite:grow2",
         "stream": false
       }
     ]
@@ -55,7 +55,7 @@
     "subtitle": "subtitles.subsisting1",
     "sounds": [
       {
-        "name": "caerula_arbor:subssiting1",
+        "name": "caerula_arbor_reunite:subssiting1",
         "stream": false
       }
     ]
@@ -64,7 +64,7 @@
     "subtitle": "subtitles.subsisting2",
     "sounds": [
       {
-        "name": "caerula_arbor:subsisting2",
+        "name": "caerula_arbor_reunite:subsisting2",
         "stream": false
       }
     ]
@@ -73,7 +73,7 @@
     "subtitle": "subtitles.breed1",
     "sounds": [
       {
-        "name": "caerula_arbor:breed1",
+        "name": "caerula_arbor_reunite:breed1",
         "stream": false
       }
     ]
@@ -82,7 +82,7 @@
     "subtitle": "subtitles.breed2",
     "sounds": [
       {
-        "name": "caerula_arbor:breed2",
+        "name": "caerula_arbor_reunite:breed2",
         "stream": false
       }
     ]
@@ -91,7 +91,7 @@
     "subtitle": "subtitles.migration1",
     "sounds": [
       {
-        "name": "caerula_arbor:migration1",
+        "name": "caerula_arbor_reunite:migration1",
         "stream": false
       }
     ]
@@ -100,7 +100,7 @@
     "subtitle": "subtitles.migration2",
     "sounds": [
       {
-        "name": "caerula_arbor:migration2",
+        "name": "caerula_arbor_reunite:migration2",
         "stream": false
       }
     ]
@@ -108,7 +108,7 @@
   "silence1": {
     "sounds": [
       {
-        "name": "caerula_arbor:silence1",
+        "name": "caerula_arbor_reunite:silence1",
         "stream": false
       }
     ]
@@ -116,7 +116,7 @@
   "silence2": {
     "sounds": [
       {
-        "name": "caerula_arbor:silence2",
+        "name": "caerula_arbor_reunite:silence2",
         "stream": false
       }
     ]
@@ -124,7 +124,7 @@
   "silence3": {
     "sounds": [
       {
-        "name": "caerula_arbor:silence3",
+        "name": "caerula_arbor_reunite:silence3",
         "stream": false
       }
     ]
@@ -132,7 +132,7 @@
   "silence4": {
     "sounds": [
       {
-        "name": "caerula_arbor:silence4",
+        "name": "caerula_arbor_reunite:silence4",
         "stream": false
       }
     ]
@@ -141,7 +141,7 @@
     "subtitle": "subtitles.ocarino",
     "sounds": [
       {
-        "name": "caerula_arbor:ocarinosong",
+        "name": "caerula_arbor_reunite:ocarinosong",
         "stream": false
       }
     ]
@@ -150,11 +150,11 @@
     "subtitle": "subtitles.scythe_highmore",
     "sounds": [
       {
-        "name": "caerula_arbor:scythe_highmore_1",
+        "name": "caerula_arbor_reunite:scythe_highmore_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:scythe_highmore_2",
+        "name": "caerula_arbor_reunite:scythe_highmore_2",
         "stream": false
       }
     ]
@@ -162,7 +162,7 @@
   "bloody_wolf": {
     "sounds": [
       {
-        "name": "caerula_arbor:bloodywolf_song",
+        "name": "caerula_arbor_reunite:bloodywolf_song",
         "stream": true
       }
     ]
@@ -171,11 +171,11 @@
     "subtitle": "subtitles.skadi_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:skadi_hit_2",
+        "name": "caerula_arbor_reunite:skadi_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:skadi_hit_1",
+        "name": "caerula_arbor_reunite:skadi_hit_1",
         "stream": false
       }
     ]
@@ -184,7 +184,7 @@
     "subtitle": "subtitles.skadi_died",
     "sounds": [
       {
-        "name": "caerula_arbor:skadi_hit_3",
+        "name": "caerula_arbor_reunite:skadi_hit_3",
         "stream": false
       }
     ]
@@ -193,7 +193,7 @@
     "subtitle": "subtitles.anchor_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:anchor_attack",
+        "name": "caerula_arbor_reunite:anchor_attack",
         "stream": false
       }
     ]
@@ -202,7 +202,7 @@
     "subtitle": "subtitles.anchor_throw",
     "sounds": [
       {
-        "name": "caerula_arbor:anchor_throw",
+        "name": "caerula_arbor_reunite:anchor_throw",
         "stream": false
       }
     ]
@@ -211,7 +211,7 @@
     "subtitle": "subtitles.anchor_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:anchor_skillstart",
+        "name": "caerula_arbor_reunite:anchor_skillstart",
         "stream": false
       }
     ]
@@ -220,7 +220,7 @@
     "subtitle": "subtitles.anchor_skillattack",
     "sounds": [
       {
-        "name": "caerula_arbor:anchor_skillattck",
+        "name": "caerula_arbor_reunite:anchor_skillattck",
         "stream": false
       }
     ]
@@ -229,11 +229,11 @@
     "subtitle": "subtitles.saw_cut",
     "sounds": [
       {
-        "name": "caerula_arbor:saw_1",
+        "name": "caerula_arbor_reunite:saw_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:saw_0",
+        "name": "caerula_arbor_reunite:saw_0",
         "stream": false
       }
     ]
@@ -242,15 +242,15 @@
     "subtitle": "subtitles.piglin_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:piglin_hurt_2",
+        "name": "caerula_arbor_reunite:piglin_hurt_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:piglin_hurt_1",
+        "name": "caerula_arbor_reunite:piglin_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:piglin_hurt_0",
+        "name": "caerula_arbor_reunite:piglin_hurt_0",
         "stream": false
       }
     ]
@@ -259,19 +259,19 @@
     "subtitle": "subtitles.piglin_ambient",
     "sounds": [
       {
-        "name": "caerula_arbor:piglin_amb_3",
+        "name": "caerula_arbor_reunite:piglin_amb_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:piglin_amb_2",
+        "name": "caerula_arbor_reunite:piglin_amb_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:piglin_amb_1",
+        "name": "caerula_arbor_reunite:piglin_amb_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:piglin_amb_0",
+        "name": "caerula_arbor_reunite:piglin_amb_0",
         "stream": false
       }
     ]
@@ -280,7 +280,7 @@
     "subtitle": "subtitles.piglin_death",
     "sounds": [
       {
-        "name": "caerula_arbor:piglin_death",
+        "name": "caerula_arbor_reunite:piglin_death",
         "stream": false
       }
     ]
@@ -289,19 +289,19 @@
     "subtitle": "subtitles.brute_ambient",
     "sounds": [
       {
-        "name": "caerula_arbor:brute_amb_3",
+        "name": "caerula_arbor_reunite:brute_amb_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brute_amb_2",
+        "name": "caerula_arbor_reunite:brute_amb_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brute_amb_1",
+        "name": "caerula_arbor_reunite:brute_amb_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brute_amb_0",
+        "name": "caerula_arbor_reunite:brute_amb_0",
         "stream": false
       }
     ]
@@ -310,15 +310,15 @@
     "subtitle": "subtitles.brute_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:brute_hit_2",
+        "name": "caerula_arbor_reunite:brute_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brute_hit_1",
+        "name": "caerula_arbor_reunite:brute_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brute_hit_0",
+        "name": "caerula_arbor_reunite:brute_hit_0",
         "stream": false
       }
     ]
@@ -327,7 +327,7 @@
     "subtitle": "subtitles.brute_die",
     "sounds": [
       {
-        "name": "caerula_arbor:brute_die",
+        "name": "caerula_arbor_reunite:brute_die",
         "stream": false
       }
     ]
@@ -336,15 +336,15 @@
     "subtitle": "subtitles.witch_ambient",
     "sounds": [
       {
-        "name": "caerula_arbor:witch_amb_2",
+        "name": "caerula_arbor_reunite:witch_amb_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:witch_amb_1",
+        "name": "caerula_arbor_reunite:witch_amb_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:witch_amb_0",
+        "name": "caerula_arbor_reunite:witch_amb_0",
         "stream": false
       }
     ]
@@ -353,15 +353,15 @@
     "subtitle": "subtitles.witch_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:witch_hurt_2",
+        "name": "caerula_arbor_reunite:witch_hurt_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:witch_hurt_1",
+        "name": "caerula_arbor_reunite:witch_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:witch_hurt_0",
+        "name": "caerula_arbor_reunite:witch_hurt_0",
         "stream": false
       }
     ]
@@ -370,7 +370,7 @@
     "subtitle": "subtitles.witch_die",
     "sounds": [
       {
-        "name": "caerula_arbor:witch_die",
+        "name": "caerula_arbor_reunite:witch_die",
         "stream": false
       }
     ]
@@ -379,19 +379,19 @@
     "subtitle": "subtitles.izumik_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_hit_3",
+        "name": "caerula_arbor_reunite:izumik_hit_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_hit_2",
+        "name": "caerula_arbor_reunite:izumik_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_hit_1",
+        "name": "caerula_arbor_reunite:izumik_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_hit_0",
+        "name": "caerula_arbor_reunite:izumik_hit_0",
         "stream": false
       }
     ]
@@ -400,7 +400,7 @@
     "subtitle": "subtitles.izumik_die",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_die",
+        "name": "caerula_arbor_reunite:izumik_die",
         "stream": false
       }
     ]
@@ -409,15 +409,15 @@
     "subtitle": "subtitles.izumik_ambient",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_amb_2",
+        "name": "caerula_arbor_reunite:izumik_amb_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_amb_1",
+        "name": "caerula_arbor_reunite:izumik_amb_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_amb_0",
+        "name": "caerula_arbor_reunite:izumik_amb_0",
         "stream": false
       }
     ]
@@ -426,7 +426,7 @@
     "subtitle": "subtitles.izumik_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_attack",
+        "name": "caerula_arbor_reunite:izumik_attack",
         "stream": false
       }
     ]
@@ -435,11 +435,11 @@
     "subtitle": "subtitles.izumik_learn",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_learn_1",
+        "name": "caerula_arbor_reunite:izumik_learn_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_learn_0",
+        "name": "caerula_arbor_reunite:izumik_learn_0",
         "stream": false
       }
     ]
@@ -448,11 +448,11 @@
     "subtitle": "subtitles.izumik_shock",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_shock_1",
+        "name": "caerula_arbor_reunite:izumik_shock_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:izumik_shock_0",
+        "name": "caerula_arbor_reunite:izumik_shock_0",
         "stream": false
       }
     ]
@@ -461,7 +461,7 @@
     "subtitle": "subtitles.start",
     "sounds": [
       {
-        "name": "caerula_arbor:start",
+        "name": "caerula_arbor_reunite:start",
         "stream": false
       }
     ]
@@ -470,7 +470,7 @@
     "subtitle": "subtitles.notice",
     "sounds": [
       {
-        "name": "caerula_arbor:notice",
+        "name": "caerula_arbor_reunite:notice",
         "stream": false
       }
     ]
@@ -479,7 +479,7 @@
     "subtitle": "subtitles.quit",
     "sounds": [
       {
-        "name": "caerula_arbor:quit",
+        "name": "caerula_arbor_reunite:quit",
         "stream": false
       }
     ]
@@ -488,7 +488,7 @@
     "subtitle": "subtitles.alert",
     "sounds": [
       {
-        "name": "caerula_arbor:alert",
+        "name": "caerula_arbor_reunite:alert",
         "stream": false
       }
     ]
@@ -497,7 +497,7 @@
     "subtitle": "subtitles.tap",
     "sounds": [
       {
-        "name": "caerula_arbor:tap",
+        "name": "caerula_arbor_reunite:tap",
         "stream": false
       }
     ]
@@ -506,7 +506,7 @@
     "subtitle": "subtitles.skadi_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:skadi_attack",
+        "name": "caerula_arbor_reunite:skadi_attack",
         "stream": false
       }
     ]
@@ -515,15 +515,15 @@
     "subtitle": "subtitles.skadi_talk",
     "sounds": [
       {
-        "name": "caerula_arbor:skadi_talk_2",
+        "name": "caerula_arbor_reunite:skadi_talk_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:skadi_talk_1",
+        "name": "caerula_arbor_reunite:skadi_talk_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:skadi_talk_0",
+        "name": "caerula_arbor_reunite:skadi_talk_0",
         "stream": false
       }
     ]
@@ -532,7 +532,7 @@
     "subtitle": "subtitles.medic_normal",
     "sounds": [
       {
-        "name": "caerula_arbor:medic_0",
+        "name": "caerula_arbor_reunite:medic_0",
         "stream": false
       }
     ]
@@ -541,11 +541,11 @@
     "subtitle": "subtitles.medic_strong",
     "sounds": [
       {
-        "name": "caerula_arbor:medic_str_0",
+        "name": "caerula_arbor_reunite:medic_str_0",
         "stream": false
       },
       {
-        "name": "caerula_arbor:medic_str_1",
+        "name": "caerula_arbor_reunite:medic_str_1",
         "stream": false
       }
     ]
@@ -554,7 +554,7 @@
     "subtitle": "subtitles.medic_blast",
     "sounds": [
       {
-        "name": "caerula_arbor:medic_blast",
+        "name": "caerula_arbor_reunite:medic_blast",
         "stream": false
       }
     ]
@@ -563,7 +563,7 @@
     "subtitle": "subtitles.medic_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:medic_attack",
+        "name": "caerula_arbor_reunite:medic_attack",
         "stream": false
       }
     ]
@@ -572,7 +572,7 @@
     "subtitle": "subtitles.saw_cut_spect",
     "sounds": [
       {
-        "name": "caerula_arbor:saw_spect",
+        "name": "caerula_arbor_reunite:saw_spect",
         "stream": false
       }
     ]
@@ -581,7 +581,7 @@
     "subtitle": "subtitles.saw_spect_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:saw_skill",
+        "name": "caerula_arbor_reunite:saw_skill",
         "stream": false
       }
     ]
@@ -590,7 +590,7 @@
     "subtitle": "subtitles.saw_heavy",
     "sounds": [
       {
-        "name": "caerula_arbor:saw_heavy",
+        "name": "caerula_arbor_reunite:saw_heavy",
         "stream": false
       }
     ]
@@ -599,7 +599,7 @@
     "subtitle": "subtitles.saw_spect_1",
     "sounds": [
       {
-        "name": "caerula_arbor:saw_spect_1",
+        "name": "caerula_arbor_reunite:saw_spect_1",
         "stream": false
       }
     ]
@@ -608,7 +608,7 @@
     "subtitle": "subtitles.whisper_illusion",
     "sounds": [
       {
-        "name": "caerula_arbor:whipser",
+        "name": "caerula_arbor_reunite:whipser",
         "stream": true
       }
     ]
@@ -617,15 +617,15 @@
     "subtitle": "subtitles.seaborn_generic_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_hit_2",
+        "name": "caerula_arbor_reunite:seaborn_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_hit_1",
+        "name": "caerula_arbor_reunite:seaborn_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_hit_0",
+        "name": "caerula_arbor_reunite:seaborn_hit_0",
         "stream": false
       }
     ]
@@ -634,7 +634,7 @@
     "subtitle": "subtitles.seaborn_death",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_death",
+        "name": "caerula_arbor_reunite:seaborn_death",
         "stream": false
       }
     ]
@@ -643,15 +643,15 @@
     "subtitle": "subtitles.brandguider_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:brandguider_hit_2",
+        "name": "caerula_arbor_reunite:brandguider_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brandguider_hit_1",
+        "name": "caerula_arbor_reunite:brandguider_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:brandguide_hit_0",
+        "name": "caerula_arbor_reunite:brandguide_hit_0",
         "stream": false
       }
     ]
@@ -660,7 +660,7 @@
     "subtitle": "subtitles.brandguider_death",
     "sounds": [
       {
-        "name": "caerula_arbor:brandguider_death",
+        "name": "caerula_arbor_reunite:brandguider_death",
         "stream": false
       }
     ]
@@ -669,11 +669,11 @@
     "subtitle": "subtitles.highmore_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:highmore_hit_1",
+        "name": "caerula_arbor_reunite:highmore_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:highmore_hit",
+        "name": "caerula_arbor_reunite:highmore_hit",
         "stream": false
       }
     ]
@@ -682,7 +682,7 @@
     "subtitle": "subtitles.highmore_death",
     "sounds": [
       {
-        "name": "caerula_arbor:highmore_death",
+        "name": "caerula_arbor_reunite:highmore_death",
         "stream": false
       }
     ]
@@ -691,7 +691,7 @@
     "subtitle": "subtitles.highmore_preamble",
     "sounds": [
       {
-        "name": "caerula_arbor:highmore_preamble",
+        "name": "caerula_arbor_reunite:highmore_preamble",
         "stream": false
       }
     ]
@@ -700,7 +700,7 @@
     "subtitle": "subtitles.reefbreaker_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:reefbreaker_attack",
+        "name": "caerula_arbor_reunite:reefbreaker_attack",
         "stream": false
       }
     ]
@@ -709,11 +709,11 @@
     "subtitle": "subtitles.wardenis_die",
     "sounds": [
       {
-        "name": "caerula_arbor:wardenis_die_2",
+        "name": "caerula_arbor_reunite:wardenis_die_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_die_1",
+        "name": "caerula_arbor_reunite:wardenis_die_1",
         "stream": false
       }
     ]
@@ -722,51 +722,51 @@
     "subtitle": "subtitles.wardenis_idle",
     "sounds": [
       {
-        "name": "caerula_arbor:wardenis_idle_1",
+        "name": "caerula_arbor_reunite:wardenis_idle_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_2",
+        "name": "caerula_arbor_reunite:wardenis_idle_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_3",
+        "name": "caerula_arbor_reunite:wardenis_idle_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_4",
+        "name": "caerula_arbor_reunite:wardenis_idle_4",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_5",
+        "name": "caerula_arbor_reunite:wardenis_idle_5",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_6",
+        "name": "caerula_arbor_reunite:wardenis_idle_6",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_7",
+        "name": "caerula_arbor_reunite:wardenis_idle_7",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_8",
+        "name": "caerula_arbor_reunite:wardenis_idle_8",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_9",
+        "name": "caerula_arbor_reunite:wardenis_idle_9",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_10",
+        "name": "caerula_arbor_reunite:wardenis_idle_10",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_11",
+        "name": "caerula_arbor_reunite:wardenis_idle_11",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_idle_12",
+        "name": "caerula_arbor_reunite:wardenis_idle_12",
         "stream": false
       }
     ]
@@ -775,19 +775,19 @@
     "subtitle": "subtitles.wardenis_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:wardenis_hurt_1",
+        "name": "caerula_arbor_reunite:wardenis_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_hurt_2",
+        "name": "caerula_arbor_reunite:wardenis_hurt_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_hurt_3",
+        "name": "caerula_arbor_reunite:wardenis_hurt_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wardenis_hurt_4",
+        "name": "caerula_arbor_reunite:wardenis_hurt_4",
         "stream": false
       }
     ]
@@ -796,7 +796,7 @@
     "subtitle": "subtitles.money_in",
     "sounds": [
       {
-        "name": "caerula_arbor:money_in",
+        "name": "caerula_arbor_reunite:money_in",
         "stream": false
       }
     ]
@@ -805,7 +805,7 @@
     "subtitle": "subtitles.money_out",
     "sounds": [
       {
-        "name": "caerula_arbor:money_out",
+        "name": "caerula_arbor_reunite:money_out",
         "stream": false
       }
     ]
@@ -814,7 +814,7 @@
     "subtitle": "subtitles.bell_ring",
     "sounds": [
       {
-        "name": "caerula_arbor:bell_ring",
+        "name": "caerula_arbor_reunite:bell_ring",
         "stream": false
       }
     ]
@@ -823,7 +823,7 @@
     "subtitle": "subtitles.endospore",
     "sounds": [
       {
-        "name": "caerula_arbor:endospore",
+        "name": "caerula_arbor_reunite:endospore",
         "stream": true
       }
     ]
@@ -832,19 +832,19 @@
     "subtitle": "subtitles.ocean_wither_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:wither_hurt_1",
+        "name": "caerula_arbor_reunite:wither_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wither_hurt_2",
+        "name": "caerula_arbor_reunite:wither_hurt_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wither_hurt_3",
+        "name": "caerula_arbor_reunite:wither_hurt_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wither_hurt_4",
+        "name": "caerula_arbor_reunite:wither_hurt_4",
         "stream": false
       }
     ]
@@ -853,19 +853,19 @@
     "subtitle": "subtitles.ocean_wither_idle",
     "sounds": [
       {
-        "name": "caerula_arbor:wither_idle_1",
+        "name": "caerula_arbor_reunite:wither_idle_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wither_idle_2",
+        "name": "caerula_arbor_reunite:wither_idle_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wither_idle_3",
+        "name": "caerula_arbor_reunite:wither_idle_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:wither_idle_4",
+        "name": "caerula_arbor_reunite:wither_idle_4",
         "stream": false
       }
     ]
@@ -874,7 +874,7 @@
     "subtitle": "subtitles.ocean_wither_die",
     "sounds": [
       {
-        "name": "caerula_arbor:wither_die",
+        "name": "caerula_arbor_reunite:wither_die",
         "stream": false
       }
     ]
@@ -883,7 +883,7 @@
     "subtitle": "subtitles.ocean_wither_spawn",
     "sounds": [
       {
-        "name": "caerula_arbor:wither_spawn",
+        "name": "caerula_arbor_reunite:wither_spawn",
         "stream": false
       }
     ]
@@ -892,7 +892,7 @@
     "subtitle": "subtitles.wither_scythe_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:wither_scythe_pre",
+        "name": "caerula_arbor_reunite:wither_scythe_pre",
         "stream": false
       }
     ]
@@ -901,7 +901,7 @@
     "subtitle": "subtitles.wither_scythe_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:wither_scythe_attack",
+        "name": "caerula_arbor_reunite:wither_scythe_attack",
         "stream": false
       }
     ]
@@ -910,7 +910,7 @@
     "subtitle": "subtitles.only_path_ahead",
     "sounds": [
       {
-        "name": "caerula_arbor:only_the_path_ahead",
+        "name": "caerula_arbor_reunite:only_the_path_ahead",
         "stream": true
       }
     ]
@@ -919,15 +919,15 @@
     "subtitle": "subtitles.last_knight_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:last_knight_attack_1",
+        "name": "caerula_arbor_reunite:last_knight_attack_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:last_knight_attack_2",
+        "name": "caerula_arbor_reunite:last_knight_attack_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:last_knight_attack_3",
+        "name": "caerula_arbor_reunite:last_knight_attack_3",
         "stream": false
       }
     ]
@@ -936,7 +936,7 @@
     "subtitle": "subtitles.last_knight_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:last_knight_attack_short",
+        "name": "caerula_arbor_reunite:last_knight_attack_short",
         "stream": false
       }
     ]
@@ -945,7 +945,7 @@
     "subtitle": "subtitles.last_jnight_freeze",
     "sounds": [
       {
-        "name": "caerula_arbor:last_knight_freeze",
+        "name": "caerula_arbor_reunite:last_knight_freeze",
         "stream": false
       }
     ]
@@ -954,7 +954,7 @@
     "subtitle": "subtitles.nervous_break",
     "sounds": [
       {
-        "name": "caerula_arbor:nervous_break",
+        "name": "caerula_arbor_reunite:nervous_break",
         "stream": false
       }
     ]
@@ -963,11 +963,11 @@
     "subtitle": "subtitles.apocata_die",
     "sounds": [
       {
-        "name": "caerula_arbor:apocat_die_2",
+        "name": "caerula_arbor_reunite:apocat_die_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:apocata_die_1",
+        "name": "caerula_arbor_reunite:apocata_die_1",
         "stream": false
       }
     ]
@@ -976,19 +976,19 @@
     "subtitle": "subtitles.apocata_interact",
     "sounds": [
       {
-        "name": "caerula_arbor:apocata_interact_1",
+        "name": "caerula_arbor_reunite:apocata_interact_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:apocata_interact_2",
+        "name": "caerula_arbor_reunite:apocata_interact_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:apocata_interact_3",
+        "name": "caerula_arbor_reunite:apocata_interact_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:apocata_interact_4",
+        "name": "caerula_arbor_reunite:apocata_interact_4",
         "stream": false
       }
     ]
@@ -997,7 +997,7 @@
     "subtitle": "subtitles.endspeaker_attack_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:endspeaker_attack_pre",
+        "name": "caerula_arbor_reunite:endspeaker_attack_pre",
         "stream": false
       }
     ]
@@ -1006,7 +1006,7 @@
     "subtitle": "subtitles.endspeaker_attack_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:endspeaker_attack_hit",
+        "name": "caerula_arbor_reunite:endspeaker_attack_hit",
         "stream": false
       }
     ]
@@ -1015,7 +1015,7 @@
     "subtitle": "subtitles.endspeaker_eat",
     "sounds": [
       {
-        "name": "caerula_arbor:endspeaker_eat",
+        "name": "caerula_arbor_reunite:endspeaker_eat",
         "stream": false
       }
     ]
@@ -1024,7 +1024,7 @@
     "subtitle": "subtitles.clean_bot_move",
     "sounds": [
       {
-        "name": "caerula_arbor:clean_bot_move",
+        "name": "caerula_arbor_reunite:clean_bot_move",
         "stream": false
       }
     ]
@@ -1033,7 +1033,7 @@
     "subtitle": "subtitles.clean_bot_start",
     "sounds": [
       {
-        "name": "caerula_arbor:clean_bot_start",
+        "name": "caerula_arbor_reunite:clean_bot_start",
         "stream": false
       }
     ]
@@ -1042,15 +1042,15 @@
     "subtitle": "subtitles.al1s_dep",
     "sounds": [
       {
-        "name": "caerula_arbor:al1s_deploy_1",
+        "name": "caerula_arbor_reunite:al1s_deploy_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:al1s_deploy_2",
+        "name": "caerula_arbor_reunite:al1s_deploy_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:al1s_deploy_3",
+        "name": "caerula_arbor_reunite:al1s_deploy_3",
         "stream": false
       }
     ]
@@ -1059,11 +1059,11 @@
     "subtitle": "subtitles.al1s_break",
     "sounds": [
       {
-        "name": "caerula_arbor:al1s_break_1",
+        "name": "caerula_arbor_reunite:al1s_break_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:al1s_break_2",
+        "name": "caerula_arbor_reunite:al1s_break_2",
         "stream": false
       }
     ]
@@ -1072,15 +1072,15 @@
     "subtitle": "subtitles.al1s_spec",
     "sounds": [
       {
-        "name": "caerula_arbor:al1s_special_1",
+        "name": "caerula_arbor_reunite:al1s_special_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:al1s_special_2",
+        "name": "caerula_arbor_reunite:al1s_special_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:al1s_special_3",
+        "name": "caerula_arbor_reunite:al1s_special_3",
         "stream": false
       }
     ]
@@ -1089,11 +1089,11 @@
     "subtitle": "subtitles.al1s_work",
     "sounds": [
       {
-        "name": "caerula_arbor:al1s_idle",
+        "name": "caerula_arbor_reunite:al1s_idle",
         "stream": false
       },
       {
-        "name": "caerula_arbor:al1s_idle_2",
+        "name": "caerula_arbor_reunite:al1s_idle_2",
         "stream": false
       }
     ]
@@ -1102,7 +1102,7 @@
     "subtitle": "subtitles.skill_release",
     "sounds": [
       {
-        "name": "caerula_arbor:skill_release",
+        "name": "caerula_arbor_reunite:skill_release",
         "stream": false
       }
     ]
@@ -1111,7 +1111,7 @@
     "subtitle": "subtitles.anchor_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:anchor_pre",
+        "name": "caerula_arbor_reunite:anchor_pre",
         "stream": false
       }
     ]
@@ -1120,7 +1120,7 @@
     "subtitle": "subtitles.ulpians_pul_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_skill_pre",
+        "name": "caerula_arbor_reunite:ulpians_skill_pre",
         "stream": false
       }
     ]
@@ -1129,7 +1129,7 @@
     "subtitle": "subtitles.ulpians_pull_throw",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_skill_throw",
+        "name": "caerula_arbor_reunite:ulpians_skill_throw",
         "stream": false
       }
     ]
@@ -1138,7 +1138,7 @@
     "subtitle": "subtitles.ulpians_pull_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_skill_hit",
+        "name": "caerula_arbor_reunite:ulpians_skill_hit",
         "stream": false
       }
     ]
@@ -1147,7 +1147,7 @@
     "subtitle": "subtitles.ulpians_pull_pull",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_skill_pull",
+        "name": "caerula_arbor_reunite:ulpians_skill_pull",
         "stream": false
       }
     ]
@@ -1156,7 +1156,7 @@
     "subtitle": "subtitles.ulpians_die",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_die",
+        "name": "caerula_arbor_reunite:ulpians_die",
         "stream": false
       }
     ]
@@ -1165,19 +1165,19 @@
     "subtitle": "subtitles.ulpians_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_skill_1",
+        "name": "caerula_arbor_reunite:ulpians_skill_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:ulpians_skill_2",
+        "name": "caerula_arbor_reunite:ulpians_skill_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:ulpians_skill_3",
+        "name": "caerula_arbor_reunite:ulpians_skill_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:ulpians_skill_4",
+        "name": "caerula_arbor_reunite:ulpians_skill_4",
         "stream": false
       }
     ]
@@ -1186,7 +1186,7 @@
     "subtitle": "subtitles.gladiia_attack_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_attack_pre",
+        "name": "caerula_arbor_reunite:gladiia_attack_pre",
         "stream": false
       }
     ]
@@ -1195,7 +1195,7 @@
     "subtitle": "subtitles.gladiia_attack_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_attack_hit",
+        "name": "caerula_arbor_reunite:gladiia_attack_hit",
         "stream": false
       }
     ]
@@ -1204,7 +1204,7 @@
     "subtitle": "subtitles.gladiia_pull_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_pull_pre",
+        "name": "caerula_arbor_reunite:gladiia_pull_pre",
         "stream": false
       }
     ]
@@ -1213,7 +1213,7 @@
     "subtitle": "subtitles.gladiia_pull_pull",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_pull_pull",
+        "name": "caerula_arbor_reunite:gladiia_pull_pull",
         "stream": false
       }
     ]
@@ -1222,7 +1222,7 @@
     "subtitle": "subtitles.gladiia_skill_release",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_skill_release",
+        "name": "caerula_arbor_reunite:gladiia_skill_release",
         "stream": false
       }
     ]
@@ -1231,7 +1231,7 @@
     "subtitle": "subtitles.gladiia_skill_rim",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_skill_rim",
+        "name": "caerula_arbor_reunite:gladiia_skill_rim",
         "stream": false
       }
     ]
@@ -1240,15 +1240,15 @@
     "subtitle": "subtitles.gladiia_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_hurt_1",
+        "name": "caerula_arbor_reunite:gladiia_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:gladiia_hurt_2",
+        "name": "caerula_arbor_reunite:gladiia_hurt_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:gladiia_hurt_3",
+        "name": "caerula_arbor_reunite:gladiia_hurt_3",
         "stream": false
       }
     ]
@@ -1257,7 +1257,7 @@
     "subtitle": "subtitles.gladiia_die",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_die",
+        "name": "caerula_arbor_reunite:gladiia_die",
         "stream": false
       }
     ]
@@ -1266,19 +1266,19 @@
     "subtitle": "subtitles.gladiia_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:gladiia_skill_1",
+        "name": "caerula_arbor_reunite:gladiia_skill_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:gladiia_skill_2",
+        "name": "caerula_arbor_reunite:gladiia_skill_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:gladiia_skill_3",
+        "name": "caerula_arbor_reunite:gladiia_skill_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:gladiia_skill_4",
+        "name": "caerula_arbor_reunite:gladiia_skill_4",
         "stream": false
       }
     ]
@@ -1287,19 +1287,19 @@
     "subtitle": "subtitles.ulpians_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:ulpians_hit_4",
+        "name": "caerula_arbor_reunite:ulpians_hit_4",
         "stream": false
       },
       {
-        "name": "caerula_arbor:ulpians_hit_3",
+        "name": "caerula_arbor_reunite:ulpians_hit_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:ulpians_hit",
+        "name": "caerula_arbor_reunite:ulpians_hit",
         "stream": false
       },
       {
-        "name": "caerula_arbor:ulpians_hit_2",
+        "name": "caerula_arbor_reunite:ulpians_hit_2",
         "stream": false
       }
     ]
@@ -1308,7 +1308,7 @@
     "subtitle": "subtitles.flyfish_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:fly_fish_attack",
+        "name": "caerula_arbor_reunite:fly_fish_attack",
         "stream": false
       }
     ]
@@ -1317,7 +1317,7 @@
     "subtitle": "subtitles.splasher_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:splasher_attack",
+        "name": "caerula_arbor_reunite:splasher_attack",
         "stream": false
       }
     ]
@@ -1326,7 +1326,7 @@
     "subtitle": "subtitles.puncturefish_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:puncture_fish_attack",
+        "name": "caerula_arbor_reunite:puncture_fish_attack",
         "stream": false
       }
     ]
@@ -1335,7 +1335,7 @@
     "subtitle": "subtitles.bishopfish_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:quintus_attack",
+        "name": "caerula_arbor_reunite:quintus_attack",
         "stream": false
       }
     ]
@@ -1344,7 +1344,7 @@
     "subtitle": "subtitles.bishopfish_flap",
     "sounds": [
       {
-        "name": "caerula_arbor:quintus_flap",
+        "name": "caerula_arbor_reunite:quintus_flap",
         "stream": false
       }
     ]
@@ -1353,7 +1353,7 @@
     "subtitle": "subtitles.bishopfish_blast",
     "sounds": [
       {
-        "name": "caerula_arbor:quintus_blast",
+        "name": "caerula_arbor_reunite:quintus_blast",
         "stream": false
       }
     ]
@@ -1362,7 +1362,7 @@
     "subtitle": "subtitles.firstteller_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:first_to_talk_skill",
+        "name": "caerula_arbor_reunite:first_to_talk_skill",
         "stream": false
       }
     ]
@@ -1371,7 +1371,7 @@
     "subtitle": "subtitles.firstteller_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:firste_to_talk_hit",
+        "name": "caerula_arbor_reunite:firste_to_talk_hit",
         "stream": false
       }
     ]
@@ -1380,7 +1380,7 @@
     "subtitle": "subtitles.firetteller_skill_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:first_to_talk_sattack",
+        "name": "caerula_arbor_reunite:first_to_talk_sattack",
         "stream": false
       }
     ]
@@ -1389,7 +1389,7 @@
     "subtitle": "subtitles.creeper_fish_explode",
     "sounds": [
       {
-        "name": "caerula_arbor:creeper_fish_explode",
+        "name": "caerula_arbor_reunite:creeper_fish_explode",
         "stream": false
       }
     ]
@@ -1398,7 +1398,7 @@
     "subtitle": "subtitles.specter_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_attack",
+        "name": "caerula_arbor_reunite:specter_attack",
         "stream": false
       }
     ]
@@ -1407,7 +1407,7 @@
     "subtitle": "subtitles.specter_doll_ambient",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_doll",
+        "name": "caerula_arbor_reunite:specter_doll",
         "stream": false
       }
     ]
@@ -1416,7 +1416,7 @@
     "subtitle": "subtitles.specter_skill_on",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_release",
+        "name": "caerula_arbor_reunite:specter_release",
         "stream": false
       }
     ]
@@ -1425,15 +1425,15 @@
     "subtitle": "subtitles.specter_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_hit_1",
+        "name": "caerula_arbor_reunite:specter_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:specter_hit_2",
+        "name": "caerula_arbor_reunite:specter_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:specter_hit_3",
+        "name": "caerula_arbor_reunite:specter_hit_3",
         "stream": false
       }
     ]
@@ -1442,11 +1442,11 @@
     "subtitle": "subtitles.specter_die",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_die_1",
+        "name": "caerula_arbor_reunite:specter_die_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:specter_die_2",
+        "name": "caerula_arbor_reunite:specter_die_2",
         "stream": false
       }
     ]
@@ -1455,7 +1455,7 @@
     "subtitle": "subtitles.specter_doll_die",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_doll_die",
+        "name": "caerula_arbor_reunite:specter_doll_die",
         "stream": false
       }
     ]
@@ -1464,19 +1464,19 @@
     "subtitle": "subtitles.specter_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:specter_skill_1",
+        "name": "caerula_arbor_reunite:specter_skill_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:specter_skill_2",
+        "name": "caerula_arbor_reunite:specter_skill_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:specter_skill_3",
+        "name": "caerula_arbor_reunite:specter_skill_3",
         "stream": false
       },
       {
-        "name": "caerula_arbor:specter_skill_4",
+        "name": "caerula_arbor_reunite:specter_skill_4",
         "stream": false
       }
     ]
@@ -1485,7 +1485,7 @@
     "subtitle": "subtitles.irene_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_attack",
+        "name": "caerula_arbor_reunite:irene_attack",
         "stream": false
       }
     ]
@@ -1494,7 +1494,7 @@
     "subtitle": "subtitles.irene_fly",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_fly_1",
+        "name": "caerula_arbor_reunite:irene_fly_1",
         "stream": false
       }
     ]
@@ -1503,7 +1503,7 @@
     "subtitle": "subtitles.irene_gun",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_gun_1",
+        "name": "caerula_arbor_reunite:irene_gun_1",
         "stream": false
       }
     ]
@@ -1512,7 +1512,7 @@
     "subtitle": "subtitles.irene_skill_fly",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_fly_3",
+        "name": "caerula_arbor_reunite:irene_fly_3",
         "stream": false
       }
     ]
@@ -1521,7 +1521,7 @@
     "subtitle": "subtitles.irene_skill_loop",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_skill_loop",
+        "name": "caerula_arbor_reunite:irene_skill_loop",
         "stream": false
       }
     ]
@@ -1530,7 +1530,7 @@
     "subtitle": "subtitles.irene_skill_gun",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_gun_3",
+        "name": "caerula_arbor_reunite:irene_gun_3",
         "stream": false
       }
     ]
@@ -1539,7 +1539,7 @@
     "subtitle": "subtitles.irene_reload",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_reload",
+        "name": "caerula_arbor_reunite:irene_reload",
         "stream": false
       }
     ]
@@ -1548,19 +1548,19 @@
     "subtitle": "subtitles.irene_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_skill_1",
+        "name": "caerula_arbor_reunite:irene_skill_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:irene_skill_2",
+        "name": "caerula_arbor_reunite:irene_skill_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:irene_skill_4",
+        "name": "caerula_arbor_reunite:irene_skill_4",
         "stream": false
       },
       {
-        "name": "caerula_arbor:irene_skill_3",
+        "name": "caerula_arbor_reunite:irene_skill_3",
         "stream": false
       }
     ]
@@ -1569,7 +1569,7 @@
     "subtitle": "subtitles.irene_interact",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_interact",
+        "name": "caerula_arbor_reunite:irene_interact",
         "stream": false
       }
     ]
@@ -1578,15 +1578,15 @@
     "subtitle": "subtitles.irene_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_hit_1",
+        "name": "caerula_arbor_reunite:irene_hit_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:irene_hit_2",
+        "name": "caerula_arbor_reunite:irene_hit_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:irene_hit_3",
+        "name": "caerula_arbor_reunite:irene_hit_3",
         "stream": false
       }
     ]
@@ -1595,7 +1595,7 @@
     "subtitle": "subtitles.irene_die",
     "sounds": [
       {
-        "name": "caerula_arbor:irene_die",
+        "name": "caerula_arbor_reunite:irene_die",
         "stream": false
       }
     ]
@@ -1604,7 +1604,7 @@
     "subtitle": "subtitles.corrupted_convert",
     "sounds": [
       {
-        "name": "caerula_arbor:corrupted_convert",
+        "name": "caerula_arbor_reunite:corrupted_convert",
         "stream": false
       }
     ]
@@ -1613,7 +1613,7 @@
     "subtitle": "subtitles.corrupted_corrupt",
     "sounds": [
       {
-        "name": "caerula_arbor:corrupted_corrupt",
+        "name": "caerula_arbor_reunite:corrupted_corrupt",
         "stream": false
       }
     ]
@@ -1622,7 +1622,7 @@
     "subtitle": "subtitles.isharmla_tear_hurt_0",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_tear_hurt_small",
+        "name": "caerula_arbor_reunite:isharmla_tear_hurt_small",
         "stream": false
       }
     ]
@@ -1631,7 +1631,7 @@
     "subtitle": "subtitles.isharmla_tear_hurt_1",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_tear_hurt_large",
+        "name": "caerula_arbor_reunite:isharmla_tear_hurt_large",
         "stream": false
       }
     ]
@@ -1640,7 +1640,7 @@
     "subtitle": "subtitles.isharmla_tear_place",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_tear_occur",
+        "name": "caerula_arbor_reunite:isharmla_tear_occur",
         "stream": false
       }
     ]
@@ -1649,7 +1649,7 @@
     "subtitle": "subtitles.undertides",
     "sounds": [
       {
-        "name": "caerula_arbor:undertides",
+        "name": "caerula_arbor_reunite:undertides",
         "stream": true
       }
     ]
@@ -1658,7 +1658,7 @@
     "subtitle": "subtitles.operation_deepness",
     "sounds": [
       {
-        "name": "caerula_arbor:operation_deepness",
+        "name": "caerula_arbor_reunite:operation_deepness",
         "stream": true
       }
     ]
@@ -1667,7 +1667,7 @@
     "subtitle": "subtitles.carmen_melee",
     "sounds": [
       {
-        "name": "caerula_arbor:carmen_melee",
+        "name": "caerula_arbor_reunite:carmen_melee",
         "stream": false
       }
     ]
@@ -1676,7 +1676,7 @@
     "subtitle": "subtitles.carmen_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:carmen_shoot",
+        "name": "caerula_arbor_reunite:carmen_shoot",
         "stream": false
       }
     ]
@@ -1685,7 +1685,7 @@
     "subtitle": "subtitles.carmen_big_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:carmen_big_shoot",
+        "name": "caerula_arbor_reunite:carmen_big_shoot",
         "stream": false
       }
     ]
@@ -1694,7 +1694,7 @@
     "subtitle": "subtitles.reaper_angry",
     "sounds": [
       {
-        "name": "caerula_arbor:reaper_angry",
+        "name": "caerula_arbor_reunite:reaper_angry",
         "stream": false
       }
     ]
@@ -1703,7 +1703,7 @@
     "subtitle": "subtitles.isharmla_attack_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_attack_pre",
+        "name": "caerula_arbor_reunite:isharmla_attack_pre",
         "stream": false
       }
     ]
@@ -1712,7 +1712,7 @@
     "subtitle": "subtitles.isharmla_attack_launch",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_attack_launch",
+        "name": "caerula_arbor_reunite:isharmla_attack_launch",
         "stream": false
       }
     ]
@@ -1721,7 +1721,7 @@
     "subtitle": "subtitles.isharmla_attack_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_attack_hit",
+        "name": "caerula_arbor_reunite:isharmla_attack_hit",
         "stream": false
       }
     ]
@@ -1730,7 +1730,7 @@
     "subtitle": "subtitles.isharmla_to_human",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_to_human",
+        "name": "caerula_arbor_reunite:isharmla_to_human",
         "stream": false
       }
     ]
@@ -1739,7 +1739,7 @@
     "subtitle": "subtitles.isharmla_to_monsterr",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_to_monster",
+        "name": "caerula_arbor_reunite:isharmla_to_monster",
         "stream": false
       }
     ]
@@ -1748,7 +1748,7 @@
     "subtitle": "subtitles.isharmla_heal",
     "sounds": [
       {
-        "name": "caerula_arbor:isharmla_heal",
+        "name": "caerula_arbor_reunite:isharmla_heal",
         "stream": false
       }
     ]
@@ -1757,7 +1757,7 @@
     "subtitle": "subtitles.conquerer",
     "sounds": [
       {
-        "name": "caerula_arbor:conquerer",
+        "name": "caerula_arbor_reunite:conquerer",
         "stream": true
       }
     ]
@@ -1766,7 +1766,7 @@
     "subtitle": "subtitles.caster_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_pre",
+        "name": "caerula_arbor_reunite:caster_pre",
         "stream": false
       }
     ]
@@ -1775,7 +1775,7 @@
     "subtitle": "subtitles.caster_cast",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_cast",
+        "name": "caerula_arbor_reunite:caster_cast",
         "stream": false
       }
     ]
@@ -1784,7 +1784,7 @@
     "subtitle": "subtitles.caster_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_skill_pre",
+        "name": "caerula_arbor_reunite:caster_skill_pre",
         "stream": false
       }
     ]
@@ -1793,7 +1793,7 @@
     "subtitle": "subtitles.caster_explode",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_explode",
+        "name": "caerula_arbor_reunite:caster_explode",
         "stream": false
       }
     ]
@@ -1802,7 +1802,7 @@
     "subtitle": "subtitles.caster_crystal_explode",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_crystal_explode",
+        "name": "caerula_arbor_reunite:caster_crystal_explode",
         "stream": false
       }
     ]
@@ -1811,7 +1811,7 @@
     "subtitle": "subtitles.caster_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_hurt",
+        "name": "caerula_arbor_reunite:caster_hurt",
         "stream": false
       }
     ]
@@ -1820,7 +1820,7 @@
     "subtitle": "subtitles.caster_die",
     "sounds": [
       {
-        "name": "caerula_arbor:caster_die",
+        "name": "caerula_arbor_reunite:caster_die",
         "stream": false
       }
     ]
@@ -1829,7 +1829,7 @@
     "subtitle": "subtitles.living_barrier",
     "sounds": [
       {
-        "name": "caerula_arbor:living_barrier",
+        "name": "caerula_arbor_reunite:living_barrier",
         "stream": false
       }
     ]
@@ -1838,7 +1838,7 @@
     "subtitle": "subtitles.layered_barrier",
     "sounds": [
       {
-        "name": "caerula_arbor:layered_barrier",
+        "name": "caerula_arbor_reunite:layered_barrier",
         "stream": false
       }
     ]
@@ -1847,7 +1847,7 @@
     "subtitle": "subtitles.sublimation_1",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_evo_1",
+        "name": "caerula_arbor_reunite:izumik_evo_1",
         "stream": false
       }
     ]
@@ -1856,7 +1856,7 @@
     "subtitle": "subtitles.sublimation_2",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_evo_2",
+        "name": "caerula_arbor_reunite:izumik_evo_2",
         "stream": false
       }
     ]
@@ -1865,7 +1865,7 @@
     "subtitle": "subtitles.sublimation_trigger",
     "sounds": [
       {
-        "name": "caerula_arbor:izumik_trigger",
+        "name": "caerula_arbor_reunite:izumik_trigger",
         "stream": false
       }
     ]
@@ -1874,7 +1874,7 @@
     "subtitle": "subtitles.oceanwish_fullset",
     "sounds": [
       {
-        "name": "caerula_arbor:oceanwish_fullset",
+        "name": "caerula_arbor_reunite:oceanwish_fullset",
         "stream": true
       }
     ]
@@ -1883,7 +1883,7 @@
     "subtitle": "subtitles.operation_underdawn",
     "sounds": [
       {
-        "name": "caerula_arbor:operation_underdawn",
+        "name": "caerula_arbor_reunite:operation_underdawn",
         "stream": true
       }
     ]
@@ -1892,7 +1892,7 @@
     "subtitle": "subtitles.runvolution_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:runvolution_hurt",
+        "name": "caerula_arbor_reunite:runvolution_hurt",
         "stream": false
       }
     ]
@@ -1901,7 +1901,7 @@
     "subtitle": "subtitles.runvolution_die",
     "sounds": [
       {
-        "name": "caerula_arbor:runvolution_die",
+        "name": "caerula_arbor_reunite:runvolution_die",
         "stream": false
       }
     ]
@@ -1910,7 +1910,7 @@
     "subtitle": "subtitles.runvolution_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:runvolution_attack",
+        "name": "caerula_arbor_reunite:runvolution_attack",
         "stream": false
       }
     ]
@@ -1919,7 +1919,7 @@
     "subtitle": "subtitles.runvolution_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:runvolution_wave",
+        "name": "caerula_arbor_reunite:runvolution_wave",
         "stream": false
       }
     ]
@@ -1928,7 +1928,7 @@
     "subtitle": "subtitles.runvolution_release",
     "sounds": [
       {
-        "name": "caerula_arbor:runvolution_release",
+        "name": "caerula_arbor_reunite:runvolution_release",
         "stream": false
       }
     ]
@@ -1937,7 +1937,7 @@
     "subtitle": "subtitles.mortar_shoot_0",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_shoot_0",
+        "name": "caerula_arbor_reunite:mortar_shoot_0",
         "stream": false
       }
     ]
@@ -1946,7 +1946,7 @@
     "subtitle": "subtitles.mortar_shoot_1",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_shoot_1",
+        "name": "caerula_arbor_reunite:mortar_shoot_1",
         "stream": false
       }
     ]
@@ -1955,7 +1955,7 @@
     "subtitle": "subtitles.mortar_shoot_2",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_shoot_2",
+        "name": "caerula_arbor_reunite:mortar_shoot_2",
         "stream": false
       }
     ]
@@ -1964,7 +1964,7 @@
     "subtitle": "subtitles.mortar_explode_0",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_explode_0",
+        "name": "caerula_arbor_reunite:mortar_explode_0",
         "stream": false
       }
     ]
@@ -1973,7 +1973,7 @@
     "subtitle": "subtitles.mortar_explode_1",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_explode_1",
+        "name": "caerula_arbor_reunite:mortar_explode_1",
         "stream": false
       }
     ]
@@ -1982,7 +1982,7 @@
     "subtitle": "subtitles.mortar_explode_2",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_explode_2",
+        "name": "caerula_arbor_reunite:mortar_explode_2",
         "stream": false
       }
     ]
@@ -1991,7 +1991,7 @@
     "subtitle": "subtitles.mortar_deploy",
     "sounds": [
       {
-        "name": "caerula_arbor:mortar_deploy",
+        "name": "caerula_arbor_reunite:mortar_deploy",
         "stream": false
       }
     ]
@@ -2000,7 +2000,7 @@
     "subtitle": "subtitles.echo_trigger",
     "sounds": [
       {
-        "name": "caerula_arbor:echo_trigger",
+        "name": "caerula_arbor_reunite:echo_trigger",
         "stream": false
       }
     ]
@@ -2009,7 +2009,7 @@
     "subtitle": "subtitles.numbness",
     "sounds": [
       {
-        "name": "caerula_arbor:numbness",
+        "name": "caerula_arbor_reunite:numbness",
         "stream": false
       }
     ]
@@ -2018,7 +2018,7 @@
     "subtitle": "subtitles.crossbow_super_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:crossbow_superhit",
+        "name": "caerula_arbor_reunite:crossbow_superhit",
         "stream": false
       }
     ]
@@ -2027,7 +2027,7 @@
     "subtitle": "subtitles.crossbow_special_shot",
     "sounds": [
       {
-        "name": "caerula_arbor:crossbow_specialshot",
+        "name": "caerula_arbor_reunite:crossbow_specialshot",
         "stream": false
       }
     ]
@@ -2036,7 +2036,7 @@
     "subtitle": "subtitles.crossbow_super_shot",
     "sounds": [
       {
-        "name": "caerula_arbor:crossbow_supershot",
+        "name": "caerula_arbor_reunite:crossbow_supershot",
         "stream": false
       }
     ]
@@ -2045,7 +2045,7 @@
     "subtitle": "subtitles.sword_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:sword_skill",
+        "name": "caerula_arbor_reunite:sword_skill",
         "stream": false
       }
     ]
@@ -2054,7 +2054,7 @@
     "subtitle": "subtitles.axe_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:axe_skill",
+        "name": "caerula_arbor_reunite:axe_skill",
         "stream": false
       }
     ]
@@ -2063,7 +2063,7 @@
     "subtitle": "subtitles.mare_natus",
     "sounds": [
       {
-        "name": "caerula_arbor:mare_natus",
+        "name": "caerula_arbor_reunite:mare_natus",
         "stream": true
       }
     ]
@@ -2072,7 +2072,7 @@
     "subtitle": "subtitles.indigo_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:indigo_shoot",
+        "name": "caerula_arbor_reunite:indigo_shoot",
         "stream": false
       }
     ]
@@ -2081,7 +2081,7 @@
     "subtitle": "subtitles.indigo_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:indigo_hit",
+        "name": "caerula_arbor_reunite:indigo_hit",
         "stream": false
       }
     ]
@@ -2090,7 +2090,7 @@
     "subtitle": "subtitles.indigo_hit_critical",
     "sounds": [
       {
-        "name": "caerula_arbor:indigo_hit_critical",
+        "name": "caerula_arbor_reunite:indigo_hit_critical",
         "stream": false
       }
     ]
@@ -2099,7 +2099,7 @@
     "subtitle": "subtitles.indigo_charge",
     "sounds": [
       {
-        "name": "caerula_arbor:indigo_charge",
+        "name": "caerula_arbor_reunite:indigo_charge",
         "stream": false
       }
     ]
@@ -2108,7 +2108,7 @@
     "subtitle": "subtitles.indigo_trap",
     "sounds": [
       {
-        "name": "caerula_arbor:indigo_trap",
+        "name": "caerula_arbor_reunite:indigo_trap",
         "stream": false
       }
     ]
@@ -2117,7 +2117,7 @@
     "subtitle": "subtitles.mons_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_attack_done",
+        "name": "caerula_arbor_reunite:monstrosity_attack_done",
         "stream": false
       }
     ]
@@ -2126,7 +2126,7 @@
     "subtitle": "subtitles.mons_attack_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_attack_pre",
+        "name": "caerula_arbor_reunite:monstrosity_attack_pre",
         "stream": false
       }
     ]
@@ -2135,7 +2135,7 @@
     "subtitle": "subtitles.mons_die",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_die",
+        "name": "caerula_arbor_reunite:monstrosity_die",
         "stream": false
       }
     ]
@@ -2144,7 +2144,7 @@
     "subtitle": "subtitles.mons_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_hurt",
+        "name": "caerula_arbor_reunite:monstrosity_hurt",
         "stream": false
       }
     ]
@@ -2153,7 +2153,7 @@
     "subtitle": "subtitles.mons_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_shoot",
+        "name": "caerula_arbor_reunite:monstrosity_shoot",
         "stream": false
       }
     ]
@@ -2162,7 +2162,7 @@
     "subtitle": "subtitles.mons_skill_charge",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_skill_charge",
+        "name": "caerula_arbor_reunite:monstrosity_skill_charge",
         "stream": false
       }
     ]
@@ -2171,7 +2171,7 @@
     "subtitle": "subtitles.mons_skill_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_skill_hit",
+        "name": "caerula_arbor_reunite:monstrosity_skill_hit",
         "stream": false
       }
     ]
@@ -2180,7 +2180,7 @@
     "subtitle": "subtitles.mons_skill_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:monstrosity_skill_pre",
+        "name": "caerula_arbor_reunite:monstrosity_skill_pre",
         "stream": false
       }
     ]
@@ -2189,7 +2189,7 @@
     "subtitle": "subtitles.lumen_heal",
     "sounds": [
       {
-        "name": "caerula_arbor:lumen_heal",
+        "name": "caerula_arbor_reunite:lumen_heal",
         "stream": false
       }
     ]
@@ -2198,7 +2198,7 @@
     "subtitle": "subtitles.lumen_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:lumen_skill",
+        "name": "caerula_arbor_reunite:lumen_skill",
         "stream": false
       }
     ]
@@ -2207,15 +2207,15 @@
     "subtitle": "subtitles.seaborn_elite_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_elite_hurt_0",
+        "name": "caerula_arbor_reunite:seaborn_elite_hurt_0",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_elite_hurt_1",
+        "name": "caerula_arbor_reunite:seaborn_elite_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_elite_hurt_2",
+        "name": "caerula_arbor_reunite:seaborn_elite_hurt_2",
         "stream": false
       }
     ]
@@ -2224,7 +2224,7 @@
     "subtitle": "subtitles.seaborn_elite_death",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_elite_death",
+        "name": "caerula_arbor_reunite:seaborn_elite_death",
         "stream": false
       }
     ]
@@ -2233,19 +2233,19 @@
     "subtitle": "subtitles.seaborn_massive_ambient",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_massive_ambient_0",
+        "name": "caerula_arbor_reunite:seaborn_massive_ambient_0",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_massive_ambient_1",
+        "name": "caerula_arbor_reunite:seaborn_massive_ambient_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_massive_ambient_2",
+        "name": "caerula_arbor_reunite:seaborn_massive_ambient_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_massive_ambient_3",
+        "name": "caerula_arbor_reunite:seaborn_massive_ambient_3",
         "stream": false
       }
     ]
@@ -2254,19 +2254,19 @@
     "subtitle": "subtitles.seaborn_massive_hurt",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_massive_hurt_0",
+        "name": "caerula_arbor_reunite:seaborn_massive_hurt_0",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_massive_hurt_1",
+        "name": "caerula_arbor_reunite:seaborn_massive_hurt_1",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_massive_hurt_2",
+        "name": "caerula_arbor_reunite:seaborn_massive_hurt_2",
         "stream": false
       },
       {
-        "name": "caerula_arbor:seaborn_massive_hurt_3",
+        "name": "caerula_arbor_reunite:seaborn_massive_hurt_3",
         "stream": false
       }
     ]
@@ -2275,7 +2275,7 @@
     "subtitle": "subtitles.seaborn_massive_death",
     "sounds": [
       {
-        "name": "caerula_arbor:seaborn_massive_death",
+        "name": "caerula_arbor_reunite:seaborn_massive_death",
         "stream": false
       }
     ]
@@ -2284,11 +2284,11 @@
     "subtitle": "subtitles.thirster_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:thirster_attack",
+        "name": "caerula_arbor_reunite:thirster_attack",
         "stream": false
       },
       {
-        "name": "caerula_arbor:thirster_attack_1",
+        "name": "caerula_arbor_reunite:thirster_attack_1",
         "stream": false
       }
     ]
@@ -2297,7 +2297,7 @@
     "subtitle": "subtitles.thirster_shield_gain",
     "sounds": [
       {
-        "name": "caerula_arbor:thirster_gain_shield",
+        "name": "caerula_arbor_reunite:thirster_gain_shield",
         "stream": false
       }
     ]
@@ -2306,7 +2306,7 @@
     "subtitle": "subtitles.thirster_shield_blast",
     "sounds": [
       {
-        "name": "caerula_arbor:thirster_blast_shield",
+        "name": "caerula_arbor_reunite:thirster_blast_shield",
         "stream": false
       }
     ]
@@ -2315,7 +2315,7 @@
     "subtitle": "subtitles.limb_die",
     "sounds": [
       {
-        "name": "caerula_arbor:absorber_limb_die",
+        "name": "caerula_arbor_reunite:absorber_limb_die",
         "stream": false
       }
     ]
@@ -2324,7 +2324,7 @@
     "subtitle": "subtitles.thirster_spit",
     "sounds": [
       {
-        "name": "caerula_arbor:thirster_drop_limb",
+        "name": "caerula_arbor_reunite:thirster_drop_limb",
         "stream": false
       }
     ]
@@ -2333,7 +2333,7 @@
     "subtitle": "subtitles.fallen_we_many",
     "sounds": [
       {
-        "name": "caerula_arbor:fallen_we_many",
+        "name": "caerula_arbor_reunite:fallen_we_many",
         "stream": true
       }
     ]
@@ -2342,7 +2342,7 @@
     "subtitle": "subtitles.typheous_afloat_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_afloat_hit",
+        "name": "caerula_arbor_reunite:typheous_afloat_hit",
         "stream": false
       }
     ]
@@ -2351,7 +2351,7 @@
     "subtitle": "subtitles.typheous_afloat_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_afloat_shoot",
+        "name": "caerula_arbor_reunite:typheous_afloat_shoot",
         "stream": false
       }
     ]
@@ -2360,7 +2360,7 @@
     "subtitle": "subtitles.typheous_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_hit",
+        "name": "caerula_arbor_reunite:typheous_hit",
         "stream": false
       }
     ]
@@ -2369,7 +2369,7 @@
     "subtitle": "subtitles.typheous_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_shoot",
+        "name": "caerula_arbor_reunite:typheous_shoot",
         "stream": false
       }
     ]
@@ -2378,7 +2378,7 @@
     "subtitle": "subtitles.typheous_skill_desc",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_skill_descend",
+        "name": "caerula_arbor_reunite:typheous_skill_descend",
         "stream": false
       }
     ]
@@ -2387,7 +2387,7 @@
     "subtitle": "subtitles.typheous_skill_post",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_skill_rev",
+        "name": "caerula_arbor_reunite:typheous_skill_rev",
         "stream": false
       }
     ]
@@ -2396,7 +2396,7 @@
     "subtitle": "subtitles.typheous_skill_shoot",
     "sounds": [
       {
-        "name": "caerula_arbor:typheous_skill_shoot",
+        "name": "caerula_arbor_reunite:typheous_skill_shoot",
         "stream": false
       }
     ]
@@ -2405,7 +2405,7 @@
     "subtitle": "subtitles.alchemy_change",
     "sounds": [
       {
-        "name": "caerula_arbor:alchemy_change",
+        "name": "caerula_arbor_reunite:alchemy_change",
         "stream": false
       }
     ]
@@ -2414,7 +2414,7 @@
     "subtitle": "subtitles.alchemy_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:alchemy_hit",
+        "name": "caerula_arbor_reunite:alchemy_hit",
         "stream": false
       }
     ]
@@ -2423,7 +2423,7 @@
     "subtitle": "subtitles.alchemy_revive",
     "sounds": [
       {
-        "name": "caerula_arbor:alchemy_revive",
+        "name": "caerula_arbor_reunite:alchemy_revive",
         "stream": false
       }
     ]
@@ -2432,7 +2432,7 @@
     "subtitle": "subtitles.censer_skill",
     "sounds": [
       {
-        "name": "caerula_arbor:censer_skill",
+        "name": "caerula_arbor_reunite:censer_skill",
         "stream": false
       }
     ]
@@ -2441,7 +2441,7 @@
     "subtitle": "subtitles.alchemy_overflow",
     "sounds": [
       {
-        "name": "caerula_arbor:alchemy_overflow",
+        "name": "caerula_arbor_reunite:alchemy_overflow",
         "stream": false
       }
     ]
@@ -2450,7 +2450,7 @@
     "subtitle": "subtitles.hollow_armor_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:hollow_armor_hit",
+        "name": "caerula_arbor_reunite:hollow_armor_hit",
         "stream": false
       }
     ]
@@ -2459,7 +2459,7 @@
     "subtitle": "subtitles.hollow_armor_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:hollow_armor_pre",
+        "name": "caerula_arbor_reunite:hollow_armor_pre",
         "stream": false
       }
     ]
@@ -2468,7 +2468,7 @@
     "subtitle": "subtitles.alchemist_trigger",
     "sounds": [
       {
-        "name": "caerula_arbor:alchemist_trigger",
+        "name": "caerula_arbor_reunite:alchemist_trigger",
         "stream": false
       }
     ]
@@ -2477,7 +2477,7 @@
     "subtitle": "subtitles.carriage_back",
     "sounds": [
       {
-        "name": "caerula_arbor:carriage_back",
+        "name": "caerula_arbor_reunite:carriage_back",
         "stream": false
       }
     ]
@@ -2486,7 +2486,7 @@
     "subtitle": "subtitles.carriage_sprint",
     "sounds": [
       {
-        "name": "caerula_arbor:carriage_sprint",
+        "name": "caerula_arbor_reunite:carriage_sprint",
         "stream": false
       }
     ]
@@ -2495,7 +2495,7 @@
     "subtitle": "subtitles.beacon_spawn",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_spawn",
+        "name": "caerula_arbor_reunite:beacon_spawn",
         "stream": false
       }
     ]
@@ -2504,7 +2504,7 @@
     "subtitle": "subtitles.beacon_attack",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_attack",
+        "name": "caerula_arbor_reunite:beacon_attack",
         "stream": false
       }
     ]
@@ -2513,7 +2513,7 @@
     "subtitle": "subtitles.beacon_attack_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_attack_pre",
+        "name": "caerula_arbor_reunite:beacon_attack_pre",
         "stream": false
       }
     ]
@@ -2522,7 +2522,7 @@
     "subtitle": "subtitles.beacon_laser",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_laser",
+        "name": "caerula_arbor_reunite:beacon_laser",
         "stream": false
       }
     ]
@@ -2531,7 +2531,7 @@
     "subtitle": "subtitles.beacon_laser_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_laser_pre",
+        "name": "caerula_arbor_reunite:beacon_laser_pre",
         "stream": false
       }
     ]
@@ -2540,7 +2540,7 @@
     "subtitle": "subtitles.beacon_skill_exp",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_skill_explode",
+        "name": "caerula_arbor_reunite:beacon_skill_explode",
         "stream": false
       }
     ]
@@ -2549,7 +2549,7 @@
     "subtitle": "subtitles.beacon_skill_select",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_skill_select",
+        "name": "caerula_arbor_reunite:beacon_skill_select",
         "stream": false
       }
     ]
@@ -2558,7 +2558,7 @@
     "subtitle": "subtitles.beacon_skill_release",
     "sounds": [
       {
-        "name": "caerula_arbor:beacon_skill_release",
+        "name": "caerula_arbor_reunite:beacon_skill_release",
         "stream": false
       }
     ]
@@ -2567,7 +2567,7 @@
     "subtitle": "subtitles.valerio_die",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_die",
+        "name": "caerula_arbor_reunite:valerio_die",
         "stream": false
       }
     ]
@@ -2576,7 +2576,7 @@
     "subtitle": "subtitles.valerio_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_pre",
+        "name": "caerula_arbor_reunite:valerio_pre",
         "stream": false
       }
     ]
@@ -2585,7 +2585,7 @@
     "subtitle": "subtitles.valerio_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_hit",
+        "name": "caerula_arbor_reunite:valerio_hit",
         "stream": false
       }
     ]
@@ -2594,7 +2594,7 @@
     "subtitle": "subtitles.valerio_pierce_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_pierce_release",
+        "name": "caerula_arbor_reunite:valerio_pierce_release",
         "stream": false
       }
     ]
@@ -2603,7 +2603,7 @@
     "subtitle": "subtitles.valerio_pierce_hit",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_pierce_hit",
+        "name": "caerula_arbor_reunite:valerio_pierce_hit",
         "stream": false
       }
     ]
@@ -2612,7 +2612,7 @@
     "subtitle": "subtitles.valerio_shoot_burst",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_shoot_burst",
+        "name": "caerula_arbor_reunite:valerio_shoot_burst",
         "stream": false
       }
     ]
@@ -2621,7 +2621,7 @@
     "subtitle": "subtitles.valerio_shoot_pre",
     "sounds": [
       {
-        "name": "caerula_arbor:valerio_shoot_release",
+        "name": "caerula_arbor_reunite:valerio_shoot_release",
         "stream": false
       }
     ]

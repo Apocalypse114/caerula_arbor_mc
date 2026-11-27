@@ -16,7 +16,7 @@ import net.apocalypse.careunite.procedures.PercentageDamageProcedure;
 import net.apocalypse.careunite.procedures.Add60ReachProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 import java.util.List;
 import net.minecraft.world.item.Rarity;

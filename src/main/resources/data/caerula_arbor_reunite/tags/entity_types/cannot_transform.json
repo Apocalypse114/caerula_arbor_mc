@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "iron_golem",
+    "#caerula_arbor_reunite:oceanoffspring",
+    "caerula_arbor_reunite:chitin_golem",
+    "snow_golem",
+    "#caerula_arbor_reunite:golems",
+    "slime",
+    "magma_cube",
+    "strider",
+    "#caerula_arbor_reunite:hunters",
+    "#caerula_arbor_reunite:sea_friend",
+    "vex",
+    "caerula_arbor_reunite:aegir_mortar",
+    "#caerula_arbor_reunite:alchemy"
+  ]
+}

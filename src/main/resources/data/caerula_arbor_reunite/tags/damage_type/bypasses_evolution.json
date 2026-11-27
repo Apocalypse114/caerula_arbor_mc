@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:hand_of_choker",
+    "caerula_arbor_reunite:inv_killer",
+    "generic_kill",
+    "out_of_world",
+    "outside_border",
+    "caerula_arbor_reunite:chest_attack",
+    "caerula_arbor_reunite:general_seaborn_attack",
+    "caerula_arbor_reunite:highmore_attack",
+    "caerula_arbor_reunite:izumik_normal_attack",
+    "caerula_arbor_reunite:puncture_attack",
+    "caerula_arbor_reunite:repeller_attack",
+    "caerula_arbor_reunite:super_cat_attack",
+    "caerula_arbor_reunite:warden_attack",
+    "mob_attack_no_aggro",
+    "caerula_arbor_reunite:immortal_punishment",
+    "caerula_arbor_reunite:isharmla_cursed"
+  ]
+}

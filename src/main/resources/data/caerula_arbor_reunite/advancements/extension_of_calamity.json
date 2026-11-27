@@ -1,0 +1,52 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:ocean_ovary"
+    },
+    "title": {
+      "translate": "advancements.extension_of_calamity.title"
+    },
+    "description": {
+      "translate": "advancements.extension_of_calamity.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "extension_of_calamity_0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "caerula_arbor_reunite:ocean_ovary"
+          }
+        ]
+      }
+    },
+    "extension_of_calamity_1": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "caerula_arbor_reunite:red_ovary"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:craft_ocarino",
+      "caerula_arbor_reunite:fermen_eye",
+      "caerula_arbor_reunite:craft_anchor_ingot",
+      "caerula_arbor_reunite:smith_anchor",
+      "caerula_arbor_reunite:craft_unfinished_beauty"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:start_of_calamity"
+}

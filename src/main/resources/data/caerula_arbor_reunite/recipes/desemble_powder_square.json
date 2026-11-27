@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:nethersea_powder_square"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:trail_powder",
+    "count": 9
+  }
+}

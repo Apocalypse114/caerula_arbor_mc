@@ -1,15 +1,15 @@
 {
   "replace": false,
   "values": [
-    "#caerula_arbor:bossoffspring",
-    "caerula_arbor:chitin_golem",
-    "caerula_arbor:complex_chitin_golem",
-    "caerula_arbor:the_last_knight",
-    "caerula_arbor:last_knight_and_horse",
-    "#caerula_arbor:hunters",
-    "caerula_arbor:flamarine_golem",
-    "caerula_arbor:mega_stonecutter",
-    "caerula_arbor:yirahel_beacon",
-    "caerula_arbor:saint_valerio"
+    "#caerula_arbor_reunite:bossoffspring",
+    "caerula_arbor_reunite:chitin_golem",
+    "caerula_arbor_reunite:complex_chitin_golem",
+    "caerula_arbor_reunite:the_last_knight",
+    "caerula_arbor_reunite:last_knight_and_horse",
+    "#caerula_arbor_reunite:hunters",
+    "caerula_arbor_reunite:flamarine_golem",
+    "caerula_arbor_reunite:mega_stonecutter",
+    "caerula_arbor_reunite:yirahel_beacon",
+    "caerula_arbor_reunite:saint_valerio"
   ]
 }

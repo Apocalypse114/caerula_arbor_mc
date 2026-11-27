@@ -18,12 +18,6 @@ public class SwitchStatsShowProcedure {
 				capability.syncPlayerVariables(entity);
 			});
 		}
-		{
-			boolean _setval = guistate.containsKey("checkbox:show_ptc") && ((Checkbox) guistate.get("checkbox:show_ptc")).selected();
-			entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.kingShowPtc = _setval;
-				capability.syncPlayerVariables(entity);
-			});
-		}
+
 	}
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/tide_bishop_core",
+  "parent": "caerula_arbor_reunite:block/tide_bishop_core",
   "display": {
     "thirdperson": {
       "rotation": [

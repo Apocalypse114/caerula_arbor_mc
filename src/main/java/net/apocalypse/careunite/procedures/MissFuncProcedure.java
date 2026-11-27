@@ -17,13 +17,14 @@ import net.minecraft.core.particles.SimpleParticleType;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.PredatorAbyssalEntity;
 import net.apocalypse.careunite.entity.ChitinGolemEntity;
 
 import javax.annotation.Nullable;
 import net.minecraftforge.eventbus.api.EventPriority;
-import net.apocalypse.careunite.CaerulaEvents;
+import net.apocalypse.careunite.core.CaerulaEvents;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraft.world.damagesource.DamageType;
 
@@ -51,8 +52,8 @@ public class MissFuncProcedure {
 		LivingEntity _livingEntity0 = null;
 		if (entity instanceof LivingEntity) _livingEntity0 = (LivingEntity)entity;
 		if (_livingEntity0 == null) return;
-		double missr = _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get())
-			? _livingEntity0.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).getValue(): 0;
+		double missr = _livingEntity0.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get())
+			? _livingEntity0.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).getValue(): 0;
 		if (missr > 0) {
 			if (!damagesource.is(NO_MISS)) {
 				if (!_livingEntity0.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {

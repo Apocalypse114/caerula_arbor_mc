@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/highmore_doll",
+  "parent": "caerula_arbor_reunite:block/highmore_doll",
   "display": {
     "thirdperson": {
       "rotation": [

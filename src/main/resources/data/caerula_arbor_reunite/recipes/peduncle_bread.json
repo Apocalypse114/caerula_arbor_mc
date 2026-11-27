@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:nethersea_bread"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_bread"
+    },
+    {
+      "item": "caerula_arbor_reunite:cooked_peduncle"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_mor"
+    },
+    {
+      "item": "caerula_arbor_reunite:sea_trail_mor"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:peduncle_bread",
+    "count": 2
+  }
+}

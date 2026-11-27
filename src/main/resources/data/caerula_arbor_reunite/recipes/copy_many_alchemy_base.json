@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:colourfull_jelly"
+    },
+    {
+      "item": "caerula_arbor_reunite:cell_cluster"
+    },
+    {
+      "tag": "caerula_arbor_reunite:seaborn_egg"
+    },
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:alchemy_base_item"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:alchemy_base_item",
+    "count": 4
+  }
+}

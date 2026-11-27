@@ -1,18 +1,18 @@
 {
   "variants": {
     "facing=north": {
-      "model": "caerula_arbor:block/alchemist_crafter"
+      "model": "caerula_arbor_reunite:block/alchemist_crafter"
     },
     "facing=east": {
-      "model": "caerula_arbor:block/alchemist_crafter",
+      "model": "caerula_arbor_reunite:block/alchemist_crafter",
       "y": 90
     },
     "facing=south": {
-      "model": "caerula_arbor:block/alchemist_crafter",
+      "model": "caerula_arbor_reunite:block/alchemist_crafter",
       "y": 180
     },
     "facing=west": {
-      "model": "caerula_arbor:block/alchemist_crafter",
+      "model": "caerula_arbor_reunite:block/alchemist_crafter",
       "y": 270
     }
   }

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/undertide_table",
+  "parent": "caerula_arbor_reunite:block/undertide_table",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:ocean_extractor"
+    },
+    "title": {
+      "translate": "advancements.little_by_little.title"
+    },
+    "description": {
+      "translate": "advancements.little_by_little.descr"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "little_by_little_0": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:make_reaper_egg",
+      "caerula_arbor_reunite:craft_base_egg",
+      "caerula_arbor_reunite:fry_egg",
+      "caerula_arbor_reunite:smoke_egg",
+      "caerula_arbor_reunite:camp_egg",
+      "caerula_arbor_reunite:craft_leath_legg",
+      "caerula_arbor_reunite:cookfakeegg",
+      "caerula_arbor_reunite:smokefakegg",
+      "caerula_arbor_reunite:campfire_fakeegg"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:enthusiast_of_chitin"
+}

@@ -1,0 +1,73 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:ocean_chitin"
+    },
+    "title": {
+      "translate": "advancements.to_burden_catastrophy.title"
+    },
+    "description": {
+      "translate": "advancements.to_burden_catastrophy.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "to_burden_catastrophy_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:ocean_chitin"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:craft_chitinblock",
+      "caerula_arbor_reunite:craft_chitin_hel",
+      "caerula_arbor_reunite:craft_chitin_chest",
+      "caerula_arbor_reunite:craft_chitin_leg",
+      "caerula_arbor_reunite:craft_chitin_bts",
+      "caerula_arbor_reunite:craft_chitin_pick",
+      "caerula_arbor_reunite:craft_chitin_hoe",
+      "caerula_arbor_reunite:craft_chitin_axe",
+      "caerula_arbor_reunite:craft_chitin_swd",
+      "caerula_arbor_reunite:craft_chitin_shovel",
+      "caerula_arbor_reunite:craft_complexchitin",
+      "caerula_arbor_reunite:smith_compchitin_sword",
+      "caerula_arbor_reunite:dessemble_chitinblock",
+      "caerula_arbor_reunite:burn_chitin",
+      "caerula_arbor_reunite:craft_chitin_shield",
+      "caerula_arbor_reunite:craft_complex_chitin_shield",
+      "caerula_arbor_reunite:craft_chitin_ingot",
+      "caerula_arbor_reunite:chitin_bow",
+      "caerula_arbor_reunite:craft_chitin_phloem_helmet",
+      "caerula_arbor_reunite:chitin_phloem_chestplate",
+      "caerula_arbor_reunite:craft_chitin_phloem_leggings",
+      "caerula_arbor_reunite:craft_chitin_phloem_boots",
+      "caerula_arbor_reunite:smith_comp_chitin_bow",
+      "caerula_arbor_reunite:chitin_powder",
+      "caerula_arbor_reunite:chitin_cookie",
+      "caerula_arbor_reunite:chitinapple",
+      "caerula_arbor_reunite:enchant_chitin_apple",
+      "caerula_arbor_reunite:mortar_base",
+      "caerula_arbor_reunite:mortar_main",
+      "caerula_arbor_reunite:chitin_crossbow",
+      "caerula_arbor_reunite:chitin_trident",
+      "caerula_arbor_reunite:trident"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+}

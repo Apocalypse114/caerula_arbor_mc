@@ -33,6 +33,7 @@ import net.minecraft.client.model.HumanoidModel;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.client.renderer.ChitinComplexArmorRenderer;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -47,6 +48,7 @@ import net.minecraft.world.item.Rarity;
 public class ChitinComplexItem extends ArmorItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public ChitinComplexItem(ArmorItem.Type type, Item.Properties properties) {
 		super(new ArmorMaterial() {
@@ -119,11 +121,11 @@ public class ChitinComplexItem extends ArmorItem implements GeoItem {
         UUID uuid = new UUID(slot.toString().hashCode(), 0);
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(),
+            map.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 15.0f, AttributeModifier.Operation.ADDITION));
             map.put(CaerulaArborModAttributes.SANITY_RATE.get(),
                     new AttributeModifier(uuid, name , 1.0f, AttributeModifier.Operation.ADDITION));
-            map.put(CaerulaArborModAttributes.GENERAL_DEFENSE.get(),
+            map.put(BabelAttributes.DEFENSE.get(),
                     new AttributeModifier(uuid, name , 2.5f, AttributeModifier.Operation.ADDITION));
         }
         return map;

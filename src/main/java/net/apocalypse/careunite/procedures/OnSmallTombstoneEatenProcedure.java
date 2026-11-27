@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.TombstoneStultiferaSmallEntity;
 
@@ -55,10 +56,10 @@ public class OnSmallTombstoneEatenProcedure {
 		if (entity instanceof TombstoneStultiferaSmallEntity) {
 			V = entity instanceof TombstoneStultiferaSmallEntity _datEntS ? _datEntS.getEntityData().get(TombstoneStultiferaSmallEntity.DATA_Varint) : "";
 			if ((V).equals("predator")) {
-				if (eater instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get()))
-					_livingEntity18.getAttribute(CaerulaArborModAttributes.MISSRATE.get())
-							.setBaseValue(((eater instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(CaerulaArborModAttributes.MISSRATE.get())
-									? _livingEntity17.getAttribute(CaerulaArborModAttributes.MISSRATE.get()).getBaseValue()
+				if (eater instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+					_livingEntity18.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get())
+							.setBaseValue(((eater instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get())
+									? _livingEntity17.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).getBaseValue()
 									: 0) + 25));
 			} else if ((V).equals("spewer")) {
 				if (eater instanceof LivingEntity _entity && !_entity.level().isClientSide())

@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.AxeItem;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 public class OceanthornAxeItem extends AxeItem {
 	public OceanthornAxeItem() {

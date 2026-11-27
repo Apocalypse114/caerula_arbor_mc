@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/spotless_base_block",
+  "parent": "caerula_arbor_reunite:block/spotless_base_block",
   "display": {
     "thirdperson": {
       "rotation": [

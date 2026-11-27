@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:emergency_light"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:relic_curse_emelight",
+    "count": 1
+  }
+}

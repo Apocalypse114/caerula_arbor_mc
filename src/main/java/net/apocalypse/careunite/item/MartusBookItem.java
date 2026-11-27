@@ -38,6 +38,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 public class MartusBookItem extends Item implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public MartusBookItem() {
 		super(new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.UNCOMMON));

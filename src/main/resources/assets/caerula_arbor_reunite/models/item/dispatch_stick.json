@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/dispatch_stick"
+    "layer0": "caerula_arbor_reunite:item/dispatch_stick"
   }
 }

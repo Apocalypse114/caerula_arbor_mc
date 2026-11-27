@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:baselayer_abyssal",
+    "caerula_arbor_reunite:cracker_abyssal",
+    "caerula_arbor_reunite:guide_abyssal",
+    "caerula_arbor_reunite:predator_abyssal",
+    "caerula_arbor_reunite:splasher_abyssal",
+    "caerula_arbor_reunite:umbrella_abyssal"
+  ]
+}

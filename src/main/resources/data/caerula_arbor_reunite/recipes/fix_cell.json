@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:sea_trail_mor"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:broken_ocean_cell"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:ocean_cell",
+    "count": 2
+  }
+}

@@ -12,6 +12,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import javax.annotation.Nullable;
@@ -53,8 +54,8 @@ public class MagicResisFuncProcedure {
 			return;
 		}
 		if (damagesource.is(IS_MAGIC) && !damagesource.is(DamageTypeTags.BYPASSES_ENCHANTMENTS)) {
-			double mgc_resis = entity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-					? _livingEntity5.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getValue()
+			double mgc_resis = entity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+					? _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getValue()
 					: 0;
 			if (mgc_resis > 0) {
 				if (event instanceof LivingHurtEvent _hurt) {
@@ -62,8 +63,8 @@ public class MagicResisFuncProcedure {
 				}
 			}
 		} else {
-			double def = entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-					? _livingEntity7.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getValue()
+			double def = entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+					? _livingEntity7.getAttribute(BabelAttributes.DEFENSE.get()).getValue()
 					: 0;
 			if (def > 0 && !damagesource.is(B_DEFENSE)) {
 				if (event instanceof LivingHurtEvent _hurt) {

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:trail_brick",
+    "caerula_arbor_reunite:cracked_trail_brick",
+    "caerula_arbor_reunite:trail_cake",
+    "caerula_arbor_reunite:trail_slab",
+    "caerula_arbor_reunite:trail_stair",
+    "caerula_arbor_reunite:trail_tile",
+    "caerula_arbor_reunite:trail_wall",
+    "caerula_arbor_reunite:trail_log",
+    "caerula_arbor_reunite:trail_plank",
+    "caerula_arbor_reunite:trail_plank_slab",
+    "caerula_arbor_reunite:trail_plank_stair",
+    "caerula_arbor_reunite:stripped_trail_log",
+    "caerula_arbor_reunite:sea_trail_burnt",
+    "caerula_arbor_reunite:sea_trail_burnt_solid",
+    "caerula_arbor_reunite:trail_stone",
+    "caerula_arbor_reunite:nethersea_soul_sand"
+  ]
+}

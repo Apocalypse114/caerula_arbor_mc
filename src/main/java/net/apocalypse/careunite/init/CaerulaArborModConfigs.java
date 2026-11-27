@@ -14,7 +14,9 @@ public class CaerulaArborModConfigs {
 	@SubscribeEvent
 	public static void register(FMLConstructModEvent event) {
 		event.enqueueWork(() -> {
-			ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CaerulaConfigsConfiguration.SPEC, "caerular_configs.toml");
+			ModLoadingContext.get().registerConfig(
+					ModConfig.Type.COMMON,
+					CaerulaConfigsConfiguration.SPEC, "caerula_arbor_reunite.toml");
 		});
 	}
 }

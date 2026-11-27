@@ -15,7 +15,7 @@ public class ClearDisoProcedure {
 		String info = "";
 		try {
 			for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-				if ((entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).disoclusion != 0) {
+				if ((entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion != 0) {
 					{
 						double _setval = 0;
 						entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {

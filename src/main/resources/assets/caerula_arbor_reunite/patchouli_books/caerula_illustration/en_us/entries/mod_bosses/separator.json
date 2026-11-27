@@ -1,7 +1,7 @@
 {
   "name": "--分界线--",
-  "icon": "caerula_arbor:ocean_glasspane",
-  "category": "caerula_arbor:mod_bosses",
+  "icon": "caerula_arbor_reunite:ocean_glasspane",
+  "category": "caerula_arbor_reunite:mod_bosses",
   "read_by_default": true,
   "sortnum": 20,
   "pages": [

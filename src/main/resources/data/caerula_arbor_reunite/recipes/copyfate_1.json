@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:royal_fate"
+    },
+    {
+      "tag": "caerula_arbor_reunite:king_relics"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:royal_fate",
+    "count": 2
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/banner_trophy",
+  "parent": "caerula_arbor_reunite:block/banner_trophy",
   "display": {
     "thirdperson": {
       "rotation": [

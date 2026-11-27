@@ -7,12 +7,13 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
 import net.apocalypse.careunite.procedures.GiveFireResisProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 public class InvulnerableMobEffect extends MobEffect {
 	public InvulnerableMobEffect() {
 		super(MobEffectCategory.NEUTRAL, -10092442);
-		this.addAttributeModifier(CaerulaArborModAttributes.SANITY_RESISTANCE.get(), "3b009f60-e661-3e22-bb74-48e815ae0e8b", 100, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.ELEMENTAL_RESISTANCE.get(), "3b009f60-e661-3e22-bb74-48e815ae0e8b", 100, AttributeModifier.Operation.ADDITION);
 	}
 
 	@Override

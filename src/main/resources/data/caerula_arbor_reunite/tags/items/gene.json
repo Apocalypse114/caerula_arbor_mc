@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:dna_reaper",
+    "caerula_arbor_reunite:dna_horse",
+    "caerula_arbor_reunite:rocinante_injector",
+    "caerula_arbor_reunite:nurture_gene_set",
+    "caerula_arbor_reunite:gene_sample_normal",
+    "caerula_arbor_reunite:gene_sample_upgraded",
+    "caerula_arbor_reunite:gene_sample_superb",
+    "caerula_arbor_reunite:dna_chiesler",
+    "caerula_arbor_reunite:dna_creeper",
+    "#caerula_arbor_reunite:hunter_gene"
+  ]
+}

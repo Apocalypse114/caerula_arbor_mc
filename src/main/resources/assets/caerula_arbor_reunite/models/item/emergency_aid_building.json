@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/emergency_aid_building",
+  "parent": "caerula_arbor_reunite:block/emergency_aid_building",
   "display": {
     "thirdperson": {
       "rotation": [

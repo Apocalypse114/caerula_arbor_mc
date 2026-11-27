@@ -18,6 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.OceannizedWitheriaEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -139,10 +140,10 @@ public class WitheriaTickProcedure {
 			if (entity instanceof LivingEntity _livingEntity53 && _livingEntity53.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
 				_livingEntity53.getAttribute(Attributes.ATTACK_DAMAGE)
 						.setBaseValue(((entity instanceof LivingEntity _livingEntity52 && _livingEntity52.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity52.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.5));
-			if (entity instanceof LivingEntity _livingEntity55 && _livingEntity55.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-				_livingEntity55.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity54 && _livingEntity54.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								? _livingEntity54.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+			if (entity instanceof LivingEntity _livingEntity55 && _livingEntity55.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+				_livingEntity55.getAttribute(BabelAttributes.DEFENSE.get())
+						.setBaseValue(((entity instanceof LivingEntity _livingEntity54 && _livingEntity54.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+								? _livingEntity54.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 								: 0) * 1.5));
 			if (entity instanceof OceannizedWitheriaEntity animatable)
 				animatable.setTexture("oceanized_witheria_anger");

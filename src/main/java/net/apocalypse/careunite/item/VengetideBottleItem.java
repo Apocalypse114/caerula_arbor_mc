@@ -13,7 +13,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.CaerulaUtil;
+import net.apocalypse.careunite.core.CaerulaUtil;
 
 import net.apocalypse.careunite.procedures.DrinkVengetideBottleProcedure;
 

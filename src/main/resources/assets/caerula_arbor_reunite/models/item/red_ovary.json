@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/red_ovary",
+  "parent": "caerula_arbor_reunite:block/red_ovary",
   "display": {
     "thirdperson": {
       "rotation": [

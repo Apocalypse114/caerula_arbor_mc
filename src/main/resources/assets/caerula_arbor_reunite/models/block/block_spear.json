@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/spear",
+  "parent": "caerula_arbor_reunite:custom/spear",
   "textures": {
-    "all": "caerula_arbor:block/spear",
-    "particle": "caerula_arbor:block/relic_spear",
-    "0": "caerula_arbor:block/spear"
+    "all": "caerula_arbor_reunite:block/spear",
+    "particle": "caerula_arbor_reunite:block/relic_spear",
+    "0": "caerula_arbor_reunite:block/spear"
   },
   "render_type": "cutout_mipped"
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:redstonium"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:redstone_ingot",
+    "count": 9
+  }
+}

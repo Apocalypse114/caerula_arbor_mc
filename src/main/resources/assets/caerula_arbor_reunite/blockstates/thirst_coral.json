@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/thirst_coral"
+      "model": "caerula_arbor_reunite:block/thirst_coral"
     }
   }
 }

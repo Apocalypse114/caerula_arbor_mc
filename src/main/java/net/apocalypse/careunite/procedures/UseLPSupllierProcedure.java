@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.LifePointUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -20,8 +21,8 @@ public class UseLPSupllierProcedure {
 			return;
 		double lp = 0;
 		double lpm = 0;
-		lp = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_lives;
-		lpm = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_maxlive;
+		lp = LifePointUtils.getLifePoint(entity);
+		lpm = LifePointUtils.getMaxLifePoint(entity);
 		if (lp < lpm) {
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {

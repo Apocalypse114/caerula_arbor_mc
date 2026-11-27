@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionResultHolder;
 import org.jetbrains.annotations.NotNull;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.Seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffects;

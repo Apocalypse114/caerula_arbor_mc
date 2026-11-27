@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:trailed_wooden_sword",
+    "caerula_arbor_reunite:trailed_stone_sword",
+    "caerula_arbor_reunite:trailed_iron_sword",
+    "caerula_arbor_reunite:trailed_diamond_sword",
+    "caerula_arbor_reunite:trailed_netherite_sword",
+    "caerula_arbor_reunite:trailed_golden_sword"
+  ]
+}

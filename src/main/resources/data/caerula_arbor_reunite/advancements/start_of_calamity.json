@@ -1,0 +1,106 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:sea_trail_init"
+    },
+    "title": {
+      "translate": "advancements.start_of_calamity.title"
+    },
+    "description": {
+      "translate": "advancements.start_of_calamity.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "start_of_calamity_0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "caerula_arbor_reunite:sea_trail_grown"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:smelt_mor",
+      "caerula_arbor_reunite:smoke_mor",
+      "caerula_arbor_reunite:campfire_mor",
+      "caerula_arbor_reunite:make_caramel_mor",
+      "caerula_arbor_reunite:assemble_cake_trail",
+      "caerula_arbor_reunite:make_cake_trail",
+      "caerula_arbor_reunite:generate_trail",
+      "caerula_arbor_reunite:trail_bomb",
+      "caerula_arbor_reunite:solided_trail",
+      "caerula_arbor_reunite:craft_trail_brick",
+      "caerula_arbor_reunite:cut_trail_brick",
+      "caerula_arbor_reunite:craft_trail_slab",
+      "caerula_arbor_reunite:assemble_trail_slab",
+      "caerula_arbor_reunite:craft_trail_stair",
+      "caerula_arbor_reunite:cut_trail_stair",
+      "caerula_arbor_reunite:craft_trail_plate",
+      "caerula_arbor_reunite:craft_trail_button",
+      "caerula_arbor_reunite:cut_trail_slab",
+      "caerula_arbor_reunite:craft_trail_axe",
+      "caerula_arbor_reunite:craft_trail_sword",
+      "caerula_arbor_reunite:craft_trailrite",
+      "caerula_arbor_reunite:assemble_trailrite",
+      "caerula_arbor_reunite:dessemble_trailrite",
+      "caerula_arbor_reunite:cur_trail_wall",
+      "caerula_arbor_reunite:stripped_log_plank",
+      "caerula_arbor_reunite:log_to_wood",
+      "caerula_arbor_reunite:strip_log_to_wood",
+      "caerula_arbor_reunite:new_tide_core",
+      "caerula_arbor_reunite:craft_enderina_core",
+      "caerula_arbor_reunite:moist_crystal",
+      "caerula_arbor_reunite:craft_isharmla_milk",
+      "caerula_arbor_reunite:craft_biscuit_nethersea",
+      "caerula_arbor_reunite:craft_biscuit_caramel",
+      "caerula_arbor_reunite:craft_biscuit_isharmla",
+      "caerula_arbor_reunite:craft_biscuit_mizuki",
+      "caerula_arbor_reunite:pool_of_creation",
+      "caerula_arbor_reunite:cook_oceanfibre",
+      "caerula_arbor_reunite:cook_cell",
+      "caerula_arbor_reunite:cook_celll",
+      "caerula_arbor_reunite:cook_peduncle",
+      "caerula_arbor_reunite:cookfakeegg",
+      "caerula_arbor_reunite:cook_fish",
+      "caerula_arbor_reunite:cook_claw",
+      "caerula_arbor_reunite:assemble_cooked_fibre",
+      "caerula_arbor_reunite:dessemble_cooked_fibre",
+      "caerula_arbor_reunite:cook_block_fibre",
+      "caerula_arbor_reunite:craft_cooked_kebab",
+      "caerula_arbor_reunite:cooked_kebab",
+      "caerula_arbor_reunite:cook_cookie",
+      "caerula_arbor_reunite:cook_chest",
+      "caerula_arbor_reunite:smoke_cookie",
+      "caerula_arbor_reunite:campfire_cookie",
+      "caerula_arbor_reunite:nethersea_boat",
+      "caerula_arbor_reunite:craft_chest_nethersea_boat",
+      "caerula_arbor_reunite:meat_rice_dumpling",
+      "caerula_arbor_reunite:caramel_rice_dumpling",
+      "caerula_arbor_reunite:huge_ball",
+      "caerula_arbor_reunite:craft_noodle",
+      "caerula_arbor_reunite:penduncle_noodle",
+      "caerula_arbor_reunite:mushroom_noodle",
+      "caerula_arbor_reunite:potato_noodle",
+      "caerula_arbor_reunite:nethersea_rice",
+      "caerula_arbor_reunite:peduncle_rice",
+      "caerula_arbor_reunite:potato_chip",
+      "caerula_arbor_reunite:wrap_chip",
+      "caerula_arbor_reunite:craft_french_fries",
+      "caerula_arbor_reunite:cell_jelly",
+      "caerula_arbor_reunite:craft_bread",
+      "caerula_arbor_reunite:caramel_bread",
+      "caerula_arbor_reunite:peduncle_bread"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+}

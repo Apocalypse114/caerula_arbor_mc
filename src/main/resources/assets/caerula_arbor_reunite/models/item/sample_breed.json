@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/evo_breed"
+    "layer0": "caerula_arbor_reunite:item/evo_breed"
   }
 }

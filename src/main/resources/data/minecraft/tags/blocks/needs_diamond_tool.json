@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:injector",
-    "caerula_arbor:centrifuger",
-    "caerula_arbor:operation_table",
-    "caerula_arbor:undertide_table",
-    "caerula_arbor:trail_debris"
+    "caerula_arbor_reunite:injector",
+    "caerula_arbor_reunite:centrifuger",
+    "caerula_arbor_reunite:operation_table",
+    "caerula_arbor_reunite:undertide_table",
+    "caerula_arbor_reunite:trail_debris"
   ]
 }

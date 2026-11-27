@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    " a ",
+    " c "
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:copper_ingot"
+    },
+    "b": {
+      "item": "minecraft:prismarine_crystals"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:nethersea_powder_square"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:aegir_bolt",
+    "count": 4
+  }
+}

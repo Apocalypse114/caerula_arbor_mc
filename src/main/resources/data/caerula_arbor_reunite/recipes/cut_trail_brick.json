@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "item": "caerula_arbor_reunite:sea_trail_solid"
+  },
+  "result": "caerula_arbor_reunite:trail_brick"
+}

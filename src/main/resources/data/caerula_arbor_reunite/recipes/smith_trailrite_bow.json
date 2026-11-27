@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:flamarine_upgrade_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:phloem_bow"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:trailrite"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:trailrite_bow"
+  }
+}

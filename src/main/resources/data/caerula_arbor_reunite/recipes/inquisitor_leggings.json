@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:inquisition_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:inquisition_suit_leggings"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:phloem_block"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:inquisition_armor_leggings"
+  }
+}

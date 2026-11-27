@@ -107,6 +107,6 @@
     }
   },
   "textures": {
-    "particle": "caerula_arbor:item/centrifuger"
+    "particle": "caerula_arbor_reunite:item/centrifuger"
   }
 }

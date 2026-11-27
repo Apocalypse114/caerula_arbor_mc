@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import com.susen36.babel.util.LifePointUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -20,8 +21,8 @@ public class UseMLPSupplierProcedure {
 			return;
 		double lp = 0;
 		double lpm = 0;
-		lp = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_lives;
-		lpm = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_maxlive;
+		lp = LifePointUtils.getLifePoint(entity);
+		lpm = LifePointUtils.getMaxLifePoint(entity);
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.levelup")), SoundSource.NEUTRAL, 2, 1);
@@ -31,13 +32,7 @@ public class UseMLPSupplierProcedure {
 		}
 		if (world instanceof ServerLevel _level)
 			_level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 72, 0.75, 1, 0.75, 1);
-		{
-			double _setval = lpm + 1;
-			entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.player_maxlive = _setval;
-				capability.syncPlayerVariables(entity);
-			});
-		}
+		LifePointUtils.setMaxLifePoint(entity, (int) (lpm + 1));
 		ChangePlayerLPOrShieldProcedure.execute(world, entity, true, 1, "max_life_point_supllier");
 		itemstack.shrink(1);
 	}

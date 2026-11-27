@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/smooth_saltwind_sandatone",
+  "parent": "caerula_arbor_reunite:block/smooth_saltwind_sandatone",
   "display": {
     "thirdperson": {
       "rotation": [

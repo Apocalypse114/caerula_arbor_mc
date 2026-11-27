@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:complex_chitin_hoe",
-    "caerula_arbor:hoe_ocean_crystal",
-    "caerula_arbor:chitin_hoe",
-    "caerula_arbor:path_inaugurator",
-    "caerula_arbor:trailrite_hoe"
+    "caerula_arbor_reunite:complex_chitin_hoe",
+    "caerula_arbor_reunite:hoe_ocean_crystal",
+    "caerula_arbor_reunite:chitin_hoe",
+    "caerula_arbor_reunite:path_inaugurator",
+    "caerula_arbor_reunite:trailrite_hoe"
   ]
 }

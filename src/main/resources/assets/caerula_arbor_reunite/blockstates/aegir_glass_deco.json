@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/aegir_glass_deco"
+      "model": "caerula_arbor_reunite:block/aegir_glass_deco"
     }
   }
 }

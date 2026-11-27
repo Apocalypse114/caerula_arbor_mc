@@ -17,6 +17,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.TombstoneUndertidesEntity;
 import net.apocalypse.careunite.entity.TombstoneStultiferaEntity;
@@ -75,10 +76,10 @@ public class OnTombstoneEatenProcedure {
 		} else if (entity instanceof TombstoneStultiferaEntity) {
 			V = entity instanceof TombstoneStultiferaEntity _datEntS ? _datEntS.getEntityData().get(TombstoneStultiferaEntity.DATA_Varint) : "";
 			if ((V).equals("umbrella")) {
-				if (eater instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-					_livingEntity27.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-							.setBaseValue(((eater instanceof LivingEntity _livingEntity26 && _livingEntity26.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get())
-									? _livingEntity26.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+				if (eater instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+					_livingEntity27.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+							.setBaseValue(((eater instanceof LivingEntity _livingEntity26 && _livingEntity26.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+									? _livingEntity26.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
 									: 0) + 25));
 				if (eater instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ESSENCE_RESISTANCE.get(), 2000, 0, false, false));

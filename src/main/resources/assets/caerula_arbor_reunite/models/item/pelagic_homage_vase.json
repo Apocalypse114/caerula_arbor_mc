@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/pelagic_homage_vase",
+  "parent": "caerula_arbor_reunite:block/pelagic_homage_vase",
   "display": {
     "thirdperson": {
       "rotation": [

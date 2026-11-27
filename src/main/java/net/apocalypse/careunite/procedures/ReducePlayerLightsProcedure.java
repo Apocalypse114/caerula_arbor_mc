@@ -20,7 +20,7 @@ public class ReducePlayerLightsProcedure {
 					ffNum = 2 * ffNum;
 				}
 			}
-			snt = (player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_light - ffNum;
+			snt = (player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light - ffNum;
 			if (snt < 0) {
 				snt = 0;
 			}

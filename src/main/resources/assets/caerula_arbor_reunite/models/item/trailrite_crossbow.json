@@ -1,7 +1,7 @@
 {
   "parent": "item/crossbow",
   "textures": {
-    "layer0": "caerula_arbor:item/trailrite_crossbow"
+    "layer0": "caerula_arbor_reunite:item/trailrite_crossbow"
   },
   "display": {
 		"thirdperson_righthand": {
@@ -28,57 +28,57 @@
   "overrides": [
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_pull": 1
+        "caerula_arbor_reunite:trailrite_crossbow_pull": 1
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_0"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_0"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_pull": 10
+        "caerula_arbor_reunite:trailrite_crossbow_pull": 10
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_1"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_1"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_pull": 20
+        "caerula_arbor_reunite:trailrite_crossbow_pull": 20
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_2"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_2"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_style": 1
+        "caerula_arbor_reunite:trailrite_crossbow_style": 1
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_3"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_3"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_style": 2
+        "caerula_arbor_reunite:trailrite_crossbow_style": 2
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_4"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_4"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_style": 3
+        "caerula_arbor_reunite:trailrite_crossbow_style": 3
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_5"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_5"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_style": 4
+        "caerula_arbor_reunite:trailrite_crossbow_style": 4
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_6"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_6"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_style": 5
+        "caerula_arbor_reunite:trailrite_crossbow_style": 5
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_7"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_7"
     },
     {
       "predicate": {
-        "caerula_arbor:trailrite_crossbow_style": 6
+        "caerula_arbor_reunite:trailrite_crossbow_style": 6
       },
-      "model": "caerula_arbor:item/trailrite_crossbow_8"
+      "model": "caerula_arbor_reunite:item/trailrite_crossbow_8"
     }
   ]
 }

@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 public class EchoFeedMobEffect extends MobEffect {
 	public EchoFeedMobEffect() {
 		super(MobEffectCategory.BENEFICIAL, -1);
-		this.addAttributeModifier(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), "8c056f73-69bf-3923-8dfa-650f98785a53", 15, AttributeModifier.Operation.ADDITION);
+		this.addAttributeModifier(BabelAttributes.MAGIC_RESISTANCE.get(), "8c056f73-69bf-3923-8dfa-650f98785a53", 15, AttributeModifier.Operation.ADDITION);
 		this.addAttributeModifier(Attributes.ARMOR_TOUGHNESS, "5b1bd374-1ff6-33c4-85c1-e524391a3884", 0.25, AttributeModifier.Operation.MULTIPLY_BASE);
 	}
 

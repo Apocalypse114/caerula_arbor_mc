@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "aca",
+    "ada"
+  ],
+  "key": {
+    "a": {
+      "item": "caerula_arbor_reunite:isharmla_scute"
+    },
+    "b": {
+      "item": "caerula_arbor_reunite:tear_isharmla"
+    },
+    "c": {
+      "item": "caerula_arbor_reunite:moist_echo_shard"
+    },
+    "d": {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    }
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:anchor_lower",
+    "count": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/alchemy_prismarine"
+      "model": "caerula_arbor_reunite:block/alchemy_prismarine"
     }
   }
 }

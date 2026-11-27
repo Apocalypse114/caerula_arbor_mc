@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:item/complex_chitin_crossbow",
+  "parent": "caerula_arbor_reunite:item/complex_chitin_crossbow",
   "textures": {
-    "layer0": "caerula_arbor:item/complex_chitin_crossbow_firework"
+    "layer0": "caerula_arbor_reunite:item/complex_chitin_crossbow_firework"
   }
 }

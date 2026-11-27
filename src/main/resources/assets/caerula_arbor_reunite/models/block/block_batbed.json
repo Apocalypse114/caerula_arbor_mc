@@ -1,9 +1,9 @@
 {
-  "parent": "caerula_arbor:custom/batbedlower",
+  "parent": "caerula_arbor_reunite:custom/batbedlower",
   "textures": {
-    "all": "caerula_arbor:block/batbed",
-    "particle": "caerula_arbor:block/batbed",
-    "0": "caerula_arbor:block/batbed"
+    "all": "caerula_arbor_reunite:block/batbed",
+    "particle": "caerula_arbor_reunite:block/batbed",
+    "0": "caerula_arbor_reunite:block/batbed"
   },
   "render_type": "solid"
 }

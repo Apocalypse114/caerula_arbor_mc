@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "caerula_arbor_reunite:branded_land",
+    "beach",
+    "snowy_beach",
+    "stony_shore",
+    "#minecraft:is_beach",
+    "#caerula_arbor_reunite:marine_spawn_biome",
+    "#caerula_arbor_reunite:deepmarine_spawn_biome"
+  ]
+}

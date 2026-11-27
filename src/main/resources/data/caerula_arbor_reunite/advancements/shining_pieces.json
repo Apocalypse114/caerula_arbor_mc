@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    "title": {
+      "translate": "advancements.shining_pieces.title"
+    },
+    "description": {
+      "translate": "advancements.shining_pieces.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "shining_pieces_0": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "caerula_arbor_reunite:heteropic_piece"
+            ],
+            "count": {
+              "min": 1,
+              "max": 999
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:isharmla_core",
+      "caerula_arbor_reunite:isharlma_top",
+      "caerula_arbor_reunite:isharmla_bottom",
+      "caerula_arbor_reunite:craft_lantern",
+      "caerula_arbor_reunite:craft_book_shelf",
+      "caerula_arbor_reunite:vraft_breath_tide"
+    ]
+  },
+  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+}

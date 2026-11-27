@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#caerula_arbor_reunite:endspeaker_edible",
+    "caerula_arbor_reunite:endspeaker_0",
+    "caerula_arbor_reunite:endspeaker_1",
+    "caerula_arbor_reunite:endspeaker_2",
+    "caerula_arbor_reunite:endspeaker_3"
+  ]
+}

@@ -25,7 +25,7 @@ public class UseOilAndCreamProcedure {
 			return;
 		RemoveRandomOnRejectionProcedure.execute(entity);
 		{
-			double _setval = Math.max((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).player_light - 30, 0);
+			double _setval = Math.max((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light - 30, 0);
 			entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
 				capability.player_light = _setval;
 				capability.syncPlayerVariables(entity);

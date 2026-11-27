@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/nethersea_sniffer_egg"
+    "layer0": "caerula_arbor_reunite:item/nethersea_sniffer_egg"
   }
 }

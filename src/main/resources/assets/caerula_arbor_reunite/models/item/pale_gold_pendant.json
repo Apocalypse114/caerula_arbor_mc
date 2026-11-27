@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "caerula_arbor:item/pale_gold_pendant"
+    "layer0": "caerula_arbor_reunite:item/pale_gold_pendant"
   }
 }

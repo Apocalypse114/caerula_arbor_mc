@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -58,6 +59,7 @@ import net.apocalypse.careunite.procedures.AddLivingBarrierProcedure;
 import net.apocalypse.careunite.procedures.IsharmlaDoHurtTargetProcedure;
 import net.apocalypse.careunite.procedures.AddLayeredBarrierProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
@@ -73,7 +75,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Difficulty;
 
-public class IsharmlaEntity extends Monster implements GeoEntity {
+public class IsharmlaEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.STRING);
@@ -90,6 +92,7 @@ public class IsharmlaEntity extends Monster implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.YELLOW, ServerBossEvent.BossBarOverlay.NOTCHED_6);
 
 	//public static final SoundEvent SKADI_HIT = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skadi_hit"));
@@ -427,8 +430,8 @@ public class IsharmlaEntity extends Monster implements GeoEntity {
 		builder = builder.add(Attributes.ATTACK_DAMAGE, 16);
 		builder = builder.add(Attributes.FOLLOW_RANGE, 64);
 		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 1);
-		builder = builder.add(CaerulaArborModAttributes.GENERAL_DEFENSE.get(), 4);
-		builder = builder.add(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), 50);
+		builder = builder.add(BabelAttributes.DEFENSE.get(), 4);
+		builder = builder.add(BabelAttributes.MAGIC_RESISTANCE.get(), 50);
 		builder = builder.add(CaerulaArborModAttributes.SANITY_MODIFIER.get(), 0.01);
 		return builder;
 	}

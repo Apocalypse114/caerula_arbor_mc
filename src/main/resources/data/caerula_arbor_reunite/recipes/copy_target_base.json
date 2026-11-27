@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:targeted_base"
+    },
+    {
+      "item": "caerula_arbor_reunite:gene_sample_superb"
+    },
+    {
+      "item": "caerula_arbor_reunite:gene_sample_superb"
+    },
+    {
+      "item": "caerula_arbor_reunite:gene_sample_superb"
+    },
+    {
+      "item": "caerula_arbor_reunite:gene_sample_superb"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:targeted_base",
+    "count": 2
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/mizuki_doll",
+  "parent": "caerula_arbor_reunite:block/mizuki_doll",
   "display": {
     "thirdperson": {
       "rotation": [

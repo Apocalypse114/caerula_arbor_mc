@@ -31,7 +31,7 @@ public class HandleBalanceProcedure {
 		String output = "";
 		double balance = 0;
 		double amount = 0;
-		balance = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).plauyer_balance;
+		balance = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).plauyer_balance;
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == ItemStack.EMPTY.getItem()) {
 			if (entity.isShiftKeyDown()) {
 				output = Component.translatable("block.golden_chalise.inquiry").getString() + "" + Math.round(balance) + " /131072";

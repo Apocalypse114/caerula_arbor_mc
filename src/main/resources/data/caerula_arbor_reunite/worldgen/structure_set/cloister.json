@@ -1,0 +1,26 @@
+{
+  "structures": [
+    {
+      "structure": "caerula_arbor_reunite:cloister",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:abyssal_lab",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:iberia_eye",
+      "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:brand_palace",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 58,
+    "separation": 19,
+    "salt": 732155636
+  }
+}

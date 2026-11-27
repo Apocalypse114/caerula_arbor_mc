@@ -1,5 +1,5 @@
 {
-  "parent": "caerula_arbor:block/phloem_block",
+  "parent": "caerula_arbor_reunite:block/phloem_block",
   "display": {
     "thirdperson": {
       "rotation": [

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:heteropic_piece"
+    },
+    {
+      "item": "caerula_arbor_reunite:chitin_apple"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:enchanted_chitin_apple",
+    "count": 1
+  }
+}

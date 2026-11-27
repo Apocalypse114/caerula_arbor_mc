@@ -16,6 +16,7 @@ import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.IzumikOffspringEntity;
 import net.apocalypse.careunite.entity.IzumikEntity;
@@ -178,10 +179,10 @@ public class IzumikTicksProcedure {
 								if (entity.isAlive()) {
 									if (entity instanceof LivingEntity _entity)
 										_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.03));
-									if (entity instanceof LivingEntity _livingEntity65 && _livingEntity65.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-										_livingEntity65.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-												.setBaseValue(Math.min((entity instanceof LivingEntity _livingEntity63 && _livingEntity63.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-														? _livingEntity63.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+									if (entity instanceof LivingEntity _livingEntity65 && _livingEntity65.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+										_livingEntity65.getAttribute(BabelAttributes.DEFENSE.get())
+												.setBaseValue(Math.min((entity instanceof LivingEntity _livingEntity63 && _livingEntity63.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+														? _livingEntity63.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 														: 0) + 1, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05));
 									IzumikShockPreProcedure.execute(world, x, y, z, entity);
 								}

@@ -1,6 +1,6 @@
 {
-  "parent": "caerula_arbor:displaysettings/tideway_cradle",
+  "parent": "caerula_arbor_reunite:displaysettings/tideway_cradle",
   "textures": {
-    "particle": "caerula_arbor:block/tideway_item"
+    "particle": "caerula_arbor_reunite:block/tideway_item"
   }
 }

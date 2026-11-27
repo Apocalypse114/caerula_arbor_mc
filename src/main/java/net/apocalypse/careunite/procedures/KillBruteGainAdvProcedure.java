@@ -32,12 +32,6 @@ public class KillBruteGainAdvProcedure {
 							_player.getAdvancements().award(_adv, criteria);
 					}
 				}
-				if (world instanceof ServerLevel _level) {
-					ItemEntity entityToSpawn = new ItemEntity(_level, x, (y + 0.5), z, new ItemStack(CaerulaArborModItems.CRIMSON_TREATY.get()));
-					entityToSpawn.setPickUpDelay(10);
-					entityToSpawn.setUnlimitedLifetime();
-					_level.addFreshEntity(entityToSpawn);
-				}
 			}
 		}
 	}

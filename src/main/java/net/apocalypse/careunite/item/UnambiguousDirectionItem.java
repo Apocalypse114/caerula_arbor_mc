@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.apocalypse.careunite.procedures.PlayAnchorSoundProcedure;
 import net.apocalypse.careunite.procedures.GainLessSpeedProcedure;
 import net.apocalypse.careunite.procedures.AnchorSKillreleaseProcedure;
-import net.apocalypse.careunite.CaerulaTiers;
+import net.apocalypse.careunite.core.CaerulaTiers;
 
 import java.util.List;
 

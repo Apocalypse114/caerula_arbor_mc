@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:a_cup_of_water"
+    },
+    {
+      "item": "caerula_arbor_reunite:deep_seagrass"
+    },
+    {
+      "item": "caerula_arbor_reunite:deep_seagrass"
+    },
+    {
+      "item": "caerula_arbor_reunite:deep_seagrass"
+    },
+    {
+      "item": "minecraft:seagrass"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:deep_seagrass_juice",
+    "count": 1
+  }
+}

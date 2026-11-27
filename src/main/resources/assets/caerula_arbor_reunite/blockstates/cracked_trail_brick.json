@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "caerula_arbor:block/cracked_trail_brick"
+      "model": "caerula_arbor_reunite:block/cracked_trail_brick"
     }
   }
 }

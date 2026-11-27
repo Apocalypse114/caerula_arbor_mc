@@ -33,6 +33,7 @@ import net.minecraft.client.model.HumanoidModel;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.client.renderer.TrailriteArmorArmorRenderer;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -50,6 +51,7 @@ import net.minecraft.tags.DamageTypeTags;
 public class TrailriteArmorItem extends ArmorItem implements GeoItem {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public TrailriteArmorItem(ArmorItem.Type type, Item.Properties properties) {
 		super(new ArmorMaterial() {
@@ -160,13 +162,13 @@ public class TrailriteArmorItem extends ArmorItem implements GeoItem {
         UUID uuid = new UUID(slot.toString().hashCode(), 0);
         if (slot == this.getEquipmentSlot()){
             map = HashMultimap.create(map);
-            map.put(CaerulaArborModAttributes.SANITY_RESISTANCE.get(),
+            map.put(BabelAttributes.ELEMENTAL_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 17.5f, AttributeModifier.Operation.ADDITION));
             map.put(CaerulaArborModAttributes.SANITY_RATE.get(),
                     new AttributeModifier(uuid, name , 0.75f, AttributeModifier.Operation.ADDITION));
-            map.put(CaerulaArborModAttributes.GENERAL_DEFENSE.get(),
+            map.put(BabelAttributes.DEFENSE.get(),
                     new AttributeModifier(uuid, name , 3.5f, AttributeModifier.Operation.ADDITION));
-            map.put(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(),
+            map.put(BabelAttributes.MAGIC_RESISTANCE.get(),
                     new AttributeModifier(uuid, name , 8f, AttributeModifier.Operation.ADDITION));
         }
         return map;

@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -73,9 +74,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
-import net.apocalypse.careunite.Seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
-public class OceanizedEndermanEntity extends Monster implements GeoEntity, Seaborn {
+public class OceanizedEndermanEntity extends Monster implements IMCRSyncable, Seaborn {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedEndermanEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedEndermanEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedEndermanEntity.class, EntityDataSerializers.STRING);
@@ -88,6 +89,7 @@ public class OceanizedEndermanEntity extends Monster implements GeoEntity, Seabo
 	private long lastSwing;
 	private boolean creeperCharged;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public OceanizedEndermanEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.OCEANIZED_ENDERMAN.get(), world);

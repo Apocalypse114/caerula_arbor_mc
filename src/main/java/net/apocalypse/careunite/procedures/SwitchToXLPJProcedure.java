@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.OceanizeRabbitEntity;
 
@@ -30,10 +31,10 @@ public class SwitchToXLPJProcedure {
 			if (entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
 				_livingEntity8.getAttribute(Attributes.MAX_HEALTH)
 						.setBaseValue(((entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity7.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 10));
-			if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-				_livingEntity9.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).setBaseValue(32.5);
-			if (entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()))
-				_livingEntity10.getAttribute(CaerulaArborModAttributes.MAGIC_RESISTANCE.get()).setBaseValue(79.9);
+			if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+				_livingEntity9.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(32.5);
+			if (entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+				_livingEntity10.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(79.9);
 			if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.KNOCKBACK_RESISTANCE))
 				_livingEntity11.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

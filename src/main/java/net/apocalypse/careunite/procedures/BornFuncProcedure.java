@@ -14,6 +14,7 @@ import net.minecraft.core.registries.Registries;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -52,10 +53,10 @@ public class BornFuncProcedure {
 				_livingEntity6.getAttribute(Attributes.ARMOR)
 						.setBaseValue(((entity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity5.getAttribute(Attributes.ARMOR).getBaseValue() : 0)
 								+ 2 * CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting));
-			if (entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-				_livingEntity8.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								? _livingEntity7.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+			if (entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+				_livingEntity8.getAttribute(BabelAttributes.DEFENSE.get())
+						.setBaseValue(((entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+								? _livingEntity7.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 								: 0) + CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting));
 			if (entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ARMOR_TOUGHNESS))
 				_livingEntity10.getAttribute(Attributes.ARMOR_TOUGHNESS)
@@ -103,10 +104,10 @@ public class BornFuncProcedure {
 			if (entity instanceof LivingEntity _livingEntity32 && _livingEntity32.getAttributes().hasAttribute(Attributes.ARMOR))
 				_livingEntity32.getAttribute(Attributes.ARMOR)
 						.setBaseValue(((entity instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity31.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * armor_index));
-			if (entity instanceof LivingEntity _livingEntity34 && _livingEntity34.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()))
-				_livingEntity34.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity33 && _livingEntity33.getAttributes().hasAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get())
-								? _livingEntity33.getAttribute(CaerulaArborModAttributes.GENERAL_DEFENSE.get()).getBaseValue()
+			if (entity instanceof LivingEntity _livingEntity34 && _livingEntity34.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+				_livingEntity34.getAttribute(BabelAttributes.DEFENSE.get())
+						.setBaseValue(((entity instanceof LivingEntity _livingEntity33 && _livingEntity33.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+								? _livingEntity33.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
 								: 0) * armor_index));
 			if (entity instanceof LivingEntity _livingEntity36 && _livingEntity36.getAttributes().hasAttribute(Attributes.ARMOR_TOUGHNESS))
 				_livingEntity36.getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:cooked_peduncle"
+    },
+    {
+      "item": "caerula_arbor_reunite:cooked_peduncle"
+    },
+    {
+      "item": "caerula_arbor_reunite:item_nethersea_wheat"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:penduncle_noodle",
+    "count": 4
+  }
+}

@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -61,7 +62,7 @@ import javax.annotation.Nullable;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 
-public class AlchemyBaseEntity extends PathfinderMob implements GeoEntity {
+public class AlchemyBaseEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(AlchemyBaseEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(AlchemyBaseEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AlchemyBaseEntity.class, EntityDataSerializers.STRING);
@@ -70,6 +71,7 @@ public class AlchemyBaseEntity extends PathfinderMob implements GeoEntity {
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public AlchemyBaseEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.ALCHEMY_BASE.get(), world);

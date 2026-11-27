@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    "#caerula_arbor_reunite:bypass_protection",
+    "explosion",
+    "player_explosion",
+    "caerula_arbor_reunite:hand_spike",
+    "caerula_arbor_reunite:gunmu_damage",
+    "caerula_arbor_reunite:oceankiller_damage",
+    "caerula_arbor_reunite:brand_bomb",
+    "caerula_arbor_reunite:wipe_magic",
+    "caerula_arbor_reunite:warden_sonic",
+    "in_fire",
+    "on_fire",
+    "lava",
+    "fall",
+    "falling_block",
+    "caerula_arbor_reunite:hand_of_choker",
+    "caerula_arbor_reunite:ocean_wither",
+    "wither",
+    "indirect_magic",
+    "caerula_arbor_reunite:isharmla_cursed",
+    "caerula_arbor_reunite:isharmla_attack",
+    "caerula_arbor_reunite:ocean_real"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:nethersea_chicken_egg"
+    },
+    {
+      "item": "caerula_arbor_reunite:nethersea_chicken_egg"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_powder"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_powder"
+    },
+    {
+      "item": "caerula_arbor_reunite:trail_powder"
+    },
+    {
+      "tag": "caerula_arbor_reunite:fish_food"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:nethersea_preserved_egg",
+    "count": 2
+  }
+}

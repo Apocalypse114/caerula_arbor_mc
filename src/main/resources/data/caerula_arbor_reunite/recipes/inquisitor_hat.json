@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "caerula_arbor_reunite:inquisition_template"
+  },
+  "base": {
+    "item": "caerula_arbor_reunite:batalion_armor_helmet"
+  },
+  "addition": {
+    "item": "caerula_arbor_reunite:phloem_block"
+  },
+  "result": {
+    "item": "caerula_arbor_reunite:inquisition_armor_helmet"
+  }
+}

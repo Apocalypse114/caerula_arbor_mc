@@ -13,7 +13,6 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 
 import net.apocalypse.careunite.procedures.GiveSpearFightProcedure;
-import net.apocalypse.careunite.procedures.GainRelicSPEARProcedure;
 
 public class TheSpearItem extends SwordItem {
 	public TheSpearItem() {
@@ -42,13 +41,6 @@ public class TheSpearItem extends SwordItem {
 				return Ingredient.of();
 			}
 		}, 3, -2.5f, new Item.Properties().fireResistant());
-	}
-
-	@Override
-	public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
-		InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
-		GainRelicSPEARProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity, ar.getObject());
-		return ar;
 	}
 
 	@Override

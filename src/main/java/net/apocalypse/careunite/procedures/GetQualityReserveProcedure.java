@@ -10,6 +10,6 @@ public class GetQualityReserveProcedure {
 		if (entity == null)
 			return "";
 		return Component.translatable("p_evo.caerula_arbor_reunite.quality_reserve").getString() + ""
-				+ (int) ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElse(new CaerulaArborModVariables.PlayerVariables())).reserve_quality);
+				+ (int) ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quality);
 	}
 }

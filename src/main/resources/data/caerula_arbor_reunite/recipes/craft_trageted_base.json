@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "caerula_arbor_reunite:immunosuppressor"
+    },
+    {
+      "item": "caerula_arbor_reunite:base_egg"
+    },
+    {
+      "item": "caerula_arbor_reunite:immunosuppressor"
+    },
+    {
+      "tag": "caerula_arbor_reunite:gene"
+    },
+    {
+      "tag": "caerula_arbor_reunite:moist_item"
+    },
+    {
+      "tag": "caerula_arbor_reunite:gene"
+    },
+    {
+      "item": "caerula_arbor_reunite:targeted_base"
+    },
+    {
+      "item": "caerula_arbor_reunite:cell_cluster"
+    },
+    {
+      "item": "caerula_arbor_reunite:targeted_base"
+    }
+  ],
+  "result": {
+    "item": "caerula_arbor_reunite:targeted_base",
+    "count": 3
+  }
+}

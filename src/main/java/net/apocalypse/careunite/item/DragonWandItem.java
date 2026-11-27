@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.network.chat.Component;
 
 import net.apocalypse.careunite.procedures.CastDragonSpellProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -50,7 +51,7 @@ public class DragonWandItem extends Item {
 			builder.putAll(super.getDefaultAttributeModifiers(equipmentSlot));
 			builder.put(Attributes.ATTACK_DAMAGE, 
 				new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Item modifier", 9.5d, AttributeModifier.Operation.ADDITION));
-			builder.put(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), 
+			builder.put(BabelAttributes.MAGIC_RESISTANCE.get(), 
 				new AttributeModifier(MAGIC_UUID, "Item modifier", 25d, AttributeModifier.Operation.ADDITION));
 			return builder.build();
 		}

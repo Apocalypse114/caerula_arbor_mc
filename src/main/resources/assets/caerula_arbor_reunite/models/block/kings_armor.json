@@ -1,10 +1,10 @@
 {
-  "parent": "caerula_arbor:custom/armor",
+  "parent": "caerula_arbor_reunite:custom/armor",
   "textures": {
-    "all": "caerula_arbor:block/armor",
-    "particle": "caerula_arbor:block/kingsarmor",
-    "0": "caerula_arbor:block/armor",
-    "missing": "caerula_arbor:block/armor"
+    "all": "caerula_arbor_reunite:block/armor",
+    "particle": "caerula_arbor_reunite:block/kingsarmor",
+    "0": "caerula_arbor_reunite:block/armor",
+    "missing": "caerula_arbor_reunite:block/armor"
   },
   "render_type": "cutout_mipped"
 }

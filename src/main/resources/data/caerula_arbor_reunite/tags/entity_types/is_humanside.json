@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "#caerula_arbor_reunite:hunters",
+    "#caerula_arbor_reunite:inquisition",
+    "caerula_arbor_reunite:gladiia_whirl",
+    "caerula_arbor_reunite:chitin_golem",
+    "caerula_arbor_reunite:complex_chitin_golem",
+    "iron_golem",
+    "snow_golem",
+    "villager",
+    "caerula_arbor_reunite:last_knight_and_horse",
+    "caerula_arbor_reunite:the_last_knight",
+    "#caerula_arbor_reunite:oceanpet",
+    "caerula_arbor_reunite:aegir_mortar",
+    "caerula_arbor_reunite:iberia_monstrosity"
+  ]
+}

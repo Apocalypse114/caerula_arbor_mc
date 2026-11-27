@@ -17,7 +17,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.FriendlyByteBuf;
 
-import net.apocalypse.careunite.init.CaerulaArborModVillagerProfessions;
 import net.apocalypse.careunite.init.CaerulaArborModTabs;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.init.CaerulaArborModPotions;
@@ -30,6 +29,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModBlockEntities;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.function.Supplier;
@@ -62,7 +62,7 @@ public class CaerulaArborMod {
 		CaerulaArborModPotions.REGISTRY.register(bus);
 		CaerulaArborModPaintings.REGISTRY.register(bus);
 		CaerulaArborModParticleTypes.REGISTRY.register(bus);
-		CaerulaArborModVillagerProfessions.PROFESSIONS.register(bus);
+		//CaerulaArborModVillagerProfessions.PROFESSIONS.register(bus);
 		CaerulaArborModMenus.REGISTRY.register(bus);
 		CaerulaArborModAttributes.REGISTRY.register(bus);
 		// Start of user code block mod init

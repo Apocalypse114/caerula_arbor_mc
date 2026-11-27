@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "caerula_arbor:chitin_armor_helmet",
-    "caerula_arbor:chitin_armor_chestplate",
-    "caerula_arbor:chitin_armor_leggings",
-    "caerula_arbor:chitin_armor_boots"
+    "caerula_arbor_reunite:chitin_armor_helmet",
+    "caerula_arbor_reunite:chitin_armor_chestplate",
+    "caerula_arbor_reunite:chitin_armor_leggings",
+    "caerula_arbor_reunite:chitin_armor_boots"
   ]
 }

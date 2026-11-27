@@ -7,12 +7,13 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
 import net.apocalypse.careunite.procedures.ElectConductProcedure;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 public class ElectricConductionMobEffect extends MobEffect {
 	public ElectricConductionMobEffect() {
 		super(MobEffectCategory.HARMFUL, -13369396);
-		this.addAttributeModifier(CaerulaArborModAttributes.MAGIC_RESISTANCE.get(), "b84682b2-a6cc-3e4e-afd3-f1d42e39e82d", -0.1, AttributeModifier.Operation.MULTIPLY_BASE);
+		this.addAttributeModifier(BabelAttributes.MAGIC_RESISTANCE.get(), "b84682b2-a6cc-3e4e-afd3-f1d42e39e82d", -0.1, AttributeModifier.Operation.MULTIPLY_BASE);
 	}
 
 	@Override

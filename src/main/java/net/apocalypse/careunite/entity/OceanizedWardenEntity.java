@@ -9,6 +9,7 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -69,7 +70,7 @@ import net.apocalypse.careunite.procedures.InitWardenProcedure;
 import net.apocalypse.careunite.procedures.WardenDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.AlchemyCreation;
+import net.apocalypse.careunite.core.AlchemyCreation;
 
 import javax.annotation.Nullable;
 
@@ -79,7 +80,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.server.level.ServerLevel;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 
-public class OceanizedWardenEntity extends Monster implements GeoEntity, AlchemyCreation.InjectableEntity {
+public class OceanizedWardenEntity extends Monster implements IMCRSyncable, AlchemyCreation.InjectableEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedWardenEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedWardenEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedWardenEntity.class, EntityDataSerializers.STRING);
@@ -91,6 +92,7 @@ public class OceanizedWardenEntity extends Monster implements GeoEntity, Alchemy
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
+public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.NOTCHED_6);
 
 	public OceanizedWardenEntity(PlayMessages.SpawnEntity packet, Level world) {
