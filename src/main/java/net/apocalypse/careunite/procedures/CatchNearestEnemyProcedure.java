@@ -18,7 +18,7 @@ public class CatchNearestEnemyProcedure {
 				continue;
 			}
 			if (IsValidEnemyForIreneProcedure.execute(entityiterator, obj)) {
-				d = entityiterator != null ? obj.distanceTo(entityiterator) : -1;
+				d = obj.distanceTo(entityiterator);
 				if (d <= 4) {
 					if (d < minDist) {
 						minDist = d;

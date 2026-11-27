@@ -1,9 +1,9 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class CheckTShapeProcedure {
 	public static boolean execute(LevelAccessor world, double x, double y, double z, BlockState tgt) {
@@ -33,7 +33,7 @@ public class CheckTShapeProcedure {
 				world.destroyBlock(BlockPos.containing(x + 1, y, z), false);
 				world.destroyBlock(BlockPos.containing(x - 1, y - 1, z), false);
 				world.destroyBlock(BlockPos.containing(x + 1, y - 1, z), false);
-			} else if (direc == 1) {
+			} else {
 				world.destroyBlock(BlockPos.containing(x, y, z - 1), false);
 				world.destroyBlock(BlockPos.containing(x, y, z + 1), false);
 				world.destroyBlock(BlockPos.containing(x, y - 1, z - 1), false);

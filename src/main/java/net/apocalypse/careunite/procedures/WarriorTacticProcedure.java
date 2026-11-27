@@ -43,10 +43,6 @@ public class WarriorTacticProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, double amount) {
-		execute(null, world, x, y, z, entity, sourceentity, amount);
-	}
-
 	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, double amount) {
 		if (entity == null || sourceentity == null)
 			return;
@@ -100,42 +96,38 @@ public class WarriorTacticProcedure {
 				}
 				rate = 0.5;
 			}
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (entityiterator == entity) {
-						continue;
-					}
-					if (IsBatalionSuitProcedure.execute(entityiterator)) {
-						less = less - 0.06;
-					}
-					if (less <= 0.4) {
-						break;
-					}
-				}
-			}
-			if (event instanceof LivingHurtEvent _hurt) {
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator == entity) {
+                    continue;
+                }
+                if (IsBatalionSuitProcedure.execute(entityiterator)) {
+                    less = less - 0.06;
+                }
+                if (less <= 0.4) {
+                    break;
+                }
+            }
+            if (event instanceof LivingHurtEvent _hurt) {
 				_hurt.setAmount((float) (amount * rate * less));
 			}
 		} else if (entity instanceof IreneEntity || entity instanceof IshmaelEntity || entity instanceof TyphoeusEntity) {
 			less = 1;
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (entityiterator == entity) {
-						continue;
-					}
-					if (IsBatalionSuitProcedure.execute(entityiterator)) {
-						less = less - 0.06;
-					}
-					if (less <= 0.4) {
-						break;
-					}
-				}
-			}
-			if (event instanceof LivingHurtEvent _hurt) {
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator == entity) {
+                    continue;
+                }
+                if (IsBatalionSuitProcedure.execute(entityiterator)) {
+                    less = less - 0.06;
+                }
+                if (less <= 0.4) {
+                    break;
+                }
+            }
+            if (event instanceof LivingHurtEvent _hurt) {
 				_hurt.setAmount((float) (amount * less));
 			}
 		} else if (entity instanceof CorrectinalPhalaxVanguardEntity) {
@@ -167,23 +159,21 @@ public class WarriorTacticProcedure {
 			}
 			if (cosine > 0.5) {
 				less = 1;
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (entityiterator == entity) {
-							continue;
-						}
-						if (IsBatalionSuitProcedure.execute(entityiterator)) {
-							less = less - 0.06;
-						}
-						if (less <= llll) {
-							less = llll;
-							break;
-						}
-					}
-				}
-				if (event instanceof LivingHurtEvent _hurt) {
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator == entity) {
+                        continue;
+                    }
+                    if (IsBatalionSuitProcedure.execute(entityiterator)) {
+                        less = less - 0.06;
+                    }
+                    if (less <= llll) {
+                        less = llll;
+                        break;
+                    }
+                }
+                if (event instanceof LivingHurtEvent _hurt) {
 					_hurt.setAmount((float) (amount * rate * less));
 				}
 			}

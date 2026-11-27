@@ -3,7 +3,6 @@ package net.apocalypse.careunite.procedures;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -19,22 +18,15 @@ import net.minecraft.advancements.Advancement;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
-import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-
-import javax.annotation.Nullable;
 
 @Mod.EventBusSubscriber
 public class PlayerLogInProcedure {
 	@SubscribeEvent
 	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-		execute(event, event.getEntity().level(), event.getEntity());
+		execute(event.getEntity().level(), event.getEntity());
 	}
 
-	public static void execute(LevelAccessor world, Entity entity) {
-		execute(null, world, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, Entity entity) {
+    private static void execute(LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
 		double nowLvl = 0;
@@ -64,14 +56,12 @@ public class PlayerLogInProcedure {
 							_player.displayClientMessage(Component.literal(notice), false);
 					}
 				} else {
-					{
-						boolean _setval = false;
-						entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-							capability.show_stats = _setval;
-							capability.syncPlayerVariables(entity);
-						});
-					}
-				}
+                    boolean _setval = false;
+                    entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                        capability.show_stats = _setval;
+                        capability.syncPlayerVariables(entity);
+                    });
+                }
 			}
 		}
 	}

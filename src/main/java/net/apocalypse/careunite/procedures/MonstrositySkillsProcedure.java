@@ -50,7 +50,7 @@ public class MonstrositySkillsProcedure {
 				_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_SHOOT_P, (int) (shootP - 1));
 		} else if (meleeT <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 32) {
+				if (entity.distanceTo(enemy) <= 32) {
 					if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_SHOOT_P, Mth.nextInt(RandomSource.create(), 60, 80));
 					if (world instanceof Level _level) {
@@ -70,7 +70,7 @@ public class MonstrositySkillsProcedure {
 				_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_MELEE_SKILL_P, (int) (sklp1 - 1));
 		} else if (rangedT <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5) {
+				if (entity.distanceTo(enemy) <= 5) {
 					if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_MELEE_SKILL_P, 375);
 					if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
@@ -79,7 +79,8 @@ public class MonstrositySkillsProcedure {
 						_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_DURATION, 75);
 					dura = 75;
 					meleeT = 75;
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_PERCLY_TINY.get(), 75, 9, false, false));
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
@@ -105,7 +106,7 @@ public class MonstrositySkillsProcedure {
 				_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_RANGED_SKILL_P, (int) (sklp2 - 1));
 		} else if (meleeT <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 32) {
+				if (entity.distanceTo(enemy) <= 32) {
 					if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_RANGED_SKILL_TICK, 70);
 					if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
@@ -113,7 +114,8 @@ public class MonstrositySkillsProcedure {
 					if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_DURATION, 70);
 					dura = 70;
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 70, 1, false, false));
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
@@ -163,7 +165,7 @@ public class MonstrositySkillsProcedure {
 							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_shoot")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
 						}
 					}
-					ShootRocketToProcedure.execute(entity, GetRandomEnemyForIshmaelProcedure.execute(world, x, y, z, entity));
+					ShootRocketToProcedure.execute(entity, GetRandomEnemyForIshmaelProcedure.execute(world, entity));
 					ShootRocketToProcedure.execute(entity, enemy);
 				}
 			}

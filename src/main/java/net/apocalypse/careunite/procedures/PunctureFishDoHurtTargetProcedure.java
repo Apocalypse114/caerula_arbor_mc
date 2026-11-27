@@ -21,10 +21,9 @@ public class PunctureFishDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		CaerulaArborMod.queueServerWork(8, () -> {
+        CaerulaArborMod.queueServerWork(8, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 4.5) {
+				if (sourceentity.distanceTo(entity) <= 4.5) {
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:puncturefish_attack")), SoundSource.PLAYERS, 3, 1);

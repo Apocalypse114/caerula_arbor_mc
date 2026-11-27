@@ -1,14 +1,12 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.entity.Entity;
-import net.minecraft.network.chat.Component;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.CommandSourceStack;
-
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 
 public class RandomRemoveRejCommandProcedure {
 	public static void execute(CommandContext<CommandSourceStack> arguments) {
@@ -19,12 +17,10 @@ public class RandomRemoveRejCommandProcedure {
 					RemoveRandomOnRejectionProcedure.execute(entityiterator);
 					info = Component.translatable("command.rejection.clear.random.remove").getString();
 					info = info.replace("<player>", entityiterator.getDisplayName().getString());
-					{
-						final String _success = info;
-						final boolean _informAdmins = true;
-						arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-					}
-				} else {
+                    final String _success = info;
+                    final boolean _informAdmins = true;
+                    arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+                } else {
 					info = Component.translatable("command.rejection.nope").getString();
 					info = info.replace("<player>", entityiterator.getDisplayName().getString());
 					arguments.getSource().sendFailure(Component.literal(info));

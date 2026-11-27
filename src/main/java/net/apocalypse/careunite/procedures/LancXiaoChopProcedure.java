@@ -34,13 +34,11 @@ public class LancXiaoChopProcedure {
 		ty = ene.getY();
 		tz = ene.getZ() + Mth.nextDouble(RandomSource.create(), -0.25, 0.25);
 		EndspeakerLinkPtcToProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), tx, ty, tz);
-		{
-			Entity _ent = entity;
-			_ent.teleportTo(tx, ty, tz);
-			if (_ent instanceof ServerPlayer _serverPlayer)
-				_serverPlayer.connection.teleport(tx, ty, tz, _ent.getYRot(), _ent.getXRot());
-		}
-		if (world instanceof ServerLevel _level)
+        Entity _ent = entity;
+        _ent.teleportTo(tx, ty, tz);
+        if (_ent instanceof ServerPlayer _serverPlayer)
+            _serverPlayer.connection.teleport(tx, ty, tz, _ent.getYRot(), _ent.getXRot());
+        if (world instanceof ServerLevel _level)
 			_level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get(), tx, (ty + 0.75), tz, 18, 0.75, 0.75, 0.75, 0.15);
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {

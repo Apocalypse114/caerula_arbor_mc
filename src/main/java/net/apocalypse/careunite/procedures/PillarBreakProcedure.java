@@ -1,11 +1,10 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.block.state.properties.Property;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.core.BlockPos;
-
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
 
 import java.util.Map;
 
@@ -22,19 +21,19 @@ public class PillarBreakProcedure {
 				}
 			}
 		}
-		{
-			BlockPos _bp = BlockPos.containing(xx, yy - 2, zz);
-			BlockState _bs = CaerulaArborModBlocks.TIDEBISHOP_CORE_EMPTY.get().defaultBlockState();
-			BlockState _bso = world.getBlockState(_bp);
-			for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-				Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-				if (_property != null && _bs.getValue(_property) != null)
-					try {
-						_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-					} catch (Exception e) {
-					}
-			}
-			world.setBlock(_bp, _bs, 3);
-		}
-	}
+        BlockPos _bp = BlockPos.containing(xx, yy - 2, zz);
+        BlockState _bs = CaerulaArborModBlocks.TIDEBISHOP_CORE_EMPTY.get().defaultBlockState();
+        BlockState _bso = world.getBlockState(_bp);
+        for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+            if (_property != null) {
+                _bs.getValue(_property);
+                try {
+                    _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                } catch (Exception e) {
+                }
+            }
+        }
+        world.setBlock(_bp, _bs, 3);
+    }
 }

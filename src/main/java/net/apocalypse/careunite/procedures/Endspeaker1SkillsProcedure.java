@@ -26,15 +26,17 @@ public class Endspeaker1SkillsProcedure {
 		if (evo > 0) {
 			if (entity instanceof Endspeaker1Entity _datEntSetL)
 				_datEntSetL.getEntityData().set(Endspeaker1Entity.DATA_isEvolving, true);
-			if (entity instanceof LivingEntity _entity)
-				_entity.setHealth((float) Math.max(Math.round((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * (300 - evo) * 0.0033333), 1));
-			if (!(entity instanceof LivingEntity _livEnt6 && _livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            LivingEntity _entity = (LivingEntity) entity;
+            _entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+            LivingEntity _livEnt6 = (LivingEntity) entity;
+            if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
 			}
 			if (evo <= 260) {
-				if (!(entity instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(MobEffects.INVISIBILITY))) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _livEnt8 = (LivingEntity) entity;
+                if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
 				}
 			}

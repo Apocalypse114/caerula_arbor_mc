@@ -33,12 +33,10 @@ public class TrailReplaceProcedure {
 						}
 					}
 				}
-				{
-					BlockPos _pos = BlockPos.containing(xx, yy, zz);
-					Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(xx + 0.5, yy, zz + 0.5), null);
-					world.destroyBlock(_pos, false);
-				}
-				world.setBlock(BlockPos.containing(xx, yy, zz), (toPlace.getBlock().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp6 ? toPlace.setValue(_withbp6, water) : toPlace), 3);
+                BlockPos _pos = BlockPos.containing(xx, yy, zz);
+                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(xx + 0.5, yy, zz + 0.5), null);
+                world.destroyBlock(_pos, false);
+                world.setBlock(BlockPos.containing(xx, yy, zz), (toPlace.getBlock().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp6 ? toPlace.setValue(_withbp6, water) : toPlace), 3);
 				world.levelEvent(2001, BlockPos.containing(xx, yy, zz), Block.getId(CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState()));
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {

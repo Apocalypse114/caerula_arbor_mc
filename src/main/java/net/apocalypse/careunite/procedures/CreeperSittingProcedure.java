@@ -19,9 +19,9 @@ public class CreeperSittingProcedure {
 		owner = entity instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (entity instanceof CreeperPetEntity _datEntL2 && _datEntL2.getEntityData().get(CreeperPetEntity.DATA_SIT)) {
-			if (!(entity instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(MobEffects.MOVEMENT_SLOWDOWN))) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+			if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+				if (!_datEntL2.level().isClientSide())
+					_datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
 			}
 			entity.setShiftKeyDown(true);
 			RemoveTargetProcedure.execute(entity);

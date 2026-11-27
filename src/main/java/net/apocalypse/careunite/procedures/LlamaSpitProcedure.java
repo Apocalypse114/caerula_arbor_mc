@@ -26,23 +26,23 @@ public class LlamaSpitProcedure {
 				0.9F + entity.level().getRandom().nextFloat() * 0.2F);
 		if (entity instanceof OceanizedLlamaEntity _datEntL0 && _datEntL0.getEntityData().get(OceanizedLlamaEntity.DATA_CHARGED)) {
 			Level projectileLevel = entity.level();
-			if (!projectileLevel.isClientSide() && entity instanceof LivingEntity _shootFrom) {
-				LivingEntity pSpitter = _shootFrom;
-				AbstractArrow entityToSpawn = new ElectShootEntity(CaerulaArborModEntities.ELECT_SHOOT.get(), projectileLevel);
-				entityToSpawn.setPos(
-				 	pSpitter.getX() - 
-				 		(double)(pSpitter.getBbWidth() + 1.0F) * 0.5D * (double)Mth.sin(pSpitter.yBodyRot * ((float)Math.PI / 180F)), 
-				 	pSpitter.getEyeY() - (double)0.1F, 
-				 	pSpitter.getZ() + 
-				 		(double)(pSpitter.getBbWidth() + 1.0F) * 0.5D * (double)Mth.cos(pSpitter.yBodyRot * ((float)Math.PI / 180F)));
-				entityToSpawn.setOwner(_shootFrom);
-				entityToSpawn.setBaseDamage(4);
-				entityToSpawn.setKnockback(0);
-				entityToSpawn.setSilent(true);
-				entityToSpawn.setPierceLevel((byte)4);
-				entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y+0.15, _shootFrom.getLookAngle().z, 2, 15f);
-				projectileLevel.addFreshEntity(entityToSpawn);
-			}
+			if (!projectileLevel.isClientSide()) {
+                LivingEntity pSpitter = _datEntL0;
+                AbstractArrow entityToSpawn = new ElectShootEntity(CaerulaArborModEntities.ELECT_SHOOT.get(), projectileLevel);
+                entityToSpawn.setPos(
+                        pSpitter.getX() -
+                                (double) (pSpitter.getBbWidth() + 1.0F) * 0.5D * (double) Mth.sin(pSpitter.yBodyRot * ((float) Math.PI / 180F)),
+                        pSpitter.getEyeY() - (double) 0.1F,
+                        pSpitter.getZ() +
+                                (double) (pSpitter.getBbWidth() + 1.0F) * 0.5D * (double) Mth.cos(pSpitter.yBodyRot * ((float) Math.PI / 180F)));
+                entityToSpawn.setOwner(_datEntL0);
+                entityToSpawn.setBaseDamage(4);
+                entityToSpawn.setKnockback(0);
+                entityToSpawn.setSilent(true);
+                entityToSpawn.setPierceLevel((byte) 4);
+                entityToSpawn.shoot(_datEntL0.getLookAngle().x, _datEntL0.getLookAngle().y + 0.15, _datEntL0.getLookAngle().z, 2, 15f);
+                projectileLevel.addFreshEntity(entityToSpawn);
+            }
 		} else {
 			llamaSpit(entity);
 		}

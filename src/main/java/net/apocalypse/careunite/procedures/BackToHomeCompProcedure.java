@@ -29,15 +29,20 @@ public class BackToHomeCompProcedure {
 					_datEntSetL.getEntityData().set(ComplexChitinGolemEntity.DATA_rooted, true);
 				CaerulaArborMod.LOGGER.info(("Complex Chitin Golem " + entity.getDisplayName().getString() + "has recognize x:" + Math.round(x) + " z:" + Math.round(z) + " as base"));
 			}
-		} else if (Math.random() < 0.01 && !(entity instanceof Mob _mobEnt8 && _mobEnt8.isAggressive())) {
-			rx = x - (entity instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(ComplexChitinGolemEntity.DATA_rootX) : 0);
-			rz = z - (entity instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(ComplexChitinGolemEntity.DATA_rootZ) : 0);
-			dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
-			if (dist >= 24) {
-				dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
-				if (entity instanceof Mob _entity)
-					_entity.getNavigation().moveTo(x - rx * dist1 / dist, y, z - rz * dist1 / dist, 1);
-			}
-		}
+		} else {
+            if (Math.random() < 0.01) {
+                Mob _mobEnt8 = (Mob) entity;
+                if (!_mobEnt8.isAggressive()) {
+                    rx = x - (entity instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(ComplexChitinGolemEntity.DATA_rootX) : 0);
+                    rz = z - (entity instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(ComplexChitinGolemEntity.DATA_rootZ) : 0);
+                    dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
+                    if (dist >= 24) {
+                        dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
+                        Mob _entity = (Mob) entity;
+                        _entity.getNavigation().moveTo(x - rx * dist1 / dist, y, z - rz * dist1 / dist, 1);
+                    }
+                }
+            }
+        }
 	}
 }

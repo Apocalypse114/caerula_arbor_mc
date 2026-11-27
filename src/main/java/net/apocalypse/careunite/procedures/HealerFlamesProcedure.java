@@ -43,42 +43,40 @@ public class HealerFlamesProcedure {
 				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_blast")), SoundSource.PLAYERS, 2, 1, false);
 			}
 		}
-		{
-			final Vec3 _center = new Vec3((entity.getX()), (entity.getY()), (entity.getZ()));
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside")))) {
-					continue;
-				}
-				if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
-					continue;
-				}
-				if (!(entityiterator instanceof Mob)) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 6) {
-					vx = entityiterator.getX() - entity.getX();
-					vz = entityiterator.getZ() - entity.getZ();
-					if (vx == 0) {
-						vx = 1;
-					}
-					if (vz == 0) {
-						vz = 1;
-					}
-					dist = Math.sqrt(vx * vx + vz * vz);
-					entityiterator.push((0.85 / Math.max(vx, vx / dist)), 0.25, (0.85 / Math.max(vz, vz / dist)));
-					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 60, 0, false, false));
-					CaerulaArborMod.queueServerWork(8, () -> {
-						if (entity.isAlive()) {
-							entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.INDIRECT_MAGIC), entity),
-									(float) ((entity instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
-						}
-					});
-				}
-			}
-		}
-		CaerulaArborMod.queueServerWork(7, () -> {
+        final Vec3 _center = new Vec3((entity.getX()), (entity.getY()), (entity.getZ()));
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside")))) {
+                continue;
+            }
+            if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
+                continue;
+            }
+            if (!(entityiterator instanceof Mob entity1)) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= 6) {
+                vx = entityiterator.getX() - entity.getX();
+                vz = entityiterator.getZ() - entity.getZ();
+                if (vx == 0) {
+                    vx = 1;
+                }
+                if (vz == 0) {
+                    vz = 1;
+                }
+                dist = Math.sqrt(vx * vx + vz * vz);
+                entityiterator.push((0.85 / Math.max(vx, vx / dist)), 0.25, (0.85 / Math.max(vz, vz / dist)));
+                if (!entity1.level().isClientSide())
+                    entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 60, 0, false, false));
+                CaerulaArborMod.queueServerWork(8, () -> {
+                    if (entity.isAlive()) {
+                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.INDIRECT_MAGIC), entity),
+                                (float) ((entity instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                    }
+                });
+            }
+        }
+        CaerulaArborMod.queueServerWork(7, () -> {
 			if (entity.isAlive()) {
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {

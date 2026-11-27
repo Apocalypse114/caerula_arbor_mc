@@ -23,9 +23,7 @@ public class ComchitinSkillProcedure {
 			return;
 		Entity enemy = null;
 		double sklp1 = 0;
-		double sklp2 = 0;
-		double perc = 0;
-		double dura = 0;
+        double dura = 0;
 		CompChitinGolemTextureProcedure.execute(entity);
 		if (!entity.isAlive()) {
 			return;
@@ -45,13 +43,14 @@ public class ComchitinSkillProcedure {
 				_datEntSetI.getEntityData().set(ComplexChitinGolemEntity.DATA_skillp, (int) (sklp1 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5 && dura < 1) {
+				if (entity.distanceTo(enemy) <= 5 && dura < 1) {
 					if (entity instanceof ComplexChitinGolemEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(ComplexChitinGolemEntity.DATA_duration, 110);
 					if (entity instanceof ComplexChitinGolemEntity) {
 						((ComplexChitinGolemEntity) entity).setAnimation("animation.complex_chitin_golem.spin");
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 9, false, false));
 					if (entity instanceof ComplexChitinGolemEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(ComplexChitinGolemEntity.DATA_skillp, 400);
@@ -79,7 +78,7 @@ public class ComchitinSkillProcedure {
 					});
 					CaerulaArborMod.queueServerWork(20, () -> {
 						if (entity.isAlive()) {
-							if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            if (!_entity.level().isClientSide())
 								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 0, false, false));
 						}
 					});

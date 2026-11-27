@@ -59,14 +59,12 @@ public class OcarinoSongProcedure {
 						bs = cradle.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip5 ? cradle.getValue(_getip5) : -1;
 						if (cradle.getBlock() == CaerulaArborModBlocks.TIDEWAY_CRADLE.get()) {
 							if (bs == 0) {
-								{
-									int _value = 1;
-									BlockPos _pos = BlockPos.containing(px, py, pz);
-									BlockState _bs = world.getBlockState(_pos);
-									if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-										world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-								}
-								if (Math.random() < 0.05) {
+                                int _value = 1;
+                                BlockPos _pos = BlockPos.containing(px, py, pz);
+                                BlockState _bs = world.getBlockState(_pos);
+                                if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                                if (Math.random() < 0.05) {
 									if (world instanceof ServerLevel _level) {
 										Entity entityToSpawn = CaerulaArborModEntities.LINGERING_PATHSHAPER.get().spawn(_level, BlockPos.containing(px, py + 1, pz), MobSpawnType.MOB_SUMMONED);
 										if (entityToSpawn != null) {
@@ -81,14 +79,12 @@ public class OcarinoSongProcedure {
 										}
 									}
 								}
-								{
-									ItemStack _ist = itemstack;
-									if (_ist.hurt(1, RandomSource.create(), null)) {
-										_ist.shrink(1);
-										_ist.setDamageValue(0);
-									}
-								}
-								if (entity instanceof Player _player && !_player.level().isClientSide())
+                                ItemStack _ist = itemstack;
+                                if (_ist.hurt(1, RandomSource.create(), null)) {
+                                    _ist.shrink(1);
+                                    _ist.setDamageValue(0);
+                                }
+                                if (entity instanceof Player _player && !_player.level().isClientSide())
 									_player.displayClientMessage(Component.literal((Component.translatable("item.caerula_arbor_reunite.language_key.description_15").getString())), false);
 								if (entity instanceof Player _player) {
 									ItemStack _stktoremove = new ItemStack(CaerulaArborModItems.WHIRL_EYE.get());
@@ -97,14 +93,12 @@ public class OcarinoSongProcedure {
 								found = true;
 							}
 						} else if (cradle.getBlock() == CaerulaArborModBlocks.ENDSPEAKER_NEST.get()) {
-							{
-								ItemStack _ist = itemstack;
-								if (_ist.hurt(1, RandomSource.create(), null)) {
-									_ist.shrink(1);
-									_ist.setDamageValue(0);
-								}
-							}
-							world.destroyBlock(BlockPos.containing(px, py, pz), false);
+                            ItemStack _ist = itemstack;
+                            if (_ist.hurt(1, RandomSource.create(), null)) {
+                                _ist.shrink(1);
+                                _ist.setDamageValue(0);
+                            }
+                            world.destroyBlock(BlockPos.containing(px, py, pz), false);
 							if (entity instanceof Player _player && !_player.level().isClientSide())
 								_player.displayClientMessage(Component.literal((Component.translatable("spawn.endspeaker").getString())), false);
 							if (entity instanceof Player _player) {
@@ -119,21 +113,17 @@ public class OcarinoSongProcedure {
 							}
 						} else if (cradle.getBlock() == CaerulaArborModBlocks.MIZUKI_STATUE.get()) {
 							if (bs == 0) {
-								{
-									int _value = 1;
-									BlockPos _pos = BlockPos.containing(px, py, pz);
-									BlockState _bs = world.getBlockState(_pos);
-									if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-										world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-								}
-								{
-									ItemStack _ist = itemstack;
-									if (_ist.hurt(1, RandomSource.create(), null)) {
-										_ist.shrink(1);
-										_ist.setDamageValue(0);
-									}
-								}
-								if (world instanceof ServerLevel _level) {
+                                int _value = 1;
+                                BlockPos _pos = BlockPos.containing(px, py, pz);
+                                BlockState _bs = world.getBlockState(_pos);
+                                if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                                ItemStack _ist = itemstack;
+                                if (_ist.hurt(1, RandomSource.create(), null)) {
+                                    _ist.shrink(1);
+                                    _ist.setDamageValue(0);
+                                }
+                                if (world instanceof ServerLevel _level) {
 									Entity entityToSpawn = CaerulaArborModEntities.IZUMIK.get().spawn(_level, BlockPos.containing(px, py, pz), MobSpawnType.MOB_SUMMONED);
 									if (entityToSpawn != null) {
 										entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
@@ -149,14 +139,12 @@ public class OcarinoSongProcedure {
 							}
 						} else if (cradle.getBlock() == CaerulaArborModBlocks.HIGHMORE_SPAWNBLOCK.get()) {
 							world.setBlock(BlockPos.containing(px, py, pz), CaerulaArborModBlocks.HIGHMORE_SPAWNING_BLOCK.get().defaultBlockState(), 3);
-							{
-								ItemStack _ist = itemstack;
-								if (_ist.hurt(1, RandomSource.create(), null)) {
-									_ist.shrink(1);
-									_ist.setDamageValue(0);
-								}
-							}
-							if (entity instanceof Player _player && !_player.level().isClientSide())
+                            ItemStack _ist = itemstack;
+                            if (_ist.hurt(1, RandomSource.create(), null)) {
+                                _ist.shrink(1);
+                                _ist.setDamageValue(0);
+                            }
+                            if (entity instanceof Player _player && !_player.level().isClientSide())
 								_player.displayClientMessage(Component.literal((Component.translatable("spawn.highmore").getString())), false);
 							if (entity instanceof Player _player) {
 								ItemStack _stktoremove = new ItemStack(CaerulaArborModItems.WHIRL_EYE.get());
@@ -171,14 +159,12 @@ public class OcarinoSongProcedure {
 									entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
 								}
 							}
-							{
-								ItemStack _ist = itemstack;
-								if (_ist.hurt(1, RandomSource.create(), null)) {
-									_ist.shrink(1);
-									_ist.setDamageValue(0);
-								}
-							}
-							if (entity instanceof Player _player && !_player.level().isClientSide())
+                            ItemStack _ist = itemstack;
+                            if (_ist.hurt(1, RandomSource.create(), null)) {
+                                _ist.shrink(1);
+                                _ist.setDamageValue(0);
+                            }
+                            if (entity instanceof Player _player && !_player.level().isClientSide())
 								_player.displayClientMessage(Component.literal((Component.translatable("item.caerula_arbor_reunite.language_key.description_16").getString())), false);
 							if (entity instanceof Player _player) {
 								ItemStack _stktoremove = new ItemStack(CaerulaArborModItems.WHIRL_EYE.get());
@@ -193,21 +179,21 @@ public class OcarinoSongProcedure {
 								ItemStack _stktoremove = new ItemStack(CaerulaArborModItems.WHIRL_EYE.get());
 								_player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
 							}
-							{
-								BlockPos _bp = BlockPos.containing(px, py, pz);
-								BlockState _bs = CaerulaArborModBlocks.UNDERTIDE_SPAWN.get().defaultBlockState();
-								BlockState _bso = world.getBlockState(_bp);
-								for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-									Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-									if (_property != null && _bs.getValue(_property) != null)
-										try {
-											_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-										} catch (Exception e) {
-										}
-								}
-								world.setBlock(_bp, _bs, 3);
-							}
-							found = true;
+                            BlockPos _bp = BlockPos.containing(px, py, pz);
+                            BlockState _bs = CaerulaArborModBlocks.UNDERTIDE_SPAWN.get().defaultBlockState();
+                            BlockState _bso = world.getBlockState(_bp);
+                            for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                                Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                                if (_property != null) {
+                                    _bs.getValue(_property);
+                                    try {
+                                        _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                                    } catch (Exception e) {
+                                    }
+                                }
+                            }
+                            world.setBlock(_bp, _bs, 3);
+                            found = true;
 							if (world instanceof ServerLevel _level) {
 								Entity entityToSpawn = CaerulaArborModEntities.BISHOP_FISH.get().spawn(_level, BlockPos.containing(px + 0.5, py, pz + 0.5), MobSpawnType.MOB_SUMMONED);
 								if (entityToSpawn != null) {

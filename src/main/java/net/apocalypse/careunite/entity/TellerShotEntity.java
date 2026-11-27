@@ -72,7 +72,7 @@ public class TellerShotEntity extends AbstractArrow implements ItemSupplier {
 	@Override
 	public void onHitEntity(EntityHitResult entityHitResult) {
 		super.onHitEntity(entityHitResult);
-		KillSelfProcedure.execute(this.level(), entityHitResult.getEntity(), this);
+		KillSelfProcedure.execute(entityHitResult.getEntity(), this);
 	}
 
 	@Override

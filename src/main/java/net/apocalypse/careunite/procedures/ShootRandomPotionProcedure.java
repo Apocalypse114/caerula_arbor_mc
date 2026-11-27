@@ -38,172 +38,154 @@ public class ShootRandomPotionProcedure {
 			potion = Mth.nextInt(RandomSource.create(), 0, 4);
 			if (potion == 0) {
 				if (isUndead) {
-					{
-						Entity _shootFrom = obj;
-						Level projectileLevel = _shootFrom.level();
-						if (!projectileLevel.isClientSide()) {
-							Projectile _entityToSpawn = new Object() {
-								public Projectile getPotion(Level level, Entity shooter) {
-									ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-									entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY_II.get()));
-									entityToSpawn.setOwner(shooter);
-									return entityToSpawn;
-								}
-							}.getPotion(projectileLevel, obj);
-							_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-							_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-							projectileLevel.addFreshEntity(_entityToSpawn);
-						}
-					}
-				} else {
-					{
-						Entity _shootFrom = obj;
-						Level projectileLevel = _shootFrom.level();
-						if (!projectileLevel.isClientSide()) {
-							Projectile _entityToSpawn = new Object() {
-								public Projectile getPotion(Level level, Entity shooter) {
-									ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-									entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.HARMING));
-									entityToSpawn.setOwner(shooter);
-									return entityToSpawn;
-								}
-							}.getPotion(projectileLevel, obj);
-							_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-							_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-							projectileLevel.addFreshEntity(_entityToSpawn);
-						}
-					}
-				}
+                    Entity _shootFrom = obj;
+                    Level projectileLevel = _shootFrom.level();
+                    if (!projectileLevel.isClientSide()) {
+                        Projectile _entityToSpawn = new Object() {
+                            public Projectile getPotion(Level level, Entity shooter) {
+                                ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY_II.get()));
+                                entityToSpawn.setOwner(shooter);
+                                return entityToSpawn;
+                            }
+                        }.getPotion(projectileLevel, obj);
+                        _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                        _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                        projectileLevel.addFreshEntity(_entityToSpawn);
+                    }
+                } else {
+                    Entity _shootFrom = obj;
+                    Level projectileLevel = _shootFrom.level();
+                    if (!projectileLevel.isClientSide()) {
+                        Projectile _entityToSpawn = new Object() {
+                            public Projectile getPotion(Level level, Entity shooter) {
+                                ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.HARMING));
+                                entityToSpawn.setOwner(shooter);
+                                return entityToSpawn;
+                            }
+                        }.getPotion(projectileLevel, obj);
+                        _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                        _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                        projectileLevel.addFreshEntity(_entityToSpawn);
+                    }
+                }
 			} else if (potion == 1) {
-				{
-					Entity _shootFrom = obj;
-					Level projectileLevel = _shootFrom.level();
-					if (!projectileLevel.isClientSide()) {
-						Projectile _entityToSpawn = new Object() {
-							public Projectile getPotion(Level level, Entity shooter) {
-								ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-								entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY.get()));
-								entityToSpawn.setOwner(shooter);
-								return entityToSpawn;
-							}
-						}.getPotion(projectileLevel, obj);
-						_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-						_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-						projectileLevel.addFreshEntity(_entityToSpawn);
-					}
-				}
-			} else if (potion == 2) {
-				{
-					Entity _shootFrom = obj;
-					Level projectileLevel = _shootFrom.level();
-					if (!projectileLevel.isClientSide()) {
-						Projectile _entityToSpawn = new Object() {
-							public Projectile getPotion(Level level, Entity shooter) {
-								ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-								entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.POISON));
-								entityToSpawn.setOwner(shooter);
-								return entityToSpawn;
-							}
-						}.getPotion(projectileLevel, obj);
-						_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-						_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-						projectileLevel.addFreshEntity(_entityToSpawn);
-					}
-				}
-			} else if (potion == 3) {
-				{
-					Entity _shootFrom = obj;
-					Level projectileLevel = _shootFrom.level();
-					if (!projectileLevel.isClientSide()) {
-						Projectile _entityToSpawn = new Object() {
-							public Projectile getPotion(Level level, Entity shooter) {
-								ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-								entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.LONG_WEAKNESS));
-								entityToSpawn.setOwner(shooter);
-								return entityToSpawn;
-							}
-						}.getPotion(projectileLevel, obj);
-						_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-						_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-						projectileLevel.addFreshEntity(_entityToSpawn);
-					}
-				}
-			} else if (potion == 4) {
-				{
-					Entity _shootFrom = obj;
-					Level projectileLevel = _shootFrom.level();
-					if (!projectileLevel.isClientSide()) {
-						Projectile _entityToSpawn = new Object() {
-							public Projectile getPotion(Level level, Entity shooter) {
-								ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-								entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.SLOWNESS));
-								entityToSpawn.setOwner(shooter);
-								return entityToSpawn;
-							}
-						}.getPotion(projectileLevel, obj);
-						_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-						_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-						projectileLevel.addFreshEntity(_entityToSpawn);
-					}
-				}
-			}
+                Entity _shootFrom = obj;
+                Level projectileLevel = _shootFrom.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getPotion(Level level, Entity shooter) {
+                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY.get()));
+                            entityToSpawn.setOwner(shooter);
+                            return entityToSpawn;
+                        }
+                    }.getPotion(projectileLevel, obj);
+                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            } else if (potion == 2) {
+                Entity _shootFrom = obj;
+                Level projectileLevel = _shootFrom.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getPotion(Level level, Entity shooter) {
+                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.POISON));
+                            entityToSpawn.setOwner(shooter);
+                            return entityToSpawn;
+                        }
+                    }.getPotion(projectileLevel, obj);
+                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            } else if (potion == 3) {
+                Entity _shootFrom = obj;
+                Level projectileLevel = _shootFrom.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getPotion(Level level, Entity shooter) {
+                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.LONG_WEAKNESS));
+                            entityToSpawn.setOwner(shooter);
+                            return entityToSpawn;
+                        }
+                    }.getPotion(projectileLevel, obj);
+                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            } else if (potion == 4) {
+                Entity _shootFrom = obj;
+                Level projectileLevel = _shootFrom.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getPotion(Level level, Entity shooter) {
+                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.SLOWNESS));
+                            entityToSpawn.setOwner(shooter);
+                            return entityToSpawn;
+                        }
+                    }.getPotion(projectileLevel, obj);
+                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            }
 			if (Math.random() < 0.5) {
 				if (isUndead) {
-					{
-						Entity _shootFrom = obj;
-						Level projectileLevel = _shootFrom.level();
-						if (!projectileLevel.isClientSide()) {
-							Projectile _entityToSpawn = new Object() {
-								public Projectile getPotion(Level level, Entity shooter) {
-									ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-									entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY_II.get()));
-									entityToSpawn.setOwner(shooter);
-									return entityToSpawn;
-								}
-							}.getPotion(projectileLevel, obj);
-							_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-							_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-							projectileLevel.addFreshEntity(_entityToSpawn);
-						}
-					}
-				} else {
-					{
-						Entity _shootFrom = obj;
-						Level projectileLevel = _shootFrom.level();
-						if (!projectileLevel.isClientSide()) {
-							Projectile _entityToSpawn = new Object() {
-								public Projectile getPotion(Level level, Entity shooter) {
-									ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-									entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.HARMING));
-									entityToSpawn.setOwner(shooter);
-									return entityToSpawn;
-								}
-							}.getPotion(projectileLevel, obj);
-							_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-							_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-							projectileLevel.addFreshEntity(_entityToSpawn);
-						}
-					}
-				}
+                    Entity _shootFrom = obj;
+                    Level projectileLevel = _shootFrom.level();
+                    if (!projectileLevel.isClientSide()) {
+                        Projectile _entityToSpawn = new Object() {
+                            public Projectile getPotion(Level level, Entity shooter) {
+                                ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY_II.get()));
+                                entityToSpawn.setOwner(shooter);
+                                return entityToSpawn;
+                            }
+                        }.getPotion(projectileLevel, obj);
+                        _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                        _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                        projectileLevel.addFreshEntity(_entityToSpawn);
+                    }
+                } else {
+                    Entity _shootFrom = obj;
+                    Level projectileLevel = _shootFrom.level();
+                    if (!projectileLevel.isClientSide()) {
+                        Projectile _entityToSpawn = new Object() {
+                            public Projectile getPotion(Level level, Entity shooter) {
+                                ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.HARMING));
+                                entityToSpawn.setOwner(shooter);
+                                return entityToSpawn;
+                            }
+                        }.getPotion(projectileLevel, obj);
+                        _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                        _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                        projectileLevel.addFreshEntity(_entityToSpawn);
+                    }
+                }
 			} else {
-				{
-					Entity _shootFrom = obj;
-					Level projectileLevel = _shootFrom.level();
-					if (!projectileLevel.isClientSide()) {
-						Projectile _entityToSpawn = new Object() {
-							public Projectile getPotion(Level level, Entity shooter) {
-								ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
-								entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY.get()));
-								entityToSpawn.setOwner(shooter);
-								return entityToSpawn;
-							}
-						}.getPotion(projectileLevel, obj);
-						_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-						_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
-						projectileLevel.addFreshEntity(_entityToSpawn);
-					}
-				}
-			}
+                Entity _shootFrom = obj;
+                Level projectileLevel = _shootFrom.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getPotion(Level level, Entity shooter) {
+                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.INST_SANITY.get()));
+                            entityToSpawn.setOwner(shooter);
+                            return entityToSpawn;
+                        }
+                    }.getPotion(projectileLevel, obj);
+                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 1, 2);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            }
 		}
 	}
 }

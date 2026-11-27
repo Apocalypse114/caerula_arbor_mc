@@ -1,16 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.entity.IsharmlaEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.IsharmlaEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
 
 public class IsharmlaSkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -45,14 +43,15 @@ public class IsharmlaSkillsProcedure {
 		canAttack = !(enemy == null) && enemy.isAlive();
 		if (isMonster) {
 			IsharmlaRimProcedure.execute(world, x, y, z, entity);
-			if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+            LivingEntity _livingEntity11 = (LivingEntity) entity;
+            if (_livingEntity11.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
 				_livingEntity11.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(0);
 			if (sklp1 > 0) {
 				if (entity instanceof IsharmlaEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_SKILLP_1, (int) (sklp1 - 1));
 			} else if (dura <= 0) {
 				if (canAttack) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 32) {
+					if (entity.distanceTo(enemy) <= 32) {
 						if (entity instanceof IsharmlaEntity) {
 							((IsharmlaEntity) entity).setAnimation("animation.isharmla.tail_monster");
 						}
@@ -72,7 +71,7 @@ public class IsharmlaSkillsProcedure {
 					_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_SKILLP_2, (int) (sklp2 - 1));
 			} else if (dura <= 0) {
 				if (canAttack) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 32) {
+					if (entity.distanceTo(enemy) <= 32) {
 						if (entity instanceof IsharmlaEntity) {
 							((IsharmlaEntity) entity).setAnimation("animation.isharmla.bite_monster");
 						}
@@ -81,7 +80,8 @@ public class IsharmlaSkillsProcedure {
 						if (entity instanceof IsharmlaEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_DURATION, 40);
 						dura = 40;
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        LivingEntity _entity = (LivingEntity) entity;
+                        if (!_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 9, false, false));
 						CaerulaArborMod.queueServerWork(15, () -> {
 							IsharmlaBiteProcedure.execute(world, x, y, z, entity);
@@ -128,7 +128,8 @@ public class IsharmlaSkillsProcedure {
 				if (entity instanceof IsharmlaEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_DURATION, 30);
 				dura = 30;
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) entity;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 9, false, false));
 				DistributeIsharmlaTearProcedure.execute(world, x, y, z);
 			}

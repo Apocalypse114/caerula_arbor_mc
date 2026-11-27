@@ -15,8 +15,7 @@ public class HurtMartusProcedure {
 		if (obj == null)
 			return;
 		double amount = 0;
-		Entity player = null;
-		amount = (obj instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * perc + num;
+        amount = (obj instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * perc + num;
 		if (amount > 0) {
 			obj.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:inv_killer"))), source), (float) amount);
 		}

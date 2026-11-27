@@ -13,9 +13,7 @@ public class DetectForTrailProcedure {
 		double dx = 0;
 		double dy = 0;
 		double dz = 0;
-		BlockState tobeeaten = Blocks.AIR.defaultBlockState();
-		once = false;
-		dx = -2;
+        dx = -2;
 		for (int index0 = 0; index0 < 5; index0++) {
 			dz = -2;
 			for (int index1 = 0; index1 < 5; index1++) {

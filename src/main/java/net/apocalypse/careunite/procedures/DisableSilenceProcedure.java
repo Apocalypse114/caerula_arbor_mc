@@ -14,10 +14,8 @@ public class DisableSilenceProcedure {
 		CaerulaArborModVariables.MapVariables.get(world).syncData(world);
 		CaerulaArborModVariables.MapVariables.get(world).strategy_silence = 0;
 		CaerulaArborModVariables.MapVariables.get(world).syncData(world);
-		{
-			final String _success = (Component.translatable("command.evolution.silence.ban").getString());
-			final boolean _informAdmins = true;
-			arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-		}
-	}
+        final String _success = (Component.translatable("command.evolution.silence.ban").getString());
+        final boolean _informAdmins = true;
+        arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+    }
 }

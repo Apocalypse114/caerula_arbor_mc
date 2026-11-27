@@ -13,8 +13,7 @@ import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 
 public class ChanceToOvaryProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
-		double chance = 0;
-		double rate = 0;
+        double rate = 0;
 		if (!(world.getDifficulty() == Difficulty.PEACEFUL)) {
 			if (!(world.getBlockFloorHeight(BlockPos.containing(x, y + 1, z)) > 0) && !(world.getBlockFloorHeight(BlockPos.containing(x, y + 2, z)) > 0)) {
 				if ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip4 ? blockstate.getValue(_getip4) : -1) == 0) {
@@ -32,24 +31,20 @@ public class ChanceToOvaryProcedure {
 						SummonRandomSeabornProcedure.execute(world, rate, x + 0.5, y + 1.5, z + 0.5);
 					}
 					if (!(blockstate.getBlock().getStateDefinition().getProperty("powered") instanceof BooleanProperty _getbp8 && blockstate.getValue(_getbp8))) {
-						{
-							int _value = 1;
-							BlockPos _pos = BlockPos.containing(x, y, z);
-							BlockState _bs = world.getBlockState(_pos);
-							if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-								world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-						}
-					}
+                        int _value = 1;
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        BlockState _bs = world.getBlockState(_pos);
+                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                    }
 				}
 				if (blockstate.getBlock().getStateDefinition().getProperty("powered") instanceof BooleanProperty _getbp11 && blockstate.getValue(_getbp11)) {
-					{
-						int _value = 0;
-						BlockPos _pos = BlockPos.containing(x, y, z);
-						BlockState _bs = world.getBlockState(_pos);
-						if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-							world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-					}
-				}
+                    int _value = 0;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                        world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                }
 			}
 		}
 	}

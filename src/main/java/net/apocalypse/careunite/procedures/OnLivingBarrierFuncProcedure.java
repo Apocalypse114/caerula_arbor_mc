@@ -11,10 +11,8 @@ public class OnLivingBarrierFuncProcedure {
 		if (damagesource == null || entity == null)
 			return 0;
 		double amount1 = 0;
-		Entity sEnt = null;
-		amount1 = amount;
-		sEnt = damagesource.getEntity();
-		if (entity instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.SEABORN_DECREASE.get())) {
+        amount1 = amount;
+        if (entity instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.SEABORN_DECREASE.get())) {
 			amount1 = amount1 * 2;
 		}
 		return amount1;

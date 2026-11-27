@@ -27,11 +27,9 @@ public class RocketExplodeProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity immediatesourceentity, double ddd) {
 		if (entity == null || immediatesourceentity == null)
 			return;
-		Entity enemy = null;
-		double damage = 0;
+        double damage = 0;
 		double r = 0;
-		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-		if (world instanceof Level _level) {
+        if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.explode")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
 			} else {
@@ -42,20 +40,18 @@ public class RocketExplodeProcedure {
 			_level.sendParticles(ParticleTypes.EXPLOSION, x, y, z, 3, 1, 1, 1, 0.1);
 		r = 3;
 		damage = ddd;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
-					if (new Vec3(x, y, z).distanceTo(new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()))) <= r) {
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))),
-								immediatesourceentity, entity), (float) (damage * Mth.nextDouble(RandomSource.create(), 1, 2)));
-					}
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
+                if (new Vec3(x, y, z).distanceTo(new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()))) <= r) {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))),
+                            immediatesourceentity, entity), (float) (damage * Mth.nextDouble(RandomSource.create(), 1, 2)));
+                }
+            }
+        }
+    }
 }

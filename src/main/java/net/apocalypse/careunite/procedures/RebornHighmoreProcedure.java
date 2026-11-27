@@ -39,14 +39,12 @@ public class RebornHighmoreProcedure {
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(ParticleTypes.WAX_ON, (x + 0.5), (y + 0.5), (z + 0.5), 16, 2, 2, 2, 0.15);
 			for (int index0 = 0; index0 < 16; index0++) {
-				{
-					ItemStack _ist = (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
-					if (_ist.hurt(64, RandomSource.create(), null)) {
-						_ist.shrink(1);
-						_ist.setDamageValue(0);
-					}
-				}
-			}
+                ItemStack _ist = (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+                if (_ist.hurt(64, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;

@@ -38,56 +38,54 @@ public class FindNearestSwallowableMobProcedure {
 		Entity aMaya = null;
 		minDIst = 999;
 		minPlayerDist = 999;
-		{
-			final Vec3 _center = new Vec3(x, (y + 24), z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_edible")))) {
-					if (entityiterator instanceof BaselayerAbyssalEntity && InquirybilityProcedure.execute(world, 0)) {
-						continue;
-					} else if (entityiterator instanceof PredatorAbyssalEntity && InquirybilityProcedure.execute(world, 1)) {
-						continue;
-					} else if (entityiterator instanceof GuideAbyssalEntity && InquirybilityProcedure.execute(world, 2)) {
-						continue;
-					} else if (entityiterator instanceof SplasherAbyssalEntity && InquirybilityProcedure.execute(world, 3)) {
-						continue;
-					} else if (entityiterator instanceof UmbrellaAbyssalEntity && InquirybilityProcedure.execute(world, 4)) {
-						continue;
-					} else if (entityiterator instanceof CrackerAbyssalEntity && InquirybilityProcedure.execute(world, 5)) {
-						continue;
-					}
-					curDist = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
-					if (curDist < minDIst) {
-						minDIst = curDist;
-						sacrifice = entityiterator;
-					}
-				} else if (entityiterator instanceof Player && !(new Object() {
-					public boolean checkGamemode(Entity _ent) {
-						if (_ent instanceof ServerPlayer _serverPlayer) {
-							return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-						} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-							return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-									&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-						}
-						return false;
-					}
-				}.checkGamemode(entityiterator))) {
-					curPlayerDist = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
-					if (curPlayerDist < minPlayerDist) {
-						minPlayerDist = curPlayerDist;
-						player = entityiterator;
-					}
-				} else if (aMaya == null && ((entityiterator.getDisplayName().getString()).equals("阿玛雅") || (entityiterator.getDisplayName().getString()).equals("Amaya"))) {
-					if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"))) || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity) {
-						aMaya = entityiterator;
-					}
-				}
-			}
-		}
-		if (sacrifice == null) {
+        final Vec3 _center = new Vec3(x, (y + 24), z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_edible")))) {
+                if (entityiterator instanceof BaselayerAbyssalEntity && InquirybilityProcedure.execute(world, 0)) {
+                    continue;
+                } else if (entityiterator instanceof PredatorAbyssalEntity && InquirybilityProcedure.execute(world, 1)) {
+                    continue;
+                } else if (entityiterator instanceof GuideAbyssalEntity && InquirybilityProcedure.execute(world, 2)) {
+                    continue;
+                } else if (entityiterator instanceof SplasherAbyssalEntity && InquirybilityProcedure.execute(world, 3)) {
+                    continue;
+                } else if (entityiterator instanceof UmbrellaAbyssalEntity && InquirybilityProcedure.execute(world, 4)) {
+                    continue;
+                } else if (entityiterator instanceof CrackerAbyssalEntity && InquirybilityProcedure.execute(world, 5)) {
+                    continue;
+                }
+                curDist = entity.distanceTo(entityiterator);
+                if (curDist < minDIst) {
+                    minDIst = curDist;
+                    sacrifice = entityiterator;
+                }
+            } else if (entityiterator instanceof Player && !(new Object() {
+                public boolean checkGamemode(Entity _ent) {
+                    if (_ent instanceof ServerPlayer _serverPlayer) {
+                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                    }
+                    return false;
+                }
+            }.checkGamemode(entityiterator))) {
+                curPlayerDist = entity.distanceTo(entityiterator);
+                if (curPlayerDist < minPlayerDist) {
+                    minPlayerDist = curPlayerDist;
+                    player = entityiterator;
+                }
+            } else if (aMaya == null && ((entityiterator.getDisplayName().getString()).equals("阿玛雅") || (entityiterator.getDisplayName().getString()).equals("Amaya"))) {
+                if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"))) || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity) {
+                    aMaya = entityiterator;
+                }
+            }
+        }
+        if (sacrifice == null) {
 			if (aMaya == null) {
 				if (player == null) {
 					return entity;

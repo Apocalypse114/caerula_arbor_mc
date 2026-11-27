@@ -29,7 +29,7 @@ public class InfantrySkillProcedure {
 			} else {
 				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null)) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5 && enemy.isAlive()) {
+					if (entity.distanceTo(enemy) <= 5 && enemy.isAlive()) {
 						if (entity instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(CorrectionalPhalanxyInfantryEntity.DATA_skillp2, 200);
 						if (entity instanceof CorrectionalPhalanxyInfantryEntity) {

@@ -9,7 +9,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -66,13 +65,11 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.IsNotFakeDyingProcedure;
 import net.apocalypse.careunite.procedures.HighmoreRimProcedure;
 import net.apocalypse.careunite.procedures.HighmoreInitProcedure;
 import net.apocalypse.careunite.procedures.GiveAdvHighmoreProcedure;
 import net.apocalypse.careunite.procedures.DropRelicHighmoreProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
@@ -495,7 +492,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 30) {
 			this.remove(HighmoreEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropRelicHighmoreProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
+			DropRelicHighmoreProcedure.execute();
 		}
 	}
 

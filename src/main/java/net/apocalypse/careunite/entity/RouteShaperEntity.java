@@ -8,7 +8,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -59,7 +58,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.IsNotFakeDyingProcedure;
 import net.apocalypse.careunite.procedures.IgniteRouteshaperProcedure;
 import net.apocalypse.careunite.procedures.EraceFactalsProcedure;
@@ -375,7 +373,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(RouteShaperEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropRelicRouteProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
+			DropRelicRouteProcedure.execute(this.level());
 		}
 	}
 

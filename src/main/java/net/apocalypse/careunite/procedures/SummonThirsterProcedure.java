@@ -19,8 +19,7 @@ public class SummonThirsterProcedure {
 	public static InteractionResult execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return InteractionResult.PASS;
-		double state = 0;
-		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.WHIRL_EYE.get()) {
+        if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.WHIRL_EYE.get()) {
 			if (world instanceof ServerLevel _level) {
 				Entity entityToSpawn = CaerulaArborModEntities.THIRSTER.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
 				if (entityToSpawn != null) {

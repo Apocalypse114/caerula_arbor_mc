@@ -23,10 +23,7 @@ public class RecycleLittleHelperProcedure {
 	public static InteractionResult execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return InteractionResult.PASS;
-		double tgtX = 0;
-		double tgtY = 0;
-		double tgtZ = 0;
-		if (!world.isClientSide() && ((sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.APOCALYPSE.get()) : false) && entity instanceof Al1SHelperEntity) {
+        if (!world.isClientSide() && ((sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.APOCALYPSE.get()) : false) && entity instanceof Al1SHelperEntity) {
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(ParticleTypes.FLAME, x, y, z, 32, 0.75, 0.75, 0.75, 0.15);
 			if (world instanceof Level _level) {

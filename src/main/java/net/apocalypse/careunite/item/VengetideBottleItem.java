@@ -4,7 +4,6 @@ package net.apocalypse.careunite.item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.player.Player;
@@ -54,7 +53,7 @@ public class VengetideBottleItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		DrinkVengetideBottleProcedure.execute(world, x, y, z, entity, itemstack);
+		DrinkVengetideBottleProcedure.execute(world, entity, itemstack);
 		return retval;
 	}
 }

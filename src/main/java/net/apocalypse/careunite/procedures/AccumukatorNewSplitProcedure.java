@@ -18,11 +18,10 @@ public class AccumukatorNewSplitProcedure {
 				if (entity instanceof AccumulatorProkaryoteEntity) {
 					((AccumulatorProkaryoteEntity) entity).setAnimation("animation.accumulator.split");
 				}
-				if (entity instanceof LivingEntity _entity)
-					_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5));
-				if (entity instanceof AccumulatorProkaryoteEntity _datEntSetL)
+                _datEntL4.setHealth((float) (_datEntL4.getMaxHealth() * 0.5));
+                if (entity instanceof AccumulatorProkaryoteEntity _datEntSetL)
 					_datEntSetL.getEntityData().set(AccumulatorProkaryoteEntity.DATA_split, false);
-				if (!(entity instanceof LivingEntity _livEnt9 && _livEnt9.hasEffect(CaerulaArborModMobEffects.MUTE.get()))) {
+				if (!_datEntL4.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
 					CaerulaArborMod.queueServerWork(10, () -> {
 						SummonHoarderCloneProcedure.execute(world, entity);
 					});

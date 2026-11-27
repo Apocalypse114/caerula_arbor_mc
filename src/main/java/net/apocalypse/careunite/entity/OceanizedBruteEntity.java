@@ -8,7 +8,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -68,7 +67,6 @@ import net.minecraft.core.BlockPos;
 import net.apocalypse.careunite.procedures.PiglinFlyProcedure;
 import net.apocalypse.careunite.procedures.KillBruteGainAdvProcedure;
 import net.apocalypse.careunite.procedures.InitPiglinSanityProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.procedures.BruteAdddamageProcedure;
 import net.apocalypse.careunite.procedures.BruteDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -208,7 +206,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		KillBruteGainAdvProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, source.getEntity());
+		KillBruteGainAdvProcedure.execute(this, source.getEntity());
 	}
 
 	@Override

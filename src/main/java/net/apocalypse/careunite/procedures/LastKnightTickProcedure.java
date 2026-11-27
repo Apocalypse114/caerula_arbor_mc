@@ -15,12 +15,9 @@ public class LastKnightTickProcedure {
 		if (entity == null)
 			return;
 		Entity enemy = null;
-		boolean shelled = false;
-		double spawn = 0;
-		double skillp = 0;
+        double skillp = 0;
 		double duration = 0;
-		double idle = 0;
-		if (!entity.isAlive()) {
+        if (!entity.isAlive()) {
 			return;
 		}
 		skillp = entity instanceof TheLastKnightEntity _datEntI ? _datEntI.getEntityData().get(TheLastKnightEntity.DATA_skillp) : 0;
@@ -38,12 +35,13 @@ public class LastKnightTickProcedure {
 				_datEntSetI.getEntityData().set(TheLastKnightEntity.DATA_skillp, (int) (skillp - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) < 4) {
+				if (entity.distanceTo(enemy) < 4) {
 					if (entity instanceof TheLastKnightEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(TheLastKnightEntity.DATA_duration, 90);
 					if (entity instanceof TheLastKnightEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(TheLastKnightEntity.DATA_skillp, 390);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 0, false, false));
 					if (entity instanceof TheLastKnightEntity) {
 						((TheLastKnightEntity) entity).setAnimation("animation.last_knight.skill");

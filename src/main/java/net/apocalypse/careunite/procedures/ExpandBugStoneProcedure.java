@@ -27,14 +27,12 @@ public class ExpandBugStoneProcedure {
 				}
 			}
 			if (target.getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
-				{
-					int _value = (int) (durab - 1);
-					BlockPos _pos = BlockPos.containing(x, y, z);
-					BlockState _bs = world.getBlockState(_pos);
-					if (_bs.getBlock().getStateDefinition().getProperty("durability") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-						world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-				}
-				world.setBlock(BlockPos.containing(x + ddd.getStepX(), y + ddd.getStepY(), z + ddd.getStepZ()), (new Object() {
+                int _value = (int) (durab - 1);
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                BlockState _bs = world.getBlockState(_pos);
+                if (_bs.getBlock().getStateDefinition().getProperty("durability") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                world.setBlock(BlockPos.containing(x + ddd.getStepX(), y + ddd.getStepY(), z + ddd.getStepZ()), (new Object() {
 					public BlockState with(BlockState _bs, String _property, int _newValue) {
 						Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
 						return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;

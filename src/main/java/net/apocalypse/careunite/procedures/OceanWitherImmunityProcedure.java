@@ -25,11 +25,7 @@ public class OceanWitherImmunityProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity) {
-		execute(null, damagesource, entity);
-	}
-
-	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity) {
+    private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)
 			return;
 		if ((entity instanceof OceanizedWitherEntity _datEntL0 && _datEntL0.getEntityData().get(OceanizedWitherEntity.DATA_shelled)

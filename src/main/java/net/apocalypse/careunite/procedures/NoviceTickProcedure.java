@@ -22,13 +22,11 @@ public class NoviceTickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		Entity enemy = null;
-		double sklp = 0;
+        double sklp = 0;
 		double dura = 0;
 		if (entity.isAlive()) {
 			sklp = entity instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(NoviceAlchemistEntity.DATA_SKILL_P) : 0;
-			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-			if (sklp > 0) {
+            if (sklp > 0) {
 				if (entity instanceof NoviceAlchemistEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(NoviceAlchemistEntity.DATA_SKILL_P, (int) (sklp - 1));
 			} else {

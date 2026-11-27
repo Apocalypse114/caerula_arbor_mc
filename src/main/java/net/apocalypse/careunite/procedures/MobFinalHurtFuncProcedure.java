@@ -3,7 +3,6 @@ package net.apocalypse.careunite.procedures;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -22,22 +21,16 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 
-import javax.annotation.Nullable;
-
 @Mod.EventBusSubscriber
 public class MobFinalHurtFuncProcedure {
 	@SubscribeEvent
 	public static void entityTakesDamage(LivingDamageEvent event) {
 		if (event != null && event.getEntity() != null) {
-			execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getSource(), event.getEntity(), event.getAmount());
+			execute(event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getSource(), event.getEntity(), event.getAmount());
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, double amount) {
-		execute(null, world, x, y, z, damagesource, entity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, double amount) {
+    private static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, double amount) {
 		if (damagesource == null || entity == null)
 			return;
 		Entity sss = null;

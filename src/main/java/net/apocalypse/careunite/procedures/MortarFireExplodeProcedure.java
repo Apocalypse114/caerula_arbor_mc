@@ -34,36 +34,32 @@ public class MortarFireExplodeProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, double radius, double strength, double type) {
 		if (entity == null)
 			return;
-		Entity enemy = null;
-		double damage = 0;
+        double damage = 0;
 		double d = 0;
-		double angle = 0;
-		damage = (entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * strength;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * radius) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
-					continue;
-				}
-				if (!(entityiterator instanceof Monster)) {
-					if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) instanceof Player || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) instanceof AegirMortarEntity)) {
-						continue;
-					}
-				}
-				if (IsSameTeamProcedure.execute(entity, entityiterator)) {
-					continue;
-				}
-				if (new Vec3(x, y, z).distanceTo(new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()))) <= radius) {
-					entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:brand_bomb"))), entity),
-							(float) damage);
-				}
-			}
-		}
-		d = radius;
+        damage = (entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * strength;
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * radius) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
+                continue;
+            }
+            if (!(entityiterator instanceof Monster)) {
+                if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) instanceof Player || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) instanceof AegirMortarEntity)) {
+                    continue;
+                }
+            }
+            if (IsSameTeamProcedure.execute(entity, entityiterator)) {
+                continue;
+            }
+            if (new Vec3(x, y, z).distanceTo(new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()))) <= radius) {
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:brand_bomb"))), entity),
+                        (float) damage);
+            }
+        }
+        d = radius;
 		if (type == 0) {
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {

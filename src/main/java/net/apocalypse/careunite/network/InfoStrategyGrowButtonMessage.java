@@ -64,7 +64,7 @@ public class InfoStrategyGrowButtonMessage {
 			return;
 		if (buttonID == 0) {
 
-			OpenStraGUIProcedure.execute(world, x, y, z, entity);
+			OpenStraGUIProcedure.execute(x, y, z, entity);
 		}
 	}
 

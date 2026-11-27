@@ -1,17 +1,15 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.BlockPos;
 import net.apocalypse.careunite.entity.OceanizedWanderingTraderEntity;
 import net.minecraft.world.entity.LivingEntity;
 
 public class LightnNearestLlamaProcedure {
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+	public static void execute(LevelAccessor world, Entity entity) {
 		if (entity instanceof OceanizedWanderingTraderEntity trd)
 {
 			LivingEntity llama = trd.lightLlama();

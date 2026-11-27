@@ -32,31 +32,29 @@ public class EndspeakerRangedFlyProcedure {
 					(float) (atk * 1.75));
 			count = 3;
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-					if (!(entityiterator == enemy)) {
-						continue;
-					}
-				}
-				if (entityiterator == entity) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 4) {
-					entityiterator.push(0, 0.33, 0);
-					entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), entity),
-							(float) (atk * 1.75));
-					count = count - 1;
-				}
-				if (count <= 0) {
-					break;
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                if (!(entityiterator == enemy)) {
+                    continue;
+                }
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= 4) {
+                entityiterator.push(0, 0.33, 0);
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), entity),
+                        (float) (atk * 1.75));
+                count = count - 1;
+            }
+            if (count <= 0) {
+                break;
+            }
+        }
+    }
 }

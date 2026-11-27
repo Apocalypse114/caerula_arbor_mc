@@ -11,13 +11,10 @@ import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 
 public class CallSilverfishAroundProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
-		boolean once = false;
-		double hardness = 0;
-		double dx = 0;
+        double dx = 0;
 		double dy = 0;
 		double dz = 0;
-		double limithard = 0;
-		if (world.isClientSide()) {
+        if (world.isClientSide()) {
 			return;
 		}
 		if (ModGriefSettingsProcedure.execute(world)) {

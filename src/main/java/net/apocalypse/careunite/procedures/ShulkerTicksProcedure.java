@@ -1,24 +1,22 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.Direction;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.entity.OceanizedShulkerEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class ShulkerTicksProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -34,20 +32,17 @@ public class ShulkerTicksProcedure {
 		double variant = 0;
 		if (entity.isAlive()) {
 			if (entity.tickCount <= 3) {
-				{
-					Entity _ent = entity;
-					_ent.setYRot(0);
-					_ent.setXRot(0);
-					_ent.setYBodyRot(_ent.getYRot());
-					_ent.setYHeadRot(_ent.getYRot());
-					_ent.yRotO = _ent.getYRot();
-					_ent.xRotO = _ent.getXRot();
-					if (_ent instanceof LivingEntity _entity) {
-						_entity.yBodyRotO = _entity.getYRot();
-						_entity.yHeadRotO = _entity.getYRot();
-					}
-				}
-			}
+                entity.setYRot(0);
+                entity.setXRot(0);
+                entity.setYBodyRot(entity.getYRot());
+                entity.setYHeadRot(entity.getYRot());
+                entity.yRotO = entity.getYRot();
+                entity.xRotO = entity.getXRot();
+                if (entity instanceof LivingEntity _entity) {
+                    _entity.yBodyRotO = _entity.getYRot();
+                    _entity.yHeadRotO = _entity.getYRot();
+                }
+            }
 			variant = entity instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedShulkerEntity.DATA_VARIANT) : 0;
 			if (variant == 1) {
 				if (entity instanceof OceanizedShulkerEntity animatable)
@@ -127,10 +122,12 @@ public class ShulkerTicksProcedure {
 			}
 			if (peekTime <= 0) {
 				if (variant == 2) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SHULKER_BUFF.get(), 5, 2, false, false));
 				} else if (variant == 3) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SHULKER_BUFF.get(), 5, 9, false, false));
 				} else {
 					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
@@ -139,13 +136,13 @@ public class ShulkerTicksProcedure {
 			} else {
 				if (entity instanceof OceanizedShulkerEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(OceanizedShulkerEntity.DATA_PEEK_TIME, (int) (peekTime - 1));
-				if (entity instanceof LivingEntity _entity)
-					_entity.removeEffect(CaerulaArborModMobEffects.SHULKER_BUFF.get());
+                LivingEntity _entity = (LivingEntity) entity;
+                _entity.removeEffect(CaerulaArborModMobEffects.SHULKER_BUFF.get());
 			}
 			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (shootDelay <= 0) {
 				if (!(enemy == null) && enemy.isAlive()) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {
+					if (entity.distanceTo(enemy) <= 24) {
 						if (entity instanceof OceanizedShulkerEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(OceanizedShulkerEntity.DATA_SHOOT_DELAY, Mth.nextInt(RandomSource.create(), 40, 60));
 						if (entity instanceof OceanizedShulkerEntity _datEntSetI)
@@ -164,7 +161,8 @@ public class ShulkerTicksProcedure {
 							if (entity instanceof OceanizedShulkerEntity) {
 								((OceanizedShulkerEntity) entity).setAnimation("animation.oceanized_shulker.attack_withfeet");
 							}
-							if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            LivingEntity _entity = (LivingEntity) entity;
+                            if (!_entity.level().isClientSide())
 								_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 9, false, false));
 						}
 						ShootShulkerBulletProcedure.execute(world, x, y, z, entity, enemy);

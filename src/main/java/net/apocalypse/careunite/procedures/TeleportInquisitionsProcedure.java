@@ -28,8 +28,7 @@ public class TeleportInquisitionsProcedure {
 		double num = 0;
 		double tX = 0;
 		double tZ = 0;
-		double rand = 0;
-		double tY = 0;
+        double tY = 0;
 		double dx = 0;
 		double dz = 0;
 		String log = "";
@@ -56,13 +55,10 @@ public class TeleportInquisitionsProcedure {
 								num = num + 1;
 								entityiterator.getPersistentData().putString("recentCommander", name);
 								RemoveTargetProcedure.execute(entityiterator);
-								{
-									Entity _ent = entityiterator;
-									_ent.teleportTo((tx + dx), tY, (tz + dz));
-									if (_ent instanceof ServerPlayer _serverPlayer)
-										_serverPlayer.connection.teleport((tx + dx), tY, (tz + dz), _ent.getYRot(), _ent.getXRot());
-								}
-								if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                entityiterator.teleportTo((tx + dx), tY, (tz + dz));
+                                if (entityiterator instanceof ServerPlayer _serverPlayer)
+                                    _serverPlayer.connection.teleport((tx + dx), tY, (tz + dz), entityiterator.getYRot(), entityiterator.getXRot());
+                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
 									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 300, 0, false, false));
 								break;
 							}

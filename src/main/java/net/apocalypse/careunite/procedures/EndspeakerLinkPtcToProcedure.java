@@ -1,23 +1,20 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.particles.SimpleParticleType;
-import net.minecraft.core.BlockPos;
-
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class EndspeakerLinkPtcToProcedure {
 	public static void execute(LevelAccessor world, double fromX, double fromY, double fromZ, double toX, double toY, double toZ) {
-		double vx = 0;
-		double vy = 0;
-		double vz = 0;
-		double size = 0;
+		double vx;
+		double vy;
+		double vz;
+		double size;
 		vx = toX - fromX;
 		vy = toY - fromY;
 		vz = toZ - fromZ;

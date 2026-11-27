@@ -16,7 +16,6 @@ import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import javax.annotation.Nullable;
@@ -30,11 +29,7 @@ public class ShieldFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, Entity entity, Entity sourceentity, double blockedamount) {
-		execute(null, world, entity, sourceentity, blockedamount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, Entity entity, Entity sourceentity, double blockedamount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, Entity entity, Entity sourceentity, double blockedamount) {
 		if (entity == null || sourceentity == null)
 			return;
 		double amplifi = 0;

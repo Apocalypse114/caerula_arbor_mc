@@ -14,8 +14,7 @@ public class RecallSpecterProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double tickCount = 0;
-		if (!entity.level().isClientSide())
+        if (!entity.level().isClientSide())
 			entity.discard();
 		if (world instanceof ServerLevel _level)
 			_level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), x, (y + 0.75), z, 64, 0.75, 0.75, 0.75, 0.1);

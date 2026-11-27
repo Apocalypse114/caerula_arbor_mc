@@ -53,52 +53,50 @@ public class ThirsterRangedDizzyProcedure {
 		}
 		num = entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_DIZZY_NUM) : 0;
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-					if (!(entityiterator == enemy)) {
-						continue;
-					}
-				}
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator instanceof Player) {
-					if (new Object() {
-						public boolean checkGamemode(Entity _ent) {
-							if (_ent instanceof ServerPlayer _serverPlayer) {
-								return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-							} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-								return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-										&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-							}
-							return false;
-						}
-					}.checkGamemode(entityiterator) || new Object() {
-						public boolean checkGamemode(Entity _ent) {
-							if (_ent instanceof ServerPlayer _serverPlayer) {
-								return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-							} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-								return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-										&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-							}
-							return false;
-						}
-					}.checkGamemode(entityiterator)) {
-						continue;
-					}
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 20) {
-					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 160, 0, false, false));
-					num = num - 1;
-					if (num <= 1) {
-						break;
-					}
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                if (!(entityiterator == enemy)) {
+                    continue;
+                }
+            }
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator instanceof Player) {
+                if (new Object() {
+                    public boolean checkGamemode(Entity _ent) {
+                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                        }
+                        return false;
+                    }
+                }.checkGamemode(entityiterator) || new Object() {
+                    public boolean checkGamemode(Entity _ent) {
+                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
+                        }
+                        return false;
+                    }
+                }.checkGamemode(entityiterator)) {
+                    continue;
+                }
+            }
+            if (entity.distanceTo(entityiterator) < 20) {
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 160, 0, false, false));
+                num = num - 1;
+                if (num <= 1) {
+                    break;
+                }
+            }
+        }
+    }
 }

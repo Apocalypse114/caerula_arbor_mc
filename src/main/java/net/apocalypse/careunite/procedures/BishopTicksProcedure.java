@@ -31,10 +31,7 @@ public class BishopTicksProcedure {
 		double skl = 0;
 		double end = 0;
 		double smm = 0;
-		double dx = 0;
-		double rate = 0;
-		double dz = 0;
-		double d = 0;
+        double d = 0;
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.67) {
 			if (!(entity instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()))) {
 				if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.33) {
@@ -84,7 +81,7 @@ public class BishopTicksProcedure {
 					void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 						BishopEndskillProcedure.execute(world, x, y, z, entity);
 						for (Entity entityiterator : world.getEntities(entity, new AABB((x + 18), y, (z + 18), (x - 18), (y + 12), (z - 18)))) {
-							if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && (entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 20) {
+							if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && entity.distanceTo(entityiterator) <= 20) {
 								entityiterator.hurt(
 										new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), entity),
 										(float) ((entity instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3));
@@ -106,19 +103,18 @@ public class BishopTicksProcedure {
 		if (entity.tickCount % 10 == 0 && new Vec3(x, y, z).distanceTo(new Vec3((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locx) : 0),
 				(entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locy) : 0), (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locz) : 0))) >= 3) {
 			entity.setDeltaMovement(new Vec3(0, 0, 0));
-			{
-				Entity _ent = entity;
-				_ent.teleportTo((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locx) : 0),
-						(entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locy) : 0), (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locz) : 0));
-				if (_ent instanceof ServerPlayer _serverPlayer)
-					_serverPlayer.connection.teleport((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locx) : 0),
-							(entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locy) : 0), (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locz) : 0),
-							_ent.getYRot(), _ent.getXRot());
-			}
-		}
+            Entity _ent = entity;
+            _ent.teleportTo((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locx) : 0),
+                    (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locy) : 0), (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locz) : 0));
+            if (_ent instanceof ServerPlayer _serverPlayer) {
+                _serverPlayer.connection.teleport((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locx) : 0),
+                        (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_locy) : 0), 0,
+                        _ent.getYRot(), _ent.getXRot());
+            }
+        }
 		for (Entity entityiterator : world.getEntities(entity, new AABB((x - 6), (y - 6), (z - 6), (x + 6), (y + 6), (z + 6)))) {
 			if (entityiterator instanceof SonsEntity) {
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 6) {
+				if (entity.distanceTo(entityiterator) <= 6) {
 					entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.FELL_OUT_OF_WORLD)), 99999);
 				}
 			}

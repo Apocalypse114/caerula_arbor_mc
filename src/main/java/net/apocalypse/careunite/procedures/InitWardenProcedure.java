@@ -20,11 +20,11 @@ public class InitWardenProcedure {
 		if (entity instanceof OceanizedWardenisEntity) {
 			((OceanizedWardenisEntity) entity).setAnimation("animation.oceanized_wardenis.start");
 		}
-		if (entity instanceof OceanizedWardenisEntity) {
+		if (entity instanceof OceanizedWardenisEntity entity1) {
 			if (entity instanceof OceanizedWardenisEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedWardenisEntity.DATA_duration, 80);
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 5, false, false));
+			if (!entity1.level().isClientSide())
+				entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 5, false, false));
 		}
 	}
 }

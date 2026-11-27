@@ -37,16 +37,16 @@ public class PatPetReaperProcedure {
 				if (world instanceof ServerLevel _level)
 					_level.sendParticles(ParticleTypes.HEART, x, y, z, 4, 0.8, 0.5, 0.8, 0.3);
 				entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
-				if (entity instanceof Mob _entity)
-					_entity.getNavigation().stop();
+                Mob _entity = (Mob) entity;
+                _entity.getNavigation().stop();
 				if (entity instanceof ReaperPetEntity) {
 					((ReaperPetEntity) entity).setAnimation("animation.reaperpet.interact");
 				}
 				return InteractionResult.SUCCESS;
 			} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:fish_food")))) {
-				if (entity instanceof LivingEntity _entity)
-					_entity.setHealth(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-				(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                LivingEntity _entity = (LivingEntity) entity;
+                _entity.setHealth(_entity.getMaxHealth());
+                (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.NEUTRAL, 1, 1);
@@ -56,7 +56,8 @@ public class PatPetReaperProcedure {
 				}
 				return InteractionResult.SUCCESS;
 			} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:fish_food")))) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) entity;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
 				(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).shrink(1);
 				if (world instanceof Level _level) {

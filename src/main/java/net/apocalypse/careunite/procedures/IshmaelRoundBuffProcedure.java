@@ -24,20 +24,18 @@ public class IshmaelRoundBuffProcedure {
 		if (entity == null)
 			return;
 		double dis = 0;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (IsValidEnemyForIshmaelProcedure.execute(entityiterator, entity)) {
-					dis = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
-					if (dis <= 24) {
-						if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 100, 1, false, false));
-					}
-				}
-			}
-		}
-		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (IsValidEnemyForIshmaelProcedure.execute(entityiterator, entity)) {
+                dis = entity.distanceTo(entityiterator);
+                if (dis <= 24) {
+                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 100, 1, false, false));
+                }
+            }
+        }
+        if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MAGIC_RESIS_BUFF.get(), 300, 4, false, false));
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 300, 0, false, false));

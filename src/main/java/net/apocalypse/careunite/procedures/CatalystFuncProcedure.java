@@ -4,7 +4,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -27,26 +26,17 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
-import javax.annotation.Nullable;
-
 @Mod.EventBusSubscriber
 public class CatalystFuncProcedure {
 	@SubscribeEvent
 	public static void onRightClickEntity(PlayerInteractEvent.EntityInteract event) {
-		String usehand = "";
-		if (event.getHand() == InteractionHand.MAIN_HAND) {
-			usehand = "mainhand";
-		} else {
-			usehand = "offhand";
-		}
-		execute(event, event.getLevel(), event.getPos().getX(), event.getPos().getY(), event.getPos().getZ(), event.getTarget(), event.getEntity(), event.getItemStack(), event.getSide() == LogicalSide.CLIENT);
+        if (event.getHand() == InteractionHand.MAIN_HAND) {
+        } else {
+        }
+		execute(event.getLevel(), event.getPos().getX(), event.getPos().getY(), event.getPos().getZ(), event.getTarget(), event.getEntity(), event.getItemStack(), event.getSide() == LogicalSide.CLIENT);
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, ItemStack itemstack, boolean clientside) {
-		execute(null, world, x, y, z, entity, sourceentity, itemstack, clientside);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, ItemStack itemstack, boolean clientside) {
+    private static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, ItemStack itemstack, boolean clientside) {
 		if (entity == null || sourceentity == null)
 			return;
 		double perc = 0;
@@ -57,17 +47,17 @@ public class CatalystFuncProcedure {
 		if (!entity.isAlive()) {
 			return;
 		}
-		if (!(entity instanceof Mob)) {
+		if (!(entity instanceof Mob entity1)) {
 			return;
 		}
-		if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge:bosses")))
-				&& (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 4.5) {
-			return;
-		}
+		if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge:bosses")))) {
+            if (entity1.getHealth() > (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 4.5) {
+                return;
+            }
+        }
 		if (itemstack.getItem() == CaerulaArborModItems.OCEANIZE_CATALYST.get()) {
-			perc = 1 - (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-			if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:cannot_transform"))) || entity instanceof LivingEntity _livEnt10 && _livEnt10.getMobType() == MobType.UNDEAD
-					|| entity instanceof LivingEntity _livEnt11 && _livEnt11.isBaby()) {
+			perc = 1 - entity1.getHealth() / entity1.getMaxHealth();
+			if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:cannot_transform"))) || entity1.getMobType() == MobType.UNDEAD || entity1.isBaby()) {
 				return;
 			}
 			if (Math.random() < perc + 0.05 && TransformIndexProcedure.execute(world, x, y, z, entity)) {
@@ -75,7 +65,7 @@ public class CatalystFuncProcedure {
 					entity.discard();
 				itemstack.shrink(1);
 			} else {
-				dama = Math.min((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 0.33, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 1.5);
+				dama = Math.min(entity1.getHealth() * 0.33, (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 1.5);
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.lava.extinguish")), SoundSource.HOSTILE, 1, 1);
@@ -85,13 +75,12 @@ public class CatalystFuncProcedure {
 				}
 				entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:extractor_damage")))), (float) 0.5);
 				DeductPlayerSanityProcedure.execute(entity, 256);
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1));
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 1));
-				if (entity instanceof LivingEntity _entity)
-					_entity.setHealth((float) Math.max((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) - dama, 0.5));
-				itemstack.shrink(1);
+				if (!entity1.level().isClientSide())
+					entity1.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1));
+				if (!entity1.level().isClientSide())
+					entity1.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 1));
+                entity1.setHealth((float) Math.max(entity1.getHealth() - dama, 0.5));
+                itemstack.shrink(1);
 			}
 		}
 	}

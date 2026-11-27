@@ -37,8 +37,9 @@ public class OnTrappedTickProcedure {
 				}.compareDistOf(x, y, z)).findFirst().orElse(null);
 				if (!(caster == null)) {
 					entity.invulnerableTime = 0;
-					entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ishmael_magic")))),
-							(float) ((caster instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.4));
+                    LivingEntity _livingEntity11 = (LivingEntity) caster;
+                    entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ishmael_magic")))),
+                            (float) ((_livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.4));
 					entity.invulnerableTime = 0;
 				}
 			}

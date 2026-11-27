@@ -8,7 +8,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,7 +17,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
@@ -31,9 +29,9 @@ public class GiveReaperBuffProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double angle = 0;
-		double cTick = 0;
-		boolean isCharging = false;
+		double angle;
+		double cTick;
+		boolean isCharging;
 		if (!((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && entity.tickCount % 20 == 0) {
 			if (entity instanceof Mob _mobEnt3 && _mobEnt3.isAggressive() && entity.isAlive()) {
 				for (int index0 = 0; index0 < 120; index0++) {
@@ -41,20 +39,18 @@ public class GiveReaperBuffProcedure {
 					if (world instanceof ServerLevel _level)
 						_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 5 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
 				}
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && (entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 5) {
-							if (!(entityiterator == entity)) {
-								DeductPlayerSanityProcedure.execute(entityiterator,
-										(entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 12);
-							}
-						}
-					}
-				}
-				entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)),
-						(float) ((entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity11.getAttribute(Attributes.MAX_HEALTH).getValue() : 0) * 0.01));
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && entity.distanceTo(entityiterator) < 5) {
+                        if (!(entityiterator == entity)) {
+                            DeductPlayerSanityProcedure.execute(entityiterator,
+                                    (_mobEnt3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _mobEnt3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 12);
+                        }
+                    }
+                }
+                entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)),
+                        (float) ((_mobEnt3.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _mobEnt3.getAttribute(Attributes.MAX_HEALTH).getValue() : 0) * 0.01));
 			}
 		}
 		isCharging = entity instanceof ReaperFishEntity _datEntL14 && _datEntL14.getEntityData().get(ReaperFishEntity.DATA_IS_CHARGING);

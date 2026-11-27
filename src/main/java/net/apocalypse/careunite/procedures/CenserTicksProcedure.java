@@ -30,10 +30,12 @@ public class CenserTicksProcedure {
 			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp > -20) {
 				if (sklp > 0) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
 					if (sklp % 20 == 10) {
-						atk = entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                        LivingEntity _livingEntity4 = (LivingEntity) entity;
+                        atk = _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 						DoCenserRangedProcedure.execute(world, x, y, z, entity, 2 * atk);
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
@@ -48,7 +50,7 @@ public class CenserTicksProcedure {
 				if (entity instanceof ConfessionCenserEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(ConfessionCenserEntity.DATA_SKILL_P, (int) (sklp - 1));
 			} else {
-				if (!(enemy == null) && enemy.isAlive() && GetBaseHeldProcedure.execute(entity, false, 0) > 0 && (enemy != null ? entity.distanceTo(enemy) : -1) <= 18) {
+				if (!(enemy == null) && enemy.isAlive() && GetBaseHeldProcedure.execute(entity, false, 0) > 0 && entity.distanceTo(enemy) <= 18) {
 					if (entity instanceof ConfessionCenserEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(ConfessionCenserEntity.DATA_SKILL_P, 160);
 					GetBaseHeldProcedure.execute(entity, true, -1);

@@ -39,13 +39,11 @@ public class ShulkerToSomewhereProcedure {
 						_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.teleport")), SoundSource.HOSTILE, 1, 1, false);
 					}
 				}
-				{
-					Entity _ent = entity;
-					_ent.teleportTo((x + dx), (y + dy), (z + dz));
-					if (_ent instanceof ServerPlayer _serverPlayer)
-						_serverPlayer.connection.teleport((x + dx), (y + dy), (z + dz), _ent.getYRot(), _ent.getXRot());
-				}
-				if (entity instanceof OceanizedShulkerEntity _datEntSetS)
+                Entity _ent = entity;
+                _ent.teleportTo((x + dx), (y + dy), (z + dz));
+                if (_ent instanceof ServerPlayer _serverPlayer)
+                    _serverPlayer.connection.teleport((x + dx), (y + dy), (z + dz), _ent.getYRot(), _ent.getXRot());
+                if (entity instanceof OceanizedShulkerEntity _datEntSetS)
 					_datEntSetS.getEntityData().set(OceanizedShulkerEntity.DATA_DIRECTION, tDIre.toString());
 				break;
 			}

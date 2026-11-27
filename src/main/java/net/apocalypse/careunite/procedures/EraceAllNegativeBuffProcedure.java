@@ -1,12 +1,12 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-import java.util.List;
-import java.util.ArrayList;
 import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class EraceAllNegativeBuffProcedure {
 	public static boolean execute(Entity entity) {
@@ -25,6 +25,6 @@ public class EraceAllNegativeBuffProcedure {
 			}
 			return flag;
 		}
-		return flag;
+		return false;
 	}
 }

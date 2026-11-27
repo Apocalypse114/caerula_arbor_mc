@@ -30,7 +30,8 @@ public class CarriageTicksProcedure {
 		if (sprT > 0) {
 			if (entity instanceof PumpkinCarriageEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(PumpkinCarriageEntity.DATA_SPRINT_T, (int) (sprT - 1));
-			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            Mob _mobEnt = (Mob) entity;
+            enemy = _mobEnt.getTarget();
 			if (sprT == 19) {
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
@@ -55,11 +56,13 @@ public class CarriageTicksProcedure {
 					}
 				}
 				PushCarriageProcedure.execute(entity);
-				CarriageRangedProcedure.execute(world, x, y, z, entity,
-						entity instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
+                LivingEntity _livingEntity15 = (LivingEntity) entity;
+                CarriageRangedProcedure.execute(world, x, y, z, entity,
+                        _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
 			} else if (sprT >= 5) {
-				CarriageRangedProcedure.execute(world, x, y, z, entity,
-						entity instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
+                LivingEntity _livingEntity16 = (LivingEntity) entity;
+                CarriageRangedProcedure.execute(world, x, y, z, entity,
+                        _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
 			}
 		}
 	}

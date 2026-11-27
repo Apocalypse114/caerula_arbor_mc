@@ -21,20 +21,24 @@ public class OnMobEchoTickProcedure {
 			if (GetEchoExploreProcedure.execute(enemy) != 0) {
 				migEvo = CaerulaArborModVariables.MapVariables.get(world).strategy_migration;
 				if (migEvo >= 3) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 40, 1, false, false));
 				} else {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 40, 0, false, false));
 				}
 			}
 			if (GetEchoCrowdProcedure.execute(enemy) != 0) {
 				migEvo = CaerulaArborModVariables.MapVariables.get(world).evo_point_breed;
 				if (migEvo >= 3) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ECHO_CROWD.get(), 40, 2, false, false));
 				} else {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ECHO_CROWD.get(), 40, 1, false, false));
 				}
 			}

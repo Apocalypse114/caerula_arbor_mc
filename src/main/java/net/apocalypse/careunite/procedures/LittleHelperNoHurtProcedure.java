@@ -31,19 +31,12 @@ public class LittleHelperNoHurtProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-		execute(null, world, x, y, z, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
 		boolean isAl1s = false;
 		double dur = 0;
-		double tgtX = 0;
-		double tgtY = 0;
-		double tgtZ = 0;
-		if (entity instanceof LittleHelperEntity || entity instanceof Al1SHelperEntity) {
+        if (entity instanceof LittleHelperEntity || entity instanceof Al1SHelperEntity) {
 			if (event != null && event.isCancelable()) {
 				event.setCanceled(true);
 			}

@@ -49,20 +49,18 @@ public class EndspeakerToPhase2Procedure {
 					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:endspeaker_eat")), SoundSource.HOSTILE, 4, 1, false);
 				}
 			}
-			{
-				final Vec3 _center = new Vec3(tx, ty, tz);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (entityiterator instanceof Player && (entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization > 2) {
-						continue;
-					}
-					if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && (entityiterator != null ? sacrifice.distanceTo(entityiterator) : -1) < r) {
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))),
-								72f);
-					}
-				}
-			}
-			if (!(sacrifice instanceof Player)) {
+            final Vec3 _center = new Vec3(tx, ty, tz);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator instanceof Player && (entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization > 2) {
+                    continue;
+                }
+                if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && sacrifice.distanceTo(entityiterator) < r) {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))),
+                            72f);
+                }
+            }
+            if (!(sacrifice instanceof Player)) {
 				for (int index0 = 0; index0 < 3; index0++) {
 					if (sacrifice.isAlive()) {
 						sacrifice.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))),

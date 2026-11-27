@@ -26,11 +26,10 @@ public class AbyssalHunterDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		if (sourceentity instanceof SkadiEntity) {
+        if (sourceentity instanceof SkadiEntity livingEntity4) {
 			CaerulaArborMod.queueServerWork(14, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3.5) {
+					if (sourceentity.distanceTo(entity) <= 3.5) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
 								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skadi_attack")), SoundSource.HOSTILE, 5, 1);
@@ -39,7 +38,7 @@ public class AbyssalHunterDoHurtTargetProcedure {
 							}
 						}
 						entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
@@ -61,7 +60,7 @@ public class AbyssalHunterDoHurtTargetProcedure {
 					SpecterSawAttackProcedure.execute(world, entity, sourceentity);
 				}
 			});
-		} else if (sourceentity instanceof GladiiaEntity) {
+		} else if (sourceentity instanceof GladiiaEntity livingEntity23) {
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_attack_pre")), SoundSource.NEUTRAL, (float) 2.2,
@@ -72,7 +71,7 @@ public class AbyssalHunterDoHurtTargetProcedure {
 			}
 			CaerulaArborMod.queueServerWork(9, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 5) {
+					if (sourceentity.distanceTo(entity) <= 5) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
 								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_attack_hit")), SoundSource.NEUTRAL, (float) 2.75, 1);
@@ -81,7 +80,7 @@ public class AbyssalHunterDoHurtTargetProcedure {
 							}
 						}
 						entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity23 && _livingEntity23.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity23.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity23.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity23.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});

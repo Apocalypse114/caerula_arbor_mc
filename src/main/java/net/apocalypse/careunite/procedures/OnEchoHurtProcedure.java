@@ -11,9 +11,7 @@ public class OnEchoHurtProcedure {
 	public static void execute(Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double migEvo = 0;
-		Entity enemy = null;
-		if (sourceentity instanceof Player) {
+        if (sourceentity instanceof Player) {
 			if (GetEchoFightProcedure.execute(sourceentity) != 0) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ECHO_FIGHT.get(), 100, 0, false, false));

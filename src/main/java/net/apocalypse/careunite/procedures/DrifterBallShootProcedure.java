@@ -17,10 +17,7 @@ public class DrifterBallShootProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, ItemStack itemstack) {
 		if (entity == null)
 			return;
-		double xx = 0;
-		double yy = 0;
-		double zz = 0;
-		if (world instanceof ServerLevel projectileLevel) {
+        if (world instanceof ServerLevel projectileLevel) {
 			Projectile _entityToSpawn = new Object() {
 				public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
 					AbstractArrow entityToSpawn = new FleefishBulletEntity(CaerulaArborModEntities.FLEEFISH_BULLET.get(), level);

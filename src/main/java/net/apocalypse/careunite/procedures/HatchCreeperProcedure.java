@@ -32,7 +32,8 @@ public class HatchCreeperProcedure {
 			Entity entityToSpawn = CaerulaArborModEntities.CREEPER_PET.get().spawn(_level, BlockPos.containing(tgtX, tgtY, tgtZ), MobSpawnType.MOB_SUMMONED);
 			if (entityToSpawn != null) {
 				entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-				if (entityToSpawn instanceof TamableAnimal _toTame && entity instanceof Player _owner)
+                TamableAnimal _toTame = (TamableAnimal) entityToSpawn;
+                if (entity instanceof Player _owner)
 					_toTame.tame(_owner);
 			}
 		}

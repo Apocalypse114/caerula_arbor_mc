@@ -40,18 +40,14 @@ public class EvoLvlSublimationProcedure {
 			}
 			info = Component.translatable("command.evolution.sublimation").getString();
 			info = info.replace("<num>", "" + Math.round(DoubleArgumentType.getDouble(arguments, "lvl")));
-			{
-				final String _success = info;
-				final boolean _informAdmins = true;
-				arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-			}
-		} else {
+            final String _success = info;
+            final boolean _informAdmins = true;
+            arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+        } else {
 			info = Component.translatable("command.evolution.sublimation.fail").getString();
-			{
-				final String _success = info;
-				final boolean _informAdmins = true;
-				arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-			}
-		}
+            final String _success = info;
+            final boolean _informAdmins = true;
+            arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+        }
 	}
 }

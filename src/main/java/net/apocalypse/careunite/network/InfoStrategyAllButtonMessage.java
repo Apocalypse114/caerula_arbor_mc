@@ -68,23 +68,23 @@ public class InfoStrategyAllButtonMessage {
 			return;
 		if (buttonID == 0) {
 
-			OpenEvoTreeProcedure.execute(world, x, y, z, entity);
+			OpenEvoTreeProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 1) {
 
-			OpenStraBreedProcedure.execute(world, x, y, z, entity);
+			OpenStraBreedProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 2) {
 
-			OpenStraGrowProcedure.execute(world, x, y, z, entity);
+			OpenStraGrowProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 3) {
 
-			OpenStraMigraProcedure.execute(world, x, y, z, entity);
+			OpenStraMigraProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 4) {
 
-			OpenStraSubsisProcedure.execute(world, x, y, z, entity);
+			OpenStraSubsisProcedure.execute(x, y, z, entity);
 		}
 	}
 

@@ -4,7 +4,6 @@ import com.susen36.babel.util.LifePointUtils;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 
 import net.minecraft.world.item.ItemStack;
@@ -13,11 +12,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.util.Mth;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.CaerulaArborMod;
 
-import javax.annotation.Nullable;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.food.FoodProperties;
 
@@ -26,15 +23,11 @@ public class PlayerEatFuncProcedure {
 	@SubscribeEvent
 	public static void onUseItemFinish(LivingEntityUseItemEvent.Finish event) {
 		if (event != null && event.getEntity() != null) {
-			execute(event, event.getEntity(), event.getItem());
+			execute(event.getEntity(), event.getItem());
 		}
 	}
 
-	public static void execute(Entity entity, ItemStack itemstack) {
-		execute(null, entity, itemstack);
-	}
-
-	public static double convert(String s) {
+    public static double convert(String s) {
 		try {
 			return Double.parseDouble(s.trim());
 		} catch (Exception e) {
@@ -43,7 +36,7 @@ public class PlayerEatFuncProcedure {
 	}
 
 
-	private static void execute(@Nullable Event event, Entity entity, ItemStack itemstack) {
+	private static void execute(Entity entity, ItemStack itemstack) {
 		if (entity == null)
 			return;
 		String str = "";
@@ -57,7 +50,7 @@ public class PlayerEatFuncProcedure {
 			&& entity instanceof Player _plr 
 			&& _plr.getHealth() >= _plr.getMaxHealth() * 0.6f){
 			FoodData fooddata = _plr.getFoodData();
-			if (fooddata != null && fooddata.getFoodLevel() < 20 && fooddata.getSaturationLevel() < 20) {
+			if (fooddata.getFoodLevel() < 20 && fooddata.getSaturationLevel() < 20) {
 				FoodProperties foodp = itemstack.getItem().getFoodProperties();
 				if (foodp == null) return;
 				index = foodp.getNutrition() * 0.01;
@@ -81,7 +74,7 @@ public class PlayerEatFuncProcedure {
 					maxLife = LifePointUtils.getMaxLifePoint(_plr);
 					curLife = LifePointUtils.getLifePoint(_plr);
 					if (curLife < maxLife) {
-						ChangePlayerLPOrShieldProcedure.execute(entity.level(), entity, true, life, "food.saturation");
+						ChangePlayerLPOrShieldProcedure.execute(entity, true, life);
 						_plr.displayClientMessage(Component.literal(("§a" + str.replace("{num}", "" + Math.round(life)))), true);
 					}
 				}

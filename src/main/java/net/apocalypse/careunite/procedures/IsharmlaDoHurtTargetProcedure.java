@@ -31,7 +31,7 @@ public class IsharmlaDoHurtTargetProcedure {
 		});
 		CaerulaArborMod.queueServerWork(15, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 32) {
+				if (sourceentity.distanceTo(entity) <= 32) {
 					IsharmlaMultiAttackProcedure.execute(world, x, y, z, sourceentity);
 				}
 			}

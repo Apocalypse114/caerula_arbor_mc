@@ -69,12 +69,10 @@ public class EvoAddSilenceProcedure {
 			}
 			info = Component.translatable("command.evolution.silence").getString();
 			info = info.replace("<num>", "" + Math.round(ss));
-			{
-				final String _success = info;
-				final boolean _informAdmins = true;
-				arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-			}
-		} else {
+            final String _success = info;
+            final boolean _informAdmins = true;
+            arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+        } else {
 			if (entity instanceof Player _player && !_player.level().isClientSide())
 				_player.displayClientMessage(Component.literal((Component.translatable("item.caerula_arbor_reunite.language_key.description_5").getString())), true);
 		}

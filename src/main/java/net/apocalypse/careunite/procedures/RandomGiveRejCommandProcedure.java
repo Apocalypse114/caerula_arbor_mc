@@ -19,12 +19,10 @@ public class RandomGiveRejCommandProcedure {
 					GrantRandomExistingRejectionProcedure.execute(entityiterator);
 					info = Component.translatable("command.rejection.clear.random.give").getString();
 					info = info.replace("<player>", entityiterator.getDisplayName().getString());
-					{
-						final String _success = info;
-						final boolean _informAdmins = true;
-						arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-					}
-				} else {
+                    final String _success = info;
+                    final boolean _informAdmins = true;
+                    arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+                } else {
 					info = Component.translatable("command.rejection.full").getString();
 					info = info.replace("<player>", entityiterator.getDisplayName().getString());
 					arguments.getSource().sendFailure(Component.literal(info));

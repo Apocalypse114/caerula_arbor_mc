@@ -16,7 +16,7 @@ public class LinearFangsProcedure {
 		Entity enemy = null;
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null)) {
-			dist = Math.round(enemy != null ? entity.distanceTo(enemy) : -1);
+			dist = Math.round(entity.distanceTo(enemy));
 			vx = enemy.getX() - entity.getX();
 			vy = enemy.getY() - entity.getY();
 			vz = enemy.getZ() - entity.getZ();

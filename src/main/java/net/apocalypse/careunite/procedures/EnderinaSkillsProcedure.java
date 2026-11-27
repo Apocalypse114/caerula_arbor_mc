@@ -1,23 +1,21 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class EnderinaSkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -60,7 +58,8 @@ public class EnderinaSkillsProcedure {
 			if (entity.tickCount % 10 == 0) {
 				SwallowCrystalsProcedure.execute(world, x, y, z, entity);
 			}
-			if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+            LivingEntity _livEnt = (LivingEntity) entity;
+            if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
 				if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_REVIVE_TICK, 0);
 			}
@@ -71,7 +70,7 @@ public class EnderinaSkillsProcedure {
 				if (Math.random() < 0.033) {
 					DragonBreathRainProcedure.execute(world, x, y, z, entity);
 				}
-				if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+                if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
 					if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_REVIVE_TICK, 0);
 					if (entity instanceof OceanizedEnderinaEntity animatable)
@@ -82,7 +81,7 @@ public class EnderinaSkillsProcedure {
 						animatable.setTexture("oceanized_enderina_noise");
 				}
 			} else {
-				if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+                if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
 					if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_REVIVE_TICK, 0);
 				}
@@ -108,7 +107,8 @@ public class EnderinaSkillsProcedure {
 				if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_DURATION, 70);
 				dura = 70;
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) entity;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
@@ -126,12 +126,14 @@ public class EnderinaSkillsProcedure {
 					if (P > 0.5) {
 						CaerulaArborMod.queueServerWork(14 + index0 * 5, () -> {
 							if (entity.isAlive()) {
-								CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, Mth.nextInt(RandomSource.create(), 0, 1));
+                                Mob _mobEnt = (Mob) entity;
+                                CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, (Entity) _mobEnt.getTarget(), Mth.nextInt(RandomSource.create(), 0, 1));
 							}
 						});
 						CaerulaArborMod.queueServerWork(15 + index0 * 5, () -> {
 							if (entity.isAlive()) {
-								CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, Mth.nextInt(RandomSource.create(), 0, 1));
+                                Mob _mobEnt = (Mob) entity;
+                                CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, (Entity) _mobEnt.getTarget(), Mth.nextInt(RandomSource.create(), 0, 1));
 							}
 						});
 					}
@@ -149,7 +151,7 @@ public class EnderinaSkillsProcedure {
 			}
 		}
 		if (entity.tickCount % 20 == 0) {
-			HandleCrystalsProcedure.execute(world, x, y, z, entity);
+			HandleCrystalsProcedure.execute(entity);
 		}
 		if (rev > 0 && entity.tickCount % 70 == 50) {
 			DistributeCrystalProcedure.execute(world, x, y, z, entity);

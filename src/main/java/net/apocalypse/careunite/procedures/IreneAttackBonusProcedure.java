@@ -29,11 +29,7 @@ public class IreneAttackBonusProcedure {
 		}
 	}
 
-	public static void execute(Entity entity, Entity sourceentity, double amount) {
-		execute(null, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, Entity entity, Entity sourceentity, double amount) {
 		if (entity == null || sourceentity == null)
 			return;
 		double factor = 0;

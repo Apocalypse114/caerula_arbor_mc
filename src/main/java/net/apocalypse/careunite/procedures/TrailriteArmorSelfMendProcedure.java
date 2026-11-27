@@ -23,15 +23,10 @@ public class TrailriteArmorSelfMendProcedure {
 		}
 	}
 
-	public static void execute(Entity sourceentity) {
-		execute(null, sourceentity);
-	}
-
-	private static void execute(@Nullable Event event, Entity sourceentity) {
+    private static void execute(@Nullable Event event, Entity sourceentity) {
 		if (sourceentity == null)
 			return;
-		double gap = 0;
-		ItemStack chest = ItemStack.EMPTY;
+        ItemStack chest = ItemStack.EMPTY;
 		ItemStack legg = ItemStack.EMPTY;
 		ItemStack boot = ItemStack.EMPTY;
 		ItemStack helm = ItemStack.EMPTY;

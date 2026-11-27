@@ -56,39 +56,39 @@ public class RandomlySummonSliderProcedure {
 			}
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, (x + 0.5), y, (z + 0.5), 2, 0.1, 0.1, 0.1, 0.1);
-			{
-				BlockPos _bp = BlockPos.containing(x, y, z);
-				BlockState _bs = (new Object() {
-					public BlockState with(BlockState _bs, Direction newValue) {
-						Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-						if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-							return _bs.setValue(_dp, newValue);
-						_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-						return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-					}
-				}.with(CaerulaArborModBlocks.HUGE_LILY.get().defaultBlockState(), (new Object() {
-					public Direction getDirection(BlockState _bs) {
-						Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-						if (_prop instanceof DirectionProperty _dp)
-							return _bs.getValue(_dp);
-						_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-						return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-								? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-								: Direction.NORTH;
-					}
-				}.getDirection(blockstate))));
-				BlockState _bso = world.getBlockState(_bp);
-				for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-					Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-					if (_property != null && _bs.getValue(_property) != null)
-						try {
-							_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-						} catch (Exception e) {
-						}
-				}
-				world.setBlock(_bp, _bs, 3);
-			}
-		} else {
+            BlockPos _bp = BlockPos.containing(x, y, z);
+            BlockState _bs = (new Object() {
+                public BlockState with(BlockState _bs, Direction newValue) {
+                    Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+                        return _bs.setValue(_dp, newValue);
+                    _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                    return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+                }
+            }.with(CaerulaArborModBlocks.HUGE_LILY.get().defaultBlockState(), (new Object() {
+                public Direction getDirection(BlockState _bs) {
+                    Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (_prop instanceof DirectionProperty _dp)
+                        return _bs.getValue(_dp);
+                    _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                    return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
+                            ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
+                            : Direction.NORTH;
+                }
+            }.getDirection(blockstate))));
+            BlockState _bso = world.getBlockState(_bp);
+            for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                if (_property != null) {
+                    _bs.getValue(_property);
+                    try {
+                        _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                    } catch (Exception e) {
+                    }
+                }
+            }
+            world.setBlock(_bp, _bs, 3);
+        } else {
 			if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).is(BlockTags.create(new ResourceLocation("caerula_arbor_reunite:trail")))) {
 				if (Math.random() < 0.33) {
 					if (world instanceof ServerLevel _level) {

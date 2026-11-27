@@ -56,58 +56,56 @@ public class GuardianRangedBuffProcedure {
 		if (GetGuardianNumProcedure.execute(world, x, y, z) < 15) {
 			DistributeGuardianProcedure.execute(world, x, y, z, entity);
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (entityiterator instanceof ElderGuardian) {
-					continue;
-				}
-				if (entityiterator instanceof PromotedElderGuardianEntity) {
-					continue;
-				}
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-					if (!(entityiterator == enemy)) {
-						continue;
-					}
-				}
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator instanceof Player) {
-					if (new Object() {
-						public boolean checkGamemode(Entity _ent) {
-							if (_ent instanceof ServerPlayer _serverPlayer) {
-								return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-							} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-								return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-										&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-							}
-							return false;
-						}
-					}.checkGamemode(entityiterator) || new Object() {
-						public boolean checkGamemode(Entity _ent) {
-							if (_ent instanceof ServerPlayer _serverPlayer) {
-								return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-							} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-								return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-										&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-							}
-							return false;
-						}
-					}.checkGamemode(entityiterator)) {
-						continue;
-					}
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 20) {
-					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 2, false, false));
-					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get(), 500, 1, false, false));
-					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 400, 0, false, false));
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator instanceof ElderGuardian) {
+                continue;
+            }
+            if (entityiterator instanceof PromotedElderGuardianEntity) {
+                continue;
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                if (!(entityiterator == enemy)) {
+                    continue;
+                }
+            }
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator instanceof Player) {
+                if (new Object() {
+                    public boolean checkGamemode(Entity _ent) {
+                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                        }
+                        return false;
+                    }
+                }.checkGamemode(entityiterator) || new Object() {
+                    public boolean checkGamemode(Entity _ent) {
+                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
+                        }
+                        return false;
+                    }
+                }.checkGamemode(entityiterator)) {
+                    continue;
+                }
+            }
+            if (entity.distanceTo(entityiterator) < 20) {
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 2, false, false));
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get(), 500, 1, false, false));
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 400, 0, false, false));
+            }
+        }
+    }
 }

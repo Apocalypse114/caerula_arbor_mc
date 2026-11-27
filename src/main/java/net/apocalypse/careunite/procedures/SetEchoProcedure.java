@@ -27,69 +27,53 @@ public class SetEchoProcedure {
 			}
 		}
 		if (index == 0) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_EXPLORE = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 1) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_FIGHT = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 2) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_REMOULD = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 3) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_VISSIS = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 4) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_FEED = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 5) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_CROWD = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 6) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_SPINDLING = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		} else if (index == 7) {
-			{
-				double _setval = time;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.ECHO_ADAPT = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		}
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_EXPLORE = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 1) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_FIGHT = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 2) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_REMOULD = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 3) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_VISSIS = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 4) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_FEED = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 5) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_CROWD = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 6) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_SPINDLING = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        } else if (index == 7) {
+            double _setval = time;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.ECHO_ADAPT = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        }
 	}
 }

@@ -44,20 +44,18 @@ public class ThirsterSanityAttackProcedure {
 		}
 		if (entity instanceof ThirsterEntity _datEntSetI)
 			_datEntSetI.getEntityData().set(ThirsterEntity.DATA_DIZZY_NUM, (entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_DIZZY_NUM) : 0) + 1);
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-					continue;
-				}
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 20) {
-					DeductPlayerSanityProcedure.execute(entityiterator, 1000);
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                continue;
+            }
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) < 20) {
+                DeductPlayerSanityProcedure.execute(entityiterator, 1000);
+            }
+        }
+    }
 }

@@ -30,11 +30,7 @@ public class PEVOHealFuncProcedure {
 		execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity(), event.getAmount());
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, double amount) {
-		execute(null, world, x, y, z, entity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, double amount) {
 		if (entity == null)
 			return;
 		double h = 0;
@@ -49,9 +45,9 @@ public class PEVOHealFuncProcedure {
 		if (event.isCanceled()) {
 			return;
 		}
-		if (entity instanceof Player && CanPlayerEvoProcedure.execute(entity) && entity.isShiftKeyDown()) {
-			h = entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
-			mh = entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+		if (entity instanceof Player livEnt && CanPlayerEvoProcedure.execute(entity) && entity.isShiftKeyDown()) {
+			h = livEnt.getHealth();
+			mh = livEnt.getMaxHealth();
 			overflow = (h + amount) - mh;
 			if (overflow > 0) {
 				lastHealTick = entity.getPersistentData().getDouble("lastHealTime");

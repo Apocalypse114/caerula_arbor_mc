@@ -26,22 +26,18 @@ public class ReTidewayProcedure {
 		ItemStack axe = ItemStack.EMPTY;
 		axe = (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
 		if (axe.getItem() == CaerulaArborModItems.PATH_INAUGURATOR.get() && (blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip3 ? blockstate.getValue(_getip3) : -1) == 1) {
-			{
-				int _value = 0;
-				BlockPos _pos = BlockPos.containing(x, y, z);
-				BlockState _bs = world.getBlockState(_pos);
-				if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-			}
-			for (int index0 = 0; index0 < 16; index0++) {
-				{
-					ItemStack _ist = (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
-					if (_ist.hurt(256, RandomSource.create(), null)) {
-						_ist.shrink(1);
-						_ist.setDamageValue(0);
-					}
-				}
-			}
+            int _value = 0;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+            for (int index0 = 0; index0 < 16; index0++) {
+                ItemStack _ist = (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+                if (_ist.hurt(256, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.axe.wax_off")), SoundSource.NEUTRAL, 1, 1);

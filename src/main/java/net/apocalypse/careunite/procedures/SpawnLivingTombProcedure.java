@@ -1,18 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.BlockPos;
-
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.LevelAccessor;
 
 public class SpawnLivingTombProcedure {
-	public static Entity execute(LevelAccessor world, double x, double y, double z, boolean small, double atk, double hlth) {
+	public static Entity execute(LevelAccessor world, double x, double y, double z, double atk, double hlth) {
 		if (world instanceof ServerLevel _level) {
 			Entity entityToSpawn = CaerulaArborModEntities.TOMBSTONE_LIVING.get().create(_level);
 			if (entityToSpawn instanceof LivingEntity living) {

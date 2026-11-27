@@ -13,8 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-
 public class UseLPSupllierProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, ItemStack itemstack) {
 		if (entity == null)
@@ -33,7 +31,7 @@ public class UseLPSupllierProcedure {
 			}
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 72, 0.75, 1, 0.75, 1);
-			ChangePlayerLPOrShieldProcedure.execute(world, entity, true, 1, "life_point_supllier");
+			ChangePlayerLPOrShieldProcedure.execute(entity, true, 1);
 			itemstack.shrink(1);
 		}
 	}

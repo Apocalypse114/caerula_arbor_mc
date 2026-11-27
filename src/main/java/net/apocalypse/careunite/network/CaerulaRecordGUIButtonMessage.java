@@ -76,11 +76,11 @@ public class CaerulaRecordGUIButtonMessage {
 		}
 		if (buttonID == 3) {
 
-			OpenPlayerEvolutionProcedure.execute(world, x, y, z, entity);
+			OpenPlayerEvolutionProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 4) {
 
-			OpenRejectionShowProcedure.execute(world, x, y, z, entity);
+			OpenRejectionShowProcedure.execute(x, y, z, entity);
 		}
 	}
 

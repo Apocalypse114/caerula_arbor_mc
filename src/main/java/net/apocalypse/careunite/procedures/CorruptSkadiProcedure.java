@@ -43,18 +43,14 @@ public class CorruptSkadiProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
-		execute(null, world, x, y, z, damagesource, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)
 			return;
 		double p = 0;
 		if (damagesource.is(DamageTypes.GENERIC_KILL)) {
 			return;
 		}
-		if (!event.isCanceled() && entity instanceof SkadiEntity) {
+		if (!event.isCanceled() && entity instanceof SkadiEntity livingEntity32) {
 			if (damagesource.is(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:isharmla_cursed")))) {
 				for (Entity entityiterator : new ArrayList<>(world.players())) {
 					if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 32) {
@@ -75,7 +71,7 @@ public class CorruptSkadiProcedure {
 			} else {
 				p = entity instanceof SkadiEntity _datEntI ? _datEntI.getEntityData().get(SkadiEntity.DATA_phase) : 0;
 				if (p == 0) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
 					if (entity instanceof SkadiEntity _datEntSetI)
@@ -87,23 +83,26 @@ public class CorruptSkadiProcedure {
 							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skadi_talk")), SoundSource.HOSTILE, 2, 1, false);
 						}
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 100, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 100, 3, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 131071, 1, false, true));
-					if (entity instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-						_livingEntity18.getAttribute(Attributes.MAX_HEALTH)
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity17.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 0.75));
-					if (entity instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-						_livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-								((entity instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity19.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.5));
-					if (entity instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(Attributes.ARMOR))
-						_livingEntity22.getAttribute(Attributes.ARMOR)
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity21.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 2));
+					if (!livingEntity32.level().isClientSide())
+						livingEntity32.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 100, 1, false, false));
+					if (!livingEntity32.level().isClientSide())
+						livingEntity32.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 100, 3, false, false));
+					if (!livingEntity32.level().isClientSide())
+						livingEntity32.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 131071, 1, false, true));
+					if (livingEntity32.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
+                        livingEntity32.getAttribute(Attributes.MAX_HEALTH)
+                                .setBaseValue((livingEntity32.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? livingEntity32.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 0.75);
+                    }
+					if (livingEntity32.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                        livingEntity32.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                (livingEntity32.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity32.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.5);
+                    }
+					if (livingEntity32.getAttributes().hasAttribute(Attributes.ARMOR)) {
+                        livingEntity32.getAttribute(Attributes.ARMOR)
+                                .setBaseValue((livingEntity32.getAttributes().hasAttribute(Attributes.ARMOR) ? livingEntity32.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 2);
+                    }
 				} else if (p == 1) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
 					if (entity instanceof SkadiEntity _datEntSetI)
@@ -115,19 +114,22 @@ public class CorruptSkadiProcedure {
 							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skadi_talk")), SoundSource.HOSTILE, 2, 1, false);
 						}
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 100, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 100, 3, false, false));
-					if (entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-						_livingEntity28.getAttribute(Attributes.MAX_HEALTH)
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity27.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 0.8));
-					if (entity instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-						_livingEntity30.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-								((entity instanceof LivingEntity _livingEntity29 && _livingEntity29.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity29.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25));
-					if (entity instanceof LivingEntity _livingEntity32 && _livingEntity32.getAttributes().hasAttribute(Attributes.ARMOR))
-						_livingEntity32.getAttribute(Attributes.ARMOR)
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity31.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 2));
+					if (!livingEntity32.level().isClientSide())
+						livingEntity32.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 100, 1, false, false));
+					if (!livingEntity32.level().isClientSide())
+						livingEntity32.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 100, 3, false, false));
+					if (livingEntity32.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
+                        livingEntity32.getAttribute(Attributes.MAX_HEALTH)
+                                .setBaseValue((livingEntity32.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? livingEntity32.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 0.8);
+                    }
+					if (livingEntity32.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                        livingEntity32.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                (livingEntity32.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity32.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25);
+                    }
+					if (livingEntity32.getAttributes().hasAttribute(Attributes.ARMOR)) {
+                        livingEntity32.getAttribute(Attributes.ARMOR)
+                                .setBaseValue((livingEntity32.getAttributes().hasAttribute(Attributes.ARMOR) ? livingEntity32.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 2);
+                    }
 				}
 			}
 		}

@@ -61,7 +61,8 @@ public class ElderGuardianTickProcedure {
 						}
 					}
 					eye = entity instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(PromotedElderGuardianEntity.DATA_EXTRA_EYE) : 0;
-					damage = entity instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                    LivingEntity _livingEntity15 = (LivingEntity) entity;
+                    damage = _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 					if (lockT == 10) {
 						if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
@@ -74,10 +75,12 @@ public class ElderGuardianTickProcedure {
 									(float) (damage * 0.25));
 						}
 						if (eye >= 4 && enemy instanceof Player) {
-							if (enemy instanceof Player _player)
-								_player.getCooldowns().addCooldown((enemy instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem(), 300);
-							if (enemy instanceof Player _player)
-								_player.getCooldowns().addCooldown((enemy instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem(), 300);
+							if (enemy instanceof Player _player) {
+                                _player.getCooldowns().addCooldown(_player.getMainHandItem().getItem(), 300);
+                            }
+							if (enemy instanceof Player _player) {
+                                _player.getCooldowns().addCooldown(_player.getOffhandItem().getItem(), 300);
+                            }
 							ShieldBreakProcedure.execute(world, x, y, z, enemy, 300);
 						}
 					}
@@ -103,7 +106,7 @@ public class ElderGuardianTickProcedure {
 				if (entity instanceof PromotedElderGuardianEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(PromotedElderGuardianEntity.DATA_SKILL_P, (int) (sklp - 1));
 			} else if (!(enemy == null) && enemy.isAlive()) {
-				if ((lockT > 20 || lockT <= 0) && (enemy != null ? entity.distanceTo(enemy) : -1) <= 20) {
+				if ((lockT > 20 || lockT <= 0) && entity.distanceTo(enemy) <= 20) {
 					if (entity instanceof PromotedElderGuardianEntity) {
 						((PromotedElderGuardianEntity) entity).setAnimation("skill");
 					}

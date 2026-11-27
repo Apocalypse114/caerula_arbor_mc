@@ -13,8 +13,7 @@ public class RUnvolutionIconShowProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double phase = 0;
-		double ang = 0;
+        double ang = 0;
 		entity.invulnerableTime = 10;
 		ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 		if (IsRunvoltuionInPhaseProcedure.execute(entity)) {

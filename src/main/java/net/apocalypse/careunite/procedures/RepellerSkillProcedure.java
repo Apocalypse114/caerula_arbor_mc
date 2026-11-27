@@ -34,23 +34,22 @@ public class RepellerSkillProcedure {
 			}
 			if (sklp <= 0) {
 				num = 0;
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (!(entityiterator == entity) && (entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) >= 10) {
-							num = num + 1;
-						}
-					}
-				}
-				if (num >= 2 || (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (!(entityiterator == entity) && (entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) >= 10) {
+                        num = num + 1;
+                    }
+                }
+                if (num >= 2 || (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
 					enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-					if (!(enemy == null) && (enemy != null ? entity.distanceTo(enemy) : -1) <= 4) {
+					if (!(enemy == null) && entity.distanceTo(enemy) <= 4) {
 						entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
 						if (entity instanceof TideDeathrepellerEntity) {
 							((TideDeathrepellerEntity) entity).setAnimation("empty");
 						}
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        LivingEntity _entity = (LivingEntity) entity;
+                        if (!_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
 						if (entity instanceof TideDeathrepellerEntity) {
 							((TideDeathrepellerEntity) entity).setAnimation("animation.deathrepeller.combo");

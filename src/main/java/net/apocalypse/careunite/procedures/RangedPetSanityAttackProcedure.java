@@ -32,11 +32,9 @@ public class RangedPetSanityAttackProcedure {
 		if (entity == null)
 			return;
 		double atk = 0;
-		double angle = 0;
-		Entity owner = null;
+        Entity owner = null;
 		Entity enemy = null;
-		boolean charged = false;
-		new Object() {
+        new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				ThirsterRimedParticleProcedure.execute(world, x, y, z, timedloopiterator + 1);
 				final int tick2 = ticks;
@@ -52,7 +50,7 @@ public class RangedPetSanityAttackProcedure {
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 40, 0, false, false));
 		if (entity instanceof CreeperPetEntity _datEntL5 && _datEntL5.getEntityData().get(CreeperPetEntity.DATA_CHARGED)) {
-			atk = (entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2.5;
+			atk = (_datEntL5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _datEntL5.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2.5;
 		} else {
 			atk = entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 		}
@@ -63,34 +61,32 @@ public class RangedPetSanityAttackProcedure {
 				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:creeper_fish_explode")), SoundSource.HOSTILE, 3, 1, false);
 			}
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator == entity) {
-					continue;
-				}
-				if (IsSameTeamProcedure.execute(entity, entityiterator)) {
-					continue;
-				}
-				if (!(entityiterator instanceof Monster)) {
-					if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == owner || enemy == entityiterator)) {
-						continue;
-					}
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 4) {
-					if (owner == entityiterator) {
-						LivingHeal1Procedure.execute(owner, atk * 2);
-					} else {
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
-								(float) atk);
-						DeductPlayerSanityProcedure.execute(entityiterator, atk * 150);
-					}
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (IsSameTeamProcedure.execute(entity, entityiterator)) {
+                continue;
+            }
+            if (!(entityiterator instanceof Monster)) {
+                if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == owner || enemy == entityiterator)) {
+                    continue;
+                }
+            }
+            if (entity.distanceTo(entityiterator) <= 4) {
+                if (owner == entityiterator) {
+                    LivingHeal1Procedure.execute(owner, atk * 2);
+                } else {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
+                            (float) atk);
+                    DeductPlayerSanityProcedure.execute(entityiterator, atk * 150);
+                }
+            }
+        }
+    }
 }

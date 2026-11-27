@@ -23,18 +23,16 @@ public class HasValidAlchemyProcedure {
 		if (entity == null)
 			return false;
 		if (world.isClientSide()) return false;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
-				new AABB(_center, _center).inflate(48 / 2d), e -> shouldInclude(entity, e));
-			if (_entfound.isEmpty()) return false;
-			for (Entity entityiterator : _entfound) {
-				if (NotSameTeamProcedure.execute(entity, entityiterator)) {
-					continue;
-				}
-				return true;
-			}
-		}
-		return false;
+        final Vec3 _center = new Vec3(x, y, z);
+        List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
+            new AABB(_center, _center).inflate(48 / 2d), e -> shouldInclude(entity, e));
+        if (_entfound.isEmpty()) return false;
+        for (Entity entityiterator : _entfound) {
+            if (NotSameTeamProcedure.execute(entity, entityiterator)) {
+                continue;
+            }
+            return true;
+        }
+        return false;
 	}
 }

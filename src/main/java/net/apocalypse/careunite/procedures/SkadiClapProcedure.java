@@ -46,7 +46,7 @@ public class SkadiClapProcedure {
 		if (IsNotFakeDyingProcedure.execute(entity)) {
 			sklp = entity instanceof SkadiEntity _datEntI ? _datEntI.getEntityData().get(SkadiEntity.DATA_skillp2) : 0;
 			if (sklp <= 0 && entity.isAlive()) {
-				if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 5) {
+				if (entity.distanceTo(sourceentity) <= 5) {
 					if (entity instanceof SkadiEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(SkadiEntity.DATA_skillp2, 120);
 					if (entity instanceof SkadiEntity) {
@@ -57,7 +57,7 @@ public class SkadiClapProcedure {
 						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 9, false, false));
 					CaerulaArborMod.queueServerWork(16, () -> {
 						if (entity.isAlive()) {
-							if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 5) {
+							if (entity.distanceTo(sourceentity) <= 5) {
 								sourceentity.hurt(
 										new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), entity),
 										(float) ((entity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)

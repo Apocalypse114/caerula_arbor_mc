@@ -19,14 +19,13 @@ public class InitMyRavagerProcedure {
 			Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_RAVAGER.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
 			if (entityToSpawn != null) {
 				entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-				if (entityToSpawn instanceof LivingEntity living){
-					AttributeInstance instance = living.getAttribute(Attributes.MAX_HEALTH);
-	            	if (instance != null) {
-	                	instance.setBaseValue(instance.getBaseValue() * 1.5);
-	            	}
-	            	living.setHealth(living.getMaxHealth());
-				}
-				entity.startRiding(entityToSpawn);
+                LivingEntity living = (LivingEntity) entityToSpawn;
+                AttributeInstance instance = living.getAttribute(Attributes.MAX_HEALTH);
+                if (instance != null) {
+                    instance.setBaseValue(instance.getBaseValue() * 1.5);
+                }
+                living.setHealth(living.getMaxHealth());
+                entity.startRiding(entityToSpawn);
 			}
 		}
 	}

@@ -63,12 +63,10 @@ public class CrackEggProcedure {
 					if (atk != null) atk.setBaseValue(atk.getBaseValue() * fr);
 					chicken.setHealth(chicken.getMaxHealth());
 					SynchedEntityData data = chicken.getEntityData();
-					if (data != null) {
-						data.set(OceanizedChickenEntity.DATA_EGG_RATE, (int) (fr * 1000));
-						data.set(OceanizedChickenEntity.DATA_EGG_OFFSET, (int) ooo);
-						data.set(OceanizedChickenEntity.DATA_IS_CHILD, true);
-					}
-				}
+                    data.set(OceanizedChickenEntity.DATA_EGG_RATE, (int) (fr * 1000));
+                    data.set(OceanizedChickenEntity.DATA_EGG_OFFSET, (int) ooo);
+                    data.set(OceanizedChickenEntity.DATA_IS_CHILD, true);
+                }
 			}
 			//CaerulaArborMod.LOGGER.info(("Summon chicken with rate: " + new java.text.DecimalFormat("##.##").format(fr) + " and with offset: " + new java.text.DecimalFormat("##.##").format(ooo)));
 		}

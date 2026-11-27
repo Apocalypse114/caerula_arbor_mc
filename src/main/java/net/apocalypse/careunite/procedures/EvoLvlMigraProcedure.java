@@ -1,19 +1,16 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.core.BlockPos;
-import net.minecraft.commands.CommandSourceStack;
-
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-
-import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class EvoLvlMigraProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, CommandContext<CommandSourceStack> arguments) {
@@ -43,10 +40,8 @@ public class EvoLvlMigraProcedure {
 		}
 		info = Component.translatable("command.evolution.migration").getString();
 		info = info.replace("<num>", "" + Math.round(DoubleArgumentType.getDouble(arguments, "lvl")));
-		{
-			final String _success = info;
-			final boolean _informAdmins = true;
-			arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-		}
-	}
+        final String _success = info;
+        final boolean _informAdmins = true;
+        arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+    }
 }

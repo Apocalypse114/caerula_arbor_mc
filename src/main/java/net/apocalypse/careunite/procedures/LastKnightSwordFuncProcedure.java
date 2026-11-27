@@ -27,11 +27,7 @@ public class LastKnightSwordFuncProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
-		execute(null, damagesource, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
 		if (damagesource == null || entity == null || sourceentity == null)
 			return;
 		double rate = 0;

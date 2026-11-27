@@ -102,7 +102,8 @@ public class OceanWitherTickProcedure {
 					_datEntSetI.getEntityData().set(OceanizedWitherEntity.DATA_duration, 40);
 				if (entity instanceof OceanizedWitherEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(OceanizedWitherEntity.DATA_skillp, 300);
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) entity;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 20, 0, false, false));
 				if (entity instanceof OceanizedWitherEntity) {
 					((OceanizedWitherEntity) entity).setAnimation("animation.oceanzied_wither.skill");
@@ -126,47 +127,49 @@ public class OceanWitherTickProcedure {
 				_entity.removeEffect(MobEffects.WITHER);
 			if (entity instanceof LivingEntity _entity)
 				_entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (entityiterator instanceof LivingEntity _livEnt34 && _livEnt34.hasEffect(MobEffects.WITHER) && entityiterator.isAlive()) {
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_wither"))), entity),
-								(float) ((entity instanceof LivingEntity _livingEntity36 && _livingEntity36.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity36.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.75));
-						if (world instanceof ServerLevel _level)
-							_level.sendParticles(ParticleTypes.DRIPPING_OBSIDIAN_TEAR, (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 16, 1, 1, 1, 0.1);
-					}
-				}
-			}
-		}
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator instanceof LivingEntity _livEnt34 && _livEnt34.hasEffect(MobEffects.WITHER) && entityiterator.isAlive()) {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_wither"))), entity),
+                            (float) ((entity instanceof LivingEntity _livingEntity36 && _livingEntity36.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity36.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.75));
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.DRIPPING_OBSIDIAN_TEAR, (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 16, 1, 1, 1, 0.1);
+                }
+            }
+        }
 		if (entity.tickCount % 40 == 0) {
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (entityiterator instanceof WitherSkull && GetSpeedProcedure.execute(entityiterator) < 0.15) {
-						if (!entityiterator.level().isClientSide())
-							entityiterator.discard();
-					}
-				}
-			}
-		}
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator instanceof WitherSkull && GetSpeedProcedure.execute(entityiterator) < 0.15) {
+                    if (!entityiterator.level().isClientSide())
+                        entityiterator.discard();
+                }
+            }
+        }
 		if (GetSpeedProcedure.execute(entity) > (entity instanceof LivingEntity _livingEntity48 && _livingEntity48.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity48.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)) {
 			entity.setDeltaMovement(new Vec3(0, 0, 0));
 		}
 		shelled = entity instanceof OceanizedWitherEntity _datEntL50 && _datEntL50.getEntityData().get(OceanizedWitherEntity.DATA_shelled);
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 && !shelled && spawn > 99) {
-			if (entity instanceof LivingEntity _livingEntity54 && _livingEntity54.getAttributes().hasAttribute(Attributes.ARMOR))
-				_livingEntity54.getAttribute(Attributes.ARMOR)
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity53 && _livingEntity53.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity53.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
-			if (entity instanceof LivingEntity _livingEntity56 && _livingEntity56.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-				_livingEntity56.getAttribute(BabelAttributes.DEFENSE.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity55 && _livingEntity55.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-								? _livingEntity55.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-								: 0) * 1.5));
-			if (entity instanceof LivingEntity _livingEntity58 && _livingEntity58.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-				_livingEntity58.getAttribute(Attributes.ATTACK_DAMAGE)
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity57 && _livingEntity57.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity57.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.5));
+            LivingEntity _livingEntity54 = (LivingEntity) entity;
+            if (_livingEntity54.getAttributes().hasAttribute(Attributes.ARMOR)) {
+                _livingEntity54.getAttribute(Attributes.ARMOR)
+                        .setBaseValue((_livingEntity54.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity54.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5);
+            }
+            LivingEntity _livingEntity56 = (LivingEntity) entity;
+            if (_livingEntity56.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
+                _livingEntity56.getAttribute(BabelAttributes.DEFENSE.get())
+                        .setBaseValue((_livingEntity56.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                ? _livingEntity56.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                : 0) * 1.5);
+            }
+            LivingEntity _livingEntity58 = (LivingEntity) entity;
+            if (_livingEntity58.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                _livingEntity58.getAttribute(Attributes.ATTACK_DAMAGE)
+                        .setBaseValue((_livingEntity58.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity58.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.5);
+            }
 			if (entity instanceof OceanizedWitherEntity animatable)
 				animatable.setTexture("oceanized_wither_anger");
 			if (entity instanceof OceanizedWitherEntity _datEntSetL)

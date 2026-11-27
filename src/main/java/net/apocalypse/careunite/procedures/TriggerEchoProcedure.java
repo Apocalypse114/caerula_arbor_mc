@@ -1,18 +1,16 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class TriggerEchoProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -20,8 +18,7 @@ public class TriggerEchoProcedure {
 			return;
 		double light = 0;
 		double rate = 0;
-		double per = 0;
-		double rejection = 0;
+        double rejection = 0;
 		double ttt = 0;
 		double rep = 0;
 		if (world.isClientSide()) {

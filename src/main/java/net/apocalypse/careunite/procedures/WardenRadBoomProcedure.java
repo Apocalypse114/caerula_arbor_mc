@@ -25,43 +25,38 @@ public class WardenRadBoomProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		Entity enemy = null;
-		double damage = 0;
-		double r = 0;
-		boolean hasSound = false;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
-					continue;
-				}
-				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-					continue;
-				}
-				if (entityiterator == entity) {
-					continue;
-				}
-				if (new Object() {
-					public boolean checkGamemode(Entity _ent) {
-						if (_ent instanceof ServerPlayer _serverPlayer) {
-							return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-						} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-							return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-									&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-						}
-						return false;
-					}
-				}.checkGamemode(entityiterator)) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 32) {
-					WardenSonicBoomProcedure.execute(world, entity, entityiterator);
-					hasSound = true;
-				}
-			}
-		}
-		if (hasSound) {
+        boolean hasSound = false;
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
+                continue;
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                continue;
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (new Object() {
+                public boolean checkGamemode(Entity _ent) {
+                    if (_ent instanceof ServerPlayer _serverPlayer) {
+                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                    }
+                    return false;
+                }
+            }.checkGamemode(entityiterator)) {
+                continue;
+            }
+            if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 32) {
+                WardenSonicBoomProcedure.execute(world, entity, entityiterator);
+                hasSound = true;
+            }
+        }
+        if (hasSound) {
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 22, 1);

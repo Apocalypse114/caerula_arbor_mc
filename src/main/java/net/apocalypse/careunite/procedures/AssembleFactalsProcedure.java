@@ -42,15 +42,14 @@ public class AssembleFactalsProcedure {
 			if (entity instanceof LineringPathshaperEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(LineringPathshaperEntity.DATA_skillp, (int) (sklp + 2));
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (entityiterator instanceof RouteFractalEntity || entityiterator instanceof LingeringFractalEntity) {
-					if (entityiterator instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
-						_entity.setTarget(_ent);
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator instanceof RouteFractalEntity || entityiterator instanceof LingeringFractalEntity) {
+                Mob _entity = (Mob) entityiterator;
+                if (sourceentity instanceof LivingEntity _ent)
+                    _entity.setTarget(_ent);
+            }
+        }
+    }
 }

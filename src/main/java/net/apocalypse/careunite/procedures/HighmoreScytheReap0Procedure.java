@@ -37,10 +37,12 @@ public class HighmoreScytheReap0Procedure {
 			return;
 		if ((sourceentity instanceof Player _plr ? _plr.getAttackStrengthScale(0) : 0) >= 0.95) {
 			GiveLessArmorProcedure.execute(entity, 15);
-			if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() instanceof HighmoreScytheItem)
-				(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getOrCreateTag().putString("geckoAnim", "animation.highmore_scythe.attack");
+            LivingEntity _livEnt = (LivingEntity) sourceentity;
+            if (_livEnt.getMainHandItem().getItem() instanceof HighmoreScytheItem) {
+                _livEnt.getMainHandItem().getOrCreateTag().putString("geckoAnim", "animation.highmore_scythe.attack");
+            }
 			CaerulaArborMod.queueServerWork(10, () -> {
-				if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.HIGHMORE_SCYTHE.get()) {
+                if (_livEnt.getMainHandItem().getItem() == CaerulaArborModItems.HIGHMORE_SCYTHE.get()) {
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:scythe_highmore")), SoundSource.PLAYERS, (float) 1.5, 1);
@@ -48,26 +50,25 @@ public class HighmoreScytheReap0Procedure {
 							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:scythe_highmore")), SoundSource.PLAYERS, (float) 1.5, 1, false);
 						}
 					}
-					{
-						final Vec3 _center = new Vec3(x, (y + 0.5), z);
-						List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-						for (Entity entityiterator : _entfound) {
-							if ((sourceentity != null ? entityiterator.distanceTo(sourceentity) : -1) <= 4) {
-								if (entityiterator instanceof LivingEntity && !(entityiterator == sourceentity)) {
-									if (!(entityiterator instanceof TamableAnimal _tamIsTamedBy && sourceentity instanceof LivingEntity _livEnt ? _tamIsTamedBy.isOwnedBy(_livEnt) : false)) {
-										entityiterator.hurt(
-												new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))),
-														sourceentity),
-												(float) ((sourceentity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
-														? _livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
-														: 0) * (1.5 + 0.2 * (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));
-										GiveLessArmorProcedure.execute(entityiterator, 15);
-									}
-								}
-							}
-						}
-					}
-					if (!(new Object() {
+                    final Vec3 _center = new Vec3(x, (y + 0.5), z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator.distanceTo(sourceentity) <= 4) {
+                            if (entityiterator instanceof LivingEntity && !(entityiterator == sourceentity)) {
+                                if (!(entityiterator instanceof TamableAnimal _tamIsTamedBy && sourceentity instanceof LivingEntity _srcEnt ? _tamIsTamedBy.isOwnedBy(_srcEnt) : false)) {
+                                    LivingEntity _livingEntity10 = (LivingEntity) sourceentity;
+                                    entityiterator.hurt(
+                                            new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))),
+                                                    sourceentity),
+                                            (float) ((_livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
+                                                    ? _livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
+                                                    : 0) * (1.5 + 0.2 * _livEnt.getMainHandItem().getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));
+                                    GiveLessArmorProcedure.execute(entityiterator, 15);
+                                }
+                            }
+                        }
+                    }
+                    if (!(new Object() {
 						public boolean checkGamemode(Entity _ent) {
 							if (_ent instanceof ServerPlayer _serverPlayer) {
 								return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
@@ -78,14 +79,12 @@ public class HighmoreScytheReap0Procedure {
 							return false;
 						}
 					}.checkGamemode(sourceentity))) {
-						{
-							ItemStack _ist = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
-							if (_ist.hurt(1, RandomSource.create(), null)) {
-								_ist.shrink(1);
-								_ist.setDamageValue(0);
-							}
-						}
-					}
+                        ItemStack _ist = _livEnt.getMainHandItem();
+                        if (_ist.hurt(1, RandomSource.create(), null)) {
+                            _ist.shrink(1);
+                            _ist.setDamageValue(0);
+                        }
+                    }
 				}
 			});
 		}

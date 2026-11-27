@@ -27,37 +27,34 @@ public class SkadiSwordRangedProcedure {
 		Entity enemy = null;
 		Entity target = null;
 		r = 3;
-		enemy = (sourceentity instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
-		enemy = (sourceentity instanceof LivingEntity _entity) ? _entity.getLastHurtMob() : null;
+        enemy = (sourceentity instanceof LivingEntity _entity) ? _entity.getLastHurtMob() : null;
 		damage = sourceentity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (!(entityiterator instanceof Monster)) {
-					if (!((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity)) {
-						continue;
-					}
-				}
-				if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
-					if (!(entityiterator == enemy || entityiterator == target)) {
-						continue;
-					}
-				}
-				if (entityiterator == sourceentity) {
-					continue;
-				}
-				if (entityiterator == entity) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= r && IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
-					entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), sourceentity),
-							(float) damage);
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (!(entityiterator instanceof Monster)) {
+                if (!((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity)) {
+                    continue;
+                }
+            }
+            if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
+                if (!(entityiterator == enemy)) {
+                    continue;
+                }
+            }
+            if (entityiterator == sourceentity) {
+                continue;
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= r && IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), sourceentity),
+                        (float) damage);
+            }
+        }
+    }
 }

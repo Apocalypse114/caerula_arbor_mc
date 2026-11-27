@@ -1,25 +1,23 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.init.CaerulaArborModBlocks;
-import net.apocalypse.careunite.entity.OceanizedSnifferEntity;
 import net.apocalypse.careunite.entity.OceanizedSnifferEggEntity;
+import net.apocalypse.careunite.entity.OceanizedSnifferEntity;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Comparator;
 
@@ -59,10 +57,13 @@ public class SnifferEggHatchingProcedure {
 				}
 			}.compareDistOf(x, y, z)).findFirst().orElse(null);
 			if (!(sniffer == null)) {
-				LivingHeal1Procedure.execute(sniffer, (sniffer instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05);
-				if (sniffer instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-					_livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-							((sniffer instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) + 1.5));
+                LivingEntity _livEnt = (LivingEntity) sniffer;
+                LivingHeal1Procedure.execute(sniffer, _livEnt.getMaxHealth() * 0.05);
+                LivingEntity _livingEntity12 = (LivingEntity) sniffer;
+                if (_livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                    _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                            (_livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) + 1.5);
+                }
 			}
 		}
 	}

@@ -1,15 +1,13 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.entity.OceanizedWanderingTraderEntity;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
 
@@ -33,8 +31,10 @@ public class WanderingshowBoardProcedure {
 				}
 			}.compareDistOf(x, y, z)).findFirst().orElse(null);
 			if (!(plr == null)) {
-				if (entity instanceof OceanizedWanderingTraderEntity _datEntSetL)
-					_datEntSetL.getEntityData().set(OceanizedWanderingTraderEntity.DATA_SHOW_BOARD, ((plr instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.REDSTONE_INGOT.get()));
+				if (entity instanceof OceanizedWanderingTraderEntity _datEntSetL) {
+                    LivingEntity _livEnt = (LivingEntity) plr;
+                    _datEntSetL.getEntityData().set(OceanizedWanderingTraderEntity.DATA_SHOW_BOARD, _livEnt.getMainHandItem().getItem() == CaerulaArborModItems.REDSTONE_INGOT.get());
+                }
 			} else {
 				if (entity instanceof OceanizedWanderingTraderEntity _datEntSetL)
 					_datEntSetL.getEntityData().set(OceanizedWanderingTraderEntity.DATA_SHOW_BOARD, false);

@@ -30,59 +30,58 @@ public class InquisitionDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		if (sourceentity instanceof CorrectinalPhalaxVanguardEntity) {
+        if (sourceentity instanceof CorrectinalPhalaxVanguardEntity livingEntity9) {
 			CaerulaArborMod.queueServerWork(9, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3.5) {
+					if (sourceentity.distanceTo(entity) <= 3.5) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
 			CaerulaArborMod.queueServerWork(14, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 4.5) {
+					if (sourceentity.distanceTo(entity) <= 4.5) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-								(float) ((sourceentity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.25));
+                                (float) ((livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.25));
 					}
 				}
 			});
 			return;
 		}
-		if (sourceentity instanceof CorrectionalPhalanxyInfantryEntity) {
+		if (sourceentity instanceof CorrectionalPhalanxyInfantryEntity livingEntity14) {
 			CaerulaArborMod.queueServerWork(10, () -> {
 				entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-						(float) (sourceentity instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity14.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        (float) (livingEntity14.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity14.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 			});
 			return;
 		}
-		if (sourceentity instanceof WarriorPriestEntity) {
+		if (sourceentity instanceof WarriorPriestEntity livingEntity19) {
 			CaerulaArborMod.queueServerWork(8, () -> {
 				entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-						(float) (sourceentity instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity19.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        (float) (livingEntity19.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity19.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, false, true));
 			});
 			return;
 		}
-		if (sourceentity instanceof JuniorWarriorPriestEntity) {
+		if (sourceentity instanceof JuniorWarriorPriestEntity livingEntity25) {
 			CaerulaArborMod.queueServerWork(11, () -> {
 				entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-						(float) (sourceentity instanceof LivingEntity _livingEntity25 && _livingEntity25.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity25.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        (float) (livingEntity25.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity25.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 			});
 			return;
 		}
-		if (sourceentity instanceof IreneEntity) {
+		if (sourceentity instanceof IreneEntity livingEntity53) {
 			if (sourceentity instanceof IreneEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IreneEntity.DATA_skillp1, (sourceentity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp1) : 0) + 1);
 			if (sourceentity instanceof IreneEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IreneEntity.DATA_skillp2, (sourceentity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp2) : 0) + 1);
 			CaerulaArborMod.queueServerWork(6, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {
+					if (sourceentity.distanceTo(entity) <= 3) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
 								_level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_attack")), SoundSource.NEUTRAL, (float) 2.5,
@@ -96,13 +95,13 @@ public class InquisitionDoHurtTargetProcedure {
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 60, 0, false, false));
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity42 && _livingEntity42.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity42.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity53.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity53.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
 			CaerulaArborMod.queueServerWork(11, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {
+					if (sourceentity.distanceTo(entity) <= 3) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
 								_level.playSound(null, BlockPos.containing(sourceentity.getX(), sourceentity.getY(), sourceentity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_attack")), SoundSource.NEUTRAL,
@@ -114,7 +113,7 @@ public class InquisitionDoHurtTargetProcedure {
 						}
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity53 && _livingEntity53.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity53.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity53.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity53.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});

@@ -1,16 +1,15 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class WitheriaDestoryBlockProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
@@ -19,11 +18,9 @@ public class WitheriaDestoryBlockProcedure {
 		double dy = 0;
 		double dz = 0;
 		double hardness = 0;
-		double lose = 0;
-		BlockState block = Blocks.AIR.defaultBlockState();
+        BlockState block = Blocks.AIR.defaultBlockState();
 		if (ModGriefSettingsProcedure.execute(world)) {
-			once = false;
-			dx = -1;
+            dx = -1;
 			for (int index0 = 0; index0 < 3; index0++) {
 				dz = -1;
 				for (int index1 = 0; index1 < 3; index1++) {
@@ -33,12 +30,10 @@ public class WitheriaDestoryBlockProcedure {
 						if (!block.is(BlockTags.create(new ResourceLocation("minecraft:wither_immnue")))) {
 							hardness = block.getDestroySpeed(world, BlockPos.containing(0, 0, 0));
 							if (hardness <= 7.5 && hardness >= 0 && world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0) {
-								{
-									BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
-									Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-									world.destroyBlock(_pos, false);
-								}
-								if (world instanceof Level _level)
+                                BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
+                                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                                world.destroyBlock(_pos, false);
+                                if (world instanceof Level _level)
 									_level.updateNeighborsAt(BlockPos.containing(x + dx, y + dy, z + dz), _level.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)).getBlock());
 								once = true;
 							}

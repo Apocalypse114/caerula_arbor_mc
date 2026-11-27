@@ -25,20 +25,18 @@ public class AegirMortarTicksProcedure {
 		double stdt = 0;
 		Entity target = null;
 		Entity target1 = null;
-		{
-			Entity _ent = entity;
-			_ent.setYRot(0);
-			_ent.setXRot(0);
-			_ent.setYBodyRot(_ent.getYRot());
-			_ent.setYHeadRot(_ent.getYRot());
-			_ent.yRotO = _ent.getYRot();
-			_ent.xRotO = _ent.getXRot();
-			if (_ent instanceof LivingEntity _entity) {
-				_entity.yBodyRotO = _entity.getYRot();
-				_entity.yHeadRotO = _entity.getYRot();
-			}
-		}
-		entity.setDeltaMovement(new Vec3(0, 0, 0));
+        Entity _ent = entity;
+        _ent.setYRot(0);
+        _ent.setXRot(0);
+        _ent.setYBodyRot(_ent.getYRot());
+        _ent.setYHeadRot(_ent.getYRot());
+        _ent.yRotO = _ent.getYRot();
+        _ent.xRotO = _ent.getXRot();
+        if (_ent instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
+        }
+        entity.setDeltaMovement(new Vec3(0, 0, 0));
 		opt = entity instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(AegirMortarEntity.DATA_OPEN_TICK) : 0;
 		clst = entity instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(AegirMortarEntity.DATA_CLOSE_TICK) : 0;
 		stdt = entity instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(AegirMortarEntity.DATA_START_TICK) : 0;

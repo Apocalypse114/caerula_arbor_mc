@@ -2,7 +2,6 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import net.minecraft.world.phys.AABB;
@@ -14,20 +13,14 @@ import net.minecraft.world.entity.Entity;
 
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 
-import javax.annotation.Nullable;
-
 @Mod.EventBusSubscriber
 public class DefensiveModeFuncProcedure {
 	@SubscribeEvent
 	public static void onEntityTick(LivingEvent.LivingTickEvent event) {
-		execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity());
+		execute(event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity());
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-		execute(null, world, x, y, z, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
+    private static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
 		double minDist = 0;
@@ -56,15 +49,17 @@ public class DefensiveModeFuncProcedure {
 					if (IsSeabornPetProcedure.execute(entityiterator)) {
 						continue;
 					}
-					if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < minDist) {
-						minDist = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+					if (entity.distanceTo(entityiterator) < minDist) {
+						minDist = entity.distanceTo(entityiterator);
 						enemy = entityiterator;
 					}
 				}
 			}
 			if (!(enemy == null)) {
-				if (entity instanceof Mob _entity && enemy instanceof LivingEntity _ent)
-					_entity.setTarget(_ent);
+				if (entity instanceof Mob _entity) {
+                    LivingEntity _ent = (LivingEntity) enemy;
+                    _entity.setTarget(_ent);
+                }
 			}
 		}
 	}

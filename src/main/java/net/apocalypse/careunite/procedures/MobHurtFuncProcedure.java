@@ -25,11 +25,7 @@ public class MobHurtFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
-		execute(null, world, damagesource, entity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
 		if (damagesource == null || entity == null)
 			return;
 		Entity sss = null;

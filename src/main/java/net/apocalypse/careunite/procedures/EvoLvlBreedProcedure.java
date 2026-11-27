@@ -43,10 +43,8 @@ public class EvoLvlBreedProcedure {
 		}
 		info = Component.translatable("command.evolution.breed").getString();
 		info = info.replace("<num>", "" + Math.round(DoubleArgumentType.getDouble(arguments, "lvl")));
-		{
-			final String _success = info;
-			final boolean _informAdmins = true;
-			arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-		}
-	}
+        final String _success = info;
+        final boolean _informAdmins = true;
+        arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+    }
 }

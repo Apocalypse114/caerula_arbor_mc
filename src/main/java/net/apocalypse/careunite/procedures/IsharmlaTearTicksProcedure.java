@@ -1,17 +1,15 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-
 import net.apocalypse.careunite.entity.IsharmlaTearEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class IsharmlaTearTicksProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -19,20 +17,18 @@ public class IsharmlaTearTicksProcedure {
 			return;
 		double dura = 0;
 		boolean isAttack = false;
-		{
-			Entity _ent = entity;
-			_ent.setYRot(0);
-			_ent.setXRot(0);
-			_ent.setYBodyRot(_ent.getYRot());
-			_ent.setYHeadRot(_ent.getYRot());
-			_ent.yRotO = _ent.getYRot();
-			_ent.xRotO = _ent.getXRot();
-			if (_ent instanceof LivingEntity _entity) {
-				_entity.yBodyRotO = _entity.getYRot();
-				_entity.yHeadRotO = _entity.getYRot();
-			}
-		}
-		entity.setDeltaMovement(new Vec3(0, 0, 0));
+        Entity _ent = entity;
+        _ent.setYRot(0);
+        _ent.setXRot(0);
+        _ent.setYBodyRot(_ent.getYRot());
+        _ent.setYHeadRot(_ent.getYRot());
+        _ent.yRotO = _ent.getYRot();
+        _ent.xRotO = _ent.getXRot();
+        if (_ent instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
+        }
+        entity.setDeltaMovement(new Vec3(0, 0, 0));
 		if (!entity.isAlive()) {
 			return;
 		}

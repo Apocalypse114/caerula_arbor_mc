@@ -50,44 +50,38 @@ public class UlpiansAnchorHitProcedure {
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		damage = (entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5;
 		if (!(enemy == null)) {
-			{
-				Entity _ent = entity;
-				_ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
-				if (_ent instanceof ServerPlayer _serverPlayer)
-					_serverPlayer.connection.teleport((enemy.getX()), (enemy.getY()), (enemy.getZ()), _ent.getYRot(), _ent.getXRot());
-			}
-			if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            Entity _ent = entity;
+            _ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
+            if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 120, 0, false, false));
 			enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:anchor_smash"))), entity), (float) damage);
 		}
 		noeX = entity.getX();
 		nowY = entity.getY();
 		nowZ = entity.getZ();
-		{
-			final Vec3 _center = new Vec3(noeX, nowY, nowZ);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
-					continue;
-				}
-				if (entityiterator == entity) {
-					continue;
-				}
-				if (entityiterator == enemy) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 6 && IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
-					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 120, 0, false, false));
-					entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:anchor_smash"))), entity),
-							(float) damage);
-				}
-			}
-		}
-		if (entity instanceof LivingEntity _entity)
+        final Vec3 _center = new Vec3(noeX, nowY, nowZ);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
+                continue;
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (entityiterator == enemy) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= 6 && IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 120, 0, false, false));
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:anchor_smash"))), entity),
+                        (float) damage);
+            }
+        }
+        if (entity instanceof LivingEntity _entity)
 			_entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
 		if (entity instanceof LivingEntity _entity)
 			_entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);

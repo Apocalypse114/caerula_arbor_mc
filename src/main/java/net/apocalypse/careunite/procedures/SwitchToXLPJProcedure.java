@@ -20,7 +20,7 @@ public class SwitchToXLPJProcedure {
 		if ((entity instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(OceanizeRabbitEntity.DATA_variant) : 0) > 4.5) {
 			return InteractionResult.PASS;
 		}
-		if ((sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.APOCALYPSE.get()) : false) {
+		if (sourceentity instanceof LivingEntity _srcEnt && _srcEnt.isHolding(CaerulaArborModItems.APOCALYPSE.get())) {
 			if (entity instanceof OceanizeRabbitEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizeRabbitEntity.DATA_variant, 5);
 			if (entity instanceof OceanizeRabbitEntity animatable)

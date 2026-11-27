@@ -31,12 +31,11 @@ public class IsharmlaToHumanProcedure {
 				}
 			}
 			p = entity instanceof IsharmlaEntity _datEntI ? _datEntI.getEntityData().get(IsharmlaEntity.DATA_RECORDED_HEALTH) : 0;
-			mH = entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+			mH = _datEntL0.getMaxHealth();
 			if (entity instanceof IsharmlaEntity) {
 				((IsharmlaEntity) entity).setAnimation("animation.isharmla.to_human");
 			}
-			if (entity instanceof LivingEntity _entity)
-				_entity.removeEffect(MobEffects.MOVEMENT_SPEED);
+            _datEntL0.removeEffect(MobEffects.MOVEMENT_SPEED);
 			if (entity instanceof IsharmlaEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_DURATION, 40);
 			if (entity instanceof IsharmlaEntity _datEntSetI)
@@ -45,12 +44,10 @@ public class IsharmlaToHumanProcedure {
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_SKILLP_2, 280);
 			if (entity instanceof IsharmlaEntity _datEntSetL)
 				_datEntSetL.getEntityData().set(IsharmlaEntity.DATA_IS_MONSTER, false);
-			if (entity instanceof LivingEntity _entity)
-				_entity.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
-			if (entity instanceof LivingEntity _entity)
-				_entity.setHealth((float) Math.max(mH * Math.min(p * 0.001 + 0.03, 1), 1));
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 9, false, false));
+            _datEntL0.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
+            _datEntL0.setHealth((float) Math.max(mH * Math.min(p * 0.001 + 0.03, 1), 1));
+			if (!_datEntL0.level().isClientSide())
+				_datEntL0.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 9, false, false));
 			return true;
 		}
 		return false;

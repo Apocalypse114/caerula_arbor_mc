@@ -13,12 +13,10 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.particles.SimpleParticleType;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.PredatorAbyssalEntity;
 import net.apocalypse.careunite.entity.ChitinGolemEntity;
 
@@ -36,10 +34,6 @@ public class MissFuncProcedure {
 		if (event != null && event.getEntity() != null) {
 			execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getSource(), event.getEntity());
 		}
-	}
-
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
-		execute(null, world, x, y, z, damagesource, entity);
 	}
 
 	public static final TagKey<DamageType> NO_MISS = TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:bypass_miss"));

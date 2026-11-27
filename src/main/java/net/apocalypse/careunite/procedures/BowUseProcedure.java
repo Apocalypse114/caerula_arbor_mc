@@ -43,14 +43,12 @@ public class BowUseProcedure {
 					}
 				}
 				itemstack.enchant(CaerulaArborModEnchantments.REFLECTION.get(), (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getEnchantmentLevel(Enchantments.POWER_ARROWS));
-				{
-					Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
-					if (_enchantments.containsKey(Enchantments.POWER_ARROWS)) {
-						_enchantments.remove(Enchantments.POWER_ARROWS);
-						EnchantmentHelper.setEnchantments(_enchantments, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
-					}
-				}
-				if (world instanceof ServerLevel _level)
+                Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
+                if (_enchantments.containsKey(Enchantments.POWER_ARROWS)) {
+                    _enchantments.remove(Enchantments.POWER_ARROWS);
+                    EnchantmentHelper.setEnchantments(_enchantments, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
+                }
+                if (world instanceof ServerLevel _level)
 					_level.sendParticles(ParticleTypes.ENCHANT, x, y, z, 72, 1.2, 2, 1.2, 0.2);
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
@@ -70,14 +68,12 @@ public class BowUseProcedure {
 					}
 				}
 				itemstack.enchant(CaerulaArborModEnchantments.METABOLISM.get(), 1);
-				{
-					Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
-					if (_enchantments.containsKey(Enchantments.INFINITY_ARROWS)) {
-						_enchantments.remove(Enchantments.INFINITY_ARROWS);
-						EnchantmentHelper.setEnchantments(_enchantments, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
-					}
-				}
-				if (world instanceof ServerLevel _level)
+                Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
+                if (_enchantments.containsKey(Enchantments.INFINITY_ARROWS)) {
+                    _enchantments.remove(Enchantments.INFINITY_ARROWS);
+                    EnchantmentHelper.setEnchantments(_enchantments, (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY));
+                }
+                if (world instanceof ServerLevel _level)
 					_level.sendParticles(ParticleTypes.ENCHANT, x, y, z, 72, 1.2, 2, 1.2, 0.2);
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {

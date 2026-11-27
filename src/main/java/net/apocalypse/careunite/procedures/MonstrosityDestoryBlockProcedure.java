@@ -12,8 +12,7 @@ public class MonstrosityDestoryBlockProcedure {
 		double dy = 0;
 		double dz = 0;
 		double hardness = 0;
-		double lose = 0;
-		BlockState block = Blocks.AIR.defaultBlockState();
+        BlockState block = Blocks.AIR.defaultBlockState();
 		if (ModGriefSettingsProcedure.execute(world)) {
 			dx = -1;
 			for (int index0 = 0; index0 < 3; index0++) {
@@ -24,12 +23,10 @@ public class MonstrosityDestoryBlockProcedure {
 						block = (world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)));
 						hardness = block.getDestroySpeed(world, BlockPos.containing(0, 0, 0));
 						if (hardness == 0 && world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0) {
-							{
-								BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
-								Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-								world.destroyBlock(_pos, false);
-							}
-						}
+                            BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
+                            Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                            world.destroyBlock(_pos, false);
+                        }
 						dy = dy + 1;
 					}
 					dz = dz + 1;

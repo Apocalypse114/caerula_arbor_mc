@@ -25,7 +25,7 @@ public class GetMostHealthEntProcedure {
 			if (NotSameTeamProcedure.execute(entity, entityiterator)) {
 				continue;
 			}
-			if (!(entityiterator instanceof Mob)) {
+			if (!(entityiterator instanceof Mob livEnt)) {
 				continue;
 			}
 			if (!IsSeabornProcedure.execute(entityiterator)) {
@@ -41,8 +41,8 @@ public class GetMostHealthEntProcedure {
 			if (num >= limit) {
 				break;
 			}
-			if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) > max_h) {
-				max_h = entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+			if (livEnt.getMaxHealth() > max_h) {
+				max_h = livEnt.getMaxHealth();
 				tgt_ent = entityiterator;
 			}
 		}

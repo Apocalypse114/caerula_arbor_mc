@@ -13,12 +13,8 @@ public class EndspeakerTeleportProcedure {
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		canAttack = !(enemy == null) && enemy.isAlive();
 		if (canAttack) {
-			{
-				Entity _ent = entity;
-				_ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
-				if (_ent instanceof ServerPlayer _serverPlayer)
-					_serverPlayer.connection.teleport((enemy.getX()), (enemy.getY()), (enemy.getZ()), _ent.getYRot(), _ent.getXRot());
-			}
-		}
+            Entity _ent = entity;
+            _ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
+        }
 	}
 }

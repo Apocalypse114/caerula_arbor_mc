@@ -16,21 +16,17 @@ public class ClearDisoProcedure {
 		try {
 			for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
 				if ((entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion != 0) {
-					{
-						double _setval = 0;
-						entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-							capability.disoclusion = _setval;
-							capability.syncPlayerVariables(entityiterator);
-						});
-					}
-					info = Component.translatable("command.rejection.clear").getString();
+                    double _setval = 0;
+                    entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                        capability.disoclusion = _setval;
+                        capability.syncPlayerVariables(entityiterator);
+                    });
+                    info = Component.translatable("command.rejection.clear").getString();
 					info = info.replace("<player>", entityiterator.getDisplayName().getString());
-					{
-						final String _success = info;
-						final boolean _informAdmins = true;
-						arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-					}
-				} else {
+                    final String _success = info;
+                    final boolean _informAdmins = true;
+                    arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+                } else {
 					info = Component.translatable("command.rejection.nope").getString();
 					info = info.replace("<player>", entityiterator.getDisplayName().getString());
 					arguments.getSource().sendFailure(Component.literal(info));

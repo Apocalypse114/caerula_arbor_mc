@@ -1,24 +1,21 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.tags.TagKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.Registries;
-
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageType;
 
 @Mod.EventBusSubscriber
 public class MagicResisFuncProcedure {
@@ -30,11 +27,7 @@ public class MagicResisFuncProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity, double amount) {
-		execute(null, damagesource, entity, amount);
-	}
-
-	public static TagKey<DamageType> B_PROTECTION = TagKey.create(Registries.DAMAGE_TYPE,
+    public static TagKey<DamageType> B_PROTECTION = TagKey.create(Registries.DAMAGE_TYPE,
 						new ResourceLocation("caerula_arbor_reunite:bypass_protection"));
 	public static TagKey<DamageType> IS_MAGIC = TagKey.create(Registries.DAMAGE_TYPE, 
 						new ResourceLocation("caerula_arbor_reunite:is_magic"));

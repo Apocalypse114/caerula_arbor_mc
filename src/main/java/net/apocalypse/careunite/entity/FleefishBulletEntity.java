@@ -71,7 +71,7 @@ public class FleefishBulletEntity extends AbstractArrow implements ItemSupplier 
 	@Override
 	public void onHitEntity(EntityHitResult entityHitResult) {
 		super.onHitEntity(entityHitResult);
-		FleeBulletHitProcedure.execute(this.level(), entityHitResult.getEntity(), this, this.getOwner());
+		FleeBulletHitProcedure.execute(entityHitResult.getEntity(), this, this.getOwner());
 	}
 
 	@Override

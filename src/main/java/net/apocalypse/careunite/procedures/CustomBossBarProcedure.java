@@ -1,37 +1,33 @@
 package net.apocalypse.careunite.procedures;
 
+import com.mojang.datafixers.util.Pair;
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.LerpingBossEvent;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.phys.Vec2;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.Nullable;
 
-import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.CaerulaArborMod;
-
 import java.util.HashMap;
-import java.util.Map;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-import java.util.Set;
 import java.util.HashSet;
-import net.minecraft.world.BossEvent.BossBarColor;
-import com.mojang.datafixers.util.Pair;
-import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.world.phys.Vec2;
-import net.minecraft.util.Mth;
+import java.util.Map;
+import java.util.Set;
 
 @Mod.EventBusSubscriber
 public class CustomBossBarProcedure {
 	public static final Map<BossEvent, BossBarRenderContext> CACHE = new HashMap<>();
 	public static final Set<BossEvent> BLACK_LIST = new HashSet<>();
 
-    public static final ResourceLocation TEST = new ResourceLocation("caerula_arbor_reunite:textures/screens/test_boss_bar.png");
     public static final ResourceLocation GENERIC = new ResourceLocation("caerula_arbor_reunite:textures/screens/generic_bossbar.png");
     public static final ResourceLocation PATHSHAPER = new ResourceLocation("caerula_arbor_reunite:textures/screens/path_shaper_bossbar.png");
     public static final ResourceLocation LINGERING = new ResourceLocation("caerula_arbor_reunite:textures/screens/lingering_shaper_bossbar.png");
@@ -64,7 +60,6 @@ public class CustomBossBarProcedure {
     public static final ResourceLocation WARDEN_STYLE = new ResourceLocation("caerula_arbor_reunite:textures/screens/warden_bossstyle.png");
     public static final ResourceLocation ENDERINA_STYLE = new ResourceLocation("caerula_arbor_reunite:textures/screens/enderina_style.png");
 
-    public static final BossBarRenderContext CONTEXT_TEST = BossBarRenderContext.of(TEST).frame(182,5).bar(180,3,1,1).offset(0, 0);
     public static final BossBarRenderContext CONTEXT_GENERIC = BossBarRenderContext.of(GENERIC).frame(158,26).bar(156,3,1,11).offset(-9, 5);
     public static final BossBarRenderContext CONTEXT_PATHSHAPER = BossBarRenderContext.of(PATHSHAPER).frame(182,13).bar(180,7,1,4).offset(-1, -5).color(0x628CFE);
     public static final BossBarRenderContext CONTEXT_LINGERING = BossBarRenderContext.of(LINGERING).frame(182,13).bar(180,7,1,4).offset(-1, -5).color(0x7ABB66);
@@ -244,7 +239,7 @@ public class CustomBossBarProcedure {
 
     public static class BossBarRenderContext{
         public ResourceLocation texture;
-        public int x, y, frame_x, frame_y, bar_x, bar_y, bg_x, bg_y, name_x, name_y, bar_offset_x, bar_offset_y;
+        public int x, y, frame_x, frame_y, bar_x, bar_y, name_x, name_y, bar_offset_x, bar_offset_y;
         public String name;
         public int color, name_offset_y, render_offset_y;
         public ResourceLocation style;

@@ -23,18 +23,12 @@ public class BornFuncProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, boolean clone) {
 		if (entity == null)
 			return;
-		double stra = 0;
-		double health_index = 0;
+        double health_index = 0;
 		double attack_index = 0;
 		double armor_index = 0;
 		double n = 0;
-		double coef = 0;
-		double coef_cur = 0;
-		double mult = 0;
-		double percentage = 0;
-		String prefix = "";
-		String num = "";
-		String extendN18 = "";
+        double percentage = 0;
+        String extendN18 = "";
 		boolean isSeaborn = false;
 		if (entity.getPersistentData().getBoolean("caerulaEvolved")) {
 			return;

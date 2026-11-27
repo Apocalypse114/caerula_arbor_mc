@@ -7,8 +7,7 @@ import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 
 public class GetPointBreedProcedure {
 	public static String execute(LevelAccessor world) {
-		double rate = 0;
-		if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
 			return "§bFinished";
 		}
 		return Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_breed) + "§b/"

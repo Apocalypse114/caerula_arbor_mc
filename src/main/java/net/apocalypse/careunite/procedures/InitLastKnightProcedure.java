@@ -1,17 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.common.ForgeMod;
-
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.entity.TheLastKnightEntity;
-import net.apocalypse.careunite.entity.LastKnightAndHorseEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.LastKnightAndHorseEntity;
+import net.apocalypse.careunite.entity.TheLastKnightEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraftforge.common.ForgeMod;
 
 public class InitLastKnightProcedure {
 	public static void execute(Entity entity) {
@@ -35,16 +32,16 @@ public class InitLastKnightProcedure {
 		if (entity instanceof LastKnightAndHorseEntity) {
 			((LastKnightAndHorseEntity) entity).setAnimation("animation.last_knight_horse.start");
 		}
-		if (entity instanceof LastKnightAndHorseEntity) {
-			if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(ForgeMod.SWIM_SPEED.get()))
-				_livingEntity9.getAttribute(ForgeMod.SWIM_SPEED.get())
-						.setBaseValue(((entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(ForgeMod.SWIM_SPEED.get()) ? _livingEntity8.getAttribute(ForgeMod.SWIM_SPEED.get()).getBaseValue() : 0) * 12));
+		if (entity instanceof LastKnightAndHorseEntity entity1) {
+			if (entity1.getAttributes().hasAttribute(ForgeMod.SWIM_SPEED.get())) {
+                entity1.getAttribute(ForgeMod.SWIM_SPEED.get())
+                        .setBaseValue((entity1.getAttributes().hasAttribute(ForgeMod.SWIM_SPEED.get()) ? entity1.getAttribute(ForgeMod.SWIM_SPEED.get()).getBaseValue() : 0) * 12);
+            }
 			new Object() {
 				void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 					if (entity.isAlive()) {
-						if (entity instanceof LivingEntity _entity)
-							_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * (1 - (timedloopiterator + 1) * 0.0125)));
-					}
+                        entity1.setHealth((float) (entity1.getMaxHealth() * (1 - (timedloopiterator + 1) * 0.0125)));
+                    }
 					final int tick2 = ticks;
 					CaerulaArborMod.queueServerWork(tick2, () -> {
 						if (timedlooptotal > timedloopiterator + 1) {

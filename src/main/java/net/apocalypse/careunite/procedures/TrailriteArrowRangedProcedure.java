@@ -32,9 +32,7 @@ public class TrailriteArrowRangedProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity immediatesourceentity, Entity sourceentity, double amount, double range) {
 		if (entity == null || immediatesourceentity == null || sourceentity == null)
 			return;
-		Entity enemy = null;
-		Entity target = null;
-		double damage = 0;
+        double damage = 0;
 		double r = 0;
 		double h = 0;
 		double d = 0;
@@ -45,9 +43,7 @@ public class TrailriteArrowRangedProcedure {
 		double h1 = 0;
 		double d1 = 0;
 		r = range;
-		enemy = (sourceentity instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
-		enemy = (sourceentity instanceof LivingEntity _entity) ? _entity.getLastHurtMob() : null;
-		damage = amount;
+        damage = amount;
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:crossbow_super_hit")), SoundSource.PLAYERS, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
@@ -55,39 +51,37 @@ public class TrailriteArrowRangedProcedure {
 				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:crossbow_super_hit")), SoundSource.PLAYERS, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
 			}
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((4 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (!(entityiterator instanceof Monster)) {
-					if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity)) {
-						continue;
-					}
-				}
-				if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
-					continue;
-				}
-				if (entityiterator == sourceentity) {
-					continue;
-				}
-				if (entityiterator == entity) {
-					continue;
-				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 2 * r) {
-					if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= r) {
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hand_firework"))),
-								immediatesourceentity, sourceentity), (float) damage);
-						DeductPlayerSanityProcedure.execute(entityiterator, 2 * damage);
-					} else {
-						PullToMEProcedure.execute(entityiterator, entity);
-					}
-				}
-			}
-		}
-		d = 2 * r;
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((4 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (!(entityiterator instanceof Monster)) {
+                if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity)) {
+                    continue;
+                }
+            }
+            if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
+                continue;
+            }
+            if (entityiterator == sourceentity) {
+                continue;
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= 2 * r) {
+                if (entity.distanceTo(entityiterator) <= r) {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hand_firework"))),
+                            immediatesourceentity, sourceentity), (float) damage);
+                    DeductPlayerSanityProcedure.execute(entityiterator, 2 * damage);
+                } else {
+                    PullToMEProcedure.execute(entityiterator, entity);
+                }
+            }
+        }
+        d = 2 * r;
 		h = Math.toRadians(Mth.nextInt(RandomSource.create(), -10, 0));
 		h1 = Math.toRadians(Mth.nextInt(RandomSource.create(), 0, 5));
 		for (int index0 = 0; index0 < 120; index0++) {

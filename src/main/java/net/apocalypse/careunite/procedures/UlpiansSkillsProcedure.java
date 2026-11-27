@@ -23,8 +23,7 @@ public class UlpiansSkillsProcedure {
 		if (entity == null)
 			return;
 		Entity enemy = null;
-		double gap = 0;
-		double sklp1 = 0;
+        double sklp1 = 0;
 		double dura = 0;
 		double skillp2 = 0;
 		if (!entity.isAlive()) {
@@ -43,7 +42,7 @@ public class UlpiansSkillsProcedure {
 				_datEntSetI.getEntityData().set(UlpiansEntity.DATA_skillp1, (int) (sklp1 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 3.5) {
+				if (entity.distanceTo(enemy) <= 3.5) {
 					if (entity instanceof UlpiansEntity) {
 						((UlpiansEntity) entity).setAnimation("animation.ulpians.pull");
 					}
@@ -99,7 +98,7 @@ public class UlpiansSkillsProcedure {
 				_datEntSetI.getEntityData().set(UlpiansEntity.DATA_skillp2, (int) (skillp2 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {
+				if (entity.distanceTo(enemy) <= 24) {
 					if (entity instanceof UlpiansEntity) {
 						((UlpiansEntity) entity).setAnimation("animation.ulpians.skill");
 					}
@@ -120,7 +119,8 @@ public class UlpiansSkillsProcedure {
 						}
 					}
 					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 1.6), (enemy.getZ())));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 25, 9, false, false));
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {

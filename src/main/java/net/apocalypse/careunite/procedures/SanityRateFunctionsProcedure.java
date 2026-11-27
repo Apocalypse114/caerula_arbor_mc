@@ -10,10 +10,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.particles.SimpleParticleType;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -29,19 +27,10 @@ public class SanityRateFunctionsProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, double amount) {
-		execute(null, world, x, y, z, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity, double amount) {
 		if (entity == null || sourceentity == null)
 			return;
-		ItemStack item_temp = ItemStack.EMPTY;
-		boolean validItem = false;
-		double rate = 0;
-		double time = 0;
-		double light_cost = 0;
-		if (event.isCanceled()) {
+        if (event.isCanceled()) {
 			return;
 		}
 		if ((sourceentity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())

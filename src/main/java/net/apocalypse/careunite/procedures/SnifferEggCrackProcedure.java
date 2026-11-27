@@ -12,8 +12,7 @@ public class SnifferEggCrackProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double h = 0;
-		Entity animal = null;
+        Entity animal = null;
 		animal = SummonRandonAnimalProcedure.execute(world, x, y, z);
 		if (animal instanceof LivingEntity _entity)
 			_entity.setHealth((float) ((animal instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5));

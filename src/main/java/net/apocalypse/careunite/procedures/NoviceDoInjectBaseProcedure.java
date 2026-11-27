@@ -28,27 +28,25 @@ public class NoviceDoInjectBaseProcedure {
 			return false;
 		if (world.isClientSide()) return false;
 		if (!entity.isAlive()) return false;
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
-				new AABB(_center, _center).inflate(48 / 2d), e -> shouldInclude(entity, e));
-			if (_entfound.isEmpty()) return false;
-			for (AlchemyCreation entityiterator : _entfound) {
-				if (NotSameTeamProcedure.execute(entity, entityiterator)) {
-					continue;
-				}
-				entityiterator.gainBase(1);
-				return true;
-			}
-			if (world instanceof ServerLevel _level) {
-				Entity entityToSpawn = CaerulaArborModEntities.ALCHEMY_BASE.get().spawn(_level, entity.blockPosition(), MobSpawnType.MOB_SUMMONED);
-				if (entityToSpawn != null) {
-					entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-					EmrelySyncTeamProcedure.execute(entity, entityToSpawn);
-				}
-			}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
+            new AABB(_center, _center).inflate(48 / 2d), e -> shouldInclude(entity, e));
+        if (_entfound.isEmpty()) return false;
+        for (AlchemyCreation entityiterator : _entfound) {
+            if (NotSameTeamProcedure.execute(entity, entityiterator)) {
+                continue;
+            }
+            entityiterator.gainBase(1);
+            return true;
+        }
+        if (world instanceof ServerLevel _level) {
+            Entity entityToSpawn = CaerulaArborModEntities.ALCHEMY_BASE.get().spawn(_level, entity.blockPosition(), MobSpawnType.MOB_SUMMONED);
+            if (entityToSpawn != null) {
+                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                EmrelySyncTeamProcedure.execute(entity, entityToSpawn);
+            }
+        }
 
-		}
-		return false;
+        return false;
 	}
 }

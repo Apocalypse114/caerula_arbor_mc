@@ -1,24 +1,18 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.server.ServerLifecycleHooks;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.CommandEvent;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.network.chat.Component;
-import net.minecraft.commands.CommandSourceStack;
-
-import net.apocalypse.careunite.init.CaerulaArborModGameRules;
-
-import javax.annotation.Nullable;
-
-import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.event.CommandEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.server.ServerLifecycleHooks;
 
 @Mod.EventBusSubscriber
 public class CommandFuncProcedure {
@@ -26,15 +20,11 @@ public class CommandFuncProcedure {
 	public static void onCommand(CommandEvent event) {
 		Entity entity = event.getParseResults().getContext().getSource().getEntity();
 		if (entity != null) {
-			execute(event, entity.level(), event.getParseResults().getContext().build(event.getParseResults().getReader().getString()), entity, event.getParseResults().getReader().getString());
+			execute(entity.level(), event.getParseResults().getContext().build(event.getParseResults().getReader().getString()), entity, event.getParseResults().getReader().getString());
 		}
 	}
 
-	public static void execute(LevelAccessor world, CommandContext<CommandSourceStack> arguments, Entity entity, String command) {
-		execute(null, world, arguments, entity, command);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, CommandContext<CommandSourceStack> arguments, Entity entity, String command) {
+    private static void execute(LevelAccessor world, CommandContext<CommandSourceStack> arguments, Entity entity, String command) {
 		if (entity == null || command == null)
 			return;
 		String notice = "";

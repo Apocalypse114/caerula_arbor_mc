@@ -120,67 +120,65 @@ public class GladiiaWhirlTicksProcedure {
 					}
 				}
 			}
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					d = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
-					if (!(entityiterator instanceof LivingEntity)) {
-						if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:no_join_whirl")))) {
-							continue;
-						}
-					}
-					if (entityiterator instanceof GladiiaEntity) {
-						continue;
-					}
-					if (entityiterator instanceof GladiiaWhirlEntity) {
-						continue;
-					}
-					enemy = entityiterator instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-					if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
-						if (new Object() {
-							public boolean checkGamemode(Entity _ent) {
-								if (_ent instanceof ServerPlayer _serverPlayer) {
-									return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-								} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-									return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-											&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-								}
-								return false;
-							}
-						}.checkGamemode(entityiterator)) {
-							continue;
-						}
-						if (new Object() {
-							public boolean checkGamemode(Entity _ent) {
-								if (_ent instanceof ServerPlayer _serverPlayer) {
-									return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-								} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-									return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-											&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-								}
-								return false;
-							}
-						}.checkGamemode(entityiterator)) {
-							continue;
-						}
-						if (!(enemy instanceof GladiiaEntity)) {
-							continue;
-						}
-					}
-					if (d <= 12) {
-						if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
-							entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:gladiia_magic")))),
-									(float) damage);
-							if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1, false, false));
-						}
-						if (d >= 3) {
-							PullToGladiiaProcedure.execute(entityiterator, entity);
-						}
-					}
-				}
-			}
-		}
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                d = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+                if (!(entityiterator instanceof LivingEntity)) {
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:no_join_whirl")))) {
+                        continue;
+                    }
+                }
+                if (entityiterator instanceof GladiiaEntity) {
+                    continue;
+                }
+                if (entityiterator instanceof GladiiaWhirlEntity) {
+                    continue;
+                }
+                enemy = entityiterator instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
+                    if (new Object() {
+                        public boolean checkGamemode(Entity _ent) {
+                            if (_ent instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                            }
+                            return false;
+                        }
+                    }.checkGamemode(entityiterator)) {
+                        continue;
+                    }
+                    if (new Object() {
+                        public boolean checkGamemode(Entity _ent) {
+                            if (_ent instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
+                            }
+                            return false;
+                        }
+                    }.checkGamemode(entityiterator)) {
+                        continue;
+                    }
+                    if (!(enemy instanceof GladiiaEntity)) {
+                        continue;
+                    }
+                }
+                if (d <= 12) {
+                    if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
+                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:gladiia_magic")))),
+                                (float) damage);
+                        if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1, false, false));
+                    }
+                    if (d >= 3) {
+                        PullToGladiiaProcedure.execute(entityiterator, entity);
+                    }
+                }
+            }
+        }
 	}
 }

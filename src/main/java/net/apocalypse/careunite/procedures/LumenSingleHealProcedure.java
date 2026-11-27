@@ -33,22 +33,20 @@ public class LumenSingleHealProcedure {
 			if (obj instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_SANITY_RESISTANCE.get(), 240, 3, false, false));
 			if (square) {
-				{
-					final Vec3 _center = new Vec3(tx, (ty - 0.5), tz);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (entityiterator == obj) {
-							continue;
-						}
-						if (CanInquisitionHealProcedure.execute(entityiterator)) {
-							LivingHeal1Procedure.execute(entityiterator, num * 0.6);
-							RevivesPlayerSanityProcedure.execute(entityiterator, num * 18);
-							if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ESSENCE_RESISTANCE.get(), 240, 1, false, false));
-						}
-					}
-				}
-				for (int index0 = 0; index0 < 9; index0++) {
+                final Vec3 _center = new Vec3(tx, (ty - 0.5), tz);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator == obj) {
+                        continue;
+                    }
+                    if (CanInquisitionHealProcedure.execute(entityiterator)) {
+                        LivingHeal1Procedure.execute(entityiterator, num * 0.6);
+                        RevivesPlayerSanityProcedure.execute(entityiterator, num * 18);
+                        if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ESSENCE_RESISTANCE.get(), 240, 1, false, false));
+                    }
+                }
+                for (int index0 = 0; index0 < 9; index0++) {
 					if (world instanceof ServerLevel _level)
 						_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), (tx + index0 - 4), ty, (tz + 4), 1, 0, 0, 0, 0.1);
 					if (world instanceof ServerLevel _level)

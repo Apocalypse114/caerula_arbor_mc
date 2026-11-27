@@ -15,22 +15,18 @@ public class SetlightAblazeProcedure {
 		String info = "";
 		try {
 			for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-				{
-					double _setval = 100;
-					entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-						capability.player_light = _setval;
-						capability.syncPlayerVariables(entityiterator);
-					});
-				}
-				info = Component.translatable("command.set_light").getString();
+                double _setval = 100;
+                entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                    capability.player_light = _setval;
+                    capability.syncPlayerVariables(entityiterator);
+                });
+                info = Component.translatable("command.set_light").getString();
 				info = info.replace("<player>", entityiterator.getDisplayName().getString());
 				info = info.replace("<num>", "100");
-				{
-					final String _success = info;
-					final boolean _informAdmins = true;
-					arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-				}
-			}
+                final String _success = info;
+                final boolean _informAdmins = true;
+                arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+            }
 		} catch (CommandSyntaxException e) {
 			e.printStackTrace();
 		}

@@ -40,58 +40,56 @@ public class CorruptedPhaseBonusProcedure {
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_deal, (int) ((entity instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_deal) : 0) - ddd * healPerc * 3));
 			}
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				mayBonus = false;
-				isSeaborn = false;
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 16) {
-					if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-						mayBonus = true;
-						isSeaborn = true;
-					}
-					if (phase <= 1 && entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside")))) {
-						mayBonus = true;
-						isSeaborn = false;
-					}
-					if (entityiterator == entity) {
-						continue;
-					}
-					if (mayBonus) {
-						LivingHeal1Procedure.execute(entityiterator, ddd * healPerc);
-						if (phase == 1 && !entityiterator.getPersistentData().getBoolean("corruptedBonus1")) {
-							if (entityiterator instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-								_livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-										((entityiterator instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)
-												+ ddd * 0.4));
-							if (entityiterator instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-								_livingEntity12.getAttribute(BabelAttributes.DEFENSE.get())
-										.setBaseValue(((entityiterator instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-												? _livingEntity11.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-												: 0) + ddd * 0.4));
-							entityiterator.getPersistentData().putBoolean("corruptedBonus1", true);
-						}
-						if (phase == 2 && !entityiterator.getPersistentData().getBoolean("corruptedBonus2")) {
-							if (entityiterator instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-								_livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-										((entityiterator instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)
-												+ ddd));
-							if (entityiterator instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-								_livingEntity18.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
-										((entityiterator instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity17.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) + ddd));
-							entityiterator.getPersistentData().putBoolean("corruptedBonus2", true);
-						}
-						if (phase > 0.5 && isSeaborn) {
-							if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))
-									&& !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
-								if (entityiterator instanceof Mob _entity && enemy instanceof LivingEntity _ent)
-									_entity.setTarget(_ent);
-							}
-						}
-					}
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            mayBonus = false;
+            isSeaborn = false;
+            if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 16) {
+                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                    mayBonus = true;
+                    isSeaborn = true;
+                }
+                if (phase <= 1 && entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside")))) {
+                    mayBonus = true;
+                    isSeaborn = false;
+                }
+                if (entityiterator == entity) {
+                    continue;
+                }
+                if (mayBonus) {
+                    LivingHeal1Procedure.execute(entityiterator, ddd * healPerc);
+                    if (phase == 1 && !entityiterator.getPersistentData().getBoolean("corruptedBonus1")) {
+                        if (entityiterator instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                            _livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                    ((entityiterator instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)
+                                            + ddd * 0.4));
+                        if (entityiterator instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                            _livingEntity12.getAttribute(BabelAttributes.DEFENSE.get())
+                                    .setBaseValue(((entityiterator instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                            ? _livingEntity11.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                            : 0) + ddd * 0.4));
+                        entityiterator.getPersistentData().putBoolean("corruptedBonus1", true);
+                    }
+                    if (phase == 2 && !entityiterator.getPersistentData().getBoolean("corruptedBonus2")) {
+                        if (entityiterator instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                            _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                    ((entityiterator instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)
+                                            + ddd));
+                        if (entityiterator instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                            _livingEntity18.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
+                                    ((entityiterator instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity17.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) + ddd));
+                        entityiterator.getPersistentData().putBoolean("corruptedBonus2", true);
+                    }
+                    if (phase > 0.5 && isSeaborn) {
+                        if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))
+                                && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
+                            if (entityiterator instanceof Mob _entity && enemy instanceof LivingEntity _ent)
+                                _entity.setTarget(_ent);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

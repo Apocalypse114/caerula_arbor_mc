@@ -25,20 +25,15 @@ public class MartusArrowImmueProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
-		execute(null, damagesource, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
 		if (damagesource == null || entity == null || sourceentity == null)
 			return;
 		if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.MARTUS_PROTECTION.get())) {
-			if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("minecraft:is_projectile"))) && (entity != null ? sourceentity.distanceTo(entity) : -1) > 2
-					&& amount <= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) {
+			if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("minecraft:is_projectile"))) && sourceentity.distanceTo(entity) > 2 && amount <= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) {
 				if (event != null && event.isCancelable()) {
 					event.setCanceled(true);
 				}
-			} else if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) > 3) {
+			} else if (entity.distanceTo(sourceentity) > 3) {
 				if (Math.random() < 0.5) {
 					if (event != null && event.isCancelable()) {
 						event.setCanceled(true);

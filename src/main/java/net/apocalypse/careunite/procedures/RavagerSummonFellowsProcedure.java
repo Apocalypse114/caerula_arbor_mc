@@ -15,9 +15,7 @@ public class RavagerSummonFellowsProcedure {
 		if (entity == null)
 			return;
 		if (world instanceof ServerLevel _level) {
-			double dx = 0;
-			double dz = 0;
-			for (int index0 = 0; index0 < (int) t; index0++) {
+            for (int index0 = 0; index0 < (int) t; index0++) {
 				int fellow = Mth.nextInt(world.getRandom(), 0, 4);
 				EntityType<?> type = null;
 				if (fellow == 0) {

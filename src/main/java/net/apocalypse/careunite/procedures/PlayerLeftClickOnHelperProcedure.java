@@ -1,27 +1,21 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.entity.LittleHelperEntity;
-import net.apocalypse.careunite.entity.Al1SHelperEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
-
-import javax.annotation.Nullable;
+import net.apocalypse.careunite.entity.Al1SHelperEntity;
+import net.apocalypse.careunite.entity.LittleHelperEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.function.Supplier;
 
@@ -38,13 +32,11 @@ public class PlayerLeftClickOnHelperProcedure {
 		public PlayerLeftClickOnHelperMessage() {
 		}
 
-		public PlayerLeftClickOnHelperMessage(FriendlyByteBuf buffer) {
+
+		public static void buffer() {
 		}
 
-		public static void buffer(PlayerLeftClickOnHelperMessage message, FriendlyByteBuf buffer) {
-		}
-
-		public static void handler(PlayerLeftClickOnHelperMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
+		public static void handler(Supplier<NetworkEvent.Context> contextSupplier) {
 			NetworkEvent.Context context = contextSupplier.get();
 			context.enqueueWork(() -> {
 				if (!context.getSender().level().hasChunkAt(context.getSender().blockPosition()))
@@ -56,15 +48,11 @@ public class PlayerLeftClickOnHelperProcedure {
 
 		@SubscribeEvent
 		public static void registerMessage(FMLCommonSetupEvent event) {
-			CaerulaArborMod.addNetworkMessage(PlayerLeftClickOnHelperMessage.class, PlayerLeftClickOnHelperMessage::buffer, PlayerLeftClickOnHelperMessage::new, PlayerLeftClickOnHelperMessage::handler);
+			CaerulaArborMod.addNetworkMessage(PlayerLeftClickOnHelperMessage.class, (message1, buffer1) -> buffer(), buffer -> new PlayerLeftClickOnHelperMessage(), (message, contextSupplier) -> handler(contextSupplier));
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-		execute(null, world, x, y, z, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
+	private static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
 		Entity helper = null;

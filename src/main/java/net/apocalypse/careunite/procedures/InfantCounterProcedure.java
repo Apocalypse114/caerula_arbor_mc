@@ -21,19 +21,17 @@ public class InfantCounterProcedure {
 			return;
 		}
 		if ((entity instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(CorrectionalPhalanxyInfantryEntity.DATA_skillp1) : 0) <= 0) {
-			if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 5 && entity.isAlive()) {
+			if (entity.distanceTo(sourceentity) <= 5 && entity.isAlive()) {
 				if (entity instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(CorrectionalPhalanxyInfantryEntity.DATA_skillp1, 100);
 				if (entity instanceof CorrectionalPhalanxyInfantryEntity) {
 					((CorrectionalPhalanxyInfantryEntity) entity).setAnimation("animation.correctional_phalanx _infantry.heavyattack");
 				}
 				CaerulaArborMod.queueServerWork(20, () -> {
-					if (!(sourceentity == null)) {
-						sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack")))),
-								(float) ((entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
-						sourceentity.push((entity.getLookAngle().x * 0.64), 0, (entity.getLookAngle().z * 0.64));
-					}
-				});
+                    sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack")))),
+                            (float) ((entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                    sourceentity.push((entity.getLookAngle().x * 0.64), 0, (entity.getLookAngle().z * 0.64));
+                });
 			}
 		}
 	}

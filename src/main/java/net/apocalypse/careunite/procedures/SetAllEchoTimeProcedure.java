@@ -1,13 +1,12 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.entity.Entity;
-import net.minecraft.network.chat.Component;
-import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.CommandSourceStack;
-
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
 
 public class SetAllEchoTimeProcedure {
 	public static void execute(CommandContext<CommandSourceStack> arguments) {
@@ -23,12 +22,10 @@ public class SetAllEchoTimeProcedure {
 				info = Component.translatable("command.caerula_arbor_reunite.echo.setall").getString();
 				info = info.replace("<t>", "" + (int) time);
 				info = info.replace("<name>", entityiterator.getDisplayName().getString());
-				{
-					final String _success = info;
-					final boolean _informAdmins = true;
-					arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-				}
-			}
+                final String _success = info;
+                final boolean _informAdmins = true;
+                arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+            }
 		} catch (CommandSyntaxException e) {
 			e.printStackTrace();
 		}

@@ -33,8 +33,7 @@ public class DetectActivityProcedure {
 		double dx = 0;
 		double dy = 0;
 		double dz = 0;
-		double attr = 0;
-		BlockState target = Blocks.AIR.defaultBlockState();
+        BlockState target = Blocks.AIR.defaultBlockState();
 		BlockState beReplaced = Blocks.AIR.defaultBlockState();
 		if (blockstate.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _getbp1 && blockstate.getValue(_getbp1)) {
 			{
@@ -92,13 +91,11 @@ public class DetectActivityProcedure {
 					if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
 						world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 				}
-				{
-					BlockPos _pos = BlockPos.containing(x, y, z);
-					BlockState _bs = world.getBlockState(_pos);
-					if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
-						world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
-				}
-				if (world instanceof Level _level) {
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                BlockState _bs = world.getBlockState(_pos);
+                if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+                    world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
+                if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.deactivate")), SoundSource.NEUTRAL, 2, 1);
 					} else {
@@ -138,27 +135,23 @@ public class DetectActivityProcedure {
 			if (dy >= 22) {
 				dy = -22;
 			}
-			{
-				int _value = (int) (dy + 22);
-				BlockPos _pos = BlockPos.containing(x, y, z);
-				BlockState _bs = world.getBlockState(_pos);
-				if (_bs.getBlock().getStateDefinition().getProperty("detect_y") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-			}
-			for (Entity entityiterator : world.getEntities(null, new AABB((x + 37), (y + 22), (z + 37), (x - 36), (y - 21), (z - 36)))) {
+            int _value = (int) (dy + 22);
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("detect_y") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+            for (Entity entityiterator : world.getEntities(null, new AABB((x + 37), (y + 22), (z + 37), (x - 36), (y - 21), (z - 36)))) {
 				if (!(entityiterator instanceof LivingEntity _livEnt36 && _livEnt36.hasEffect(CaerulaArborModMobEffects.POWER_OF_ANCHOR.get()))) {
 					if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.POWER_OF_ANCHOR.get(), 30, 0, false, false));
 				}
 			}
 		} else {
-			{
-				int _value = 0;
-				BlockPos _pos = BlockPos.containing(x, y, z);
-				BlockState _bs = world.getBlockState(_pos);
-				if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-			}
-		}
+            int _value = 0;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        }
 	}
 }

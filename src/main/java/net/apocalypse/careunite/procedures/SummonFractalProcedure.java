@@ -20,16 +20,14 @@ public class SummonFractalProcedure {
 		if (GetSeabornNumProcedure.execute(world, x, y, z) > (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) {
 			return;
 		}
-		{
-			final Vec3 _center = new Vec3(x, y, z);
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (entityiterator instanceof RouteFractalEntity || entityiterator instanceof LineringPathshaperEntity) {
-					num = num + 1;
-				}
-			}
-		}
-		if (num < 18) {
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator instanceof RouteFractalEntity || entityiterator instanceof LineringPathshaperEntity) {
+                num = num + 1;
+            }
+        }
+        if (num < 18) {
 			SummonSyncedFractalProcedure.execute(world, x, y, z, entity);
 		}
 	}

@@ -16,10 +16,8 @@ public class GetLinkedSeabornProcedure {
 			return null;
 		Entity tgt_ent = null;
 		Entity tgt_blessed = null;
-		double num = 0;
-		double max_h = 0;
-		double limit = 0;
-		double blesses_h = 0;
+        double max_h = 0;
+        double blesses_h = 0;
 		double d1 = 0;
 		max_h = 999;
 		blesses_h = 999;
@@ -33,7 +31,7 @@ public class GetLinkedSeabornProcedure {
 			if (entityiterator instanceof MartusEntity) {
 				continue;
 			}
-			d1 = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+			d1 = entity.distanceTo(entityiterator);
 			if (entityiterator.getPersistentData().getBoolean("blessed") && d1 < blesses_h) {
 				blesses_h = d1;
 				tgt_blessed = entityiterator;

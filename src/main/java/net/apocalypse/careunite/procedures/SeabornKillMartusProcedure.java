@@ -29,18 +29,14 @@ public class SeabornKillMartusProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
-		execute(null, world, x, y, z, entity, sourceentity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null)
 			return;
 		Entity martus = null;
-		if (event.isCanceled()) {
-			return;
-		}
-		if (entity instanceof MartusEntity) {
+        if (event != null && event.isCanceled()) {
+            return;
+        }
+        if (entity instanceof MartusEntity) {
 			return;
 		}
 		martus = world.getEntitiesOfClass(MartusEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
@@ -52,11 +48,13 @@ public class SeabornKillMartusProcedure {
 			return;
 		}
 		if (entity.getPersistentData().getBoolean("blessed")) {
-			HurtMartusProcedure.execute(world, martus, sourceentity, Math.max(Math.min((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.25, (martus instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.4),
-					(martus instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05), 0);
+            LivingEntity _livEnt = (LivingEntity) martus;
+            HurtMartusProcedure.execute(world, martus, sourceentity, Math.max(Math.min(_livEnt.getMaxHealth() * 0.25, _livEnt.getMaxHealth() * 0.4),
+                    _livEnt.getMaxHealth() * 0.05), 0);
 		} else if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"))) && (martus instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(MartusEntity.DATA_phase) : 0) >= 1) {
-			HurtMartusProcedure.execute(world, martus, sourceentity, Math.max(Math.min((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.03, (martus instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.025),
-					(martus instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.018), 0);
+            LivingEntity _livEnt = (LivingEntity) martus;
+            HurtMartusProcedure.execute(world, martus, sourceentity, Math.max(Math.min(_livEnt.getMaxHealth() * 0.03, _livEnt.getMaxHealth() * 0.025),
+                    _livEnt.getMaxHealth() * 0.018), 0);
 		}
 	}
 }

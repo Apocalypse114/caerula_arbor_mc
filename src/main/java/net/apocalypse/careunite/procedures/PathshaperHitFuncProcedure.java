@@ -29,11 +29,7 @@ public class PathshaperHitFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity sourceentity) {
-		execute(null, world, x, y, z, damagesource, sourceentity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity sourceentity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity sourceentity) {
 		if (damagesource == null || sourceentity == null)
 			return;
 		double sklp = 0;

@@ -27,11 +27,7 @@ public class HuntersHitFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, double amount) {
-		execute(null, world, x, y, z, damagesource, entity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, double amount) {
 		if (damagesource == null || entity == null)
 			return;
 		double factor = 0;
@@ -48,9 +44,9 @@ public class HuntersHitFuncProcedure {
 			if (entity instanceof GladiiaEntity) {
 				xxx = GetHealthPercProcedure.execute(entity);
 				factor = factor * Math.max(1 - 2.68 * Math.pow(xxx - 1, 2), 0.33);
-			} else if (entity instanceof SpecterDollEntity) {
-				lastEnemt = (entity instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
-				if (!(lastEnemt == null) && (lastEnemt != null ? entity.distanceTo(lastEnemt) : -1) <= 9) {
+			} else if (entity instanceof SpecterDollEntity entity1) {
+				lastEnemt = entity1.getLastHurtByMob();
+				if (!(lastEnemt == null) && entity.distanceTo(lastEnemt) <= 9) {
 					factor = factor * 0.65;
 				}
 			}

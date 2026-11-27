@@ -9,7 +9,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -65,9 +64,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.apocalypse.careunite.procedures.TideBiDeathProcedure;
 import net.apocalypse.careunite.procedures.SummonFriendProcedure;
 import net.apocalypse.careunite.procedures.OnTindelinkedDeathProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.DropRelicTidebiProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.procedures.CallForRepellerProcedure;
 import net.apocalypse.careunite.procedures.FakingMobProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -416,7 +413,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(TideBishopEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropRelicTidebiProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
+			DropRelicTidebiProcedure.execute();
 		}
 	}
 

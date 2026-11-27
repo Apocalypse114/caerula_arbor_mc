@@ -31,14 +31,12 @@ public class SummonMegachestProcedure {
 				if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
 					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 			}
-			{
-				int _value = 1;
-				BlockPos _pos = BlockPos.containing(x, y, z);
-				BlockState _bs = world.getBlockState(_pos);
-				if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-			}
-			if ((new Object() {
+            int _value = 1;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+            if ((new Object() {
 				public Direction getDirection(BlockState _bs) {
 					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
 					if (_prop instanceof DirectionProperty _dp)
@@ -116,7 +114,7 @@ public class SummonMegachestProcedure {
 						}
 					}
 				});
-			} else if (true) {
+			} else {
 				CaerulaArborMod.queueServerWork(15, () -> {
 					world.destroyBlock(BlockPos.containing(x, y, z), false);
 					if (world instanceof Level _level) {

@@ -1,8 +1,6 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
-
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
@@ -78,7 +76,7 @@ public class BlockRecorderBlock extends Block {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = OpenCaerulaFromblockProcedure.execute(world, x, y, z, entity);
+		InteractionResult result = OpenCaerulaFromblockProcedure.execute(x, y, z, entity);
 		return result;
 	}
 }

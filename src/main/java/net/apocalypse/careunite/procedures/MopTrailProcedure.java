@@ -43,12 +43,10 @@ public class MopTrailProcedure {
 				}
 			}
 			if (Math.random() < rate) {
-				{
-					BlockPos _pos = BlockPos.containing(x, y, z);
-					Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y, z + 0.5), null);
-					world.destroyBlock(_pos, false);
-				}
-			}
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y, z + 0.5), null);
+                world.destroyBlock(_pos, false);
+            }
 			if (!(new Object() {
 				public boolean checkGamemode(Entity _ent) {
 					if (_ent instanceof ServerPlayer _serverPlayer) {
@@ -60,14 +58,12 @@ public class MopTrailProcedure {
 					return false;
 				}
 			}.checkGamemode(entity))) {
-				{
-					ItemStack _ist = itemstack;
-					if (_ist.hurt(1, RandomSource.create(), null)) {
-						_ist.shrink(1);
-						_ist.setDamageValue(0);
-					}
-				}
-			}
+                ItemStack _ist = itemstack;
+                if (_ist.hurt(1, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;

@@ -6,8 +6,7 @@ import net.minecraft.core.BlockPos;
 
 public class GetShulkerDirectionProcedure {
 	public static Direction execute(LevelAccessor world, double x, double y, double z) {
-		Direction opposite = Direction.NORTH;
-		if (world.getBlockFloorHeight(BlockPos.containing(x, y, z)) > 0) {
+        if (world.getBlockFloorHeight(BlockPos.containing(x, y, z)) > 0) {
 			return null;
 		}
 		for (Direction directioniterator : Direction.values()) {

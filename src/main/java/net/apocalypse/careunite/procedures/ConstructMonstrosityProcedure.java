@@ -39,7 +39,7 @@ public class ConstructMonstrosityProcedure {
 				world.destroyBlock(BlockPos.containing(x - 1, y - 2, z), false);
 				world.destroyBlock(BlockPos.containing(x + 1, y - 1, z), false);
 				world.destroyBlock(BlockPos.containing(x + 1, y - 2, z), false);
-			} else if (direc == 1) {
+			} else {
 				world.destroyBlock(BlockPos.containing(x, y - 1, z - 1), false);
 				world.destroyBlock(BlockPos.containing(x, y - 2, z - 1), false);
 				world.destroyBlock(BlockPos.containing(x, y - 1, z + 1), false);

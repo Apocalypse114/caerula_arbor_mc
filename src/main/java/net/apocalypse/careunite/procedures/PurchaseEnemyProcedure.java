@@ -11,14 +11,10 @@ public class PurchaseEnemyProcedure {
 		Entity enemy = null;
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null) && enemy.isAlive()) {
-			if ((enemy != null ? entity.distanceTo(enemy) : -1) > 4) {
-				{
-					Entity _ent = entity;
-					_ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
-					if (_ent instanceof ServerPlayer _serverPlayer)
-						_serverPlayer.connection.teleport((enemy.getX()), (enemy.getY()), (enemy.getZ()), _ent.getYRot(), _ent.getXRot());
-				}
-			}
+			if (entity.distanceTo(enemy) > 4) {
+                Entity _ent = entity;
+                _ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
+            }
 		}
 	}
 }

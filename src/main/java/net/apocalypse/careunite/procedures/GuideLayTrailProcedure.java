@@ -31,12 +31,10 @@ public class GuideLayTrailProcedure {
 						if ((target.canBeReplaced() || !(world.getBlockFloorHeight(BlockPos.containing(x, y, z)) > 0)) && !(target.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWN.get())
 								&& target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) >= 0) {
 							if (CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState().canSurvive(world, BlockPos.containing(x, y, z))) {
-								{
-									BlockPos _pos = BlockPos.containing(x, y, z);
-									Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-									world.destroyBlock(_pos, false);
-								}
-								world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState(), 3);
+                                BlockPos _pos = BlockPos.containing(x, y, z);
+                                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                                world.destroyBlock(_pos, false);
+                                world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState(), 3);
 								if (world instanceof Level _level) {
 									if (!_level.isClientSide()) {
 										_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_vein.step")), SoundSource.NEUTRAL, 2, 1);
@@ -51,12 +49,10 @@ public class GuideLayTrailProcedure {
 					} else if ((entity instanceof OceanizedHorseEntity _datEntI ? _datEntI.getEntityData().get(OceanizedHorseEntity.DATA_lay_limit) : 0) > 0) {
 						if (target.canBeReplaced()) {
 							if (CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState().canSurvive(world, BlockPos.containing(x, y, z))) {
-								{
-									BlockPos _pos = BlockPos.containing(x, y, z);
-									Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-									world.destroyBlock(_pos, false);
-								}
-								world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState(), 3);
+                                BlockPos _pos = BlockPos.containing(x, y, z);
+                                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                                world.destroyBlock(_pos, false);
+                                world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState(), 3);
 								if (world instanceof Level _level) {
 									if (!_level.isClientSide()) {
 										_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_vein.step")), SoundSource.NEUTRAL, 2, 1);

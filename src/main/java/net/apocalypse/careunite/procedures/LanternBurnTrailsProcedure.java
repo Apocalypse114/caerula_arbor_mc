@@ -58,14 +58,12 @@ public class LanternBurnTrailsProcedure {
 					return false;
 				}
 			}.checkGamemode(entity))) {
-				{
-					ItemStack _ist = itemstack;
-					if (_ist.hurt(1, RandomSource.create(), null)) {
-						_ist.shrink(1);
-						_ist.setDamageValue(0);
-					}
-				}
-			}
+                ItemStack _ist = itemstack;
+                if (_ist.hurt(1, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
 			return InteractionResult.SUCCESS;
 		}
 		if (blockstate.getBlock() == CaerulaArborModBlocks.TRAIL_LEAVE.get()) {
@@ -79,21 +77,17 @@ public class LanternBurnTrailsProcedure {
 			for (Direction directioniterator : Direction.values()) {
 				output = (world.getBlockState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ())));
 				if (output.getBlock() == CaerulaArborModBlocks.TRAIL_LEAVE.get()) {
-					{
-						BlockPos _pos = BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ());
-						Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + directioniterator.getStepX() + 0.5, y + directioniterator.getStepY() + 0.5, z + directioniterator.getStepZ() + 0.5), null);
-						world.destroyBlock(_pos, false);
-					}
-				}
+                    BlockPos _pos = BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ());
+                    Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + directioniterator.getStepX() + 0.5, y + directioniterator.getStepY() + 0.5, z + directioniterator.getStepZ() + 0.5), null);
+                    world.destroyBlock(_pos, false);
+                }
 			}
-			{
-				ItemStack _ist = itemstack;
-				if (_ist.hurt(1, RandomSource.create(), null)) {
-					_ist.shrink(1);
-					_ist.setDamageValue(0);
-				}
-			}
-			return InteractionResult.SUCCESS;
+            ItemStack _ist = itemstack;
+            if (_ist.hurt(1, RandomSource.create(), null)) {
+                _ist.shrink(1);
+                _ist.setDamageValue(0);
+            }
+            return InteractionResult.SUCCESS;
 		}
 		if (blockstate.is(BlockTags.create(new ResourceLocation("minecraft:logs")))) {
 			toGive = new ItemStack(Items.CHARCOAL).copy();

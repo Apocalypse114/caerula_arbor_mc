@@ -24,18 +24,16 @@ public class ValerioElementalBurnProcedure {
 			_level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, (y + 0.1), z, 2, a, 0.1, a, 0.1);
 		if (entity.tickCount % 20 == 10) {
 			atk = (entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.3;
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * a) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (IsValidEnemyForAlchemyProcedure.execute(entityiterator, entity)) {
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), (float) atk);
-						if (!DealZhixuBurnProcedure.execute(entityiterator, 50)) {
-							DoElementalBurnProcedure.execute(world, entityiterator, 35);
-						}
-					}
-				}
-			}
-		}
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * a) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (IsValidEnemyForAlchemyProcedure.execute(entityiterator, entity)) {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), (float) atk);
+                    if (!DealZhixuBurnProcedure.execute(entityiterator, 50)) {
+                        DoElementalBurnProcedure.execute(world, entityiterator, 35);
+                    }
+                }
+            }
+        }
 	}
 }

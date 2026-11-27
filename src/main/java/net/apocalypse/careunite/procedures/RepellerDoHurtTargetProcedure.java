@@ -15,10 +15,9 @@ public class RepellerDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		CaerulaArborMod.queueServerWork(12, () -> {
+        CaerulaArborMod.queueServerWork(12, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {
+				if (sourceentity.distanceTo(entity) <= 3) {
 					entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), sourceentity),
 							(float) (sourceentity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					GiveLessArmorProcedure.execute(entity, 4);

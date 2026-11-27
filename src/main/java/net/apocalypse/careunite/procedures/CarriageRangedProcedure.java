@@ -31,7 +31,7 @@ public class CarriageRangedProcedure {
 				if (entityiterator == entity) {
 					continue;
 				}
-				if (IsValidEnemyForAlchemyProcedure.execute(entityiterator, entity) && (entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= r) {
+				if (IsValidEnemyForAlchemyProcedure.execute(entityiterator, entity) && entity.distanceTo(entityiterator) <= r) {
 					if (entityiterator.hurt(ss.mobAttack(mob), (float) damage)){
 						entityiterator.push((entity.getLookAngle().x * 0.5), 0.5, (entity.getLookAngle().z * 0.5));
 					}

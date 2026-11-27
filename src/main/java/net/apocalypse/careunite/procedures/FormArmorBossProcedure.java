@@ -17,10 +17,8 @@ public class FormArmorBossProcedure {
 				entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
 			}
 		}
-		{
-			BlockPos _pos = BlockPos.containing(x, y, z);
-			Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-			world.destroyBlock(_pos, false);
-		}
-	}
+        BlockPos _pos = BlockPos.containing(x, y, z);
+        Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+        world.destroyBlock(_pos, false);
+    }
 }

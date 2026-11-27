@@ -157,7 +157,7 @@ public class WanderingTicksProcedure {
 										_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.thunder")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
 									}
 								}
-								LightnNearestLlamaProcedure.execute(world, x, y, z, entity);
+								LightnNearestLlamaProcedure.execute(world, entity);
 							}
 						} else if (curAction == 3) {
 							if (actionT == 6) {

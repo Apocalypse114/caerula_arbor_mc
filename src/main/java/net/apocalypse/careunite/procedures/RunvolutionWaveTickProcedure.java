@@ -17,20 +17,18 @@ public class RunvolutionWaveTickProcedure {
 		if (entity == null)
 			return;
 		double ttt = 0;
-		{
-			Entity _ent = entity;
-			_ent.setYRot(0);
-			_ent.setXRot(0);
-			_ent.setYBodyRot(_ent.getYRot());
-			_ent.setYHeadRot(_ent.getYRot());
-			_ent.yRotO = _ent.getYRot();
-			_ent.xRotO = _ent.getXRot();
-			if (_ent instanceof LivingEntity _entity) {
-				_entity.yBodyRotO = _entity.getYRot();
-				_entity.yHeadRotO = _entity.getYRot();
-			}
-		}
-		entity.clearFire();
+        Entity _ent = entity;
+        _ent.setYRot(0);
+        _ent.setXRot(0);
+        _ent.setYBodyRot(_ent.getYRot());
+        _ent.setYHeadRot(_ent.getYRot());
+        _ent.yRotO = _ent.getYRot();
+        _ent.xRotO = _ent.getXRot();
+        if (_ent instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
+        }
+        entity.clearFire();
 		ttt = entity instanceof RunvolutionWaveEntity _datEntI ? _datEntI.getEntityData().get(RunvolutionWaveEntity.DATA_EXIST_TICK) : 0;
 		if (entity instanceof RunvolutionWaveEntity _datEntSetI)
 			_datEntSetI.getEntityData().set(RunvolutionWaveEntity.DATA_EXIST_TICK, (int) (ttt + 1));

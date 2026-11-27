@@ -1,20 +1,18 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.entity.OceanizedEvokerEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.OceanizedEvokerEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class EvokerSkillProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -30,14 +28,15 @@ public class EvokerSkillProcedure {
 			sklp2 = entity instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedEvokerEntity.DATA_skillp2) : 0;
 			if (sklp1 <= 0) {
 				if (!(enemy == null) && enemy.isAlive()) {
-					dist = Math.round(enemy != null ? entity.distanceTo(enemy) : -1);
+					dist = Math.round(entity.distanceTo(enemy));
 					if (dist <= 35) {
 						if (entity instanceof OceanizedEvokerEntity) {
 							((OceanizedEvokerEntity) entity).setAnimation("animation.oceanized_evoker.spell");
 						}
 						if (entity instanceof OceanizedEvokerEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(OceanizedEvokerEntity.DATA_skillp1, 100);
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        LivingEntity _entity = (LivingEntity) entity;
+                        if (!_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
 						if (dist > 6) {
 							new Object() {
@@ -97,7 +96,8 @@ public class EvokerSkillProcedure {
 					}
 					if (entity instanceof OceanizedEvokerEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(OceanizedEvokerEntity.DATA_skillp2, 300);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
 					CaerulaArborMod.queueServerWork(10, () -> {
 						new Object() {

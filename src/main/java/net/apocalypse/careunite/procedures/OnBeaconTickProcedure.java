@@ -85,14 +85,15 @@ public class OnBeaconTickProcedure {
 					if (entity instanceof YirahelBeaconEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(YirahelBeaconEntity.DATA_LASER_COOLDOWN, (int) (laserCooldown - 1));
 				} else if (skillT <= 0) {
-					if (mayRelease && (enemy != null ? entity.distanceTo(enemy) : -1) < 10) {
+					if (mayRelease && entity.distanceTo(enemy) < 10) {
 						if (entity instanceof YirahelBeaconEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(YirahelBeaconEntity.DATA_LASER_COOLDOWN, 300);
 						if (entity instanceof YirahelBeaconEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(YirahelBeaconEntity.DATA_LASER_T, 45);
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        LivingEntity _entity = (LivingEntity) entity;
+                        if (!_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 9, 0, false, false));
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        if (!_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 9, false, false));
 						laserT = 45;
 					}
@@ -116,30 +117,29 @@ public class OnBeaconTickProcedure {
 						_datEntSetI.getEntityData().set(YirahelBeaconEntity.DATA_SKILL_COOLDOWN, (int) (skillCooldown - 1));
 					entity.setDeltaMovement(new Vec3(0, 0, 0));
 				} else if (laserT <= 0) {
-					if (mayRelease && entity.tickCount % 5 == 0 && (enemy != null ? entity.distanceTo(enemy) : -1) < 24) {
+					if (mayRelease && entity.tickCount % 5 == 0 && entity.distanceTo(enemy) < 24) {
 						pp = GetHealthPercProcedure.execute(entity);
 						if (pp > 0.6) {
-							{
-								final Vec3 _center = new Vec3(x, y, z);
-								List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-								for (Entity entityiterator : _entfound) {
-									if (IsValidEnemyForAlchemyProcedure.execute(entityiterator, entity)) {
-										enemyCount = enemyCount + 1;
-									}
-									if (enemyCount >= 3) {
-										break;
-									}
-								}
-							}
-						}
+                            final Vec3 _center = new Vec3(x, y, z);
+                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                            for (Entity entityiterator : _entfound) {
+                                if (IsValidEnemyForAlchemyProcedure.execute(entityiterator, entity)) {
+                                    enemyCount = enemyCount + 1;
+                                }
+                                if (enemyCount >= 3) {
+                                    break;
+                                }
+                            }
+                        }
 						if (pp <= 0.6 || enemyCount >= 3) {
 							if (entity instanceof YirahelBeaconEntity _datEntSetI)
 								_datEntSetI.getEntityData().set(YirahelBeaconEntity.DATA_SKILL_T, 85);
 							if (entity instanceof YirahelBeaconEntity _datEntSetI)
 								_datEntSetI.getEntityData().set(YirahelBeaconEntity.DATA_SKILL_COOLDOWN, 480);
-							if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            LivingEntity _entity = (LivingEntity) entity;
+                            if (!_entity.level().isClientSide())
 								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 85, 9, false, false));
-							if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            if (!_entity.level().isClientSide())
 								_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 9, false, false));
 						}
 					}

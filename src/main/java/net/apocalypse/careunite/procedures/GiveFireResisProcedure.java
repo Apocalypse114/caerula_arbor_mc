@@ -36,11 +36,10 @@ public class GiveFireResisProcedure {
 		} else {
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(CaerulaArborModParticleTypes.INV_PTC_VOILET.get(), (x + 2 * Math.sin(ang)), (y + 1.25), (z + 2 * Math.cos(ang)), 4, 0.1, 2, 0.1, 0.2);
-			if (entity instanceof IzumikEntity && (entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) == 0) {
+			if (entity instanceof IzumikEntity entity1 && (entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) == 0) {
 				phase = Math.floor((entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_growth_p) : 0) / 5);
-				if (entity instanceof LivingEntity _entity)
-					_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * (0.4 + phase * 0.15)));
-			}
+                entity1.setHealth((float) (entity1.getMaxHealth() * (0.4 + phase * 0.15)));
+            }
 		}
 	}
 }

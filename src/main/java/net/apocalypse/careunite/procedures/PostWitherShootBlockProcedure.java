@@ -29,10 +29,11 @@ public class PostWitherShootBlockProcedure {
 		}
 		ShootWitherToProcedure.execute(world, sourceentity, enemy);
 		otherOne = GetNearestEnemyProcedure.execute(world, x, y, z, enemy, null, sourceentity);
-		if (otherOne == null || !otherOne.isAlive()) {
-			otherOne = enemy;
-		}
-		ShootWitherToProcedure.execute(world, sourceentity, otherOne);
+        if (otherOne != null) {
+            otherOne.isAlive();
+        }
+        otherOne = enemy;
+        ShootWitherToProcedure.execute(world, sourceentity, otherOne);
 		otherTwo = GetNearestEnemyProcedure.execute(world, x, y, z, enemy, otherOne, sourceentity);
 		if (otherTwo == null || !otherTwo.isAlive()) {
 			otherTwo = enemy;

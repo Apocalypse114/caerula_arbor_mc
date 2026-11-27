@@ -19,7 +19,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
@@ -55,48 +54,46 @@ public class ElectConductProcedure {
 				if (!entity.isAlive()) {
 					if (entity instanceof LivingEntity _entity)
 						_entity.removeEffect(CaerulaArborModMobEffects.ELECTRIC_CONDUCTION.get());
-					{
-						final Vec3 _center = new Vec3(x, y, z);
-						List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-						for (Entity entityiterator : _entfound) {
-							if (entityiterator == entity) {
-								continue;
-							}
-							if (!(entityiterator instanceof LivingEntity)) {
-								continue;
-							}
-							if (!entityiterator.isAlive()) {
-								continue;
-							}
-							if (entityiterator instanceof Player) {
-								continue;
-							}
-							if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
-								continue;
-							}
-							if (entityiterator instanceof LivingEntity _livEnt16 && _livEnt16.hasEffect(CaerulaArborModMobEffects.ELECTRIC_CONDUCTION.get())) {
-								continue;
-							}
-							if (!(entityiterator instanceof Monster)) {
-								if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) instanceof Player || IsSameTypeProcedure.execute(entityiterator, entity))) {
-									continue;
-								}
-							}
-							if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ELECTRIC_CONDUCTION.get(), 300, (int) (amplifier - 1), false, false));
-							if (world instanceof ServerLevel _level) {
-								LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
-								entityToSpawn.moveTo(Vec3.atBottomCenterOf(BlockPos.containing(entityiterator.getX(), entityiterator.getY(), entityiterator.getZ())));
-								entityToSpawn.setVisualOnly(true);
-								_level.addFreshEntity(entityToSpawn);
-							}
-							t = t - 1;
-							if (t <= 0) {
-								break;
-							}
-						}
-					}
-				}
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator == entity) {
+                            continue;
+                        }
+                        if (!(entityiterator instanceof LivingEntity)) {
+                            continue;
+                        }
+                        if (!entityiterator.isAlive()) {
+                            continue;
+                        }
+                        if (entityiterator instanceof Player) {
+                            continue;
+                        }
+                        if (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false) {
+                            continue;
+                        }
+                        if (entityiterator instanceof LivingEntity _livEnt16 && _livEnt16.hasEffect(CaerulaArborModMobEffects.ELECTRIC_CONDUCTION.get())) {
+                            continue;
+                        }
+                        if (!(entityiterator instanceof Monster)) {
+                            if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) instanceof Player || IsSameTypeProcedure.execute(entityiterator, entity))) {
+                                continue;
+                            }
+                        }
+                        if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ELECTRIC_CONDUCTION.get(), 300, (int) (amplifier - 1), false, false));
+                        if (world instanceof ServerLevel _level) {
+                            LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
+                            entityToSpawn.moveTo(Vec3.atBottomCenterOf(BlockPos.containing(entityiterator.getX(), entityiterator.getY(), entityiterator.getZ())));
+                            entityToSpawn.setVisualOnly(true);
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                        t = t - 1;
+                        if (t <= 0) {
+                            break;
+                        }
+                    }
+                }
 			}
 		}
 	}

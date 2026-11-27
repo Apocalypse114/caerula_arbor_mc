@@ -1,8 +1,6 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
-
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -101,7 +99,7 @@ public class TideObservationBlock extends Block {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = OpenStraGUIProcedure.execute(world, x, y, z, entity);
+		InteractionResult result = OpenStraGUIProcedure.execute(x, y, z, entity);
 		return result;
 	}
 }

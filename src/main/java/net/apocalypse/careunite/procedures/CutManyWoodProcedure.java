@@ -31,12 +31,10 @@ public class CutManyWoodProcedure {
 				for (int index0 = 0; index0 < 32; index0++) {
 					tgt = (world.getBlockState(BlockPos.containing(x, y + index0 + 1, z)));
 					if (tgt.is(BlockTags.create(new ResourceLocation("minecraft:mineable/axe")))) {
-						{
-							BlockPos _pos = BlockPos.containing(x, y + index0 + 1, z);
-							Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y + index0 + 1, z + 0.5), null);
-							world.destroyBlock(_pos, false);
-						}
-					} else {
+                        BlockPos _pos = BlockPos.containing(x, y + index0 + 1, z);
+                        Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y + index0 + 1, z + 0.5), null);
+                        world.destroyBlock(_pos, false);
+                    } else {
 						break;
 					}
 				}
@@ -52,14 +50,12 @@ public class CutManyWoodProcedure {
 					return false;
 				}
 			}.checkGamemode(entity))) {
-				{
-					ItemStack _ist = itemstack;
-					if (_ist.hurt(1, RandomSource.create(), null)) {
-						_ist.shrink(1);
-						_ist.setDamageValue(0);
-					}
-				}
-			}
+                ItemStack _ist = itemstack;
+                if (_ist.hurt(1, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
 			return InteractionResult.SUCCESS;
 		}
 		return InteractionResult.PASS;

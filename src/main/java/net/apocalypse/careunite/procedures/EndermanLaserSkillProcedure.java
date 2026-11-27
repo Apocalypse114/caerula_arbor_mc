@@ -42,9 +42,10 @@ public class EndermanLaserSkillProcedure {
 					if (entity instanceof OceanizedEndermanEntity) {
 						((OceanizedEndermanEntity) entity).setAnimation("animation.oceanzied_enderman.skill");
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 0, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 9, false, false));
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
@@ -61,14 +62,17 @@ public class EndermanLaserSkillProcedure {
 						_datEntSetI.getEntityData().set(OceanizedEndermanEntity.DATA_skillp, (int) (sklp - 1));
 				}
 				if (cool <= 0 && enemy.isAlive()) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) >= 8 && (enemy != null ? entity.distanceTo(enemy) : -1) <= 64
-							&& !(entity instanceof LivingEntity _livEnt19 && _livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
-						if (entity instanceof OceanizedEndermanEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(OceanizedEndermanEntity.DATA_cooldown, 100);
-						TeleportToProcedure.execute(world, entity, x, y, z, enemy.getX(), enemy.getY(), enemy.getZ());
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 100, 0, false, false));
-					}
+					if (entity.distanceTo(enemy) >= 8 && entity.distanceTo(enemy) <= 64) {
+                        LivingEntity _livEnt19 = (LivingEntity) entity;
+                        if (!_livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+                            if (entity instanceof OceanizedEndermanEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(OceanizedEndermanEntity.DATA_cooldown, 100);
+                            TeleportToProcedure.execute(world, entity, x, y, z, enemy.getX(), enemy.getY(), enemy.getZ());
+                            LivingEntity _entity = (LivingEntity) entity;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 100, 0, false, false));
+                        }
+                    }
 				} else {
 					if (entity instanceof OceanizedEndermanEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(OceanizedEndermanEntity.DATA_cooldown, (int) (cool - 1));

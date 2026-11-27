@@ -29,7 +29,7 @@ public class MonstrosityDoHurtTargetProcedure {
 				}
 			}
 			CaerulaArborMod.queueServerWork(15, () -> {
-				if (sourceentity.isAlive() && (sourceentity != null ? entity.distanceTo(sourceentity) : -1) < 5) {
+				if (sourceentity.isAlive() && entity.distanceTo(sourceentity) < 5) {
 					MonstrosityRangedProcedure.execute(world, sourceentity, entity, Mth.nextDouble(RandomSource.create(), 1, 1.5));
 				}
 			});

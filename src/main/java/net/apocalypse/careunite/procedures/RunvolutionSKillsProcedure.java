@@ -1,22 +1,20 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModGameRules;
-import net.apocalypse.careunite.entity.RunvolutionEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.RunvolutionEntity;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class RunvolutionSKillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -24,10 +22,8 @@ public class RunvolutionSKillsProcedure {
 			return;
 		Entity enemy = null;
 		double dura = 0;
-		double P = 0;
-		double sklp1 = 0;
-		double rev = 0;
-		double deadTime = 0;
+        double sklp1 = 0;
+        double deadTime = 0;
 		deadTime = entity instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0;
 		if (deadTime == 20 || deadTime == 25 || deadTime == 30 || deadTime == 35) {
 			if (deadTime == 35) {
@@ -70,9 +66,9 @@ public class RunvolutionSKillsProcedure {
 					if (entity instanceof RunvolutionEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(RunvolutionEntity.DATA_SKILL_P, 140);
 					if (GetHealthPercProcedure.execute(entity) > 0.05) {
-						if (entity instanceof LivingEntity _entity)
-							_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * (GetHealthPercProcedure.execute(entity) - 0.05)));
-					}
+                        LivingEntity _entity = (LivingEntity) entity;
+                        _entity.setHealth((float) (_entity.getMaxHealth() * (GetHealthPercProcedure.execute(entity) - 0.05)));
+                    }
 				} else if (GetHealthPercProcedure.execute(entity) <= 0.5) {
 					if (entity instanceof RunvolutionEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(RunvolutionEntity.DATA_SKILL_P, 240);

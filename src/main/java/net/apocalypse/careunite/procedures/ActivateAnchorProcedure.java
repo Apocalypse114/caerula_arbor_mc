@@ -54,13 +54,11 @@ public class ActivateAnchorProcedure {
 					if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
 						world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 				}
-				{
-					BlockPos _pos = BlockPos.containing(x, y, z);
-					BlockState _bs = world.getBlockState(_pos);
-					if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
-						world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
-				}
-				return InteractionResult.SUCCESS;
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                BlockState _bs = world.getBlockState(_pos);
+                if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+                    world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
+                return InteractionResult.SUCCESS;
 			} else {
 				if ((world.getBlockState(BlockPos.containing(x, y + 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_UPPER.get() && (new Object() {
 					public Direction getDirection(BlockPos pos) {
@@ -121,13 +119,11 @@ public class ActivateAnchorProcedure {
 						if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
 							world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
 					}
-					{
-						BlockPos _pos = BlockPos.containing(x, y, z);
-						BlockState _bs = world.getBlockState(_pos);
-						if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
-							world.setBlock(_pos, _bs.setValue(_booleanProp, true), 3);
-					}
-					return InteractionResult.SUCCESS;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+                        world.setBlock(_pos, _bs.setValue(_booleanProp, true), 3);
+                    return InteractionResult.SUCCESS;
 				}
 				return InteractionResult.FAIL;
 			}

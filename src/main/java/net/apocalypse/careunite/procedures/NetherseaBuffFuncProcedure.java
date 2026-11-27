@@ -18,9 +18,7 @@ public class NetherseaBuffFuncProcedure {
 	public static void execute(LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
-		ItemStack boots = ItemStack.EMPTY;
-		double lvl = 0;
-		if (entity.isAlive()) {
+        if (entity.isAlive()) {
 			if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
 				if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 2) {
 					LivingHeal1Procedure.execute(entity, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.0025);
@@ -29,17 +27,17 @@ public class NetherseaBuffFuncProcedure {
 				}
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.RUNNING_ON_TRAIL.get(), 5, 0, false, false));
-			} else if (entity instanceof Player) {
+			} else if (entity instanceof Player entity1) {
 				if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization >= 3) {
 					if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 2) {
-						LivingHeal1Procedure.execute(entity, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.0025);
+						LivingHeal1Procedure.execute(entity, entity1.getMaxHealth() * 0.0025);
 					} else if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 3) {
-						LivingHeal1Procedure.execute(entity, (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.001);
+						LivingHeal1Procedure.execute(entity, entity1.getMaxHealth() * 0.001);
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.RUNNING_ON_TRAIL.get(), 5, 0, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(MobEffects.JUMP, 5, 0, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.RUNNING_ON_TRAIL.get(), 5, 0, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(MobEffects.JUMP, 5, 0, false, false));
 				}
 			}
 		}

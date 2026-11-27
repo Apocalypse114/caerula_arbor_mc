@@ -10,8 +10,7 @@ public class RimedWitherShootProcedure {
 	public static void execute(LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
-		InteractionResult start = InteractionResult.PASS;
-		new Object() {
+        new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				AngledWitherShootProcedure.execute(world, entity, entity.getYRot() + 30 * timedloopiterator);
 				final int tick2 = ticks;

@@ -24,8 +24,7 @@ public class GladiiaSkillsProcedure {
 		if (entity == null)
 			return;
 		Entity enemy = null;
-		double gap = 0;
-		double sklp1 = 0;
+        double sklp1 = 0;
 		double dura = 0;
 		double skillp2 = 0;
 		if (!entity.isAlive()) {
@@ -44,7 +43,7 @@ public class GladiiaSkillsProcedure {
 				_datEntSetI.getEntityData().set(GladiiaEntity.DATA_skillP, (int) (sklp1 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 7.5 && dura <= 0) {
+				if (entity.distanceTo(enemy) <= 7.5 && dura <= 0) {
 					if (entity instanceof GladiiaEntity) {
 						((GladiiaEntity) entity).setAnimation("animation.gladiia.pull");
 					}
@@ -73,7 +72,7 @@ public class GladiiaSkillsProcedure {
 				_datEntSetI.getEntityData().set(GladiiaEntity.DATA_skillP2, (int) (skillp2 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 21 && dura <= 0) {
+				if (entity.distanceTo(enemy) <= 21 && dura <= 0) {
 					if (entity instanceof GladiiaEntity) {
 						((GladiiaEntity) entity).setAnimation("animation.gladiia.float");
 					}
@@ -101,12 +100,13 @@ public class GladiiaSkillsProcedure {
 						}
 					}
 					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 1.6), (enemy.getZ())));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 120, 4, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 120, 9, false, false));
-					if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 3, false, false));
+					if (enemy instanceof LivingEntity _enemyEnt && !_enemyEnt.level().isClientSide())
+						_enemyEnt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 3, false, false));
 					DoSummonMyWhirlProcedure.execute(world, enemy.getX(), enemy.getY(), enemy.getZ(), entity);
 					CaerulaArborMod.queueServerWork(111, () -> {
 						if (entity.isAlive()) {

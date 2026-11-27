@@ -30,13 +30,11 @@ public class EndermiteTeleportSeabornProcedure {
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 15) {
 			target = GetLeastHealthSeabornProcedure.execute(world, x, y, z, entity);
 			if (!(target == null)) {
-				{
-					Entity _ent = target;
-					_ent.teleportTo(x, y, z);
-					if (_ent instanceof ServerPlayer _serverPlayer)
-						_serverPlayer.connection.teleport(x, y, z, _ent.getYRot(), _ent.getXRot());
-				}
-				target.setDeltaMovement(new Vec3(0, 0, 0));
+                Entity _ent = target;
+                _ent.teleportTo(x, y, z);
+                if (_ent instanceof ServerPlayer _serverPlayer)
+                    _serverPlayer.connection.teleport(x, y, z, _ent.getYRot(), _ent.getXRot());
+                target.setDeltaMovement(new Vec3(0, 0, 0));
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.chorus_fruit.teleport")), SoundSource.HOSTILE, 2, 1);

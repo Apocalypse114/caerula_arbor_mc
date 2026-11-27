@@ -21,10 +21,8 @@ public class SwitchEndspeakerSummonProcedure {
 		} else {
 			info = Component.translatable("command.endspeaker.summon.false").getString();
 		}
-		{
-			final String _success = info;
-			final boolean _informAdmins = true;
-			arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-		}
-	}
+        final String _success = info;
+        final boolean _informAdmins = true;
+        arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+    }
 }

@@ -27,8 +27,7 @@ public class DispatchAlchemyProcedure {
 		double tZ = 0;
 		double num = 0;
 		String log = "";
-		String name = "";
-		boolean creative = false;
+        boolean creative = false;
 		if (!(chief instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem()))) {
 			tX = tx;
 			tY = ty;
@@ -44,19 +43,17 @@ public class DispatchAlchemyProcedure {
 					return false;
 				}
 			}.checkGamemode(chief);
-			{
-				final Vec3 _center = new Vec3(tx, ty, tz);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (IsAlchemyProcedure.execute(entityiterator) && (creative || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == chief)) {
-						num = num + 1;
-						RemoveTargetProcedure.execute(entityiterator);
-						if (entityiterator instanceof Mob _entity)
-							_entity.getNavigation().moveTo((tx + Mth.nextDouble(RandomSource.create(), -2, 2)), tY, (tz + Mth.nextDouble(RandomSource.create(), -2, 2)), 1);
-					}
-				}
-			}
-			if (num > 0) {
+            final Vec3 _center = new Vec3(tx, ty, tz);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (IsAlchemyProcedure.execute(entityiterator) && (creative || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == chief)) {
+                    num = num + 1;
+                    RemoveTargetProcedure.execute(entityiterator);
+                    if (entityiterator instanceof Mob _entity)
+                        _entity.getNavigation().moveTo((tx + Mth.nextDouble(RandomSource.create(), -2, 2)), tY, (tz + Mth.nextDouble(RandomSource.create(), -2, 2)), 1);
+                }
+            }
+            if (num > 0) {
 				if (!creative) {
 					if (chief instanceof Player _player)
 						_player.getCooldowns().addCooldown(itemstack.getItem(), 40);

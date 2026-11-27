@@ -10,7 +10,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 public class GetRandomEnemyProcedure {
-	public static Entity execute(LevelAccessor level, double x, double y, double z, Entity entity) {
+	public static Entity execute(LevelAccessor level, Entity entity) {
 		Vec3 pos = entity.position();
         AABB area = new AABB(pos.add(-7,-7,-7),pos.add(7,7,7));
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, area, e->{

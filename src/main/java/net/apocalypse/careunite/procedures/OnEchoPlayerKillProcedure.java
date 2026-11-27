@@ -24,9 +24,9 @@ public class OnEchoPlayerKillProcedure {
 				if (Math.random() < perc) {
 					GiveEchoRewardProcedure.execute(world, x, y, z, entity);
 					GiveEchoRewardProcedure.execute(world, x, y, z, entity);
-					ChangePlayerLPOrShieldProcedure.execute(world, sourceentity, true, -1, "echo_vicissis");
+					ChangePlayerLPOrShieldProcedure.execute(sourceentity, true, -1);
 					if (evo >= 3 && HaveShieldProcedure.execute(sourceentity)) {
-						ChangePlayerLPOrShieldProcedure.execute(world, sourceentity, false, -1, "echo_vicissis");
+						ChangePlayerLPOrShieldProcedure.execute(sourceentity, false, -1);
 					}
 				}
 			}

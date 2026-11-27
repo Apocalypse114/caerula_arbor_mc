@@ -61,12 +61,10 @@ public class ClearNetherseaAroundProcedure {
 					}
 					if (canBreak) {
 						if (mayDrop) {
-							{
-								BlockPos _pos = BlockPos.containing(px, py, pz);
-								Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(px + 0.5, py + 0.5, pz + 0.5), null);
-								world.destroyBlock(_pos, false);
-							}
-						} else {
+                            BlockPos _pos = BlockPos.containing(px, py, pz);
+                            Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(px + 0.5, py + 0.5, pz + 0.5), null);
+                            world.destroyBlock(_pos, false);
+                        } else {
 							world.destroyBlock(BlockPos.containing(px, py, pz), false);
 						}
 					}

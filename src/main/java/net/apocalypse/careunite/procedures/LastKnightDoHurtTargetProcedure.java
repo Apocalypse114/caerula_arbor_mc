@@ -23,7 +23,7 @@ public class LastKnightDoHurtTargetProcedure {
 			return;
 		CaerulaArborMod.queueServerWork(8, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 6) {
+				if (sourceentity.distanceTo(entity) <= 6) {
 					entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:last_knight_attack"))), sourceentity),
 							(float) ((sourceentity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
 									* (1 + Math.min(sourceentity instanceof LastKnightAndHorseEntity _datEntI ? _datEntI.getEntityData().get(LastKnightAndHorseEntity.DATA_addiiton) : 0, 20) * 0.08)));

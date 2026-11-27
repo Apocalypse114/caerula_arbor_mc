@@ -20,11 +20,7 @@ public class PlayerEvoHurtFuncProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity, double amount) {
-		execute(null, damagesource, entity, amount);
-	}
-
-	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, double amount) {
+    private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, double amount) {
 		if (damagesource == null || entity == null)
 			return;
 		boolean isIndirect = false;

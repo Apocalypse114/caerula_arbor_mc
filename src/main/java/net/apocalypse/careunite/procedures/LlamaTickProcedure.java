@@ -46,7 +46,8 @@ public class LlamaTickProcedure {
 						}
 					}
 				}
-				eee = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                Mob _mobEnt = (Mob) entity;
+                eee = _mobEnt.getTarget();
 				if (!(eee == null)) {
 					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((eee.getX()), (eee.getY()), (eee.getZ())));
 				}

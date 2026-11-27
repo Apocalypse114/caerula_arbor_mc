@@ -59,7 +59,7 @@ public class IzumikDollTicksProcedure {
 					}.compareDistOf(x, y, z)).findFirst().orElse(null);
 				}
 				if (!(followee == null)) {
-					if ((followee != null ? entity.distanceTo(followee) : -1) > 2.5) {
+					if (entity.distanceTo(followee) > 2.5) {
 						if (entity instanceof Mob _entity)
 							_entity.getNavigation().moveTo((followee.getX()), (followee.getY() + 1), (followee.getZ()), 1);
 					}

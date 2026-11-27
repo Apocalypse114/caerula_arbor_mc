@@ -11,8 +11,7 @@ public class SkadiCorruptedRimProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double phase = 0;
-		double ang = 0;
+        double ang = 0;
 		double r = 0;
 		double t = 0;
 		t = entity.tickCount % 90;

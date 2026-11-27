@@ -4,9 +4,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Entity;
-
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -23,9 +20,7 @@ public class OnEchoHealFuncProcedure {
 		Level world = entity.level();
 		float amount = event.getAmount();
 		float newAmount = amount;
-		if (entity == null)
-			return;
-		double migEvo = 0;
+        double migEvo = 0;
 		if (entity instanceof Player && GetEchoFightProcedure.execute(entity) != 0) {
 			migEvo = CaerulaArborModVariables.MapVariables.get(world).strategy_migration;
 			if (migEvo >= 3) {
@@ -42,6 +37,4 @@ public class OnEchoHealFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, Entity entity, double amount) {
-	}
 }

@@ -28,11 +28,7 @@ public class MobDiedOnTrailProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
-		execute(null, world, x, y, z, damagesource, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)
 			return;
 		Entity Sentity = null;
@@ -51,7 +47,7 @@ public class MobDiedOnTrailProcedure {
 		}
 		if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:can_trigger_oceanization")))) {
 			if (TransformIndexProcedure.execute(world, x, y, z, entity)) {
-				if (event != null && event.isCancelable()) {
+				if (event.isCancelable()) {
 					event.setCanceled(true);
 				}
 				if (!entity.level().isClientSide())

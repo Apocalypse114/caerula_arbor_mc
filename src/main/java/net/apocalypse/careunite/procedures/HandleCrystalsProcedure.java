@@ -1,16 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Entity;
-
 import net.apocalypse.careunite.entity.MoistEnderCrystalEntity;
 import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
+import net.minecraft.world.entity.Entity;
 
-import java.util.Set;
 import java.util.HashSet;
+import java.util.Set;
 
 public class HandleCrystalsProcedure {
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+	public static void execute(Entity entity) {
 		if (entity instanceof OceanizedEnderinaEntity enderina)
 {
 			Set<String> _entfound = enderina.crystals, toDelete = new HashSet<>();

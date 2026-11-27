@@ -38,18 +38,16 @@ public class LastKnightAndHorseTickProcedure {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0, false, false));
 			if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (entityiterator.getTicksFrozen() >= 125 && entityiterator.isAlive()) {
-							entityiterator.setTicksFrozen(200);
-							if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FROZEN.get(), 20, 0, false, false));
-						}
-					}
-				}
-			}
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator.getTicksFrozen() >= 125 && entityiterator.isAlive()) {
+                        entityiterator.setTicksFrozen(200);
+                        if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FROZEN.get(), 20, 0, false, false));
+                    }
+                }
+            }
 			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
 				add = entity instanceof LastKnightAndHorseEntity _datEntI ? _datEntI.getEntityData().get(LastKnightAndHorseEntity.DATA_addiiton) : 0;
@@ -82,12 +80,13 @@ public class LastKnightAndHorseTickProcedure {
 				_datEntSetI.getEntityData().set(LastKnightAndHorseEntity.DATA_skillp, (int) (skillp - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) < 4) {
+				if (entity.distanceTo(enemy) < 4) {
 					if (entity instanceof LastKnightAndHorseEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(LastKnightAndHorseEntity.DATA_duration, 40);
 					if (entity instanceof LastKnightAndHorseEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(LastKnightAndHorseEntity.DATA_skillp, 240);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 32, 0, false, false));
 					if (entity instanceof LastKnightAndHorseEntity) {
 						((LastKnightAndHorseEntity) entity).setAnimation("animation.last_knight_horse.skill");

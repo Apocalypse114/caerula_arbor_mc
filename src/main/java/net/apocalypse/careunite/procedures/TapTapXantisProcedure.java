@@ -1,14 +1,13 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.particles.ParticleTypes;
-
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.entity.XantisEntity;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.LevelAccessor;
 
 public class TapTapXantisProcedure {
 	public static InteractionResult execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
@@ -17,7 +16,7 @@ public class TapTapXantisProcedure {
 		double tapTick = 0;
 		boolean isNiubi = false;
 		tapTick = entity instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(XantisEntity.DATA_TAP_TICK) : 0;
-		if ((sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.BANNED_ITEM.get()) : false) {
+		if (sourceentity instanceof LivingEntity _entity && _entity.isHolding(CaerulaArborModItems.BANNED_ITEM.get())) {
 			isNiubi = entity instanceof XantisEntity _datEntL2 && _datEntL2.getEntityData().get(XantisEntity.DATA_NIUBI);
 			if (isNiubi) {
 				if (entity instanceof XantisEntity _datEntSetL)

@@ -25,26 +25,24 @@ public class NearestEnemyForIshmaelProcedure {
 		Entity eme = null;
 		if (n > 0) {
 			minD = 999;
-			{
-				final Vec3 _center = new Vec3((center.getX()), (center.getY()), (center.getZ()));
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (IsValidEnemyForIshmaelProcedure.execute(entityiterator, entity)) {
-						if (entityiterator instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
-							continue;
-						}
-						if (entityiterator == center) {
-							continue;
-						}
-						dis = entityiterator != null ? center.distanceTo(entityiterator) : -1;
-						if (dis < minD) {
-							minD = dis;
-							eme = entityiterator;
-						}
-					}
-				}
-			}
-			if (!(eme == null)) {
+            final Vec3 _center = new Vec3((center.getX()), (center.getY()), (center.getZ()));
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (IsValidEnemyForIshmaelProcedure.execute(entityiterator, entity)) {
+                    if (entityiterator instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+                        continue;
+                    }
+                    if (entityiterator == center) {
+                        continue;
+                    }
+                    dis = center.distanceTo(entityiterator);
+                    if (dis < minD) {
+                        minD = dis;
+                        eme = entityiterator;
+                    }
+                }
+            }
+            if (!(eme == null)) {
 				eme.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ishmael_magic"))), entity, entity),
 						(float) damage);
 				if (Math.random() < 0.5) {

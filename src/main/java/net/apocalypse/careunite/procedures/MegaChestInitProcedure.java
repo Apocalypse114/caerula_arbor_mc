@@ -43,29 +43,29 @@ public class MegaChestInitProcedure {
 					if ((world.getBlockState(BlockPos.containing(x, y, z))).canBeReplaced()) {
 						if (!entity.level().isClientSide())
 							entity.discard();
-						{
-							BlockPos _bp = BlockPos.containing(x, y, z);
-							BlockState _bs = (new Object() {
-								public BlockState with(BlockState _bs, Direction newValue) {
-									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-									if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-										return _bs.setValue(_dp, newValue);
-									_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-									return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-								}
-							}.with(CaerulaArborModBlocks.CHESTMEGA_SPAWNER.get().defaultBlockState(), (entity.getDirection())));
-							BlockState _bso = world.getBlockState(_bp);
-							for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-								Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-								if (_property != null && _bs.getValue(_property) != null)
-									try {
-										_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-									} catch (Exception e) {
-									}
-							}
-							world.setBlock(_bp, _bs, 3);
-						}
-						if (world instanceof Level _level) {
+                        BlockPos _bp = BlockPos.containing(x, y, z);
+                        BlockState _bs = (new Object() {
+                            public BlockState with(BlockState _bs, Direction newValue) {
+                                Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                                if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+                                    return _bs.setValue(_dp, newValue);
+                                _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                                return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+                            }
+                        }.with(CaerulaArborModBlocks.CHESTMEGA_SPAWNER.get().defaultBlockState(), (entity.getDirection())));
+                        BlockState _bso = world.getBlockState(_bp);
+                        for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                            if (_property != null) {
+                                _bs.getValue(_property);
+                                try {
+                                    _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                                } catch (Exception e) {
+                                }
+                            }
+                        }
+                        world.setBlock(_bp, _bs, 3);
+                        if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
 								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1);
 							} else {

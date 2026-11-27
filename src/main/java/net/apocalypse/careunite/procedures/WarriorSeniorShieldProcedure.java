@@ -23,8 +23,7 @@ public class WarriorSeniorShieldProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double dist = 0;
-		if (entity.isAlive() && sourceentity.isAlive()) {
+        if (entity.isAlive() && sourceentity.isAlive()) {
 			if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 2.5 && (entity instanceof WarriorPriestEntity _datEntI ? _datEntI.getEntityData().get(WarriorPriestEntity.DATA_skill_p) : 0) <= 0) {
 				if (entity instanceof WarriorPriestEntity) {
 					((WarriorPriestEntity) entity).setAnimation("animation.warriorpriest.shieldattack");

@@ -17,8 +17,7 @@ public class SuperBCDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		if (world instanceof Level _level) {
+        if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cat.hiss")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
 			} else {
@@ -27,14 +26,14 @@ public class SuperBCDoHurtTargetProcedure {
 		}
 		CaerulaArborMod.queueServerWork(9, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 10) {
+				if (sourceentity.distanceTo(entity) <= 10) {
 					SuperCatRangedProcedure.execute(world, entity.getX(), entity.getY(), entity.getY(), sourceentity);
 				}
 			}
 		});
 		CaerulaArborMod.queueServerWork(14, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 15) {
+				if (sourceentity.distanceTo(entity) <= 15) {
 					SuperCatRangedProcedure.execute(world, entity.getX(), entity.getY(), entity.getY(), sourceentity);
 				}
 			}

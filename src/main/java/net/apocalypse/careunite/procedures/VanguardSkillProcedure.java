@@ -1,21 +1,19 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.commands.arguments.EntityAnchorArgument;
-
-import net.apocalypse.careunite.entity.CorrectinalPhalaxVanguardEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.CorrectinalPhalaxVanguardEntity;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
 
 public class VanguardSkillProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
 		double sklp1 = 0;
-		double less = 0;
-		Entity enemy = null;
+        Entity enemy = null;
 		if (entity.isAlive()) {
 			sklp1 = entity instanceof CorrectinalPhalaxVanguardEntity _datEntI ? _datEntI.getEntityData().get(CorrectinalPhalaxVanguardEntity.DATA_skillp) : 0;
 			if (sklp1 > 0) {
@@ -24,7 +22,7 @@ public class VanguardSkillProcedure {
 			} else {
 				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null)) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5 && enemy.isAlive()) {
+					if (entity.distanceTo(enemy) <= 5 && enemy.isAlive()) {
 						if (entity instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(CorrectinalPhalaxVanguardEntity.DATA_skillp, 300);
 						if (entity instanceof CorrectinalPhalaxVanguardEntity) {

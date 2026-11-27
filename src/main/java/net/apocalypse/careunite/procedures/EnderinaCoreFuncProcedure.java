@@ -26,29 +26,24 @@ import java.util.List;
 
 public class EnderinaCoreFuncProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
-		boolean canSummon = false;
-		double count = 0;
+        double count = 0;
 		BlockPos curPos = BlockPos.containing(x, y, z);
 		if (!(blockstate.getBlock().getStateDefinition().getProperty("can_summon") instanceof BooleanProperty _getbp1 && blockstate.getValue(_getbp1))) {
 			if(!world.getEntitiesOfClass(OceanizedEnderinaEntity.class, 
 			AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> e.isAlive()).isEmpty()) return;
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<MoistEnderCrystalEntity> _entfound = world.getEntitiesOfClass(MoistEnderCrystalEntity.class,
-				new AABB(_center, _center).inflate(11 / 2d), e -> {return e.IS_STATIC;});
-				for (MoistEnderCrystalEntity entityiterator : _entfound) {
-					count ++;
-					EnderinaLinkPtcToProcedure.execute(world, entityiterator.getX(), entityiterator.getY() + 1, entityiterator.getZ(), x + 0.5, y + 1, z + 0.5);
-				}
-			}
-			if (count >= 4) {
-				{
-					BlockPos _pos = curPos;
-					BlockState _bs = blockstate;
-					if (_bs.getBlock().getStateDefinition().getProperty("can_summon") instanceof BooleanProperty _booleanProp)
-						world.setBlock(_pos, _bs.setValue(_booleanProp, true), 3);
-				}
-				if (world instanceof Level _level) {
+            final Vec3 _center = new Vec3(x, y, z);
+            List<MoistEnderCrystalEntity> _entfound = world.getEntitiesOfClass(MoistEnderCrystalEntity.class,
+            new AABB(_center, _center).inflate(11 / 2d), e -> {return e.IS_STATIC;});
+            for (MoistEnderCrystalEntity entityiterator : _entfound) {
+                count ++;
+                EnderinaLinkPtcToProcedure.execute(world, entityiterator.getX(), entityiterator.getY() + 1, entityiterator.getZ(), x + 0.5, y + 1, z + 0.5);
+            }
+            if (count >= 4) {
+                BlockPos _pos = curPos;
+                BlockState _bs = blockstate;
+                if (_bs.getBlock().getStateDefinition().getProperty("can_summon") instanceof BooleanProperty _booleanProp)
+                    world.setBlock(_pos, _bs.setValue(_booleanProp, true), 3);
+                if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, curPos, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.ender_dragon.growl")), SoundSource.BLOCKS, 2, 1);
 					} else {
@@ -57,22 +52,20 @@ public class EnderinaCoreFuncProcedure {
 				}
 			}
 		} else {
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<MoistEnderCrystalEntity> _entfound = world.getEntitiesOfClass(MoistEnderCrystalEntity.class,
-				new AABB(_center, _center).inflate(11 / 2d), e -> {return e.IS_STATIC;});
-				for (MoistEnderCrystalEntity entityiterator : _entfound) {
-					if (!entityiterator.level().isClientSide())
-						entityiterator.discard();
-					count = count + 1;
-					if (world instanceof ServerLevel _level)
-						_level.sendParticles(ParticleTypes.EXPLOSION, (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 2, 0.1, 0.1, 0.1, 1);
-					if (count >= 4) {
-						break;
-					}
-				}
-			}
-			if (count >= 4) {
+            final Vec3 _center = new Vec3(x, y, z);
+            List<MoistEnderCrystalEntity> _entfound = world.getEntitiesOfClass(MoistEnderCrystalEntity.class,
+            new AABB(_center, _center).inflate(11 / 2d), e -> {return e.IS_STATIC;});
+            for (MoistEnderCrystalEntity entityiterator : _entfound) {
+                if (!entityiterator.level().isClientSide())
+                    entityiterator.discard();
+                count = count + 1;
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.EXPLOSION, (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 2, 0.1, 0.1, 0.1, 1);
+                if (count >= 4) {
+                    break;
+                }
+            }
+            if (count >= 4) {
 				if (world instanceof ServerLevel _level) {
 					LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
 					entityToSpawn.moveTo(Vec3.atBottomCenterOf(BlockPos.containing(x, y, z)));
@@ -94,13 +87,11 @@ public class EnderinaCoreFuncProcedure {
 				}
 				world.destroyBlock(curPos, false);
 			} else {
-				{
-					BlockPos _pos = curPos;
-					BlockState _bs = blockstate;
-					if (_bs.getBlock().getStateDefinition().getProperty("can_summon") instanceof BooleanProperty _booleanProp)
-						world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
-				}
-			}
+                BlockPos _pos = curPos;
+                BlockState _bs = blockstate;
+                if (_bs.getBlock().getStateDefinition().getProperty("can_summon") instanceof BooleanProperty _booleanProp)
+                    world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
+            }
 		}
 	}
 }

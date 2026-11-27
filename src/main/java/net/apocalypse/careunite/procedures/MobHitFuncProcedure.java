@@ -32,7 +32,6 @@ import net.minecraft.advancements.Advancement;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SpikeChestEntity;
 import net.apocalypse.careunite.entity.HighmoreEntity;
@@ -55,25 +54,13 @@ public class MobHitFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
-		execute(null, world, x, y, z, damagesource, entity, sourceentity, amount);
-	}
-
 	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
 		if (damagesource == null || entity == null || sourceentity == null)
 			return;
-		boolean once = false;
-		double amplifi = 0;
-		double dx = 0;
-		double dz = 0;
-		double limithard = 0;
-		double dy = 0;
-		double rate = 0;
-		double sklp = 0;
-		if (!event.isCanceled()) {
+        if (!event.isCanceled()) {
 			if (IsAlchemyProcedure.execute(sourceentity)) {
 				if (!IsValidEnemyForAlchemyProcedure.execute(entity, sourceentity)) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
 				}
@@ -162,7 +149,7 @@ public class MobHitFuncProcedure {
 					}
 					if (IsSeabornProcedure.execute(sourceentity)) {
 						if (!IsValidEnemyForSeabornProcedure.execute(entity, sourceentity)) {
-							if (event != null && event.isCancelable()) {
+							if (event.isCancelable()) {
 								event.setCanceled(true);
 							}
 						}
@@ -219,14 +206,14 @@ public class MobHitFuncProcedure {
 								}
 							}
 							if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 3) {
-								if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 10 && !damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:no_beat_back")))) {
+								if (entity.distanceTo(sourceentity) <= 10 && !damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:no_beat_back")))) {
 									if (Math.random() < -0.3 + CaerulaArborModVariables.MapVariables.get(world).strategy_silence * 0.15) {
-										if (entity instanceof Player) {
+										if (entity instanceof Player livingEntity47) {
 											sourceentity.hurt(
 													new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_counter")))),
-													(float) ((entity instanceof LivingEntity _livingEntity47 && _livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
-															? _livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
-															: 0) * 0.1));
+                                                    (float) ((livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
+                                                            ? livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
+                                                            : 0) * 0.1));
 										} else {
 											sourceentity.hurt(
 													new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_counter")))),
@@ -265,7 +252,7 @@ public class MobHitFuncProcedure {
 				if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))
 						&& sourceentity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
 					if (!((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity || (sourceentity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity)) {
-						if (event != null && event.isCancelable()) {
+						if (event.isCancelable()) {
 							event.setCanceled(true);
 						}
 					}

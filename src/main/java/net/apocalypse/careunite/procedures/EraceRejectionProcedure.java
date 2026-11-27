@@ -20,14 +20,12 @@ public class EraceRejectionProcedure {
 			return;
 		if (world instanceof ServerLevel _level)
 			_level.sendParticles(ParticleTypes.CLOUD, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.15);
-		{
-			double _setval = 0;
-			entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.disoclusion = _setval;
-				capability.syncPlayerVariables(entity);
-			});
-		}
-		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+        double _setval = 0;
+        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+            capability.disoclusion = _setval;
+            capability.syncPlayerVariables(entity);
+        });
+        if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 400, 2));
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 400, 1));

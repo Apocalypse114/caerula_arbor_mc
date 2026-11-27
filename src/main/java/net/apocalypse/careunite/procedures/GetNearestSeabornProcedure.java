@@ -21,7 +21,7 @@ public class GetNearestSeabornProcedure {
 				continue;
 			}
 			if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-				d = entityiterator != null ? obj.distanceTo(entityiterator) : -1;
+				d = obj.distanceTo(entityiterator);
 				if (d < minDist) {
 					minDist = d;
 					enemy = entityiterator;

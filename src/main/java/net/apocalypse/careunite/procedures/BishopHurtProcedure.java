@@ -40,8 +40,7 @@ public class BishopHurtProcedure {
 		if (entity == null)
 			return;
 		double rate = 0;
-		double sklp = 0;
-		double dx = 0;
+        double dx = 0;
 		double dz = 0;
 		double yfnl = 0;
 		if (entity.isAlive()) {
@@ -99,7 +98,7 @@ public class BishopHurtProcedure {
 					}.checkGamemode(entityiterator)) {
 						continue;
 					}
-					if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && (entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 20) {
+					if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity) && entity.distanceTo(entityiterator) <= 20) {
 						dx = entityiterator.getX() - entity.getX();
 						if ((dx) > (0) && (dx) < (1)) {
 							dx = 1;
@@ -133,7 +132,7 @@ public class BishopHurtProcedure {
 			if ((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_summonp) : 0) <= 0) {
 				for (Entity entityiterator : world.getEntities(entity, new AABB((x - 32), (y - 16), (z - 32), (x + 32), (y + 16), (z + 32)))) {
 					if (entityiterator instanceof SonsEntity) {
-						if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 6) {
+						if (entity.distanceTo(entityiterator) <= 6) {
 							entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.FELL_OUT_OF_WORLD)), 99999);
 						} else {
 							rate = rate + 1;

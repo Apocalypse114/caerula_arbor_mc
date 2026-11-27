@@ -40,7 +40,7 @@ public class XLPJRabbitSkillsProcedure {
 				_datEntSetI.getEntityData().set(OceanizeRabbitEntity.DATA_swallowP, (int) (sklp1 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5) {
+				if (entity.distanceTo(enemy) <= 5) {
 					if (entity instanceof OceanizeRabbitEntity) {
 						((OceanizeRabbitEntity) entity).setAnimation("animation.oceanized_rabbit.swallow");
 					}

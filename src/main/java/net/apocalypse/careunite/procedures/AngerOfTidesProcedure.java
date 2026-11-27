@@ -1,24 +1,17 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.tags.TagKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.Registries;
-
+import net.apocalypse.careunite.entity.*;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.SkeletonSlashEntity;
-import net.apocalypse.careunite.entity.RunvolutionWaveEntity;
-import net.apocalypse.careunite.entity.RaidSignEntity;
-import net.apocalypse.careunite.entity.OceanizedEndermanEntity;
-import net.apocalypse.careunite.entity.MartusEntity;
-import net.apocalypse.careunite.entity.IzumikOffspringEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
 
 public class AngerOfTidesProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -43,7 +36,7 @@ public class AngerOfTidesProcedure {
 				if (entity.isInWater() ^ entityiterator.isInWater()) {
 					continue;
 				}
-				if (!(entityiterator instanceof Mob)) {
+				if (!(entityiterator instanceof Mob livEnt20)) {
 					continue;
 				}
 				if (entityiterator instanceof RaidSignEntity) {
@@ -64,13 +57,10 @@ public class AngerOfTidesProcedure {
 				if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:sea_friend")))) {
 					continue;
 				}
-				if (entityiterator instanceof Player) {
+                if (livEnt20.isBaby()) {
 					continue;
 				}
-				if (entityiterator instanceof LivingEntity _livEnt18 && _livEnt18.isBaby()) {
-					continue;
-				}
-				if (entity instanceof LivingEntity _livEnt19 && _livEnt19.getMobType() == MobType.UNDEAD && entityiterator instanceof LivingEntity _livEnt20 && _livEnt20.getMobType() == MobType.UNDEAD) {
+				if (entity instanceof LivingEntity _livEnt19 && _livEnt19.getMobType() == MobType.UNDEAD && livEnt20.getMobType() == MobType.UNDEAD) {
 					continue;
 				}
 				if (entityiterator.getPersistentData().getBoolean("seabornForgive")) {
@@ -79,14 +69,16 @@ public class AngerOfTidesProcedure {
 				if (IsSameTeamProcedure.execute(entity, entityiterator)) {
 					continue;
 				}
-				if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < minDist) {
-					minDist = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+				if (entity.distanceTo(entityiterator) < minDist) {
+					minDist = entity.distanceTo(entityiterator);
 					enemy = entityiterator;
 				}
 			}
 			if (!(enemy == null)) {
-				if (entity instanceof Mob _entity && enemy instanceof LivingEntity _ent)
-					_entity.setTarget(_ent);
+				if (entity instanceof Mob _entity) {
+                    LivingEntity _ent = (LivingEntity) enemy;
+                    _entity.setTarget(_ent);
+                }
 			}
 		}
 	}

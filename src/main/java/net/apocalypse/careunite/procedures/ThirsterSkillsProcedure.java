@@ -16,13 +16,8 @@ public class ThirsterSkillsProcedure {
 			return;
 		Entity enemy = null;
 		double barr = 0;
-		double perc = 0;
-		double sklp1 = 0;
-		double d = 0;
-		double maxH = 0;
-		double angle = 0;
-		double interg = 0;
-		double dura = 0;
+        double sklp1 = 0;
+        double dura = 0;
 		if (world.isClientSide()) {
 			return;
 		}
@@ -31,8 +26,10 @@ public class ThirsterSkillsProcedure {
 		}
 		sklp1 = entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_SKILL_P) : 0;
 		dura = entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_DURATION) : 0;
-		interg = entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_INTEGRATION) : 0;
-		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if (entity instanceof ThirsterEntity _datEntI) {
+            _datEntI.getEntityData().get(ThirsterEntity.DATA_INTEGRATION);
+        }
+        enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		barr = entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get())
 				? _livingEntity6.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()).getBaseValue()
 				: 0;

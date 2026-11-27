@@ -13,8 +13,7 @@ public class EndermanRandomtTeleProcedure {
 		double tZ = 0;
 		double validY = 0;
 		double dist = 0;
-		double ratio = 0;
-		double angl = 0;
+        double angl = 0;
 		if (entity.isAlive()) {
 			for (int index0 = 0; index0 < 64; index0++) {
 				angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);

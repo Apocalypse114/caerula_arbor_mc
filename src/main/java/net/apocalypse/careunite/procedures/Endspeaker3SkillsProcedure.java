@@ -42,11 +42,12 @@ public class Endspeaker3SkillsProcedure {
 				_datEntSetI.getEntityData().set(Endspeaker3Entity.DATA_skillp, (int) (sklp1 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {
+				if (entity.distanceTo(enemy) <= 24) {
 					if (entity instanceof Endspeaker3Entity) {
 						((Endspeaker3Entity) entity).setAnimation("animation.endspeaker_3.skill");
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 9, false, false));
 					if (entity instanceof Endspeaker3Entity _datEntSetI)
 						_datEntSetI.getEntityData().set(Endspeaker3Entity.DATA_skillp, 280);
@@ -77,13 +78,9 @@ public class Endspeaker3SkillsProcedure {
 						EndspeakerChopProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity, true);
 					});
 					CaerulaArborMod.queueServerWork(41, () -> {
-						{
-							Entity _ent = entity;
-							_ent.teleportTo(x, y, z);
-							if (_ent instanceof ServerPlayer _serverPlayer)
-								_serverPlayer.connection.teleport(x, y, z, _ent.getYRot(), _ent.getXRot());
-						}
-					});
+                        Entity _ent = entity;
+                        _ent.teleportTo(x, y, z);
+                    });
 					CaerulaArborMod.queueServerWork(44, () -> {
 						EndspeakerChopProcedure.execute(world, x, y, z, entity, true);
 					});

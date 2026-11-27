@@ -16,12 +16,10 @@ public class SwitchDesoToDeformProcedure {
 				SetRejectionOnProcedure.execute(entityiterator, 3);
 				info = Component.translatable("command.rejection.set_deformity").getString();
 				info = info.replace("<player>", entityiterator.getDisplayName().getString());
-				{
-					final String _success = info;
-					final boolean _informAdmins = true;
-					arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-				}
-			}
+                final String _success = info;
+                final boolean _informAdmins = true;
+                arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+            }
 		} catch (CommandSyntaxException e) {
 			e.printStackTrace();
 		}

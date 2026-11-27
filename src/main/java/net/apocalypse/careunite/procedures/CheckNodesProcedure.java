@@ -36,63 +36,51 @@ public class CheckNodesProcedure {
 		quality = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).reserve_quality;
 		title = entity.getPersistentData().getString("showcasingEvoNode");
 		if (!IsNexusNoRejectionSelectedProcedure.execute(entity) && (title).equals("nexus.no_rejection") && quality >= 1) {
-			{
-				boolean _setval = true;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.PEVO_NEXUS_no_rejection = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			quality_cost = 1;
+            boolean _setval = true;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.PEVO_NEXUS_no_rejection = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            quality_cost = 1;
 		} else if (!IsNexusRegSanitySelectedProcedure.execute(entity) && (title).equals("nexus.reg_sanity") && quantity >= 2) {
-			{
-				boolean _setval = true;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.PEVO_NEXUS_reg_sanity = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			quantity_cost = 2;
+            boolean _setval = true;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.PEVO_NEXUS_reg_sanity = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            quantity_cost = 2;
 		} else if (!IsNexusRegLightsSelectedProcedure.execute(entity) && (title).equals("nexus.reg_lights") && quality >= 2) {
-			{
-				boolean _setval = true;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.PEVO_NEXUS_reg_lights = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			quality_cost = 2;
+            boolean _setval = true;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.PEVO_NEXUS_reg_lights = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            quality_cost = 2;
 		} else if (!IsNexusPercDamageSelectedProcedure.execute(entity) && (title).equals("nexus.perc_damage") && quality >= 3) {
-			{
-				boolean _setval = true;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.PEVO_NEXUS_perc_damage = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			quality_cost = 3;
+            boolean _setval = true;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.PEVO_NEXUS_perc_damage = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            quality_cost = 3;
 		} else if (!IsNexusExpoShieldSelectedProcedure.execute(entity) && (title).equals("nexus.expo_shield") && quality >= 4) {
-			{
-				boolean _setval = true;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.PEVO_NEXUS_expo_shield = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			quality_cost = 4;
+            boolean _setval = true;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.PEVO_NEXUS_expo_shield = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            quality_cost = 4;
 		} else if (title.contains("node.add_def")) {
 			add_def = GetNodeAddDefProcedure.execute(entity);
 			for (int index0 = 0; index0 < 4; index0++) {
 				if (add_def < index0 + 1) {
 					if (quantity >= index0 + 1) {
-						{
-							double _setval = index0 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_add_def = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						quantity_cost = index0 + 1;
+                        double _setval = index0 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_add_def = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        quantity_cost = index0 + 1;
 						break;
 					}
 				}
@@ -102,14 +90,12 @@ public class CheckNodesProcedure {
 			for (int index1 = 0; index1 < 4; index1++) {
 				if (add_def < index1 + 1) {
 					if (quantity >= index1 + 1) {
-						{
-							double _setval = index1 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_add_resis = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						quantity_cost = index1 + 1;
+                        double _setval = index1 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_add_resis = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        quantity_cost = index1 + 1;
 						break;
 					}
 				}
@@ -119,14 +105,12 @@ public class CheckNodesProcedure {
 			for (int index2 = 0; index2 < 4; index2++) {
 				if (add_def < index2 + 1) {
 					if (quantity >= index2 + 1) {
-						{
-							double _setval = index2 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_add_speed = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						quantity_cost = index2 + 1;
+                        double _setval = index2 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_add_speed = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        quantity_cost = index2 + 1;
 						break;
 					}
 				}
@@ -136,14 +120,12 @@ public class CheckNodesProcedure {
 			for (int index3 = 0; index3 < 4; index3++) {
 				if (add_def < index3 + 1) {
 					if (quantity >= index3 + 1) {
-						{
-							double _setval = index3 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_add_sanity = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						quantity_cost = index3 + 1;
+                        double _setval = index3 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_add_sanity = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        quantity_cost = index3 + 1;
 						break;
 					}
 				}
@@ -158,14 +140,12 @@ public class CheckNodesProcedure {
 						quantity_cost = 4;
 					}
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index4 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_add_damage = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index4 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_add_damage = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -180,14 +160,12 @@ public class CheckNodesProcedure {
 						quantity_cost = 4;
 					}
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index5 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_less_damage = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index5 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_less_damage = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -198,14 +176,12 @@ public class CheckNodesProcedure {
 				if (add_def < index6 + 1) {
 					quantity_cost = index6 + 2;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index6 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_living_barrier = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index6 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_living_barrier = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -216,14 +192,12 @@ public class CheckNodesProcedure {
 				if (add_def < index7 + 1) {
 					quantity_cost = index7 + 2;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index7 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_add_miss = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index7 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_add_miss = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -234,14 +208,12 @@ public class CheckNodesProcedure {
 				if (add_def < index8 + 1) {
 					quantity_cost = 2 * index8 + 2;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index8 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_real_damage = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index8 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_real_damage = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -252,14 +224,12 @@ public class CheckNodesProcedure {
 				if (add_def < index9 + 1) {
 					quantity_cost = 2 * index9 + 2;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index9 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_heal_damage = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index9 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_heal_damage = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -270,14 +240,12 @@ public class CheckNodesProcedure {
 				if (add_def < index10 + 1) {
 					quantity_cost = 2 * index10 + 2;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index10 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_worse_break = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index10 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_worse_break = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -288,14 +256,12 @@ public class CheckNodesProcedure {
 				if (add_def < index11 + 1) {
 					quantity_cost = 2 * index11 + 3;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index11 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_eunectes = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index11 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_eunectes = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -306,14 +272,12 @@ public class CheckNodesProcedure {
 				if (add_def < index12 + 1) {
 					quantity_cost = 2 * index12 + 3;
 					if (quantity >= quantity_cost) {
-						{
-							double _setval = index12 + 1;
-							entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-								capability.PEVO_NODE_less_armor = _setval;
-								capability.syncPlayerVariables(entity);
-							});
-						}
-						break;
+                        double _setval = index12 + 1;
+                        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                            capability.PEVO_NODE_less_armor = _setval;
+                            capability.syncPlayerVariables(entity);
+                        });
+                        break;
 					}
 					quantity_cost = 0;
 				}
@@ -327,14 +291,12 @@ public class CheckNodesProcedure {
 					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:tap")), SoundSource.PLAYERS, 2, 1, false);
 				}
 			}
-			{
-				double _setval = quantity - quantity_cost;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.reserve_quantity = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			if (entity instanceof ServerPlayer _ent) {
+            double _setval = quantity - quantity_cost;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.reserve_quantity = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            if (entity instanceof ServerPlayer _ent) {
 				BlockPos _bpos = BlockPos.containing(x, y, z);
 				NetworkHooks.openScreen(_ent, new MenuProvider() {
 					@Override
@@ -357,14 +319,12 @@ public class CheckNodesProcedure {
 					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:alert")), SoundSource.PLAYERS, 2, 1, false);
 				}
 			}
-			{
-				double _setval = quality - quality_cost;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.reserve_quality = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-			if (entity instanceof ServerPlayer _ent) {
+            double _setval = quality - quality_cost;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.reserve_quality = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+            if (entity instanceof ServerPlayer _ent) {
 				BlockPos _bpos = BlockPos.containing(x, y, z);
 				NetworkHooks.openScreen(_ent, new MenuProvider() {
 					@Override

@@ -1,15 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class SummonGolemProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
@@ -35,7 +34,7 @@ public class SummonGolemProcedure {
 			if (direc == 0) {
 				world.destroyBlock(BlockPos.containing(x - 1, y - 1, z), false);
 				world.destroyBlock(BlockPos.containing(x + 1, y - 1, z), false);
-			} else if (direc == 1) {
+			} else {
 				world.destroyBlock(BlockPos.containing(x, y - 1, z - 1), false);
 				world.destroyBlock(BlockPos.containing(x, y - 1, z + 1), false);
 			}
@@ -65,7 +64,7 @@ public class SummonGolemProcedure {
 			if (direc == 0) {
 				world.destroyBlock(BlockPos.containing(x - 1, y - 1, z), false);
 				world.destroyBlock(BlockPos.containing(x + 1, y - 1, z), false);
-			} else if (direc == 1) {
+			} else {
 				world.destroyBlock(BlockPos.containing(x, y - 1, z - 1), false);
 				world.destroyBlock(BlockPos.containing(x, y - 1, z + 1), false);
 			}

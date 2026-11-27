@@ -28,36 +28,38 @@ public class PiglinFlyProcedure {
 				if (entity instanceof OceanizedBruteEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(OceanizedBruteEntity.DATA_skillp, (int) (sklp - 1));
 			} else {
-				if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 5 && !(entity instanceof LivingEntity _livEnt4 && _livEnt4.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
-					if (entity instanceof OceanizedBruteEntity) {
-						((OceanizedBruteEntity) entity).setAnimation("animation.oceanized_brute.skill");
-					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 1, false, false));
-					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
-					if (entity instanceof OceanizedBruteEntity _datEntSetI)
-						_datEntSetI.getEntityData().set(OceanizedBruteEntity.DATA_skillp, 5);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 80, 0, false, false));
-					CaerulaArborMod.queueServerWork(20, () -> {
-						if (entity.isAlive()) {
-							BruteAttackProcedure.execute(world, x, y, z, entity, sourceentity);
-						}
-					});
-				}
+				if (entity.distanceTo(sourceentity) <= 5) {
+                    LivingEntity _livEnt4 = (LivingEntity) entity;
+                    if (!_livEnt4.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+                        if (entity instanceof OceanizedBruteEntity) {
+                            ((OceanizedBruteEntity) entity).setAnimation("animation.oceanized_brute.skill");
+                        }
+                        LivingEntity _entity = (LivingEntity) entity;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 1, false, false));
+                        entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
+                        if (entity instanceof OceanizedBruteEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(OceanizedBruteEntity.DATA_skillp, 5);
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 80, 0, false, false));
+                        CaerulaArborMod.queueServerWork(20, () -> {
+                            if (entity.isAlive()) {
+                                BruteAttackProcedure.execute(world, x, y, z, entity, sourceentity);
+                            }
+                        });
+                    }
+                }
 			}
 		}
 		if (!(sourceentity instanceof OceanizedPiglinEntity)) {
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (entityiterator instanceof OceanizedPiglinEntity) {
-						if (entityiterator instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
-							_entity.setTarget(_ent);
-					}
-				}
-			}
-		}
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator instanceof OceanizedPiglinEntity entity1) {
+                    if (sourceentity instanceof LivingEntity _ent)
+                        entity1.setTarget(_ent);
+                }
+            }
+        }
 	}
 }

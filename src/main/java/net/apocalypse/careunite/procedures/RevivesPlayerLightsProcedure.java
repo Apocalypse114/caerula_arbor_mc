@@ -14,13 +14,11 @@ public class RevivesPlayerLightsProcedure {
 			if (snt > 100) {
 				snt = 100;
 			}
-			{
-				double _setval = snt;
-				player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.player_light = _setval;
-					capability.syncPlayerVariables(player);
-				});
-			}
-		}
+            double _setval = snt;
+            player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.player_light = _setval;
+                capability.syncPlayerVariables(player);
+            });
+        }
 	}
 }

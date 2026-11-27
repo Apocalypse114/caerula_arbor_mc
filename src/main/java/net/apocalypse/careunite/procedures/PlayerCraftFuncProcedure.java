@@ -4,9 +4,6 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Entity;
-
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.Container;
 import net.minecraft.tags.ItemTags;
@@ -27,18 +24,13 @@ public class PlayerCraftFuncProcedure {
 		Player entity = event.getEntity();
 		double x = entity.getX(), y = entity.getY(), z = entity.getZ();
 		Level world = entity.level();
-		if (entity == null)
-			return;
 
-		if (count(event.getInventory()) >= 2) OnEchoCraftOrSmeltProcedure.execute(world, x, y, z, entity);
+        if (count(event.getInventory()) >= 2) OnEchoCraftOrSmeltProcedure.execute(world, x, y, z, entity);
 		
 		syncNetherseaSword(event);
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-	}
-
-	private static void syncNetherseaSword(PlayerEvent.ItemCraftedEvent event){
+    private static void syncNetherseaSword(PlayerEvent.ItemCraftedEvent event){
 		ItemStack output = event.getCrafting();
         ItemStack sword = ItemStack.EMPTY;
         Container inv = event.getInventory();

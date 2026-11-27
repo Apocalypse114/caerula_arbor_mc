@@ -28,11 +28,7 @@ public class InvFuncProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity) {
-		execute(null, damagesource, entity);
-	}
-
-	public static final ResourceKey<DamageType> INV_KILLER = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:inv_killer"));
+    public static final ResourceKey<DamageType> INV_KILLER = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:inv_killer"));
 
 	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)

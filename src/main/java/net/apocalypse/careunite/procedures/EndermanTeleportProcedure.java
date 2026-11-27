@@ -20,7 +20,7 @@ public class EndermanTeleportProcedure {
 		if (world.isClientSide()) {
 			return;
 		}
-		if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) >= 6) {
+		if (entity.distanceTo(sourceentity) >= 6) {
 			sx = sourceentity.getX();
 			sy = sourceentity.getY();
 			sz = sourceentity.getZ();

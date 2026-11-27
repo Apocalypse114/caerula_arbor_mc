@@ -45,14 +45,12 @@ public class ExtraAttackProcedure {
 				return false;
 			}
 		}.checkGamemode(entity))) {
-			{
-				ItemStack _ist = itemstack;
-				if (_ist.hurt(1, RandomSource.create(), null)) {
-					_ist.shrink(1);
-					_ist.setDamageValue(0);
-				}
-			}
-		}
+            ItemStack _ist = itemstack;
+            if (_ist.hurt(1, RandomSource.create(), null)) {
+                _ist.shrink(1);
+                _ist.setDamageValue(0);
+            }
+        }
 		if (!(sourceentity instanceof Player _plrCldCheck4 && _plrCldCheck4.getCooldowns().isOnCooldown(itemstack.getItem()))
 				&& (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == itemstack.getItem()) {
 			if (sourceentity.isShiftKeyDown()) {
@@ -68,23 +66,21 @@ public class ExtraAttackProcedure {
 							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, (float) 3.5, 1, false);
 						}
 					}
-					{
-						final Vec3 _center = new Vec3(x, y, z);
-						List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(7 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-						for (Entity entityiterator : _entfound) {
-							if (entityiterator instanceof Monster || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
-								if (entityiterator.isAlive() && !(entityiterator == sourceentity)) {
-									if ((sourceentity != null ? entityiterator.distanceTo(sourceentity) : -1) <= 3) {
-										entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.TRIDENT), sourceentity),
-												(float) ((sourceentity instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
-														? _livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
-														: 0) * (1 + 0.2 * itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));
-									}
-								}
-							}
-						}
-					}
-				});
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(7 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator instanceof Monster || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
+                            if (entityiterator.isAlive() && !(entityiterator == sourceentity)) {
+                                if (entityiterator.distanceTo(sourceentity) <= 3) {
+                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.TRIDENT), sourceentity),
+                                            (float) ((sourceentity instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
+                                                    ? _livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
+                                                    : 0) * (1 + 0.2 * itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));
+                                }
+                            }
+                        }
+                    }
+                });
 			} else if (sourceentity.getDeltaMovement().y() < -0.1) {
 				if (itemstack.getItem() instanceof LegendarySpearItem)
 					itemstack.getOrCreateTag().putString("geckoAnim", "animation.lengendspear.srike");
@@ -99,7 +95,7 @@ public class ExtraAttackProcedure {
 								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.hit_ground")), SoundSource.NEUTRAL, (float) 3.5, 1, false);
 							}
 						}
-						if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 4) {
+						if (entity.distanceTo(sourceentity) <= 4) {
 							entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.TRIDENT), sourceentity),
 									(float) ((sourceentity instanceof LivingEntity _livingEntity35 && _livingEntity35.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity35.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
 											* (1 + 0.2 * itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));
@@ -120,7 +116,7 @@ public class ExtraAttackProcedure {
 								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.throw")), SoundSource.NEUTRAL, (float) 3.5, 1, false);
 							}
 						}
-						if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 4) {
+						if (entity.distanceTo(sourceentity) <= 4) {
 							entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.TRIDENT), sourceentity),
 									(float) ((sourceentity instanceof LivingEntity _livingEntity49 && _livingEntity49.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity49.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
 											* (1 + 0.2 * itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));
@@ -142,7 +138,7 @@ public class ExtraAttackProcedure {
 								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.hit")), SoundSource.NEUTRAL, (float) 3.5, 1, false);
 							}
 						}
-						if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 4) {
+						if (entity.distanceTo(sourceentity) <= 4) {
 							entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.TRIDENT), sourceentity),
 									(float) ((sourceentity instanceof LivingEntity _livingEntity63 && _livingEntity63.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity63.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
 											* (1 + 0.2 * itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.SYNESTHESIA.get()))));

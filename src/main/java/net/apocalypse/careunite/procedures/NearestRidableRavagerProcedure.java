@@ -16,16 +16,16 @@ public class NearestRidableRavagerProcedure {
 		double d = 0;
 		minDist = 999;
 		for (Entity entityiterator : world.getEntities(entity, new AABB((x + distLimit), (y + distLimit), (z + distLimit), (x - distLimit), (y - distLimit), (z - distLimit)))) {
-			if (!(entityiterator instanceof OceanizedRavagerEntity)) {
+			if (!(entityiterator instanceof OceanizedRavagerEntity mobEnt)) {
 				continue;
 			}
 			if (entityiterator.isVehicle()) {
 				continue;
 			}
-			if ((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entityiterator || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity) {
+			if ((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entityiterator || (Entity) mobEnt.getTarget() == entity) {
 				continue;
 			}
-			d = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+			d = entity.distanceTo(entityiterator);
 			if (d < minDist && d < distLimit) {
 				minDist = d;
 				enemy = entityiterator;

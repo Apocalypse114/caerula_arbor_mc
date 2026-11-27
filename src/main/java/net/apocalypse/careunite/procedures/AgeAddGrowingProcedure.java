@@ -21,8 +21,7 @@ import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 
 public class AgeAddGrowingProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
-		double expand = 0;
-		world.setBlock(BlockPos.containing(x, y, z), ((new Object() {
+        world.setBlock(BlockPos.containing(x, y, z), ((new Object() {
 			public BlockState with(BlockState _bs, String _property, int _newValue) {
 				Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
 				return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;

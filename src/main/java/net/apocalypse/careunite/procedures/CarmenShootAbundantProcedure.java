@@ -45,27 +45,25 @@ public class CarmenShootAbundantProcedure {
 		}
 		for (int index0 = 0; index0 < (int) t; index0++) {
 			for (int index1 = 0; index1 < 3; index1++) {
-				{
-					Entity _shootFrom = entity;
-					Level projectileLevel = _shootFrom.level();
-					if (!projectileLevel.isClientSide()) {
-						Projectile _entityToSpawn = new Object() {
-							public Projectile getArrow(Level level, Entity shooter, float damage, int knockback, byte piercing) {
-								AbstractArrow entityToSpawn = new CarmenBulletEntity(CaerulaArborModEntities.CARMEN_BULLET.get(), level);
-								entityToSpawn.setOwner(shooter);
-								entityToSpawn.setBaseDamage(damage);
-								entityToSpawn.setKnockback(knockback);
-								entityToSpawn.setSilent(true);
-								entityToSpawn.setPierceLevel(piercing);
-								return entityToSpawn;
-							}
-						}.getArrow(projectileLevel, entity, (float) dama, 0, (byte) 1);
-						_entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-						_entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, (float) 1.75, 15);
-						projectileLevel.addFreshEntity(_entityToSpawn);
-					}
-				}
-			}
+                Entity _shootFrom = entity;
+                Level projectileLevel = _shootFrom.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getArrow(Level level, Entity shooter, float damage, int knockback, byte piercing) {
+                            AbstractArrow entityToSpawn = new CarmenBulletEntity(CaerulaArborModEntities.CARMEN_BULLET.get(), level);
+                            entityToSpawn.setOwner(shooter);
+                            entityToSpawn.setBaseDamage(damage);
+                            entityToSpawn.setKnockback(knockback);
+                            entityToSpawn.setSilent(true);
+                            entityToSpawn.setPierceLevel(piercing);
+                            return entityToSpawn;
+                        }
+                    }.getArrow(projectileLevel, entity, (float) dama, 0, (byte) 1);
+                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, (float) 1.75, 15);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            }
 		}
 	}
 }

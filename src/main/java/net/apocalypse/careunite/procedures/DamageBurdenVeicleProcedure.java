@@ -1,18 +1,16 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.tags.TagKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.Registries;
-
-import net.apocalypse.careunite.entity.OceanizedRavagerEntity;
 import net.apocalypse.careunite.entity.OceanizedPolarBearEntity;
+import net.apocalypse.careunite.entity.OceanizedRavagerEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 
@@ -23,10 +21,6 @@ public class DamageBurdenVeicleProcedure {
 		if (event != null && event.getEntity() != null) {
 			execute(event, event.getSource(), event.getEntity(), event.getAmount());
 		}
-	}
-
-	public static void execute(DamageSource damagesource, Entity entity, double amount) {
-		execute(null, damagesource, entity, amount);
 	}
 
 	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity, double amount) {

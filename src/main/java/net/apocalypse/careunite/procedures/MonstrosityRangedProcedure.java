@@ -26,11 +26,9 @@ public class MonstrosityRangedProcedure {
 	public static void execute(LevelAccessor world, Entity entity, Entity obj, double rate) {
 		if (entity == null || obj == null)
 			return;
-		Entity enemy = null;
-		double damage = 0;
+        double damage = 0;
 		double r = 0;
-		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-		r = 4;
+        r = 4;
 		damage = (entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate;
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
@@ -41,21 +39,19 @@ public class MonstrosityRangedProcedure {
 						false);
 			}
 		}
-		{
-			final Vec3 _center = new Vec3((obj.getX()), (obj.getY()), (obj.getZ()));
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
-					if ((entityiterator != null ? obj.distanceTo(entityiterator) : -1) <= r) {
-						entityiterator.hurt(
-								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), entity),
-								(float) damage);
-					}
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3((obj.getX()), (obj.getY()), (obj.getZ()));
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
+                if (obj.distanceTo(entityiterator) <= r) {
+                    entityiterator.hurt(
+                            new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), entity),
+                            (float) damage);
+                }
+            }
+        }
+    }
 }

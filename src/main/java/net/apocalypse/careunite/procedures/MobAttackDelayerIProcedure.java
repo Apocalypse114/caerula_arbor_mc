@@ -3,7 +3,6 @@ package net.apocalypse.careunite.procedures;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -19,26 +18,19 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.entity.Endspeaker1Entity;
 
-import javax.annotation.Nullable;
-
 @Mod.EventBusSubscriber
 public class MobAttackDelayerIProcedure {
 	@SubscribeEvent
 	public static void onEntityAttacked(LivingAttackEvent event) {
 		if (event != null && event.getEntity() != null) {
-			execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getSource(), event.getSource().getEntity());
+			execute(event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getSource(), event.getSource().getEntity());
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity sourceentity) {
-		execute(null, world, x, y, z, damagesource, sourceentity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity sourceentity) {
+    private static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity sourceentity) {
 		if (damagesource == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		if (world.isClientSide()) {
+        if (world.isClientSide()) {
 			return;
 		}
 		if (!damagesource.is(DamageTypes.MOB_ATTACK)) {

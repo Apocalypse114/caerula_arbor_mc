@@ -21,19 +21,17 @@ public class BoostFracsProcedure {
 			return;
 		if (entity.tickCount % 20 == 7) {
 			if ((entity instanceof RouteShaperEntity _datEntI ? _datEntI.getEntityData().get(RouteShaperEntity.DATA_phase) : 0) == 1 || entity instanceof LineringPathshaperEntity) {
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (entityiterator instanceof RouteFractalEntity) {
-							if (!(entityiterator instanceof LivingEntity _livEnt4 && _livEnt4.hasEffect(CaerulaArborModMobEffects.SEEK_OF_FRACTAL.get()))) {
-								if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SEEK_OF_FRACTAL.get(), 999, 0));
-							}
-						}
-					}
-				}
-			}
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator instanceof RouteFractalEntity entity1) {
+                        if (!entity1.hasEffect(CaerulaArborModMobEffects.SEEK_OF_FRACTAL.get())) {
+                            if (!entity1.level().isClientSide())
+                                entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SEEK_OF_FRACTAL.get(), 999, 0));
+                        }
+                    }
+                }
+            }
 		}
 	}
 }

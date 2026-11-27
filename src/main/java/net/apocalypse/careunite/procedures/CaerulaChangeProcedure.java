@@ -27,50 +27,47 @@ public class CaerulaChangeProcedure {
         if (entity == null)
             return;
         boolean success = false;
-        Entity owner = null;
         if(entity.tickCount % 5 != 0) return;
-        {
-            final Vec3 _center = new Vec3(x, y, z);
-            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-            for (Entity entityiterator : _entfound) {
-                if (entityiterator == entity) {
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (!(entityiterator instanceof Mob)) {
+                if (!(entityiterator instanceof Player)) {
                     continue;
-                }
-                if (!(entityiterator instanceof Mob)) {
-					if (!(entityiterator instanceof Player)) {
-						continue;
-					} else {
-						if (new Object() {
-							public boolean checkGamemode(Entity _ent) {
-								if (_ent instanceof ServerPlayer _serverPlayer) {
-									return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-								} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-									return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-											&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-								}
-								return false;
-							}
-						}.checkGamemode(entityiterator)) {
-							continue;
-						}
-					}
-				}
-                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                    continue;
-                }
-                if (entity.distanceTo(entityiterator) <= 2) {
-                    if (!world.isClientSide()) {
-                        if (world instanceof ServerLevel serverLevel) {
-                            success = EntitySpawnHelper.spawnCaerulaEntityFromTag(entity, serverLevel, x, y, z);
+                } else {
+                    if (new Object() {
+                        public boolean checkGamemode(Entity _ent) {
+                            if (_ent instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                            }
+                            return false;
                         }
+                    }.checkGamemode(entityiterator)) {
+                        continue;
                     }
-                    if (success) {
-                        if (world instanceof ServerLevel _level)
-                            _level.sendParticles(ParticleTypes.CLOUD, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.1);
-                        if (!entity.level().isClientSide())
-                            entity.discard();
-                        break;
+                }
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= 2) {
+                if (!world.isClientSide()) {
+                    if (world instanceof ServerLevel serverLevel) {
+                        success = EntitySpawnHelper.spawnCaerulaEntityFromTag(entity, serverLevel, x, y, z);
                     }
+                }
+                if (success) {
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.CLOUD, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.1);
+                    if (!entity.level().isClientSide())
+                        entity.discard();
+                    break;
                 }
             }
         }

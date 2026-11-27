@@ -15,9 +15,7 @@ public class IsValidEnemyForIreneProcedure {
 		if (ene == null || entity == null)
 			return false;
 		Entity enemy = null;
-		double damage = 0;
-		double r = 0;
-		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(ene instanceof LivingEntity)) {
 			return false;
 		}

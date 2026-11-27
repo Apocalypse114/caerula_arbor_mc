@@ -1,23 +1,21 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.OceanizedSnifferEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.OceanizedSnifferEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class SnifferSkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -56,7 +54,8 @@ public class SnifferSkillsProcedure {
 				_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_skillp2, 0);
 			if (entity instanceof OceanizedSnifferEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_skillp1, 9);
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            LivingEntity _entity = (LivingEntity) entity;
+            if (!_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 0, false, false));
 			P = 2;
 			SnifferCallAnimalsProcedure.execute(world, x, y, z, entity);
@@ -109,7 +108,7 @@ public class SnifferSkillsProcedure {
 		}
 		if (sklp1 >= 3 && dura <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 18) {
+				if (entity.distanceTo(enemy) <= 18) {
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.happy")), SoundSource.HOSTILE, (float) 1.5, 1);
@@ -173,7 +172,7 @@ public class SnifferSkillsProcedure {
 			if (entity instanceof OceanizedSnifferEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_skillp2, 400);
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {
+				if (entity.distanceTo(enemy) <= 24) {
 					if (entity instanceof OceanizedSnifferEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_skillp2, 300);
 				}

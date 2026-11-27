@@ -41,39 +41,39 @@ public class BurndownTrailProcedure {
 		if (success) {
 			if (output.getBlock() == Blocks.AIR) {
 				if (watered) {
-					{
-						BlockPos _bp = BlockPos.containing(px, py, pz);
-						BlockState _bs = Blocks.WATER.defaultBlockState();
-						BlockState _bso = world.getBlockState(_bp);
-						for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-							Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-							if (_property != null && _bs.getValue(_property) != null)
-								try {
-									_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-								} catch (Exception e) {
-								}
-						}
-						world.setBlock(_bp, _bs, 3);
-					}
-				} else {
+                    BlockPos _bp = BlockPos.containing(px, py, pz);
+                    BlockState _bs = Blocks.WATER.defaultBlockState();
+                    BlockState _bso = world.getBlockState(_bp);
+                    for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                        Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                        if (_property != null) {
+                            _bs.getValue(_property);
+                            try {
+                                _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                            } catch (Exception e) {
+                            }
+                        }
+                    }
+                    world.setBlock(_bp, _bs, 3);
+                } else {
 					world.setBlock(BlockPos.containing(px, py, pz), Blocks.AIR.defaultBlockState(), 3);
 				}
 			} else {
-				{
-					BlockPos _bp = BlockPos.containing(px, py, pz);
-					BlockState _bs = output;
-					BlockState _bso = world.getBlockState(_bp);
-					for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-						Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-						if (_property != null && _bs.getValue(_property) != null)
-							try {
-								_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-							} catch (Exception e) {
-							}
-					}
-					world.setBlock(_bp, _bs, 3);
-				}
-			}
+                BlockPos _bp = BlockPos.containing(px, py, pz);
+                BlockState _bs = output;
+                BlockState _bso = world.getBlockState(_bp);
+                for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                    Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                    if (_property != null) {
+                        _bs.getValue(_property);
+                        try {
+                            _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                        } catch (Exception e) {
+                        }
+                    }
+                }
+                world.setBlock(_bp, _bs, 3);
+            }
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(px, py, pz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.fire.extinguish")), SoundSource.BLOCKS, (float) 0.6, 1);

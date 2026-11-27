@@ -24,9 +24,11 @@ public class InitGladiiaWhirlProcedure {
 			}
 		}.compareDistOf(x, y, z)).findFirst().orElse(null);
 		if (!(gladiia == null)) {
-			if (entity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-				_livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE)
-						.setBaseValue((gladiia instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+			if (entity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                LivingEntity _livingEntity2 = (LivingEntity) gladiia;
+                _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE)
+                        .setBaseValue(_livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
+            }
 		}
 		if (entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(ForgeMod.ENTITY_GRAVITY.get()))
 			_livingEntity4.getAttribute(ForgeMod.ENTITY_GRAVITY.get()).setBaseValue(0);

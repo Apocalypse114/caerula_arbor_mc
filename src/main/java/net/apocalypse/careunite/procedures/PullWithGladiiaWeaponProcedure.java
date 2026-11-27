@@ -71,28 +71,26 @@ public class PullWithGladiiaWeaponProcedure {
 				}
 			} else {
 				damage = entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (entityiterator instanceof Monster || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity || IsRecentlyHurtProcedure.execute(entity, entityiterator)) {
-							if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 6) {
-								PullToGladiiaProcedure.execute(entityiterator, entity);
-								GladiiaLinkPtcToEntityProcedure.execute(world, entity, entityiterator);
-								if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
-								entityiterator.hurt(
-										new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), entity),
-										(float) (damage * 3));
-								count = count + 1;
-							}
-						}
-						if (count >= 6) {
-							break;
-						}
-					}
-				}
-				if (count > 0 && !world.isClientSide()) {
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator instanceof Monster || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity || IsRecentlyHurtProcedure.execute(entity, entityiterator)) {
+                        if (entity.distanceTo(entityiterator) <= 6) {
+                            PullToGladiiaProcedure.execute(entityiterator, entity);
+                            GladiiaLinkPtcToEntityProcedure.execute(world, entity, entityiterator);
+                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
+                            entityiterator.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), entity),
+                                    (float) (damage * 3));
+                            count = count + 1;
+                        }
+                    }
+                    if (count >= 6) {
+                        break;
+                    }
+                }
+                if (count > 0 && !world.isClientSide()) {
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pull")), SoundSource.PLAYERS, 2, 1);

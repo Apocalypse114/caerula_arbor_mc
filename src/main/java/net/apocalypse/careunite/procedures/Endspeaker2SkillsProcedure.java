@@ -1,15 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.Endspeaker2Entity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.Endspeaker2Entity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
 
 public class Endspeaker2SkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -31,15 +30,17 @@ public class Endspeaker2SkillsProcedure {
 		if (evo > 0) {
 			if (entity instanceof Endspeaker2Entity _datEntSetL)
 				_datEntSetL.getEntityData().set(Endspeaker2Entity.DATA_isEvolving, true);
-			if (entity instanceof LivingEntity _entity)
-				_entity.setHealth((float) Math.max(Math.round((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * (300 - evo) * 0.0033333), 1));
-			if (!(entity instanceof LivingEntity _livEnt6 && _livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            LivingEntity _entity = (LivingEntity) entity;
+            _entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+            LivingEntity _livEnt6 = (LivingEntity) entity;
+            if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
 			}
 			if (evo <= 260) {
-				if (!(entity instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(MobEffects.INVISIBILITY))) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _livEnt8 = (LivingEntity) entity;
+                if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
 				}
 			}
@@ -80,7 +81,7 @@ public class Endspeaker2SkillsProcedure {
 				_datEntSetI.getEntityData().set(Endspeaker2Entity.DATA_skillp, (int) (sklp1 - 1));
 		} else {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 4) {
+				if (entity.distanceTo(enemy) <= 4) {
 					if (entity instanceof Endspeaker2Entity) {
 						((Endspeaker2Entity) entity).setAnimation("animation.endspeaker_2.skill");
 					}

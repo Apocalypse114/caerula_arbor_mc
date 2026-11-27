@@ -1,32 +1,30 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.BlockPos;
-import net.minecraft.client.Minecraft;
-
-import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
-
-import java.util.List;
 import java.util.Comparator;
+import java.util.List;
 
 public class CastDragonSpellProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, ItemStack itemstack) {
@@ -61,37 +59,35 @@ public class CastDragonSpellProcedure {
 				}
 			}.checkGamemode(entity) || ApocataMode;
 			if ((entity instanceof Player _plr ? _plr.totalExperience : 0) >= 6 || IsCreative) {
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (!(entityiterator instanceof LivingEntity)) {
-							continue;
-						}
-						if (entityiterator == entity) {
-							continue;
-						}
-						if (!(entityiterator instanceof Monster)) {
-							recentVictim = (entity instanceof LivingEntity _entity) ? _entity.getLastHurtMob() : null;
-							recentAttacker = (entity instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
-							if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity || entityiterator == recentVictim || entityiterator == recentAttacker)) {
-								continue;
-							}
-						}
-						if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 24) {
-							if (t0 == null) {
-								t0 = entityiterator;
-							} else if (t1 == null) {
-								t1 = entityiterator;
-							} else if (t2 == null) {
-								t2 = entityiterator;
-							} else {
-								break;
-							}
-						}
-					}
-				}
-				if (t0 == null) {
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (!(entityiterator instanceof LivingEntity)) {
+                        continue;
+                    }
+                    if (entityiterator == entity) {
+                        continue;
+                    }
+                    if (!(entityiterator instanceof Monster)) {
+                        recentVictim = (entity instanceof LivingEntity _entity) ? _entity.getLastHurtMob() : null;
+                        recentAttacker = (entity instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
+                        if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity || entityiterator == recentVictim || entityiterator == recentAttacker)) {
+                            continue;
+                        }
+                    }
+                    if (entity.distanceTo(entityiterator) <= 24) {
+                        if (t0 == null) {
+                            t0 = entityiterator;
+                        } else if (t1 == null) {
+                            t1 = entityiterator;
+                        } else if (t2 == null) {
+                            t2 = entityiterator;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+                if (t0 == null) {
 					return;
 				}
 				if (t1 == null) {

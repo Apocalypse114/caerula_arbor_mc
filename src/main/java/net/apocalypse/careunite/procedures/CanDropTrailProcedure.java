@@ -11,12 +11,7 @@ import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 public class CanDropTrailProcedure {
 	public static boolean execute(LevelAccessor world, double xx, double yy, double zz) {
 		BlockState targetBlock = Blocks.AIR.defaultBlockState();
-		Direction dire = Direction.NORTH;
-		double expand = 0;
-		double longev = 0;
-		boolean drop = false;
-		drop = true;
-		if (world.getBlockFloorHeight(BlockPos.containing(xx, yy, zz)) > 0) {
+        if (world.getBlockFloorHeight(BlockPos.containing(xx, yy, zz)) > 0) {
 			return false;
 		}
 		for (int index0 = 0; index0 < 64; index0++) {

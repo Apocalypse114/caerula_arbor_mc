@@ -1,22 +1,20 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraftforge.registries.ForgeRegistries;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.TideChimeraEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.TideChimeraEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class ChimeraSkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -53,7 +51,8 @@ public class ChimeraSkillsProcedure {
 		if (dura <= 0) {
 			if (perc <= 0.25 && tap >= 1) {
 				maySummon = true;
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) entity;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IMMORTAL.get(), 600, 0, false, false));
 				CaerulaArborMod.queueServerWork(10, () -> {
 					SummonRandomChimeraProcedure.execute(world, x, y, z, entity);
@@ -70,7 +69,8 @@ public class ChimeraSkillsProcedure {
 				});
 			}
 			if (maySummon) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) entity;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 20, 0, false, false));
 				if (entity instanceof TideChimeraEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(TideChimeraEntity.DATA_summonP, (int) (tap - 1));
@@ -87,7 +87,7 @@ public class ChimeraSkillsProcedure {
 				_datEntSetI.getEntityData().set(TideChimeraEntity.DATA_skillP, (int) (sklp1 - 1));
 		} else if (dura <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 8) {
+				if (entity.distanceTo(enemy) <= 8) {
 					if (entity instanceof TideChimeraEntity) {
 						((TideChimeraEntity) entity).setAnimation("animation.super_apocata.ranged");
 					}

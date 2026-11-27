@@ -10,8 +10,7 @@ public class RoundWitheriaShootProcedure {
 	public static void execute(LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
-		InteractionResult start = InteractionResult.PASS;
-		new Object() {
+        new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				AngledWitheriaShootProcedure.execute(world, entity, entity.getYRot() + 12 * timedloopiterator);
 				AngledWitheriaShootProcedure.execute(world, entity, entity.getYRot() + 24 * timedloopiterator);

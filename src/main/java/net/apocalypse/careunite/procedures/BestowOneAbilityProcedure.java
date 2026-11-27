@@ -15,10 +15,8 @@ public class BestowOneAbilityProcedure {
 		BestowAbilityProcedure.execute(world, ind - 1);
 		info = Component.translatable("command.endspeaker.bestow.one").getString();
 		info = info.replace("{index}", "" + Math.round(ind));
-		{
-			final String _success = info;
-			final boolean _informAdmins = true;
-			arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-		}
-	}
+        final String _success = info;
+        final boolean _informAdmins = true;
+        arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+    }
 }

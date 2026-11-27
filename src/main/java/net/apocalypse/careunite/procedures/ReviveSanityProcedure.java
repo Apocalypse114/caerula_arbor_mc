@@ -12,9 +12,7 @@ public class ReviveSanityProcedure {
 	public static void execute(Entity entity) {
 		if (entity == null)
 			return;
-		double dur = 0;
-		double cursnt = 0;
-		if (entity.isAlive() && entity instanceof LivingEntity living) {
+        if (entity.isAlive() && entity instanceof LivingEntity living) {
 			EPUtils.healSanity(living, 200);
 		}
 	}

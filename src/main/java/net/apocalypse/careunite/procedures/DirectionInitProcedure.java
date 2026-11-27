@@ -12,20 +12,17 @@ public class DirectionInitProcedure {
 	public static void execute(Entity entity) {
 		if (entity == null)
 			return;
-		{
-			Entity _ent = entity;
-			_ent.setYRot((float) (90 * Mth.nextInt(RandomSource.create(), 0, 3)));
-			_ent.setXRot(0);
-			_ent.setYBodyRot(_ent.getYRot());
-			_ent.setYHeadRot(_ent.getYRot());
-			_ent.yRotO = _ent.getYRot();
-			_ent.xRotO = _ent.getXRot();
-			if (_ent instanceof LivingEntity _entity) {
-				_entity.yBodyRotO = _entity.getYRot();
-				_entity.yHeadRotO = _entity.getYRot();
-			}
-		}
-		if (entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+        entity.setYRot((float) (90 * Mth.nextInt(RandomSource.create(), 0, 3)));
+        entity.setXRot(0);
+        entity.setYBodyRot(entity.getYRot());
+        entity.setYHeadRot(entity.getYRot());
+        entity.yRotO = entity.getYRot();
+        entity.xRotO = entity.getXRot();
+        if (entity instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
+        }
+        if (entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
 			_livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(18);
 	}
 }

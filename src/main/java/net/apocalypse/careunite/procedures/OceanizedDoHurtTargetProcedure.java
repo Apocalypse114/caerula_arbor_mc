@@ -26,7 +26,7 @@ public class OceanizedDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		if (sourceentity instanceof OceanizedCatEntity) {
+		if (sourceentity instanceof OceanizedCatEntity livingEntity11) {
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cat.hiss")), SoundSource.HOSTILE, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
@@ -36,37 +36,37 @@ public class OceanizedDoHurtTargetProcedure {
 			}
 			CaerulaArborMod.queueServerWork(9, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 2) {
+					if (sourceentity.distanceTo(entity) <= 2) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
 			CaerulaArborMod.queueServerWork(14, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {
+					if (sourceentity.distanceTo(entity) <= 3) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
 			return;
 		}
-		if (sourceentity instanceof OceanizedRavagerEntity) {
+		if (sourceentity instanceof OceanizedRavagerEntity livingEntity18) {
 			CaerulaArborMod.queueServerWork(11, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3.8) {
+					if (sourceentity.distanceTo(entity) <= 3.8) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity18.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity18.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity18.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
 			return;
 		}
-		if (sourceentity instanceof OceanizedPolarBearEntity) {
+		if (sourceentity instanceof OceanizedPolarBearEntity livingEntity26) {
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.polar_bear.warning")), SoundSource.HOSTILE, 8, 1);
@@ -76,10 +76,10 @@ public class OceanizedDoHurtTargetProcedure {
 			}
 			CaerulaArborMod.queueServerWork(7, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {
+					if (sourceentity.distanceTo(entity) <= 3) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity26 && _livingEntity26.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity26.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity26.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity26.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});
@@ -97,13 +97,13 @@ public class OceanizedDoHurtTargetProcedure {
 			});
 			return;
 		}
-		if (sourceentity instanceof OceanizedSpiderEntity) {
+		if (sourceentity instanceof OceanizedSpiderEntity livingEntity36) {
 			CaerulaArborMod.queueServerWork(10, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 2.6) {
+					if (sourceentity.distanceTo(entity) <= 2.6) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity36 && _livingEntity36.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity36.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity36.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity36.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});

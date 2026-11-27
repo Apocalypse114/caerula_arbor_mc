@@ -55,7 +55,8 @@ public class IsharmlaRemainActivateProcedure {
 						_player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.isharmla_remain.fail").getString())), true);
 					return InteractionResult.FAIL;
 				}
-				if (skadi instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                LivingEntity _entity = (LivingEntity) skadi;
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ISHARMLA_CURSE.get(), 99999, 0));
 				IsharmlaLinkPtcToEntityProcedure.execute(world, x, y, z, skadi);
 				if (world instanceof Level _level) {
@@ -78,14 +79,12 @@ public class IsharmlaRemainActivateProcedure {
 				for (int index0 = 0; index0 < 3; index0++) {
 					for (int index1 = 0; index1 < 3; index1++) {
 						for (int index2 = 0; index2 < 3; index2++) {
-							{
-								int _value = 1;
-								BlockPos _pos = BlockPos.containing(x + index0 - 1, y + index1 - 1, z + index2 - 1);
-								BlockState _bs = world.getBlockState(_pos);
-								if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-									world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-							}
-						}
+                            int _value = 1;
+                            BlockPos _pos = BlockPos.containing(x + index0 - 1, y + index1 - 1, z + index2 - 1);
+                            BlockState _bs = world.getBlockState(_pos);
+                            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                        }
 					}
 				}
 				return InteractionResult.SUCCESS;
@@ -110,14 +109,12 @@ public class IsharmlaRemainActivateProcedure {
 				for (int index3 = 0; index3 < 3; index3++) {
 					for (int index4 = 0; index4 < 3; index4++) {
 						for (int index5 = 0; index5 < 3; index5++) {
-							{
-								int _value = 0;
-								BlockPos _pos = BlockPos.containing(x + index3 - 1, y + index4 - 1, z + index5 - 1);
-								BlockState _bs = world.getBlockState(_pos);
-								if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-									world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-							}
-						}
+                            int _value = 0;
+                            BlockPos _pos = BlockPos.containing(x + index3 - 1, y + index4 - 1, z + index5 - 1);
+                            BlockState _bs = world.getBlockState(_pos);
+                            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                        }
 					}
 				}
 				return InteractionResult.SUCCESS;

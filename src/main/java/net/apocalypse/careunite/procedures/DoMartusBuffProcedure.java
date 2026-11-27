@@ -16,8 +16,7 @@ public class DoMartusBuffProcedure {
 	public static void execute(Entity entity, Entity tgt) {
 		if (entity == null || tgt == null)
 			return;
-		if (!(tgt == null) && tgt.isAlive() && !tgt.getPersistentData().getBoolean("blessed")
-			&& entity instanceof MartusEntity _datEntSetI && tgt instanceof LivingEntity _livEnt) {
+		if (tgt.isAlive() && !tgt.getPersistentData().getBoolean("blessed") && entity instanceof MartusEntity _datEntSetI && tgt instanceof LivingEntity _livEnt) {
 			_datEntSetI.getEntityData().set(MartusEntity.DATA_skillp1, 400);
 			_datEntSetI.setAnimation("animation.martus.buff");
 			tgt.getPersistentData().putBoolean("blessed", true);

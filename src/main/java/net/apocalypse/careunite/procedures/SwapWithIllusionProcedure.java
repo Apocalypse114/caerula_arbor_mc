@@ -36,19 +36,12 @@ public class SwapWithIllusionProcedure {
 			if (!illusion.isAlive()) {
 				return false;
 			}
-			{
-				Entity _ent = entity;
-				_ent.teleportTo((illusion.getX()), (illusion.getY()), (illusion.getZ()));
-				if (_ent instanceof ServerPlayer _serverPlayer)
-					_serverPlayer.connection.teleport((illusion.getX()), (illusion.getY()), (illusion.getZ()), _ent.getYRot(), _ent.getXRot());
-			}
-			{
-				Entity _ent = illusion;
-				_ent.teleportTo(x, y, z);
-				if (_ent instanceof ServerPlayer _serverPlayer)
-					_serverPlayer.connection.teleport(x, y, z, _ent.getYRot(), _ent.getXRot());
-			}
-			if (!world.isClientSide()) {
+            entity.teleportTo((illusion.getX()), (illusion.getY()), (illusion.getZ()));
+            if (entity instanceof ServerPlayer _serverPlayer)
+                _serverPlayer.connection.teleport((illusion.getX()), (illusion.getY()), (illusion.getZ()), entity.getYRot(), entity.getXRot());
+            Entity _ent = illusion;
+            _ent.teleportTo(x, y, z);
+            if (!world.isClientSide()) {
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1);

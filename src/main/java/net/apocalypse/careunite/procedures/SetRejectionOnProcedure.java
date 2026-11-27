@@ -11,13 +11,11 @@ public class SetRejectionOnProcedure {
 		double rej = 0;
 		rej = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion;
 		if (rej >= 0) {
-			{
-				double _setval = (int) rej | (int) Math.pow(2, index);
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.disoclusion = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		}
+            double _setval = (int) rej | (int) Math.pow(2, index);
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.disoclusion = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        }
 	}
 }

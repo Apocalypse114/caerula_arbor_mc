@@ -1,11 +1,10 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.Entity;
-
-import net.apocalypse.careunite.entity.PromotedSquidEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.PromotedSquidEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
 
 public class SquidExplodeSkillProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -32,7 +31,7 @@ public class SquidExplodeSkillProcedure {
 					_datEntSetI.getEntityData().set(PromotedSquidEntity.DATA_SKILL_P, (int) (skillP - 1));
 			} else if (transT <= 0) {
 				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-				if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) < 6) {
+				if (!(enemy == null) && enemy.isAlive() && entity.distanceTo(enemy) < 6) {
 					if (entity instanceof PromotedSquidEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(PromotedSquidEntity.DATA_SKILL_P, 240);
 					if (entity instanceof PromotedSquidEntity _datEntSetI)

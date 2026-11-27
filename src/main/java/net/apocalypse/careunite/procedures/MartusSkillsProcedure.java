@@ -18,8 +18,7 @@ public class MartusSkillsProcedure {
 		double sklp1 = 0;
 		double sklp2 = 0;
 		double phase = 0;
-		double perc = 0;
-		if (!entity.isAlive()) {
+        if (!entity.isAlive()) {
 			return;
 		}
 		sklp1 = entity instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(MartusEntity.DATA_skillp1) : 0;
@@ -55,9 +54,12 @@ public class MartusSkillsProcedure {
 				MartusTimedSpawnProcedure.execute(world, x, y, z, entity);
 			}
 		} else {
-			if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.33) {
-				if (!(entity instanceof LivingEntity _livEnt15 && _livEnt15.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            LivingEntity _livEnt = (LivingEntity) entity;
+            if (_livEnt.getHealth() > _livEnt.getMaxHealth() * 0.33) {
+                LivingEntity _livEnt15 = (LivingEntity) entity;
+                if (!_livEnt15.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 20, 9, false, false));
 				}
 				if (entity.tickCount % 2 == 0) {
@@ -76,7 +78,8 @@ public class MartusSkillsProcedure {
 					}
 					new Object() {
 						void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-							if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.02) {
+                            LivingEntity _livEnt = (LivingEntity) entity;
+                            if (_livEnt.getHealth() > _livEnt.getMaxHealth() * 0.02) {
 								HurtMartusProcedure.execute(world, entity, null, 0, 0.02);
 							}
 							final int tick2 = ticks;

@@ -23,8 +23,7 @@ public class GladiiaRangedPullProcedure {
 	public static void execute(LevelAccessor world, Entity ene, Entity entity) {
 		if (ene == null || entity == null)
 			return;
-		Entity side = null;
-		double damage = 0;
+        double damage = 0;
 		double d = 0;
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
@@ -34,23 +33,21 @@ public class GladiiaRangedPullProcedure {
 			}
 		}
 		damage = entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-		{
-			final Vec3 _center = new Vec3((ene.getX()), (ene.getY()), (ene.getZ()));
-			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-			for (Entity entityiterator : _entfound) {
-				if (!(entityiterator instanceof LivingEntity)) {
-					continue;
-				}
-				if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
-					d = entityiterator != null ? ene.distanceTo(entityiterator) : -1;
-					if (d <= 4) {
-						PullToGladiiaProcedure.execute(entityiterator, entity);
-						GladiiaLinkPtcToEntityProcedure.execute(world, entity, entityiterator);
-						entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), entity),
-								(float) (damage * 1.8));
-					}
-				}
-			}
-		}
-	}
+        final Vec3 _center = new Vec3((ene.getX()), (ene.getY()), (ene.getZ()));
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (IsValidEnemyForIreneProcedure.execute(entityiterator, entity)) {
+                d = ene.distanceTo(entityiterator);
+                if (d <= 4) {
+                    PullToGladiiaProcedure.execute(entityiterator, entity);
+                    GladiiaLinkPtcToEntityProcedure.execute(world, entity, entityiterator);
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), entity),
+                            (float) (damage * 1.8));
+                }
+            }
+        }
+    }
 }

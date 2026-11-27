@@ -14,8 +14,7 @@ public class ValerioNextPhaseProcedure {
 	public static boolean execute(Entity entity) {
 		if (entity == null)
 			return false;
-		double P = 0;
-		if ((entity instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(SaintValerioEntity.DATA_PHASE) : 0) < 0.5
+        if ((entity instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(SaintValerioEntity.DATA_PHASE) : 0) < 0.5
 				&& (entity instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(SaintValerioEntity.DATA_REVIVE_T) : 0) < 0.5) {
 			if (entity instanceof SaintValerioEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_REVIVE_T, 200);

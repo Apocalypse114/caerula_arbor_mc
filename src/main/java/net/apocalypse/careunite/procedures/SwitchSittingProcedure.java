@@ -29,10 +29,11 @@ public class SwitchSittingProcedure {
 					_datEntSetL.getEntityData().set(OceanizedDogEntity.DATA_sitting, (!(entity instanceof OceanizedDogEntity _datEntL3 && _datEntL3.getEntityData().get(OceanizedDogEntity.DATA_sitting))));
 				return InteractionResult.SUCCESS;
 			} else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem().isEdible()) {
-				if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
-					if (entity instanceof LivingEntity _entity)
-						_entity.setHealth(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-					if (world instanceof Level _level) {
+                LivingEntity _livEnt = (LivingEntity) entity;
+                if (_livEnt.getHealth() < _livEnt.getMaxHealth()) {
+                    LivingEntity _entity = (LivingEntity) entity;
+                    _entity.setHealth(_entity.getMaxHealth());
+                    if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1);
 						} else {
@@ -41,7 +42,7 @@ public class SwitchSittingProcedure {
 					}
 					if (world instanceof ServerLevel _level)
 						_level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 8, 0.6, 0.6, 0.6, 0.1);
-					(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+					(sourceentity instanceof LivingEntity _livEnt2 ? _livEnt2.getMainHandItem() : ItemStack.EMPTY).shrink(1);
 					return InteractionResult.SUCCESS;
 				}
 			}

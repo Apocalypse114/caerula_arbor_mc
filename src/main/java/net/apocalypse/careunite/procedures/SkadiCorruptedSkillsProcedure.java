@@ -31,8 +31,7 @@ public class SkadiCorruptedSkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		Entity enemy = null;
-		double dura = 0;
+        double dura = 0;
 		double conv = 0;
 		double deal = 0;
 		double phase = 0;
@@ -47,45 +46,43 @@ public class SkadiCorruptedSkillsProcedure {
 				if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_convertTick, (int) (converT - 1));
 			} else {
-				if (phase < 0.5) {
-					for (Entity entityiterator : new ArrayList<>(world.players())) {
-						if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 32) {
-							if (entityiterator instanceof Player _player && !_player.level().isClientSide())
-								_player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.convert").getString())), false);
-						}
-					}
-					if (world instanceof ServerLevel _level) {
-						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TEAR_ISHARMLA.get()));
-						entityToSpawn.setPickUpDelay(10);
-						entityToSpawn.setUnlimitedLifetime();
-						_level.addFreshEntity(entityToSpawn);
-					}
-					if (world instanceof ServerLevel _level) {
-						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.INCANDESCENT_ANIMA.get()));
-						entityToSpawn.setPickUpDelay(10);
-						entityToSpawn.setUnlimitedLifetime();
-						_level.addFreshEntity(entityToSpawn);
-					}
-					if (world instanceof ServerLevel _level) {
-						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.RECORD_UNDERTIDES.get()));
-						entityToSpawn.setPickUpDelay(10);
-						entityToSpawn.setUnlimitedLifetime();
-						_level.addFreshEntity(entityToSpawn);
-					}
-					if (world instanceof Level _level) {
-						if (!_level.isClientSide()) {
-							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1);
-						} else {
-							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1, false);
-						}
-					}
-					if (entity instanceof SkadiCorruptedEntity _datEntSetL)
-						_datEntSetL.getEntityData().set(SkadiCorruptedEntity.DATA_mayCorrupt, false);
-					if (!entity.level().isClientSide())
-						entity.discard();
-					SummonHurtSkadiProcedure.execute(world, x, y, z);
-				}
-			}
+                for (Entity entityiterator : new ArrayList<>(world.players())) {
+                    if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 32) {
+                        if (entityiterator instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.convert").getString())), false);
+                    }
+                }
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TEAR_ISHARMLA.get()));
+                    entityToSpawn.setPickUpDelay(10);
+                    entityToSpawn.setUnlimitedLifetime();
+                    _level.addFreshEntity(entityToSpawn);
+                }
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.INCANDESCENT_ANIMA.get()));
+                    entityToSpawn.setPickUpDelay(10);
+                    entityToSpawn.setUnlimitedLifetime();
+                    _level.addFreshEntity(entityToSpawn);
+                }
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.RECORD_UNDERTIDES.get()));
+                    entityToSpawn.setPickUpDelay(10);
+                    entityToSpawn.setUnlimitedLifetime();
+                    _level.addFreshEntity(entityToSpawn);
+                }
+                if (world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1, false);
+                    }
+                }
+                if (entity instanceof SkadiCorruptedEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(SkadiCorruptedEntity.DATA_mayCorrupt, false);
+                if (!entity.level().isClientSide())
+                    entity.discard();
+                SummonHurtSkadiProcedure.execute(world, x, y, z);
+            }
 		}
 		if (!entity.isAlive()) {
 			return;
@@ -96,8 +93,7 @@ public class SkadiCorruptedSkillsProcedure {
 		dura = entity instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_duration) : 0;
 		deal = entity instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_deal) : 0;
 		phase = entity instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_phase) : 0;
-		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-		if (dura > 0) {
+        if (dura > 0) {
 			if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_duration, (int) (dura - 1));
 		}
@@ -147,25 +143,29 @@ public class SkadiCorruptedSkillsProcedure {
 					animatable.setTexture("skadi_corrupted");
 				if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_convertP, 99999);
-				if (entity instanceof LivingEntity _entity)
-					_entity.setHealth(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-				if (entity instanceof SkadiCorruptedEntity _datEntSetI)
+                LivingEntity _entity = (LivingEntity) entity;
+                _entity.setHealth(_entity.getMaxHealth());
+                if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_phase, 2);
 				if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_deal, 0);
 				if (entity instanceof SkadiCorruptedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SkadiCorruptedEntity.DATA_duration, 80);
-				if (entity instanceof LivingEntity _livingEntity45 && _livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-					_livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-							.setBaseValue(((entity instanceof LivingEntity _livingEntity44 && _livingEntity44.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-									? _livingEntity44.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-									: 0) + 50));
-				if (entity instanceof LivingEntity _livingEntity47 && _livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-					_livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-							((entity instanceof LivingEntity _livingEntity46 && _livingEntity46.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity46.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25));
+                LivingEntity _livingEntity45 = (LivingEntity) entity;
+                if (_livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())) {
+                    _livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                            .setBaseValue((_livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                                    ? _livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+                                    : 0) + 50);
+                }
+                LivingEntity _livingEntity47 = (LivingEntity) entity;
+                if (_livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                    _livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                            (_livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25);
+                }
 				if (entity instanceof SkadiCorruptedEntity _datEntSetL)
 					_datEntSetL.getEntityData().set(SkadiCorruptedEntity.DATA_mayCorrupt, true);
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                if (!_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 9, false, false));
 				if (!world.isClientSide()) {
 					if (world instanceof Level _level) {

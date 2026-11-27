@@ -21,8 +21,7 @@ public class SpecterSkillsProcedure {
 		if (entity == null)
 			return;
 		Entity enemy = null;
-		double gap = 0;
-		double sklp1 = 0;
+        double sklp1 = 0;
 		double dura = 0;
 		double skillp2 = 0;
 		if (!entity.isAlive()) {
@@ -38,7 +37,7 @@ public class SpecterSkillsProcedure {
 		}
 		if (sklp1 >= 5) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 4) {
+				if (entity.distanceTo(enemy) <= 4) {
 					if (entity instanceof SpecterEntity) {
 						((SpecterEntity) entity).setAnimation("animation.specter.skill");
 					}
@@ -46,7 +45,8 @@ public class SpecterSkillsProcedure {
 						_datEntSetI.getEntityData().set(SpecterEntity.DATA_skillp1, 0);
 					if (entity instanceof SpecterEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(SpecterEntity.DATA_duration, (int) (dura + 45));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 0, false, false));
 					CaerulaArborMod.queueServerWork(8, () -> {
 						if (world instanceof Level _level) {
@@ -106,9 +106,10 @@ public class SpecterSkillsProcedure {
 					}
 					if (entity instanceof SpecterEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(SpecterEntity.DATA_skillp2, 1000);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IMMORTAL.get(), 400, 0, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 400, 5, false, false));
 				}
 			}

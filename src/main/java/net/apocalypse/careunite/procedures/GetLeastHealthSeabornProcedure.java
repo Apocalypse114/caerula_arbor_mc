@@ -16,12 +16,10 @@ public class GetLeastHealthSeabornProcedure {
 		if (entity == null)
 			return null;
 		Entity tgt_ent = null;
-		double num = 0;
-		double max_h = 0;
-		double limit = 0;
-		max_h = Double.POSITIVE_INFINITY;
+        double max_h = 0;
+        max_h = Double.POSITIVE_INFINITY;
 		for (Entity entityiterator : world.getEntities(entity, new AABB((x + 32), (y + 24), (z + 32), (x - 32), (y - 24), (z - 32)))) {
-			if (!(entityiterator instanceof Monster)) {
+			if (!(entityiterator instanceof Monster livEnt)) {
 				continue;
 			}
 			if (entityiterator instanceof OceanizedEndermiteEntity) {
@@ -33,8 +31,8 @@ public class GetLeastHealthSeabornProcedure {
 			if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
 				continue;
 			}
-			if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) < max_h) {
-				max_h = entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+			if (livEnt.getMaxHealth() < max_h) {
+				max_h = livEnt.getMaxHealth();
 				tgt_ent = entityiterator;
 			}
 		}

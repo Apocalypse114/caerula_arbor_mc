@@ -21,25 +21,20 @@ public class CommandInquisitionsProcedure {
 		if (entity == null || sourceentity == null)
 			return;
 		String log = "";
-		double rand = 0;
-		double tX = 0;
-		double tZ = 0;
-		double num = 0;
+        double num = 0;
 		if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if ((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == null) {
-						if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
-							if (entityiterator instanceof Mob _entity && entity instanceof LivingEntity _ent)
-								_entity.setTarget(_ent);
-							num = num + 1;
-						}
-					}
-				}
-			}
-			log = Component.translatable("interphone.dispatch.attack").getString();
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if ((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == null) {
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+                        if (entityiterator instanceof Mob _entity && entity instanceof LivingEntity _ent)
+                            _entity.setTarget(_ent);
+                        num = num + 1;
+                    }
+                }
+            }
+            log = Component.translatable("interphone.dispatch.attack").getString();
 			log = log.replace("{num}", "" + Math.round(num));
 			log = log.replace("{enemy}", entity.getDisplayName().getString());
 			if (sourceentity instanceof Player _player && !_player.level().isClientSide())

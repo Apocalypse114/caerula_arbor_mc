@@ -31,14 +31,12 @@ public class OnEchoFinalHurtProcedure {
 			}
 			if (ddd >= Math.max(0.025 * (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)
 					* LifePointUtils.getMaxLifePoint(entity), 20)) {
-				{
-					double _setval = 0;
-					entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-						capability.damage_count = _setval;
-						capability.syncPlayerVariables(entity);
-					});
-				}
-				migGrow = CaerulaArborModVariables.MapVariables.get(world).strategy_grow;
+                double _setval = 0;
+                entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                    capability.damage_count = _setval;
+                    capability.syncPlayerVariables(entity);
+                });
+                migGrow = CaerulaArborModVariables.MapVariables.get(world).strategy_grow;
 				if (migGrow >= 3 && Math.random() < 0.125 || migGrow < 3 && Math.random() < 0.1) {
 					if (entity instanceof Player _player) {
 						ItemStack _setstack = new ItemStack(CaerulaArborModItems.MAX_LP_FOOD.get()).copy();

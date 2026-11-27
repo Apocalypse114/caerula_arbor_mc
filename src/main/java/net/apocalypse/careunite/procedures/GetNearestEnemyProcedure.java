@@ -27,7 +27,7 @@ public class GetNearestEnemyProcedure {
 			if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
 				continue;
 			}
-			d = entityiterator != null ? obj.distanceTo(entityiterator) : -1;
+			d = obj.distanceTo(entityiterator);
 			if (d <= 42) {
 				if (entityiterator == exception0) {
 					continue;

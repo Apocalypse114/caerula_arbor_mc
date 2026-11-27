@@ -29,7 +29,7 @@ public class CaerulaRecorderItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
 		InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
-		OpenCaerulaGUIProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity);
+		OpenCaerulaGUIProcedure.execute(entity.getX(), entity.getY(), entity.getZ(), entity);
 		return ar;
 	}
 }

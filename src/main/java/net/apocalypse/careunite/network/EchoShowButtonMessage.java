@@ -65,11 +65,11 @@ public class EchoShowButtonMessage {
 			return;
 		if (buttonID == 0) {
 
-			OpenRejectionShowProcedure.execute(world, x, y, z, entity);
+			OpenRejectionShowProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 2) {
 
-			OpenRedemptionShowProcedure.execute(world, x, y, z, entity);
+			OpenRedemptionShowProcedure.execute(x, y, z, entity);
 		}
 	}
 

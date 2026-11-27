@@ -17,41 +17,40 @@ public class IllagersDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		double amplifi = 0;
-		if (sourceentity instanceof OceanizedVindicatorEntity) {
+        if (sourceentity instanceof OceanizedVindicatorEntity livingEntity13) {
 			CaerulaArborMod.queueServerWork(12, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3.5) {
+					if (sourceentity.distanceTo(entity) <= 3.5) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 						if (Math.random() < 0.5) {
 							ShieldBreakProcedure.execute(world, x, y, z, entity, 50);
 						}
 					}
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 1.5) {
+					if (sourceentity.distanceTo(entity) <= 1.5) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) ((sourceentity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5));
+                                (float) ((livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5));
 					}
 				}
 			});
 			CaerulaArborMod.queueServerWork(13, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 1.8) {
+					if (sourceentity.distanceTo(entity) <= 1.8) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) ((sourceentity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5));
+                                (float) ((livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5));
 					}
 				}
 			});
-		} else if (sourceentity instanceof OceanizedVillagerEntity) {
+		} else if (sourceentity instanceof OceanizedVillagerEntity livingEntity20) {
 			CaerulaArborMod.queueServerWork(17, () -> {
 				if (sourceentity.isAlive()) {
-					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 2) {
+					if (sourceentity.distanceTo(entity) <= 2) {
 						entity.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				}
 			});

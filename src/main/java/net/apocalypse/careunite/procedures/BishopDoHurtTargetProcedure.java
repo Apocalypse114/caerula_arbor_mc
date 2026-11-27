@@ -24,8 +24,7 @@ public class BishopDoHurtTargetProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity sourceentity) {
 		if (sourceentity == null)
 			return;
-		double amplifi = 0;
-		if (sourceentity instanceof BishopFishEntity _datEntSetI)
+        if (sourceentity instanceof BishopFishEntity _datEntSetI)
 			_datEntSetI.getEntityData().set(BishopFishEntity.DATA_duration, (sourceentity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_duration) : 0) + 40);
 		CaerulaArborMod.queueServerWork(12, () -> {
 			for (int index0 = 0; index0 < 120; index0++) {
@@ -43,7 +42,7 @@ public class BishopDoHurtTargetProcedure {
 			for (Entity entityiterator : world.getEntities(sourceentity,
 					new AABB((sourceentity.getX() + 12), (sourceentity.getY() - 4), (sourceentity.getZ() + 12), (sourceentity.getX() - 12), (sourceentity.getY() + 6), (sourceentity.getZ() - 12)))) {
 				if (entityiterator instanceof LivingEntity) {
-					if ((entityiterator != null ? sourceentity.distanceTo(entityiterator) : -1) <= 13 && IsValidEnemyForSeabornProcedure.execute(entityiterator, sourceentity)) {
+					if (sourceentity.distanceTo(entityiterator) <= 13 && IsValidEnemyForSeabornProcedure.execute(entityiterator, sourceentity)) {
 						entityiterator.hurt(
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), sourceentity),
 								(float) (sourceentity instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));

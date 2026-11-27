@@ -59,17 +59,15 @@ public class ExpandTrailProcedure {
 				}
 			}
 			valid = true;
-			{
-				final Vec3 _center = new Vec3((x + 0.5), (y + 0.5), (z + 0.5));
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(0.6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) > 5) {
-						valid = false;
-						break;
-					}
-				}
-			}
-			if (Math.random() * 100 < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SPREAD_RATE))) {
+            final Vec3 _center = new Vec3((x + 0.5), (y + 0.5), (z + 0.5));
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(0.6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) > 5) {
+                    valid = false;
+                    break;
+                }
+            }
+            if (Math.random() * 100 < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SPREAD_RATE))) {
 				longev = blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip7 ? blockstate.getValue(_getip7) : -1;
 				if (valid && aaa > 0 && longev > 0) {
 					if (IfSilenceProcedure.execute(world)) {
@@ -94,39 +92,39 @@ public class ExpandTrailProcedure {
 					}
 					targetB = (world.getBlockState(BlockPos.containing(x + dx, y, z + dz)));
 					if (targetB.is(BlockTags.create(new ResourceLocation("minecraft:logs"))) && !(targetB.getBlock() == CaerulaArborModBlocks.TRAIL_LOG.get() || targetB.getBlock() == CaerulaArborModBlocks.STRIPPED_TRAIL_LOG.get())) {
-						{
-							BlockPos _bp = BlockPos.containing(x + dx, y, z + dz);
-							BlockState _bs = (new Object() {
-								public BlockState with(BlockState _bs, Direction newValue) {
-									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-									if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
-										return _bs.setValue(_dp, newValue);
-									_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-									return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
-								}
-							}.with(CaerulaArborModBlocks.TRAIL_LOG.get().defaultBlockState(), (new Object() {
-								public Direction getDirection(BlockState _bs) {
-									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
-									if (_prop instanceof DirectionProperty _dp)
-										return _bs.getValue(_dp);
-									_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
-									return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
-											? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
-											: Direction.NORTH;
-								}
-							}.getDirection((world.getBlockState(BlockPos.containing(x + dx, y, z + dz)))))));
-							BlockState _bso = world.getBlockState(_bp);
-							for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-								Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-								if (_property != null && _bs.getValue(_property) != null)
-									try {
-										_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-									} catch (Exception e) {
-									}
-							}
-							world.setBlock(_bp, _bs, 3);
-						}
-					} else if (targetB.is(BlockTags.create(new ResourceLocation("minecraft:leaves"))) && !(targetB.getBlock() == CaerulaArborModBlocks.TRAIL_LEAVE.get())) {
+                        BlockPos _bp = BlockPos.containing(x + dx, y, z + dz);
+                        BlockState _bs = (new Object() {
+                            public BlockState with(BlockState _bs, Direction newValue) {
+                                Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                                if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+                                    return _bs.setValue(_dp, newValue);
+                                _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                                return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+                            }
+                        }.with(CaerulaArborModBlocks.TRAIL_LOG.get().defaultBlockState(), (new Object() {
+                            public Direction getDirection(BlockState _bs) {
+                                Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                                if (_prop instanceof DirectionProperty _dp)
+                                    return _bs.getValue(_dp);
+                                _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                                return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
+                                        ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
+                                        : Direction.NORTH;
+                            }
+                        }.getDirection((world.getBlockState(BlockPos.containing(x + dx, y, z + dz)))))));
+                        BlockState _bso = world.getBlockState(_bp);
+                        for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                            if (_property != null) {
+                                _bs.getValue(_property);
+                                try {
+                                    _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                                } catch (Exception e) {
+                                }
+                            }
+                        }
+                        world.setBlock(_bp, _bs, 3);
+                    } else if (targetB.is(BlockTags.create(new ResourceLocation("minecraft:leaves"))) && !(targetB.getBlock() == CaerulaArborModBlocks.TRAIL_LEAVE.get())) {
 						world.setBlock(BlockPos.containing(x + dx, y, z + dz),
 								(CaerulaArborModBlocks.TRAIL_LEAVE.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp19
 										? CaerulaArborModBlocks.TRAIL_LEAVE.get().defaultBlockState().setValue(_withbp19, false)
@@ -197,14 +195,12 @@ public class ExpandTrailProcedure {
 					}
 				}
 			}
-			{
-				int _value = (int) (aaa + expand);
-				BlockPos _pos = BlockPos.containing(x, y, z);
-				BlockState _bs = world.getBlockState(_pos);
-				if (_bs.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
-					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
-			}
-		} else {
+            int _value = (int) (aaa + expand);
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        } else {
 			targetB = (world.getBlockState(BlockPos.containing(x, y - 1, z)));
 			dire = new Object() {
 				public Direction getDirection(BlockPos pos) {
@@ -368,8 +364,6 @@ public class ExpandTrailProcedure {
 					} else {
 						blocktoplace = CaerulaArborModBlocks.TRAIL_MUSHROOM.get().defaultBlockState();
 					}
-				} else if (rand < 0.013) {
-					blocktoplace = CaerulaArborModBlocks.VIVIPAROUS_LILY.get().defaultBlockState();
 				} else {
 					blocktoplace = CaerulaArborModBlocks.SEA_TRAIL_STOP.get().defaultBlockState();
 				}

@@ -2,7 +2,6 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import net.minecraft.world.phys.Vec3;
@@ -22,8 +21,6 @@ import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.entity.MartusEntity;
 
-import javax.annotation.Nullable;
-
 import java.util.List;
 import java.util.Comparator;
 
@@ -31,25 +28,15 @@ import java.util.Comparator;
 public class MobTickFuncProcedure {
 	@SubscribeEvent
 	public static void onEntityTick(LivingEvent.LivingTickEvent event) {
-		execute(event, event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity());
+		execute(event.getEntity().level(), event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(), event.getEntity());
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-		execute(null, world, x, y, z, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
+    private static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		boolean valid = false;
-		double modifi = 0;
-		double suitArchfi = 0;
-		double suitKing = 0;
-		double amplifi = 0;
-		double enchant = 0;
-		double pnt = 0;
-		double damage = 0;
-		if (IsSeabornProcedure.execute(entity)) {
+        double amplifi = 0;
+        double pnt = 0;
+        if (IsSeabornProcedure.execute(entity)) {
 			SeabornAttackHuntersProcedure.execute(world, x, y, z, entity);
 			if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 3) {
 				if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(MobEffects.DAMAGE_RESISTANCE))) {
@@ -67,36 +54,32 @@ public class MobTickFuncProcedure {
 						if (!(entity instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get())) && entity.tickCount % 10 == 0) {
 							amplifi = -1;
 							if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 4) {
-								{
-									final Vec3 _center = new Vec3(x, y, z);
-									List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center)))
-											.toList();
-									for (Entity entityiterator : _entfound) {
-										if (!(entityiterator == entity) && IsSeabornProcedure.execute(entityiterator)) {
-											amplifi = amplifi + 2;
-										}
-										if (amplifi > 29) {
-											amplifi = 29;
-											break;
-										}
-									}
-								}
-							} else {
-								{
-									final Vec3 _center = new Vec3(x, y, z);
-									List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center)))
-											.toList();
-									for (Entity entityiterator : _entfound) {
-										if (!(entityiterator == entity) && IsSeabornProcedure.execute(entityiterator)) {
-											amplifi = amplifi + 1;
-										}
-										if (amplifi > 9) {
-											amplifi = 9;
-											break;
-										}
-									}
-								}
-							}
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center)))
+                                        .toList();
+                                for (Entity entityiterator : _entfound) {
+                                    if (!(entityiterator == entity) && IsSeabornProcedure.execute(entityiterator)) {
+                                        amplifi = amplifi + 2;
+                                    }
+                                    if (amplifi > 29) {
+                                        amplifi = 29;
+                                        break;
+                                    }
+                                }
+                            } else {
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center)))
+                                        .toList();
+                                for (Entity entityiterator : _entfound) {
+                                    if (!(entityiterator == entity) && IsSeabornProcedure.execute(entityiterator)) {
+                                        amplifi = amplifi + 1;
+                                    }
+                                    if (amplifi > 9) {
+                                        amplifi = 9;
+                                        break;
+                                    }
+                                }
+                            }
 							if (amplifi >= 0) {
 								if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 20, (int) amplifi, false, false));
@@ -120,9 +103,9 @@ public class MobTickFuncProcedure {
 							_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 9999, (int) (CaerulaArborModVariables.MapVariables.get(world).strategy_silence - 1)));
 					}
 					if (entity instanceof Mob _mobEnt21 && _mobEnt21.isAggressive()) {
-						if (!(entity instanceof LivingEntity _livEnt22 && _livEnt22.hasEffect(CaerulaArborModMobEffects.MOVE_FASTER.get()))) {
-							if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MOVE_FASTER.get(), 9999, (int) (CaerulaArborModVariables.MapVariables.get(world).strategy_silence - 1)));
+						if (!_mobEnt21.hasEffect(CaerulaArborModMobEffects.MOVE_FASTER.get())) {
+							if (!_mobEnt21.level().isClientSide())
+								_mobEnt21.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MOVE_FASTER.get(), 9999, (int) (CaerulaArborModVariables.MapVariables.get(world).strategy_silence - 1)));
 						}
 					} else {
 						if (entity instanceof LivingEntity _entity)

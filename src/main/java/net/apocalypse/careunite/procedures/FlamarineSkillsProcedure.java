@@ -48,7 +48,7 @@ public class FlamarineSkillsProcedure {
 		}
 		if (sklp1 <= 0 && dura <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 6) {
+				if (entity.distanceTo(enemy) <= 6) {
 					if (entity instanceof FlamarineGolemEntity) {
 						((FlamarineGolemEntity) entity).setAnimation("animation.flamarine_golem.heavy");
 					}
@@ -70,7 +70,7 @@ public class FlamarineSkillsProcedure {
 				_datEntSetI.getEntityData().set(FlamarineGolemEntity.DATA_skillP2, (int) (sklp2 - 1));
 		} else if (dura <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5) {
+				if (entity.distanceTo(enemy) <= 5) {
 					if (entity instanceof FlamarineGolemEntity) {
 						((FlamarineGolemEntity) entity).setAnimation("animation.flamarine_golem.combo");
 					}
@@ -78,7 +78,8 @@ public class FlamarineSkillsProcedure {
 						_datEntSetI.getEntityData().set(FlamarineGolemEntity.DATA_skillP2, 380);
 					if (entity instanceof FlamarineGolemEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(FlamarineGolemEntity.DATA_duration, 60);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 9, false, false));
 					dura = 40;
 					CaerulaArborMod.queueServerWork(22, () -> {

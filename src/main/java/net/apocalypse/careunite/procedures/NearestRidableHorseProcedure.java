@@ -27,7 +27,7 @@ public class NearestRidableHorseProcedure {
 			if ((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entityiterator || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity) {
 				continue;
 			}
-			d = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+			d = entity.distanceTo(entityiterator);
 			if (d < minDist && d < distLimit) {
 				minDist = d;
 				enemy = entityiterator;

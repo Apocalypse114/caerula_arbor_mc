@@ -57,10 +57,11 @@ public class BellDoHurtTargetProcedure {
 				if (sourceentity instanceof ShakingBellEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(ShakingBellEntity.DATA_ATTACK_P, (int) (atkp - 1));
 				CaerulaArborMod.queueServerWork(10, () -> {
-					if (sourceentity.isAlive() && (sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 2.5) {
+					if (sourceentity.isAlive() && entity.distanceTo(sourceentity) <= 2.5) {
 						entity.invulnerableTime = 0;
-						entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), sourceentity),
-								(float) (sourceentity instanceof LivingEntity _livingEntity25 && _livingEntity25.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity25.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        LivingEntity _livingEntity25 = (LivingEntity) sourceentity;
+                        entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), sourceentity),
+                                (float) (_livingEntity25.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity25.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 					}
 				});
 			}

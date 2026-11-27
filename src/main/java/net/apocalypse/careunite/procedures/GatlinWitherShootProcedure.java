@@ -9,10 +9,7 @@ public class GatlinWitherShootProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double vx = 0;
-		double vy = 0;
-		double vz = 0;
-		new Object() {
+        new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				DownPourWitherProcedure.execute(world, x, y, z, entity);
 				final int tick2 = ticks;

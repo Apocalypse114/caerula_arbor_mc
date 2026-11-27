@@ -60,18 +60,17 @@ public class ValerioTicksProcedure {
 				if (entity instanceof SaintValerioEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_REVIVE_T, (int) (reviveT - 1));
 				entity.setDeltaMovement(new Vec3(0, 0, 0));
-				if (entity instanceof LivingEntity _entity)
-					_entity.setHealth((float) Math.max((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * (200 - reviveT) * 0.005, 1));
-				if (reviveT <= 40) {
+                LivingEntity _entity = (LivingEntity) entity;
+                _entity.setHealth((float) Math.max(_entity.getMaxHealth() * (200 - reviveT) * 0.005, 1));
+                if (reviveT <= 40) {
 					if (entity instanceof SaintValerioEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_PHASE, 2);
 				}
 				if (reviveT <= 1) {
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-					if (entity instanceof LivingEntity _entity)
-						_entity.setHealth(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-				}
+                    _entity.setHealth(_entity.getMaxHealth());
+                }
 				if (reviveT <= 100) {
 					burnRange = 3 * (100 - reviveT) * 0.01;
 				}
@@ -113,7 +112,7 @@ public class ValerioTicksProcedure {
 				mayRelease = false;
 			} else if (atkAnim <= 0) {
 				if (skillPierceCld <= 0 && mayRelease) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 3.5) {
+					if (entity.distanceTo(enemy) <= 3.5) {
 						if (entity instanceof SaintValerioEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_SKILL_PIERCE_COOLDOWN, 5);
 						if (entity instanceof SaintValerioEntity _datEntSetI)
@@ -153,7 +152,7 @@ public class ValerioTicksProcedure {
 					if (entity instanceof SaintValerioEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_SKILL_SHOOT_COOLDOWN, (int) (skillShootCld - 1));
 				} else if (mayRelease) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 16) {
+					if (entity.distanceTo(enemy) <= 16) {
 						if (entity instanceof SaintValerioEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_SKILL_SHOOT_COOLDOWN, 480);
 						if (entity instanceof SaintValerioEntity _datEntSetI)

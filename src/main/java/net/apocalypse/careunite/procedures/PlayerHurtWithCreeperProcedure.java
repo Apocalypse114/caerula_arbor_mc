@@ -8,8 +8,6 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 
@@ -18,7 +16,6 @@ import net.apocalypse.careunite.entity.CreeperPetEntity;
 import javax.annotation.Nullable;
 
 import java.util.List;
-import java.util.Comparator;
 import java.util.ArrayList;
 import net.minecraft.world.entity.player.Player;
 
@@ -31,11 +28,7 @@ public class PlayerHurtWithCreeperProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
-		execute(null, world, x, y, z, damagesource, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
 		if (damagesource == null || entity == null)
 			return;
 		int number = 0;

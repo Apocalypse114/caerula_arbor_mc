@@ -17,12 +17,10 @@ public class DedonateIterProcedure {
 		boolean worked = false;
 		target = (world.getBlockState(BlockPos.containing(x, y, z)));
 		if (target.getBlock() == CaerulaArborModBlocks.OCEAN_OVARY.get() || target.getBlock() == CaerulaArborModBlocks.RED_OVARY.get()) {
-			{
-				BlockPos _pos = BlockPos.containing(x, y, z);
-				Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y, z + 0.5), null);
-				world.destroyBlock(_pos, false);
-			}
-			worked = true;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y, z + 0.5), null);
+            world.destroyBlock(_pos, false);
+            worked = true;
 		} else if (target.getBlock() == CaerulaArborModBlocks.NETHERSEA_WOOD.get() || target.getBlock() == CaerulaArborModBlocks.STRIPPED_NETHERSEA_WOOD.get() || target.getBlock() == CaerulaArborModBlocks.TRAIL_LOG.get()
 				|| target.getBlock() == CaerulaArborModBlocks.STRIPPED_TRAIL_LOG.get()) {
 			world.destroyBlock(BlockPos.containing(x, y, z), false);

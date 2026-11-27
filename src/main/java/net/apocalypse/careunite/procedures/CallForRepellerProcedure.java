@@ -1,12 +1,11 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.Entity;
-
 import net.apocalypse.careunite.entity.TideDeathrepellerEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
 
@@ -20,9 +19,12 @@ public class CallForRepellerProcedure {
 				return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 			}
 		}.compareDistOf(x, y, z)).findFirst().orElse(null);
-		if (!(call == null) && !(call instanceof Mob _mobEnt2 && _mobEnt2.isAggressive()) && (call != null ? entity.distanceTo(call) : -1) > 8) {
-			if (call instanceof Mob _entity)
-				_entity.getNavigation().moveTo(x, y, z, 1);
-		}
+		if (!(call == null)) {
+            Mob _mobEnt2 = (Mob) call;
+            if (!_mobEnt2.isAggressive() && entity.distanceTo(call) > 8) {
+                Mob _entity = (Mob) call;
+                _entity.getNavigation().moveTo(x, y, z, 1);
+            }
+        }
 	}
 }

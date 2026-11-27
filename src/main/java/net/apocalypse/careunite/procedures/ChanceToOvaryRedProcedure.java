@@ -10,8 +10,7 @@ import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 
 public class ChanceToOvaryRedProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {
-		double chance = 0;
-		double rate = 0;
+        double rate = 0;
 		if (!(world.getDifficulty() == Difficulty.PEACEFUL)) {
 			if (!(world.getBlockFloorHeight(BlockPos.containing(x, y + 1, z)) > 0) && !(world.getBlockFloorHeight(BlockPos.containing(x, y + 2, z)) > 0)) {
 				rate = 0.5;

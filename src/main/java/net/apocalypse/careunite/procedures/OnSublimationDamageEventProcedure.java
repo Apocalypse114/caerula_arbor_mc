@@ -29,11 +29,7 @@ public class OnSublimationDamageEventProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
-		execute(null, world, damagesource, entity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity, double amount) {
 		if (damagesource == null || entity == null)
 			return;
 		Entity sourceent = null;
@@ -47,11 +43,9 @@ public class OnSublimationDamageEventProcedure {
 		rate = 1;
 		if (!(sourceent == null) && finalGrow > 3) {
 			if (entity instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(CaerulaArborModMobEffects.UNDER_BREAK.get()) && sourceent.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-				if (finalGrow == 3) {
-					rate = 1.15;
-				} else if (finalGrow == 4) {
-					rate = 1.3;
-				}
+                if (finalGrow == 4) {
+                    rate = 1.3;
+                }
 			}
 		}
 		if (finalGrow > 0) {

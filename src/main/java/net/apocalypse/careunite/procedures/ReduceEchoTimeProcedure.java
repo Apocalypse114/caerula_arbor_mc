@@ -19,8 +19,7 @@ public class ReduceEchoTimeProcedure {
 		if (entity == null)
 			return;
 		boolean fff = false;
-		double rejection = 0;
-		double t = 0;
+        double t = 0;
 		double tLeft = 0;
 		if (itemstack.getOrCreateTag().getBoolean("used")) {
 			if ((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Items.ECHO_SHARD) {

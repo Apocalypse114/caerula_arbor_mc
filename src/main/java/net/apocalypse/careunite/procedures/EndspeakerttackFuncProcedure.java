@@ -2,7 +2,6 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -12,22 +11,16 @@ import net.minecraft.world.effect.MobEffectInstance;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 
-import javax.annotation.Nullable;
-
 @Mod.EventBusSubscriber
 public class EndspeakerttackFuncProcedure {
 	@SubscribeEvent
 	public static void onEntityAttacked(LivingHurtEvent event) {
 		if (event != null && event.getEntity() != null) {
-			execute(event, event.getEntity().level(), event.getSource().getEntity());
+			execute(event.getEntity().level(), event.getSource().getEntity());
 		}
 	}
 
-	public static void execute(LevelAccessor world, Entity sourceentity) {
-		execute(null, world, sourceentity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, Entity sourceentity) {
+    private static void execute(LevelAccessor world, Entity sourceentity) {
 		if (sourceentity == null)
 			return;
 		double amplifi = 0;

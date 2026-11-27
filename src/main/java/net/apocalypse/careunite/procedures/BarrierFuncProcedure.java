@@ -32,7 +32,7 @@ public class BarrierFuncProcedure {
 		DamageSource damagesource = event.getSource();
 		LivingEntity living = event.getEntity();
 		Level level = living.level();
-		if (damagesource == null || living == null)
+		if (damagesource == null)
  return;
 		living.getPersistentData().putDouble("caerula.lastHurtByTime", living.tickCount);
 		if (damagesource.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || damagesource.is(DamageTypeTags.BYPASSES_EFFECTS)) {

@@ -8,8 +8,7 @@ public class GetMultilFronEvolutionProcedure {
 	public static double execute(LevelAccessor world) {
 		double ev = 0;
 		double r = 0;
-		double r1 = 0;
-		ev = CaerulaArborModVariables.MapVariables.get(world).evo_point_breed;
+        ev = CaerulaArborModVariables.MapVariables.get(world).evo_point_breed;
 		if (ev <= 0) {
 			return 1;
 		}
@@ -20,8 +19,7 @@ public class GetMultilFronEvolutionProcedure {
 			}
 			return 1;
 		}
-		r1 = 0.05 * (ev - 2);
-		if (Math.random() < r) {
+        if (Math.random() < r) {
 			if (Math.random() < r) {
 				return 3;
 			}

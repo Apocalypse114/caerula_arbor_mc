@@ -34,13 +34,11 @@ public class RewardEchoRelicProcedure {
 				entityToSpawn.setPickUpDelay(10);
 				_level.addFreshEntity(entityToSpawn);
 			}
-			{
-				double _setval = lll - 1;
-				entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.reward_limit = _setval;
-					capability.syncPlayerVariables(entity);
-				});
-			}
-		}
+            double _setval = lll - 1;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.reward_limit = _setval;
+                capability.syncPlayerVariables(entity);
+            });
+        }
 	}
 }

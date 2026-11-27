@@ -34,7 +34,8 @@ public class DamageOwnerProcedure {
 			}.compareDistOf(x, y, z)).findFirst().orElse(null);
 			dama = 12;
 			if (!(izumik == null)) {
-				dama = izumik instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                LivingEntity _livingEntity3 = (LivingEntity) izumik;
+                dama = _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 			}
 			entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))), (float) (dama * 0.12));
 			if (world instanceof ServerLevel _level)

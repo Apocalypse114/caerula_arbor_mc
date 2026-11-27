@@ -27,26 +27,24 @@ public class TombCallSeabornLivProcedure {
 		String uuidd = "";
 		if (!world.isClientSide()) {
 			if (entity.tickCount % 20 == 0) {
-				{
-					final Vec3 _center = new Vec3(x, y, z);
-					List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-					for (Entity entityiterator : _entfound) {
-						if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:tombstone")))) {
-							continue;
-						}
-						if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
-							continue;
-						}
-						if (entityiterator.getPersistentData().getBoolean("caerulaTombEatenSmall")) {
-							continue;
-						}
-						if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-							OnSmallTombstoneEatenProcedure.execute(world, x, y, z, entityiterator, entity);
-							break;
-						}
-					}
-				}
-			}
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:tombstone")))) {
+                        continue;
+                    }
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                        continue;
+                    }
+                    if (entityiterator.getPersistentData().getBoolean("caerulaTombEatenSmall")) {
+                        continue;
+                    }
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                        OnSmallTombstoneEatenProcedure.execute(world, x, y, z, entityiterator, entity);
+                        break;
+                    }
+                }
+            }
 			if (entity.tickCount % 5 == 0) {
 				uuidd = entity instanceof TombstoneLivingEntity _datEntS ? _datEntS.getEntityData().get(TombstoneLivingEntity.DATA_chasingEntity) : "";
 				if (!(uuidd).isEmpty()) {
@@ -56,7 +54,7 @@ public class TombCallSeabornLivProcedure {
 							if (world instanceof ServerLevel _server) {
 								try {
 									_uuidentity = _server.getEntity(UUID.fromString(uuid));
-								} catch (Exception e) {
+								} catch (Exception ignored) {
 								}
 							}
 							return _uuidentity;
@@ -68,30 +66,28 @@ public class TombCallSeabornLivProcedure {
 					if (chasing instanceof LivingEntity _entity && !_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 20, 0, false, false));
 				} else {
-					{
-						final Vec3 _center = new Vec3(x, y, z);
-						List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-						for (Entity entityiterator : _entfound) {
-							if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:tombstone")))) {
-								continue;
-							}
-							if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
-								continue;
-							}
-							if (entityiterator.getPersistentData().getBoolean("caerulaTombEatenSmall")) {
-								continue;
-							}
-							if (entityiterator instanceof LivingEntity _livEnt17 && _livEnt17.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
-								continue;
-							}
-							if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-								if (entity instanceof TombstoneLivingEntity _datEntSetS)
-									_datEntSetS.getEntityData().set(TombstoneLivingEntity.DATA_chasingEntity, (entityiterator.getStringUUID()));
-								break;
-							}
-						}
-					}
-				}
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:tombstone")))) {
+                            continue;
+                        }
+                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                            continue;
+                        }
+                        if (entityiterator.getPersistentData().getBoolean("caerulaTombEatenSmall")) {
+                            continue;
+                        }
+                        if (entityiterator instanceof LivingEntity _livEnt17 && _livEnt17.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+                            continue;
+                        }
+                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                            if (entity instanceof TombstoneLivingEntity _datEntSetS)
+                                _datEntSetS.getEntityData().set(TombstoneLivingEntity.DATA_chasingEntity, (entityiterator.getStringUUID()));
+                            break;
+                        }
+                    }
+                }
 			}
 		}
 	}

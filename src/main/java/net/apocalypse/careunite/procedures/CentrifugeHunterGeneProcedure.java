@@ -2,7 +2,6 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraftforge.network.NetworkHooks;
 
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +21,7 @@ import net.apocalypse.careunite.init.CaerulaArborModItems;
 import io.netty.buffer.Unpooled;
 
 public class CentrifugeHunterGeneProcedure {
-	public static InteractionResult execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+	public static InteractionResult execute(double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return InteractionResult.PASS;
 		ItemStack mainHandItem = ItemStack.EMPTY;

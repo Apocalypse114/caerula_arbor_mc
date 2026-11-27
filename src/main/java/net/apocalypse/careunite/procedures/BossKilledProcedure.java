@@ -17,7 +17,6 @@ import net.minecraft.advancements.Advancement;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.RouteShaperEntity;
 import net.apocalypse.careunite.entity.MartusEntity;
 import net.apocalypse.careunite.entity.IzumikEntity;
@@ -38,39 +37,34 @@ public class BossKilledProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, Entity entity) {
-		execute(null, world, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, Entity entity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, Entity entity) {
 		if (entity == null)
 			return;
 		if (!event.isCanceled()) {
-			if (entity instanceof CompassionPrayerEntity) {
+			if (entity instanceof CompassionPrayerEntity entity4) {
 				if ((entity instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(CompassionPrayerEntity.DATA_PHASE) : 0) == 0
 						&& (entity instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(CompassionPrayerEntity.DATA_REVIVE_TICK) : 0) <= 0) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
 					if (entity instanceof CompassionPrayerEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(CompassionPrayerEntity.DATA_REVIVE_TICK, 200);
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
+					if (!entity4.level().isClientSide())
+						entity4.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+					if (!entity4.level().isClientSide())
+						entity4.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 				}
 			}
-			if (entity instanceof MartusEntity) {
+			if (entity instanceof MartusEntity entity3) {
 				if ((entity instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(MartusEntity.DATA_phase) : 0) == 0) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
-					if (entity instanceof LivingEntity _entity)
-						_entity.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
+                    entity3.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
+					if (!entity3.level().isClientSide())
+						entity3.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+					if (!entity3.level().isClientSide())
+						entity3.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 					if (entity instanceof MartusEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(MartusEntity.DATA_phase, 1);
 					if (entity instanceof MartusEntity _datEntSetI)
@@ -79,37 +73,38 @@ public class BossKilledProcedure {
 						_datEntSetI.getEntityData().set(MartusEntity.DATA_skillp2, 200);
 				}
 			}
-			if (entity instanceof IzumikEntity) {
+			if (entity instanceof IzumikEntity livingEntity28) {
 				if ((entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) == 0) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
-					if (entity instanceof LivingEntity _entity)
-						_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.6));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+                    livingEntity28.setHealth((float) (livingEntity28.getMaxHealth() * 0.6));
+                    if (!livingEntity28.level().isClientSide())
+						livingEntity28.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
 					if (entity instanceof IzumikEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IzumikEntity.DATA_phase, 1);
-					if (entity instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-						_livingEntity22.getAttribute(BabelAttributes.DEFENSE.get())
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-										? _livingEntity21.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-										: 0) + 2));
+					if (livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
+                        livingEntity28.getAttribute(BabelAttributes.DEFENSE.get())
+                                .setBaseValue((livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                        ? livingEntity28.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                        : 0) + 2);
+                    }
 				} else if ((entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) == 1 && CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 3) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
+					if (!livingEntity28.level().isClientSide())
+						livingEntity28.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+					if (!livingEntity28.level().isClientSide())
+						livingEntity28.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 					if (entity instanceof IzumikEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IzumikEntity.DATA_phase, 2);
-					if (entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-						_livingEntity28.getAttribute(BabelAttributes.DEFENSE.get())
-								.setBaseValue(((entity instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-										? _livingEntity27.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-										: 0) + 2));
+					if (livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
+                        livingEntity28.getAttribute(BabelAttributes.DEFENSE.get())
+                                .setBaseValue((livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                        ? livingEntity28.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                        : 0) + 2);
+                    }
 				} else {
 					for (Entity entityiterator : new ArrayList<>(world.players())) {
 						if ((entity.level().dimension()) == (entityiterator.level().dimension())) {
@@ -125,50 +120,46 @@ public class BossKilledProcedure {
 					}
 				}
 			}
-			if (entity instanceof RouteShaperEntity) {
+			if (entity instanceof RouteShaperEntity entity2) {
 				if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4) {
 					if ((entity instanceof RouteShaperEntity _datEntI ? _datEntI.getEntityData().get(RouteShaperEntity.DATA_phase) : 0) == 0) {
-						if (event != null && event.isCancelable()) {
+						if (event.isCancelable()) {
 							event.setCanceled(true);
 						}
 						if (entity instanceof RouteShaperEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(RouteShaperEntity.DATA_phase, 1);
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-						if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
+						if (!entity2.level().isClientSide())
+							entity2.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+						if (!entity2.level().isClientSide())
+							entity2.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 					}
 				}
 			}
-			if (entity instanceof HighmoreEntity) {
+			if (entity instanceof HighmoreEntity entity1) {
 				if ((entity instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(HighmoreEntity.DATA_phase) : 0) == 0) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 400, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 400, 0, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 400, 1, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 400, 0, false, false));
 					CaerulaArborMod.queueServerWork(300, () -> {
-						if (!(entity == null)) {
-							if (entity instanceof HighmoreEntity _datEntSetI)
-								_datEntSetI.getEntityData().set(HighmoreEntity.DATA_phase, 1);
-						}
-					});
+                        if (entity instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(HighmoreEntity.DATA_phase, 1);
+                    });
 				} else if ((entity instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(HighmoreEntity.DATA_phase) : 0) == 1 && CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 3) {
-					if (event != null && event.isCancelable()) {
+					if (event.isCancelable()) {
 						event.setCanceled(true);
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 					CaerulaArborMod.queueServerWork(150, () -> {
-						if (!(entity == null)) {
-							if (entity instanceof HighmoreEntity _datEntSetI)
-								_datEntSetI.getEntityData().set(HighmoreEntity.DATA_phase, 2);
-						}
-					});
+                        if (entity instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(HighmoreEntity.DATA_phase, 2);
+                    });
 				} else {
 					for (Entity entityiterator : new ArrayList<>(world.players())) {
 						if ((entity.level().dimension()) == (entityiterator.level().dimension())) {

@@ -29,11 +29,7 @@ public class OceanWitherExtraAttackProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, DamageSource damagesource, Entity entity, Entity immediatesourceentity, Entity sourceentity) {
-		execute(null, world, damagesource, entity, immediatesourceentity, sourceentity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity, Entity immediatesourceentity, Entity sourceentity) {
+    private static void execute(@Nullable Event event, LevelAccessor world, DamageSource damagesource, Entity entity, Entity immediatesourceentity, Entity sourceentity) {
 		if (damagesource == null || entity == null || immediatesourceentity == null || sourceentity == null)
 			return;
 		if (event.isCanceled()) {
@@ -44,10 +40,11 @@ public class OceanWitherExtraAttackProcedure {
 		}
 		if (sourceentity instanceof OceanizedWitherEntity || sourceentity instanceof OceannizedWitheriaEntity) {
 			if (damagesource.is(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_wither"))) || damagesource.is(DamageTypes.WITHER_SKULL)) {
-				entity.hurt(
+                LivingEntity _livingEntity6 = (LivingEntity) sourceentity;
+                entity.hurt(
 						new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), immediatesourceentity,
 								sourceentity),
-						(float) (sourceentity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        (float) (_livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 				entity.invulnerableTime = 0;
 			}
 		}

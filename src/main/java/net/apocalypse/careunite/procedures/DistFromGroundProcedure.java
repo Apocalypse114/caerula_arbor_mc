@@ -6,8 +6,7 @@ import net.minecraft.core.BlockPos;
 
 public class DistFromGroundProcedure {
 	public static boolean execute(LevelAccessor world, double x, double y, double z) {
-		double block = 0;
-		if (y < -32) {
+        if (y < -32) {
 			return false;
 		}
 		for (int index0 = 0; index0 < 20; index0++) {

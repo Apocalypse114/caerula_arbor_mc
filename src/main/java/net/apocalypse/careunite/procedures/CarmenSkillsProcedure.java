@@ -53,7 +53,7 @@ public class CarmenSkillsProcedure {
 				_datEntSetI.getEntityData().set(SaintCarmenEntity.DATA_skillP1, (int) (sklp1 - 1));
 		} else if (dura <= 0) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {
+				if (entity.distanceTo(enemy) <= 24) {
 					if (entity instanceof SaintCarmenEntity) {
 						((SaintCarmenEntity) entity).setAnimation("animation.saint_carmen.melee_skill");
 					}
@@ -81,7 +81,7 @@ public class CarmenSkillsProcedure {
 				_datEntSetI.getEntityData().set(SaintCarmenEntity.DATA_skillP2, (int) (sklp2 - 1));
 		} else if (dura <= 0 && canShoot) {
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {
+				if (entity.distanceTo(enemy) <= 24) {
 					if (entity instanceof SaintCarmenEntity) {
 						((SaintCarmenEntity) entity).setAnimation("animation.saint_carmen.gun_skill");
 					}
@@ -116,7 +116,7 @@ public class CarmenSkillsProcedure {
 		if (canShoot) {
 			if (dura <= 0) {
 				if (!(enemy == null) && enemy.isAlive()) {
-					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 6) {
+					if (entity.distanceTo(enemy) <= 6) {
 						if (entity instanceof SaintCarmenEntity) {
 							((SaintCarmenEntity) entity).setAnimation("animation.saint_carmen.gun");
 						}

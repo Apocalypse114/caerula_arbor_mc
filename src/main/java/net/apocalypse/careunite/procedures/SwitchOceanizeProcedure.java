@@ -16,22 +16,18 @@ public class SwitchOceanizeProcedure {
 		String info = "";
 		try {
 			for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-				{
-					double _setval = DoubleArgumentType.getDouble(arguments, "state");
-					entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-						capability.player_oceanization = _setval;
-						capability.syncPlayerVariables(entityiterator);
-					});
-				}
-				info = Component.translatable("command.oceanize").getString();
+                double _setval = DoubleArgumentType.getDouble(arguments, "state");
+                entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                    capability.player_oceanization = _setval;
+                    capability.syncPlayerVariables(entityiterator);
+                });
+                info = Component.translatable("command.oceanize").getString();
 				info = info.replace("<player>", entityiterator.getDisplayName().getString());
 				info = info.replace("<num>", "" + Math.round(DoubleArgumentType.getDouble(arguments, "state")));
-				{
-					final String _success = info;
-					final boolean _informAdmins = true;
-					arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-				}
-			}
+                final String _success = info;
+                final boolean _informAdmins = true;
+                arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+            }
 		} catch (CommandSyntaxException e) {
 			e.printStackTrace();
 		}

@@ -23,8 +23,7 @@ public class SummonAl1sOnBlockProcedure {
 		double tgtX = 0;
 		double tgtY = 0;
 		double tgtZ = 0;
-		double random = 0;
-		tgtX = x + direction.getStepX() + 0.5;
+        tgtX = x + direction.getStepX() + 0.5;
 		tgtY = y + direction.getStepY() + 0.5;
 		tgtZ = z + direction.getStepZ() + 0.5;
 		if (world instanceof ServerLevel _level) {

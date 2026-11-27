@@ -19,8 +19,7 @@ public class FlamarineDestroyBlockProcedure {
 		double dy = 0;
 		double dz = 0;
 		double hardness = 0;
-		double lose = 0;
-		BlockState block = Blocks.AIR.defaultBlockState();
+        BlockState block = Blocks.AIR.defaultBlockState();
 		if (ModGriefSettingsProcedure.execute(world)) {
 			once = false;
 			dx = -1;
@@ -33,12 +32,10 @@ public class FlamarineDestroyBlockProcedure {
 						if (block.is(BlockTags.create(new ResourceLocation("caerula_arbor_reunite:flamarine_destroyable")))) {
 							hardness = block.getDestroySpeed(world, BlockPos.containing(0, 0, 0));
 							if (hardness <= 2.5 && hardness >= 0 && world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0) {
-								{
-									BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
-									Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-									world.destroyBlock(_pos, false);
-								}
-								if (world instanceof Level _level)
+                                BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
+                                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                                world.destroyBlock(_pos, false);
+                                if (world instanceof Level _level)
 									_level.updateNeighborsAt(BlockPos.containing(x + dx, y + dy, z + dz), _level.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)).getBlock());
 								once = true;
 							}

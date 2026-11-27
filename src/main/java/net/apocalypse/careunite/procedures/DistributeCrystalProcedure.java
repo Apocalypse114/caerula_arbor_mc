@@ -7,7 +7,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.entity.MoistEnderCrystalEntity;
 import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
 
 public class DistributeCrystalProcedure {
@@ -18,7 +17,7 @@ public class DistributeCrystalProcedure {
 			double d = 0;
 			double tx = 0;
 			double tz = 0;
-			if (GetCrystalNumProcedure.execute(world, x, y, z, entity) < 8 && world instanceof ServerLevel _level) {
+			if (GetCrystalNumProcedure.execute(entity) < 8 && world instanceof ServerLevel _level) {
 				r = Mth.nextDouble(world.getRandom(), 0, 6.283);
 				d = Mth.nextDouble(world.getRandom(), 7, 12);
 				tx = x + d * Math.cos(r);

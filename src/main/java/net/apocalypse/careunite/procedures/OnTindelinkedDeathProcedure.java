@@ -19,7 +19,7 @@ public class OnTindelinkedDeathProcedure {
 			return false;
 		boolean keepup = false;
 		Entity another = null;
-		if (entity instanceof TideDeathrepellerEntity) {
+		if (entity instanceof TideDeathrepellerEntity entity2) {
 			keepup = true;
 			another = world.getEntitiesOfClass(TideBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
@@ -29,19 +29,20 @@ public class OnTindelinkedDeathProcedure {
 			if (another == null) {
 				keepup = false;
 			} else {
-				if (another instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
+                LivingEntity _livEnt3 = (LivingEntity) another;
+                if (_livEnt3.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
 					keepup = false;
 				}
 			}
 			if (keepup) {
 				entity.setShiftKeyDown(true);
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 0, false, false));
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
+				if (!entity2.level().isClientSide())
+					entity2.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 0, false, false));
+				if (!entity2.level().isClientSide())
+					entity2.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 			}
 		}
-		if (entity instanceof TideBishopEntity) {
+		if (entity instanceof TideBishopEntity entity1) {
 			keepup = true;
 			another = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
@@ -51,16 +52,17 @@ public class OnTindelinkedDeathProcedure {
 			if (another == null) {
 				keepup = false;
 			} else {
-				if (another instanceof LivingEntity _livEnt10 && _livEnt10.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
+                LivingEntity _livEnt10 = (LivingEntity) another;
+                if (_livEnt10.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
 					keepup = false;
 				}
 			}
 			if (keepup) {
 				entity.setShiftKeyDown(true);
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 400, 0, false, false));
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 400, 0, false, false));
+				if (!entity1.level().isClientSide())
+					entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 400, 0, false, false));
+				if (!entity1.level().isClientSide())
+					entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 400, 0, false, false));
 			}
 		}
 		return keepup;

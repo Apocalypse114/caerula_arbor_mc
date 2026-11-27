@@ -27,18 +27,13 @@ public class BossHitFuncProcedure {
 		}
 	}
 
-	public static void execute(DamageSource damagesource, Entity entity) {
-		execute(null, damagesource, entity);
-	}
-
-	private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity) {
+    private static void execute(@Nullable Event event, DamageSource damagesource, Entity entity) {
 		if (damagesource == null || entity == null)
 			return;
-		double sklp = 0;
-		if (event.isCanceled()) {
-			return;
-		}
-		if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:never_trigger_boss_protection")))) {
+        if (event != null && event.isCanceled()) {
+            return;
+        }
+        if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:never_trigger_boss_protection")))) {
 			return;
 		}
 		if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {

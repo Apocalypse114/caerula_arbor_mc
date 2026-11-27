@@ -52,7 +52,7 @@ public class NetherseaStimutantItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		DrinkStimutantProcedure.execute(world, entity, itemstack);
+		DrinkStimutantProcedure.execute(entity, itemstack);
 		return retval;
 	}
 }

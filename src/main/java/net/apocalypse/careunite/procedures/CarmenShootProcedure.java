@@ -35,14 +35,15 @@ public class CarmenShootProcedure {
 		if (!enemy.isAlive()) {
 			return;
 		}
-		if ((enemy != null ? entity.distanceTo(enemy) : -1) > 8) {
+		if (entity.distanceTo(enemy) > 8) {
 			return;
 		}
 		xx = enemy.getX();
 		yy = enemy.getY();
 		zz = enemy.getZ();
 		entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3(xx, (yy + 1.8), zz));
-		dama = entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+        LivingEntity _livingEntity8 = (LivingEntity) entity;
+        dama = _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 		enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), entity),
 				(float) (dama * rate));
 		if (world instanceof Level _level) {

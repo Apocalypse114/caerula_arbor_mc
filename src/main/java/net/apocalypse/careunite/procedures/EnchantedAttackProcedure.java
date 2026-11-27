@@ -32,7 +32,7 @@ public class EnchantedAttackProcedure {
 		double num = 0;
 		if (entity.isAlive() && !(entity instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))
 				&& !(entity instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
-			if ((sourceentity != null ? entity.distanceTo(sourceentity) : -1) <= 6) {
+			if (entity.distanceTo(sourceentity) <= 6) {
 				num = 0;
 				{
 					final Vec3 _center = new Vec3(x, y, z);
@@ -58,22 +58,20 @@ public class EnchantedAttackProcedure {
 								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.HOSTILE, 2, 1, false);
 							}
 						}
-						{
-							final Vec3 _center = new Vec3((x + 1.8 * entity.getLookAngle().x), (y + 1.5), (z + 1.8 * entity.getLookAngle().z));
-							List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-							for (Entity entityiterator : _entfound) {
-								if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity)) {
-									entityiterator.hurt(
-											new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), entity),
-											(float) ((entity instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity18.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
-													* 2.5));
-									for (int index0 = 0; index0 < 2; index0++) {
-										GiveLessArmorProcedure.execute(entityiterator, 11);
-									}
-								}
-							}
-						}
-					});
+                        final Vec3 _center = new Vec3((x + 1.8 * entity.getLookAngle().x), (y + 1.5), (z + 1.8 * entity.getLookAngle().z));
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (IsValidEnemyForSeabornProcedure.execute(entityiterator, entity)) {
+                                entityiterator.hurt(
+                                        new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), entity),
+                                        (float) ((entity instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity18.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                * 2.5));
+                                for (int index0 = 0; index0 < 2; index0++) {
+                                    GiveLessArmorProcedure.execute(entityiterator, 11);
+                                }
+                            }
+                        }
+                    });
 				}
 			}
 		}

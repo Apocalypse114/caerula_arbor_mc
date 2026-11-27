@@ -17,8 +17,7 @@ public class FindNearestBombTargetProcedure {
 			return null;
 		double minDist = 0;
 		Entity enemy = null;
-		Entity curEnemy = null;
-		minDist = 999;
+        minDist = 999;
 		for (Entity entityiterator : world.getEntities(entity, new AABB((x + 72), (y + 64), (z + 72), (x - 72), (y - 72), (z - 72)))) {
 			if (!(entityiterator instanceof LivingEntity)) {
 				continue;
@@ -37,8 +36,8 @@ public class FindNearestBombTargetProcedure {
 			if (IsSameTeamProcedure.execute(entity, entityiterator)) {
 				continue;
 			}
-			if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) < minDist) {
-				minDist = entityiterator != null ? entity.distanceTo(entityiterator) : -1;
+			if (entity.distanceTo(entityiterator) < minDist) {
+				minDist = entity.distanceTo(entityiterator);
 				enemy = entityiterator;
 			}
 		}

@@ -1,9 +1,8 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Entity;
-
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.LevelAccessor;
 
 public class ReducePlayerLightsProcedure {
 	public static void execute(LevelAccessor world, Entity player, double num) {
@@ -24,13 +23,11 @@ public class ReducePlayerLightsProcedure {
 			if (snt < 0) {
 				snt = 0;
 			}
-			{
-				double _setval = snt;
-				player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-					capability.player_light = _setval;
-					capability.syncPlayerVariables(player);
-				});
-			}
-		}
+            double _setval = snt;
+            player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.player_light = _setval;
+                capability.syncPlayerVariables(player);
+            });
+        }
 	}
 }

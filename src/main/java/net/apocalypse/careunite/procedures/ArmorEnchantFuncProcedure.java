@@ -2,7 +2,6 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.event.TickEvent;
 
 import net.minecraft.world.level.LevelAccessor;
@@ -15,22 +14,16 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
 
-import javax.annotation.Nullable;
-
 @Mod.EventBusSubscriber
 public class ArmorEnchantFuncProcedure {
 	@SubscribeEvent
 	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
 		if (event.phase == TickEvent.Phase.END) {
-			execute(event, event.player.level(), event.player.getX(), event.player.getY(), event.player.getZ(), event.player);
+			execute(event.player.level(), event.player.getX(), event.player.getY(), event.player.getZ(), event.player);
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
-		execute(null, world, x, y, z, entity);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, Entity entity) {
+    private static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
 		ItemStack helm = ItemStack.EMPTY;
@@ -49,10 +42,7 @@ public class ArmorEnchantFuncProcedure {
 		legg = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.LEGS) : ItemStack.EMPTY).copy();
 		boot = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.FEET) : ItemStack.EMPTY).copy();
 		if (entity.tickCount % 10 == 0) {
-			if (lvl > 0) {
-				DeductPlayerSanityProcedure.execute(entity, lvl * 2);
-			}
-		}
+        }
 		if (entity.tickCount % 40 == 10) {
 			if (IsInquisitionSuitProcedure.execute(entity) > 1.5) {
 				VanguardPlayerBuffProcedure.execute(world, x, y, z, entity, 6);

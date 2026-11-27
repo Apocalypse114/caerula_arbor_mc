@@ -45,13 +45,13 @@ public class FeeferSummonProcedure {
 			} else {
 				type = CaerulaArborModEntities.COLLECTOR_PROKARYOTE.get();
 			}
-			if (type != null){
-				Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-				if (toSpawn != null) {
-					EmrelySyncTeamProcedure.execute(entity, toSpawn);
-					toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-				}
-			}
+            {
+                Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                if (toSpawn != null) {
+                    EmrelySyncTeamProcedure.execute(entity, toSpawn);
+                    toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
 			if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
 				if (world.getRandom().nextDouble() <= 0.33) {
 					rand = world.getRandom().nextDouble();
@@ -66,14 +66,12 @@ public class FeeferSummonProcedure {
 					} else {
 						type = CaerulaArborModEntities.CRACKER_ABYSSAL.get();
 					}
-					if (type != null){
-						Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-						if (toSpawn != null) {
-							EmrelySyncTeamProcedure.execute(entity, toSpawn);
-							toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-						}
-					}
-				}
+                    Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                    if (toSpawn != null) {
+                        EmrelySyncTeamProcedure.execute(entity, toSpawn);
+                        toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                    }
+                }
 			}
 			if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 4) {
 				if (world.getRandom().nextDouble() <= 0.001 && GetSeabornAroundProcedure.execute(world, x, y, z, entity) >= 8) {
@@ -89,14 +87,12 @@ public class FeeferSummonProcedure {
 					} else {
 						type = CaerulaArborModEntities.SUPER_BIG_CAT.get();
 					}
-					if (type != null){
-						Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-						if (toSpawn != null) {
-							EmrelySyncTeamProcedure.execute(entity, toSpawn);
-							toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-						}
-					}
-				}
+                    Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                    if (toSpawn != null) {
+                        EmrelySyncTeamProcedure.execute(entity, toSpawn);
+                        toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                    }
+                }
 			}
 		}
 	}

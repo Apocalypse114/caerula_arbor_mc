@@ -42,7 +42,7 @@ public class GrandEndspeakerAdvProcedure {
 		CaerulaArborModVariables.MapVariables.get(world).endspeaker_abolities = 0;
 		CaerulaArborModVariables.MapVariables.get(world).syncData(world);
 		for (Entity entityiterator : new ArrayList<>(world.players())) {
-			if ((entity.level().dimension()) == (entityiterator.level().dimension()) && (entityiterator != null ? entity.distanceTo(entityiterator) : -1) < 64) {
+			if (entity.level().dimension() == entityiterator.level().dimension() && entity.distanceTo(entityiterator) < 64) {
 				if (entityiterator instanceof ServerPlayer _player) {
 					Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:silent_interruption"));
 					AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);

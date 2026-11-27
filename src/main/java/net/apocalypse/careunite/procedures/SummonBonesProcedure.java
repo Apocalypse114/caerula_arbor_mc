@@ -24,45 +24,45 @@ public class SummonBonesProcedure {
 			return;
 		if (ModGriefSettingsProcedure.execute(world)) {
 			if ((world.getBlockState(BlockPos.containing(x, y, z))).canBeReplaced()) {
-				{
-					BlockPos _bp = BlockPos.containing(x, y, z);
-					BlockState _bs = (CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp4
-							? CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState().setValue(_withbp4, ((world.getFluidState(BlockPos.containing(x, y, z)).createLegacyBlock()).getBlock() == Blocks.WATER))
-							: CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState());
-					BlockState _bso = world.getBlockState(_bp);
-					for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-						Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-						if (_property != null && _bs.getValue(_property) != null)
-							try {
-								_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-							} catch (Exception e) {
-							}
-					}
-					world.setBlock(_bp, _bs, 3);
-				}
-				world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState()));
+                BlockPos _bp = BlockPos.containing(x, y, z);
+                BlockState _bs = (CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp4
+                        ? CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState().setValue(_withbp4, ((world.getFluidState(BlockPos.containing(x, y, z)).createLegacyBlock()).getBlock() == Blocks.WATER))
+                        : CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState());
+                BlockState _bso = world.getBlockState(_bp);
+                for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                    Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                    if (_property != null) {
+                        _bs.getValue(_property);
+                        try {
+                            _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                        } catch (Exception e) {
+                        }
+                    }
+                }
+                world.setBlock(_bp, _bs, 3);
+                world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState()));
 			}
 			for (Direction directioniterator : Direction.values()) {
 				if (Math.random() < 0.5) {
 					if ((world.getBlockState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ()))).canBeReplaced()) {
-						{
-							BlockPos _bp = BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ());
-							BlockState _bs = (CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp29
-									? CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState().setValue(_withbp29,
-											((world.getFluidState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ())).createLegacyBlock()).getBlock() == Blocks.WATER))
-									: CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState());
-							BlockState _bso = world.getBlockState(_bp);
-							for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
-								Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
-								if (_property != null && _bs.getValue(_property) != null)
-									try {
-										_bs = _bs.setValue(_property, (Comparable) entry.getValue());
-									} catch (Exception e) {
-									}
-							}
-							world.setBlock(_bp, _bs, 3);
-						}
-						world.levelEvent(2001, BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ()),
+                        BlockPos _bp = BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ());
+                        BlockState _bs = (CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp29
+                                ? CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState().setValue(_withbp29,
+                                        ((world.getFluidState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ())).createLegacyBlock()).getBlock() == Blocks.WATER))
+                                : CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState());
+                        BlockState _bso = world.getBlockState(_bp);
+                        for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                            Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                            if (_property != null) {
+                                _bs.getValue(_property);
+                                try {
+                                    _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                                } catch (Exception e) {
+                                }
+                            }
+                        }
+                        world.setBlock(_bp, _bs, 3);
+                        world.levelEvent(2001, BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ()),
 								Block.getId(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState()));
 					}
 				}

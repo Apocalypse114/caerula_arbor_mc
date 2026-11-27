@@ -35,7 +35,7 @@ public class TellerSkillreleaseProcedure {
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null) && enemy.isAlive()) {
 			if (sklp >= 400) {
-				if (!world.isClientSide() && (enemy != null ? entity.distanceTo(enemy) : -1) <= 8) {
+				if (!world.isClientSide() && entity.distanceTo(enemy) <= 8) {
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:firstteller_skill")), SoundSource.HOSTILE, (float) 2.4, 1);
@@ -43,7 +43,8 @@ public class TellerSkillreleaseProcedure {
 							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:firstteller_skill")), SoundSource.HOSTILE, (float) 2.4, 1, false);
 						}
 					}
-					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    LivingEntity _entity = (LivingEntity) entity;
+                    if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 65, 0, false, false));
 					if (entity instanceof FirstTellerEntity) {
 						((FirstTellerEntity) entity).setAnimation("animation.firstspeak.skill");

@@ -1,14 +1,13 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.entity.ChieslerPetEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 
 public class ChieslerSittingProcedure {
 	public static void execute(Entity entity) {
@@ -19,9 +18,9 @@ public class ChieslerSittingProcedure {
 		owner = entity instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (entity instanceof ChieslerPetEntity _datEntL2 && _datEntL2.getEntityData().get(ChieslerPetEntity.DATA_SITTING)) {
-			if (!(entity instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(MobEffects.MOVEMENT_SLOWDOWN))) {
-				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+			if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+				if (!_datEntL2.level().isClientSide())
+					_datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
 			}
 			entity.setShiftKeyDown(true);
 			RemoveTargetProcedure.execute(entity);
@@ -32,7 +31,8 @@ public class ChieslerSittingProcedure {
 			RemoveTargetProcedure.execute(entity);
 		}
 		if (!(enemy == null) && enemy.isAlive()) {
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            LivingEntity _entity = (LivingEntity) entity;
+            if (!_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 10, 9, false, false));
 		}
 	}

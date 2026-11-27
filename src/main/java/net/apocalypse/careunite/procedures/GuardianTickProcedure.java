@@ -27,16 +27,17 @@ public class GuardianTickProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		Entity enemy = null;
-		double lockT = 0;
-		double damage = 0;
-		double eye = 0;
+		Entity enemy;
+		double lockT;
+		double damage;
+		double eye;
 		if (entity.isAlive()) {
 			lockT = entity instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(PromotedGuardianEntity.DATA_LOCK_TICK) : 0;
 			if (lockT > 0) {
 				if (entity instanceof PromotedGuardianEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(PromotedGuardianEntity.DATA_LOCK_TICK, (int) (lockT - 1));
-				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                Mob _mobEnt = (Mob) entity;
+                enemy = _mobEnt.getTarget();
 				if (!(enemy == null) && enemy.isAlive()) {
 					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
 					if (lockT == 29) {
@@ -51,7 +52,8 @@ public class GuardianTickProcedure {
 					}
 					if (lockT <= 20 && lockT % 2 == 1) {
 						eye = entity instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(PromotedGuardianEntity.DATA_EXTRA_EYE) : 0;
-						damage = (entity instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + eye * 0.4);
+                        LivingEntity _livingEntity13 = (LivingEntity) entity;
+                        damage = (_livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + eye * 0.4);
 						if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
 						enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), entity),

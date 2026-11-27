@@ -21,7 +21,8 @@ public class PillarPourProcedure {
 		if (sklp <= 0) {
 			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
-				if ((entity instanceof LivingEntity _liveEnt && enemy != null ? _liveEnt.hasLineOfSight(enemy) : false) && (enemy != null ? entity.distanceTo(enemy) : -1) <= 12) {
+                LivingEntity _liveEnt = (LivingEntity) entity;
+                if (_liveEnt.hasLineOfSight(enemy) && entity.distanceTo(enemy) <= 12) {
 					if (entity instanceof OceanizedPillagerEntity) {
 						((OceanizedPillagerEntity) entity).setAnimation("animation.oceanized_pillager.pour");
 					}

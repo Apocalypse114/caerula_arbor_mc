@@ -14,16 +14,16 @@ public class OceanArrowHitProcedure {
 		if (entity == null || immediatesourceentity == null || sourceentity == null)
 			return;
 		BombArrowProcedure.execute(world, immediatesourceentity);
-		CeaseInvTickProcedure.execute(world, entity, immediatesourceentity, sourceentity);
+		CeaseInvTickProcedure.execute(entity, immediatesourceentity, sourceentity);
 		if (immediatesourceentity.getPersistentData().getBoolean("batallionSkill")) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 160, 0, false, false));
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 300, 0, false, false));
 		}
-		if (sourceentity instanceof TuitionHandbowEntity) {
+		if (sourceentity instanceof TuitionHandbowEntity livingEntity7) {
 			HandbowRangedProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity, immediatesourceentity, sourceentity,
-					sourceentity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 3);
+                    livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 3);
 		}
 	}
 }

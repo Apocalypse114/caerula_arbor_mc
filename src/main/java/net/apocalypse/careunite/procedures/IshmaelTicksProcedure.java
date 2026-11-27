@@ -56,7 +56,7 @@ public class IshmaelTicksProcedure {
 					if (entity instanceof IshmaelEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(IshmaelEntity.DATA_SKILL_P, (int) (skillP - 1));
 				} else {
-					if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) < 24) {
+					if (!(enemy == null) && enemy.isAlive() && entity.distanceTo(enemy) < 24) {
 						if (skillP == 0) {
 							IshmaelRoundBuffProcedure.execute(world, x, y, z, entity);
 							if (entity instanceof IshmaelEntity _datEntSetI)
@@ -66,7 +66,7 @@ public class IshmaelTicksProcedure {
 					if (skillP < 0) {
 						IshmaelRimPtcProcedure.execute(world, x, y, z, entity);
 						if ((skillP * (-1)) % 20 == 10) {
-							IshmaelAttackProcedure.execute(world, x, y, z, entity, GetRandomEnemyForIshmaelProcedure.execute(world, x, y, z, entity));
+							IshmaelAttackProcedure.execute(world, x, y, z, entity, GetRandomEnemyForIshmaelProcedure.execute(world, entity));
 						}
 						if (entity instanceof IshmaelEntity _datEntSetI)
 							_datEntSetI.getEntityData().set(IshmaelEntity.DATA_MAX_CHARGE_P, 20);
@@ -97,9 +97,6 @@ public class IshmaelTicksProcedure {
 				if (entity instanceof IshmaelEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(IshmaelEntity.DATA_CHARGE_P, entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_MAX_CHARGE_P) : 0);
 			}
-			if (entity.tickCount % 30 == 30) {
-				IreneBurnBrandAroundProcedure.execute(world, x, y, z);
-			}
-		}
+        }
 	}
 }

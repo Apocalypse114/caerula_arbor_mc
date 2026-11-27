@@ -8,7 +8,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -55,7 +54,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.IsBishopStartedProcedure;
 import net.apocalypse.careunite.procedures.InitBishopProcedure;
 import net.apocalypse.careunite.procedures.DropRelicBishopProcedure;
@@ -373,7 +371,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 40) {
 			this.remove(BishopFishEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropRelicBishopProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
+			DropRelicBishopProcedure.execute();
 		}
 	}
 

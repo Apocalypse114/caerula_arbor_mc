@@ -65,11 +65,11 @@ public class DisoclutionShowButtonMessage {
 			return;
 		if (buttonID == 1) {
 
-			OpenEchoShowProcedure.execute(world, x, y, z, entity);
+			OpenEchoShowProcedure.execute(x, y, z, entity);
 		}
 		if (buttonID == 2) {
 
-			OpenRedemptionShowProcedure.execute(world, x, y, z, entity);
+			OpenRedemptionShowProcedure.execute(x, y, z, entity);
 		}
 	}
 

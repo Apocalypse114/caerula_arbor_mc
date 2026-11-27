@@ -22,14 +22,12 @@ public class EatEliteCavairProcedure {
 			_entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 800, 1));
 		RemoveRandomOnRejectionProcedure.execute(entity);
 		RemoveRandomOnRejectionProcedure.execute(entity);
-		{
-			double _setval = Math.min((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light + 10, 100);
-			entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-				capability.player_light = _setval;
-				capability.syncPlayerVariables(entity);
-			});
-		}
-		DeductPlayerSanityProcedure.execute(entity, 45);
+        double _setval = Math.min((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light + 10, 100);
+        entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+            capability.player_light = _setval;
+            capability.syncPlayerVariables(entity);
+        });
+        DeductPlayerSanityProcedure.execute(entity, 45);
 		if (entity instanceof ServerPlayer _player) {
 			Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:but_i_refuse"));
 			AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);

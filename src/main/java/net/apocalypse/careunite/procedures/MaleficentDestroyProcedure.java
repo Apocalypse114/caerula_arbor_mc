@@ -40,12 +40,10 @@ public class MaleficentDestroyProcedure {
 						block = (world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)));
 						hardness = block.getDestroySpeed(world, BlockPos.containing(0, 0, 0));
 						if (hardness <= 5 && hardness >= 0 && world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0 || block.getBlock() == CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()) {
-							{
-								BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
-								Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
-								world.destroyBlock(_pos, false);
-							}
-							if (world instanceof Level _level)
+                            BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
+                            Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                            world.destroyBlock(_pos, false);
+                            if (world instanceof Level _level)
 								_level.updateNeighborsAt(BlockPos.containing(x + dx, y + dy, z + dz), _level.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)).getBlock());
 							once = true;
 							if (block.getBlock() == CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()) {

@@ -1,24 +1,20 @@
 package net.apocalypse.careunite.procedures;
 
+import io.netty.buffer.Unpooled;
+import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraftforge.network.NetworkHooks;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.MenuProvider;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
-
-import io.netty.buffer.Unpooled;
-
 public class OpenCaerulaGUIProcedure {
-	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+	public static void execute(double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
 		if (entity instanceof ServerPlayer _ent) {

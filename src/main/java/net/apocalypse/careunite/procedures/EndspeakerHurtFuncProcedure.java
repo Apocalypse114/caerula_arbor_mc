@@ -22,11 +22,7 @@ public class EndspeakerHurtFuncProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, Entity entity, Entity sourceentity, double amount) {
-		execute(null, world, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, Entity entity, Entity sourceentity, double amount) {
 		if (entity == null || sourceentity == null)
 			return;
 		if (InquirybilityProcedure.execute(world, 3)) {

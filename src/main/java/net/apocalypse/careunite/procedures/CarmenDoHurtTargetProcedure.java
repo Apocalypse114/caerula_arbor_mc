@@ -24,7 +24,7 @@ public class CarmenDoHurtTargetProcedure {
 			return;
 		CaerulaArborMod.queueServerWork(9, () -> {
 			if (sourceentity.isAlive()) {
-				if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {
+				if (sourceentity.distanceTo(entity) <= 3) {
 					if (world instanceof Level _level) {
 						if (!_level.isClientSide()) {
 							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, (float) 2.33,

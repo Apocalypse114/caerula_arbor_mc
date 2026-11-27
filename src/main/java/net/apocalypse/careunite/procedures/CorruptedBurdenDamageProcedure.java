@@ -31,11 +31,7 @@ public class CorruptedBurdenDamageProcedure {
 		}
 	}
 
-	public static void execute(LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
-		execute(null, world, x, y, z, damagesource, entity, sourceentity, amount);
-	}
-
-	private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
+    private static void execute(@Nullable Event event, LevelAccessor world, double x, double y, double z, DamageSource damagesource, Entity entity, Entity sourceentity, double amount) {
 		if (damagesource == null || entity == null || sourceentity == null)
 			return;
 		Entity skadiCorrupted = null;
@@ -54,16 +50,14 @@ public class CorruptedBurdenDamageProcedure {
 			if (skadiCorrupted == null) {
 				return;
 			}
-			if ((skadiCorrupted != null ? entity.distanceTo(skadiCorrupted) : -1) > 16) {
+			if (entity.distanceTo(skadiCorrupted) > 16) {
 				return;
 			}
-			if (skadiCorrupted == entity) {
+            if (skadiCorrupted == sourceentity) {
 				return;
 			}
-			if (skadiCorrupted == sourceentity) {
-				return;
-			}
-			if (entity == (skadiCorrupted instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null)) {
+            Mob _mobEnt = (Mob) skadiCorrupted;
+            if (entity == (Entity) _mobEnt.getTarget()) {
 				return;
 			}
 			if ((skadiCorrupted instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_phase) : 0) < 0.5) {

@@ -50,14 +50,12 @@ public class OceanizePlayerProcedure {
 							_player.getAdvancements().award(_adv, criteria);
 					}
 				}
-				{
-					double _setval = 0;
-					entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-						capability.disoclusion = _setval;
-						capability.syncPlayerVariables(entity);
-					});
-				}
-			}
+                double _setval = 0;
+                entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                    capability.disoclusion = _setval;
+                    capability.syncPlayerVariables(entity);
+                });
+            }
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.infect")), SoundSource.PLAYERS, 2, 1);

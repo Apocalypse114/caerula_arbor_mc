@@ -24,12 +24,10 @@ public class SetEchoTimeProcedure {
 				info = info.replace("<t>", "" + time);
 				info = info.replace("<name>", entityiterator.getDisplayName().getString());
 				ResetRewardLimitProcedure.execute(entityiterator, index, time);
-				{
-					final String _success = info;
-					final boolean _informAdmins = true;
-					arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
-				}
-			}
+                final String _success = info;
+                final boolean _informAdmins = true;
+                arguments.getSource().sendSuccess(() -> Component.literal(_success), _informAdmins);
+            }
 		} catch (CommandSyntaxException e) {
 			e.printStackTrace();
 		}

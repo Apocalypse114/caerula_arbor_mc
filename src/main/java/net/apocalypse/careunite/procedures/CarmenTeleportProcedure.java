@@ -34,20 +34,17 @@ public class CarmenTeleportProcedure {
 		if (!enemy.isAlive()) {
 			return;
 		}
-		if ((enemy != null ? entity.distanceTo(enemy) : -1) > 24) {
+		if (entity.distanceTo(enemy) > 24) {
 			return;
 		}
 		xx = enemy.getX();
 		yy = enemy.getY();
 		zz = enemy.getZ();
-		dama = entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-		{
-			Entity _ent = entity;
-			_ent.teleportTo((xx + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)), yy, (zz + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)));
-			if (_ent instanceof ServerPlayer _serverPlayer)
-				_serverPlayer.connection.teleport((xx + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)), yy, (zz + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)), _ent.getYRot(), _ent.getXRot());
-		}
-		if (world instanceof Level _level) {
+        LivingEntity _livingEntity7 = (LivingEntity) entity;
+        dama = _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+        Entity _ent = entity;
+        _ent.teleportTo((xx + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)), yy, (zz + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)));
+        if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, 3, 1);
 			} else {

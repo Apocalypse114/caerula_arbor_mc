@@ -39,8 +39,7 @@ public class DragonBreathExplodeProcedure {
 		String uuid1 = "";
 		double d = 0;
 		double T = 0;
-		double thita = 0;
-		boolean isFromPlayer = false;
+        boolean isFromPlayer = false;
 		if (world.isClientSide()) {
 			return;
 		}
@@ -82,31 +81,29 @@ public class DragonBreathExplodeProcedure {
 				d = d * 1.35;
 			}
 			isFromPlayer = owner instanceof Player;
-			{
-				final Vec3 _center = new Vec3(x, y, z);
-				List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-				for (Entity entityiterator : _entfound) {
-					if (!(entityiterator instanceof LivingEntity)) {
-						continue;
-					}
-					if (entityiterator == owner) {
-						continue;
-					}
-					if (CheckBreathTargetProcedure.execute(entityiterator, enemy, owner)) {
-						if ((entityiterator != null ? entity.distanceTo(entityiterator) : -1) <= 2.5) {
-							entityiterator.hurt(
-									new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), entity, owner),
-									(float) d);
-							DeductPlayerSanityProcedure.execute(entityiterator, d * 20);
-							if (isFromPlayer) {
-								if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 60, 0, false, false));
-							}
-						}
-					}
-				}
-			}
-			if (world instanceof Level _level) {
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (!(entityiterator instanceof LivingEntity)) {
+                    continue;
+                }
+                if (entityiterator == owner) {
+                    continue;
+                }
+                if (CheckBreathTargetProcedure.execute(entityiterator, enemy, owner)) {
+                    if (entity.distanceTo(entityiterator) <= 2.5) {
+                        entityiterator.hurt(
+                                new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), entity, owner),
+                                (float) d);
+                        DeductPlayerSanityProcedure.execute(entityiterator, d * 20);
+                        if (isFromPlayer) {
+                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 60, 0, false, false));
+                        }
+                    }
+                }
+            }
+            if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_explode")), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
 				} else {

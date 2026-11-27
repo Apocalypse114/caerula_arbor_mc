@@ -13,8 +13,8 @@ public class RunvolutionThrowWaveProcedure {
 		for (int index0 = 0; index0 < 8; index0++) {
 			if (!world.isEmptyBlock(BlockPos.containing(x, y - index0 - 1, z))) {
 				if (world instanceof ServerLevel _level) {
-					Entity entityToSpawn = CaerulaArborModEntities.RUNVOLUTION_WAVE.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-				}
+                    CaerulaArborModEntities.RUNVOLUTION_WAVE.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                }
 				return;
 			}
 		}

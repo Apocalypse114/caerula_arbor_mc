@@ -1,15 +1,14 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.OceanziedWitchEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.OceanziedWitchEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
 
 public class WitchSkillsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -21,7 +20,7 @@ public class WitchSkillsProcedure {
 			sklp = entity instanceof OceanziedWitchEntity _datEntI ? _datEntI.getEntityData().get(OceanziedWitchEntity.DATA_skillp) : 0;
 			if (sklp <= 0) {
 				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-				if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) <= 9) {
+				if (!(enemy == null) && enemy.isAlive() && entity.distanceTo(enemy) <= 9) {
 					if (entity instanceof OceanziedWitchEntity) {
 						((OceanziedWitchEntity) entity).setAnimation("animation.oceanized_witch.throw");
 					}

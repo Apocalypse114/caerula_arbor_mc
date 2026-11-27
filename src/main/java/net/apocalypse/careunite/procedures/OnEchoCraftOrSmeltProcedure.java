@@ -15,8 +15,7 @@ public class OnEchoCraftOrSmeltProcedure {
 			return;
 		double migEvo = 0;
 		double perc = 0;
-		ItemStack reward = ItemStack.EMPTY;
-		if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+        if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
 			return;
 		}
 		if (GetEchoRemouldProcedure.execute(entity) != 0) {
