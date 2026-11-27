@@ -56,7 +56,7 @@ public class TriggerEchoProcedure {
 								}
 								if (entity instanceof Player _player && !_player.level().isClientSide())
 									_player.displayClientMessage(
-											Component.literal(("\u00A7c" + Component.translatable("gameplay.caerula_arbor_reunite.echo.get").getString() + Component.translatable(EchoNameFromIndexProcedure.execute(rejection)).getString())), false);
+											Component.literal(("§c" + Component.translatable("gameplay.caerula_arbor_reunite.echo.get").getString() + Component.translatable(EchoNameFromIndexProcedure.execute(rejection)).getString())), false);
 								ResetRewardLimitProcedure.execute(entity, rejection, 2400);
 							}
 						}

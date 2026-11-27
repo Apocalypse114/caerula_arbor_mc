@@ -16,7 +16,7 @@ public class HoarderDropTuriaProcedure {
 		ItemStack drop = ItemStack.EMPTY;
 		String name = "";
 		name = entity.getDisplayName().getString();
-		if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT) && ((name).equals("\u56FE\u8389\u5A05") || (name).equals("Turia"))) {
+		if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT) && ((name).equals("图莉娅") || (name).equals("Turia"))) {
 			drop = new ItemStack(Items.PUFFERFISH).copy();
 			drop.setHoverName(Component.literal(name));
 			if (world instanceof ServerLevel _level) {

@@ -49,16 +49,16 @@ public class UpgradeSilenceProcedure {
 					CaerulaArborModVariables.MapVariables.get(world).syncData(world);
 					if (stra == 1) {
 						num = "I";
-						prefix = "\u00A7p";
+						prefix = "§p";
 					} else if (stra == 2) {
 						num = "II";
-						prefix = "\u00A7p";
+						prefix = "§p";
 					} else if (stra == 3) {
 						num = "III";
-						prefix = "\u00A7c";
+						prefix = "§c";
 					} else if (stra == 4) {
 						num = "IV";
-						prefix = "\u00A74";
+						prefix = "§4";
 					}
 					if (CaerulaConfigsConfiguration.EVOSOUND.get()) {
 						for (Entity entityiterator : new ArrayList<>(world.players())) {

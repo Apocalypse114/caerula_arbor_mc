@@ -82,7 +82,7 @@ public class PlayerEatFuncProcedure {
 					curLife = LifePointUtils.getLifePoint(_plr);
 					if (curLife < maxLife) {
 						ChangePlayerLPOrShieldProcedure.execute(entity.level(), entity, true, life, "food.saturation");
-						_plr.displayClientMessage(Component.literal(("\u00A7a" + str.replace("{num}", "" + Math.round(life)))), true);
+						_plr.displayClientMessage(Component.literal(("§a" + str.replace("{num}", "" + Math.round(life)))), true);
 					}
 				}
 			}
@@ -92,11 +92,11 @@ public class PlayerEatFuncProcedure {
 					index = stringiterator.indexOf(",", 0);
 				}
 				if (index < 0) {
-					index = stringiterator.indexOf("\uFF0C ", 0);
+					index = stringiterator.indexOf("， ", 0);
 					if (index >= 0) CaerulaArborMod.LOGGER.warn("Fullwidth Comma found in {}, try the halfwidth one?", stringiterator);
 				}
 				if (index < 0) {
-					index = stringiterator.indexOf("\uFF0C", 0);
+					index = stringiterator.indexOf("，", 0);
 					if (index >= 0) CaerulaArborMod.LOGGER.warn("Fullwidth Comma found in {}, try the halfwidth one?", stringiterator);
 				}
 				if (index < 0) {

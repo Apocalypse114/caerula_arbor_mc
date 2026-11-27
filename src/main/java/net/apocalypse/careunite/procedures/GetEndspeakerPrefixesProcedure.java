@@ -27,9 +27,9 @@ public class GetEndspeakerPrefixesProcedure {
 			prefixes = Component.translatable("entity.caerula_arbor_reunite.endspeaker.prefix.all").getString();
 		}
 		if (count >= 4) {
-			prefixes = "\u00A7b" + prefixes;
+			prefixes = "§b" + prefixes;
 		} else if (count >= 2) {
-			prefixes = "\u00A7e" + prefixes;
+			prefixes = "§e" + prefixes;
 		}
 		if (!(prefixes).isEmpty()) {
 			entity.setCustomName(Component.literal((prefixes + "" + entity.getDisplayName().getString())));

@@ -80,7 +80,7 @@ public class FindNearestSwallowableMobProcedure {
 						minPlayerDist = curPlayerDist;
 						player = entityiterator;
 					}
-				} else if (aMaya == null && ((entityiterator.getDisplayName().getString()).equals("\u963F\u739B\u96C5") || (entityiterator.getDisplayName().getString()).equals("Amaya"))) {
+				} else if (aMaya == null && ((entityiterator.getDisplayName().getString()).equals("阿玛雅") || (entityiterator.getDisplayName().getString()).equals("Amaya"))) {
 					if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"))) || (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity) {
 						aMaya = entityiterator;
 					}

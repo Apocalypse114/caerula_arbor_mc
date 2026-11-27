@@ -10,7 +10,7 @@ public class SliderSetTExtureProcedure {
 			return;
 		String name = "";
 		name = entity.getDisplayName().getString();
-		if ((name).equals("\u5B89\u59AE\u5854") || (name).equals("Anneta")) {
+		if ((name).equals("安妮塔") || (name).equals("Anneta")) {
 			if (entity instanceof SliderFishEntity animatable)
 				animatable.setTexture("slider_with_box");
 		}
