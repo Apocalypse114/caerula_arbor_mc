@@ -9,11 +9,11 @@ import net.minecraft.client.model.HierarchicalModel;
 
 import net.apocalypse.careunite.entity.TombstoneUndertideSmallEntity;
 import net.apocalypse.careunite.client.model.animations.TombstoneUndertidesAnimation;
-import net.apocalypse.careunite.client.model.ModelTombstoneUndertidesSmall;
+import net.apocalypse.careunite.client.model.TombstoneUndertidesSmallModel;
 
-public class TombstoneUndertideSmallRenderer extends MobRenderer<TombstoneUndertideSmallEntity, ModelTombstoneUndertidesSmall<TombstoneUndertideSmallEntity>> {
+public class TombstoneUndertideSmallRenderer extends MobRenderer<TombstoneUndertideSmallEntity, TombstoneUndertidesSmallModel<TombstoneUndertideSmallEntity>> {
 	public TombstoneUndertideSmallRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(ModelTombstoneUndertidesSmall.LAYER_LOCATION)), 0.4f);
+		super(context, new AnimatedModel(context.bakeLayer(TombstoneUndertidesSmallModel.LAYER_LOCATION)), 0.4f);
 	}
 
 	@Override
@@ -21,7 +21,7 @@ public class TombstoneUndertideSmallRenderer extends MobRenderer<TombstoneUndert
 		return new ResourceLocation("caerula_arbor_reunite:textures/entities/tombstone_undertides_small.png");
 	}
 
-	private static final class AnimatedModel extends ModelTombstoneUndertidesSmall<TombstoneUndertideSmallEntity> {
+	private static final class AnimatedModel extends TombstoneUndertidesSmallModel<TombstoneUndertideSmallEntity> {
 		private final ModelPart root;
 		private final HierarchicalModel animator = new HierarchicalModel<TombstoneUndertideSmallEntity>() {
 			@Override

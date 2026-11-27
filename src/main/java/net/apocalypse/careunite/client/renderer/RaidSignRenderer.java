@@ -9,7 +9,7 @@ import net.minecraft.client.model.HierarchicalModel;
 
 import net.apocalypse.careunite.entity.RaidSignEntity;
 import net.apocalypse.careunite.client.model.animations.raid_signAnimation;
-import net.apocalypse.careunite.client.model.Modelraid_sign;
+import net.apocalypse.careunite.client.model.RaidSignModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import com.mojang.math.Axis;
@@ -21,9 +21,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 
-public class RaidSignRenderer extends MobRenderer<RaidSignEntity, Modelraid_sign<RaidSignEntity>> {
+public class RaidSignRenderer extends MobRenderer<RaidSignEntity, RaidSignModel<RaidSignEntity>> {
 	public RaidSignRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(Modelraid_sign.LAYER_LOCATION)), 0f);
+		super(context, new AnimatedModel(context.bakeLayer(RaidSignModel.LAYER_LOCATION)), 0f);
 	}
 
 	private static final ResourceLocation MAIN = new ResourceLocation("caerula_arbor_reunite:textures/entities/raid_sign.png");
@@ -36,7 +36,7 @@ public class RaidSignRenderer extends MobRenderer<RaidSignEntity, Modelraid_sign
 		return MAIN;
 	}
 
-	private static final class AnimatedModel extends Modelraid_sign<RaidSignEntity> {
+	private static final class AnimatedModel extends RaidSignModel<RaidSignEntity> {
 		private final ModelPart root;
 		private final HierarchicalModel animator = new HierarchicalModel<RaidSignEntity>() {
 			@Override

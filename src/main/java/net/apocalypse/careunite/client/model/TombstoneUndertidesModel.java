@@ -18,10 +18,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 // Made with Blockbench 4.12.6
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class ModelTombstoneUndertides<T extends Entity> extends EntityModel<T> {
+public class TombstoneUndertidesModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "model_tombstone_undertides"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "tombstone_undertides"), "main");
 	public final ModelPart body;
 	public final ModelPart upper;
 	public final ModelPart flower;
@@ -38,7 +38,7 @@ public class ModelTombstoneUndertides<T extends Entity> extends EntityModel<T> {
 	public final ModelPart piece_6;
 	public final ModelPart sub_piece_6;
 
-	public ModelTombstoneUndertides(ModelPart root) {
+	public TombstoneUndertidesModel(ModelPart root) {
 		this.body = root.getChild("body");
 		this.upper = this.body.getChild("upper");
 		this.flower = this.body.getChild("flower");

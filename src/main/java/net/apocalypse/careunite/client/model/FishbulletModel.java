@@ -15,25 +15,24 @@ import net.minecraft.client.model.EntityModel;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-// Made with Blockbench 4.12.5
+// Made with Blockbench 4.12.4
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class Modeloceanarrow_model<T extends Entity> extends EntityModel<T> {
+public class FishbulletModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "modeloceanarrow_model"), "main");
-	public final ModelPart arrow;
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "fishbullet"), "main");
+	public final ModelPart bone;
 
-	public Modeloceanarrow_model(ModelPart root) {
-		this.arrow = root.getChild("arrow");
+	public FishbulletModel(ModelPart root) {
+		this.bone = root.getChild("bone");
 	}
 
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
-		PartDefinition arrow = partdefinition.addOrReplaceChild("arrow", CubeListBuilder.create().texOffs(0, -5).addBox(0.0F, -8.0F, -2.5F, 0.0F, 16.0F, 5.0F, new CubeDeformation(0.0F)).texOffs(0, 0)
-				.addBox(-2.5F, -8.0F, 0.0F, 5.0F, 16.0F, 0.0F, new CubeDeformation(0.0F)).texOffs(0, 11).addBox(-2.5F, -7.0F, -2.5F, 5.0F, 0.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-		return LayerDefinition.create(meshdefinition, 15, 16);
+		PartDefinition bone = partdefinition.addOrReplaceChild("bone", CubeListBuilder.create().texOffs(4, 5).mirror().addBox(-1.0F, -1.0F, -1.0F, 2.0F, 2.0F, 2.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(0.0F, 15.0F, 0.0F));
+		return LayerDefinition.create(meshdefinition, 16, 16);
 	}
 
 	@Override
@@ -42,6 +41,6 @@ public class Modeloceanarrow_model<T extends Entity> extends EntityModel<T> {
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-		arrow.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		bone.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

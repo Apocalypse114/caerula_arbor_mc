@@ -25,8 +25,7 @@ import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.client.model.Modelmaster_alchemist;
+import net.apocalypse.careunite.client.model.MasterAlchemistModel;
 import net.apocalypse.careunite.procedures.IsAlchemistSuitProcedure;
 
 import java.util.function.Consumer;
@@ -120,7 +119,7 @@ public abstract class MasterAlchemistItem extends ArmorItem {
 			consumer.accept(new IClientItemExtensions() {
 				@Override
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelmaster_alchemist cache = new Modelmaster_alchemist(Minecraft.getInstance().getEntityModels().bakeLayer(Modelmaster_alchemist.LAYER_LOCATION));
+					MasterAlchemistModel cache = new MasterAlchemistModel(Minecraft.getInstance().getEntityModels().bakeLayer(MasterAlchemistModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel, 
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.head, 
@@ -147,7 +146,7 @@ public abstract class MasterAlchemistItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelmaster_alchemist cache = new Modelmaster_alchemist(Minecraft.getInstance().getEntityModels().bakeLayer(Modelmaster_alchemist.LAYER_LOCATION));
+					MasterAlchemistModel cache = new MasterAlchemistModel(Minecraft.getInstance().getEntityModels().bakeLayer(MasterAlchemistModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel,cache.nope, cache.body, cache.armRight, cache.armLeft,
 							cache.nope, cache.nope, living
@@ -182,7 +181,7 @@ public abstract class MasterAlchemistItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelmaster_alchemist cache = new Modelmaster_alchemist(Minecraft.getInstance().getEntityModels().bakeLayer(Modelmaster_alchemist.LAYER_LOCATION));
+					MasterAlchemistModel cache = new MasterAlchemistModel(Minecraft.getInstance().getEntityModels().bakeLayer(MasterAlchemistModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel,cache.nope, cache.nope,cache.nope, cache.nope,
 							cache.legLeft, cache.legRight, living
@@ -208,7 +207,7 @@ public abstract class MasterAlchemistItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelmaster_alchemist cache = new Modelmaster_alchemist(Minecraft.getInstance().getEntityModels().bakeLayer(Modelmaster_alchemist.LAYER_LOCATION));
+					MasterAlchemistModel cache = new MasterAlchemistModel(Minecraft.getInstance().getEntityModels().bakeLayer(MasterAlchemistModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel,cache.nope, cache.nope,cache.nope, cache.nope,
 							cache.bootLeft, cache.bootRight, living

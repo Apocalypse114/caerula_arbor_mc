@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.FakerggShootEntity;
-import net.apocalypse.careunite.client.model.Modelfakebullet;
+import net.apocalypse.careunite.client.model.FakebulletModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class FakerggShootRenderer extends EntityRenderer<FakerggShootEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/fakebullet.png");
-	private final Modelfakebullet model;
+	private final FakebulletModel model;
 
 	public FakerggShootRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelfakebullet(context.bakeLayer(Modelfakebullet.LAYER_LOCATION));
+		model = new FakebulletModel(context.bakeLayer(FakebulletModel.LAYER_LOCATION));
 	}
 
 	@Override

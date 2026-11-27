@@ -1,6 +1,5 @@
 package net.apocalypse.careunite.client.renderer;
 
-import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -9,7 +8,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.TypheousSignEntity;
-import net.apocalypse.careunite.client.model.Modeltypheous_sign;
+import net.apocalypse.careunite.client.model.TypheousSignModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +16,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class TypheousSignRenderer extends EntityRenderer<TypheousSignEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/typheous_sign.png");
-	private final Modeltypheous_sign model;
+	private final TypheousSignModel model;
 
 	public TypheousSignRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modeltypheous_sign(context.bakeLayer(Modeltypheous_sign.LAYER_LOCATION));
+		model = new TypheousSignModel(context.bakeLayer(TypheousSignModel.LAYER_LOCATION));
 	}
 
 	@Override

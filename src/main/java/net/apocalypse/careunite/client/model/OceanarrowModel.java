@@ -15,24 +15,25 @@ import net.minecraft.client.model.EntityModel;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-// Made with Blockbench 4.12.6
+// Made with Blockbench 4.12.5
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class ModelOceanizedSnifferEgg<T extends Entity> extends EntityModel<T> {
+public class OceanarrowModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "model_oceanized_sniffer_egg"), "main");
-	public final ModelPart egg;
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "oceanarrow"), "main");
+	public final ModelPart arrow;
 
-	public ModelOceanizedSnifferEgg(ModelPart root) {
-		this.egg = root.getChild("egg");
+	public OceanarrowModel(ModelPart root) {
+		this.arrow = root.getChild("arrow");
 	}
 
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
-		PartDefinition egg = partdefinition.addOrReplaceChild("egg", CubeListBuilder.create().texOffs(0, 0).addBox(-7.0F, -16.0F, -6.0F, 14.0F, 16.0F, 12.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
-		return LayerDefinition.create(meshdefinition, 52, 28);
+		PartDefinition arrow = partdefinition.addOrReplaceChild("arrow", CubeListBuilder.create().texOffs(0, -5).addBox(0.0F, -8.0F, -2.5F, 0.0F, 16.0F, 5.0F, new CubeDeformation(0.0F)).texOffs(0, 0)
+				.addBox(-2.5F, -8.0F, 0.0F, 5.0F, 16.0F, 0.0F, new CubeDeformation(0.0F)).texOffs(0, 11).addBox(-2.5F, -7.0F, -2.5F, 5.0F, 0.0F, 5.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+		return LayerDefinition.create(meshdefinition, 15, 16);
 	}
 
 	@Override
@@ -41,6 +42,6 @@ public class ModelOceanizedSnifferEgg<T extends Entity> extends EntityModel<T> {
 
 	@Override
 	public void renderToBuffer(PoseStack poseStack, VertexConsumer vertexConsumer, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-		egg.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
+		arrow.render(poseStack, vertexConsumer, packedLight, packedOverlay, red, green, blue, alpha);
 	}
 }

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.MonstrosityRocketEntity;
-import net.apocalypse.careunite.client.model.Modelmonstrosity_rocket;
+import net.apocalypse.careunite.client.model.MonstrosityRocketModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class MonstrosityRocketRenderer extends EntityRenderer<MonstrosityRocketEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/monstrosity_rocket.png");
-	private final Modelmonstrosity_rocket model;
+	private final MonstrosityRocketModel model;
 
 	public MonstrosityRocketRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelmonstrosity_rocket(context.bakeLayer(Modelmonstrosity_rocket.LAYER_LOCATION));
+		model = new MonstrosityRocketModel(context.bakeLayer(MonstrosityRocketModel.LAYER_LOCATION));
 	}
 
 	@Override

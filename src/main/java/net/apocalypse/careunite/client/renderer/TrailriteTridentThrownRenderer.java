@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.TrailriteTridentThrownEntity;
-import net.apocalypse.careunite.client.model.ModelTrailriteTrident;
+import net.apocalypse.careunite.client.model.TrailriteTridentModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,11 +18,11 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 
 public class TrailriteTridentThrownRenderer extends EntityRenderer<TrailriteTridentThrownEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/trident_trailrite.png");
-	private final ModelTrailriteTrident model;
+	private final TrailriteTridentModel model;
 
 	public TrailriteTridentThrownRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new ModelTrailriteTrident(context.bakeLayer(ModelTrailriteTrident.LAYER_LOCATION));
+		model = new TrailriteTridentModel(context.bakeLayer(TrailriteTridentModel.LAYER_LOCATION));
 	}
 
 	@Override

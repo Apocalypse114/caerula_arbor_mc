@@ -24,7 +24,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.client.model.Modelbatalion;
+import net.apocalypse.careunite.client.model.BatalionModel;
 
 import java.util.function.Consumer;
 import java.util.List;
@@ -34,7 +34,6 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import java.util.UUID;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import com.google.common.collect.HashMultimap;
 import net.minecraft.ChatFormatting;
 
@@ -113,7 +112,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 			consumer.accept(new IClientItemExtensions() {
 				@Override
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelbatalion cache = new Modelbatalion(Minecraft.getInstance().getEntityModels().bakeLayer(Modelbatalion.LAYER_LOCATION));
+					BatalionModel cache = new BatalionModel(Minecraft.getInstance().getEntityModels().bakeLayer(BatalionModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel, 
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.Head, 
@@ -139,7 +138,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelbatalion cache = new Modelbatalion(Minecraft.getInstance().getEntityModels().bakeLayer(Modelbatalion.LAYER_LOCATION));
+					BatalionModel cache = new BatalionModel(Minecraft.getInstance().getEntityModels().bakeLayer(BatalionModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel, 
 							cache.nope, cache.Body, cache.Right_Arm, cache.Left_Arm, cache.nope, cache.nope, cache.nope, 
@@ -165,7 +164,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelbatalion cache = new Modelbatalion(Minecraft.getInstance().getEntityModels().bakeLayer(Modelbatalion.LAYER_LOCATION));
+					BatalionModel cache = new BatalionModel(Minecraft.getInstance().getEntityModels().bakeLayer(BatalionModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel, 
 							cache.nope, cache.lower, cache.nope, cache.nope, cache.Right_Leg, cache.Left_Leg, cache.nope, 
@@ -191,7 +190,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelbatalion cache = new Modelbatalion(Minecraft.getInstance().getEntityModels().bakeLayer(Modelbatalion.LAYER_LOCATION));
+					BatalionModel cache = new BatalionModel(Minecraft.getInstance().getEntityModels().bakeLayer(BatalionModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(
 							defaultModel, 
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.Righ_Foot, cache.Left_Foot, cache.nope, 

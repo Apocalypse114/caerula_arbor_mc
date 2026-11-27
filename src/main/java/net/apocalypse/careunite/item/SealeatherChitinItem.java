@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.client.model.SealeatherChitinArmorModel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -25,10 +26,8 @@ import net.minecraft.world.level.Level;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.apocalypse.careunite.client.model.Modelsealeather_chitin_armor;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import com.google.common.collect.HashMultimap;
@@ -104,7 +103,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 			consumer.accept(new IClientItemExtensions() {
 				@Override
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelsealeather_chitin_armor cache = new Modelsealeather_chitin_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelsealeather_chitin_armor.LAYER_LOCATION));
+					SealeatherChitinArmorModel cache = new SealeatherChitinArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(SealeatherChitinArmorModel.LAYER_LOCATION));
 					return buildArmorModel(
 							defaultModel, 
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.helmet, 
@@ -152,7 +151,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelsealeather_chitin_armor cache = new Modelsealeather_chitin_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelsealeather_chitin_armor.LAYER_LOCATION));
+					SealeatherChitinArmorModel cache = new SealeatherChitinArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(SealeatherChitinArmorModel.LAYER_LOCATION));
 					return buildArmorModel(
 							defaultModel,cache.nope, cache.chestplt, cache.chestarmR, cache.chesarmL,
 							cache.nope, cache.nope, living
@@ -192,7 +191,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelsealeather_chitin_armor cache = new Modelsealeather_chitin_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelsealeather_chitin_armor.LAYER_LOCATION));
+					SealeatherChitinArmorModel cache = new SealeatherChitinArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(SealeatherChitinArmorModel.LAYER_LOCATION));
 					return buildArmorModel(
 							defaultModel,cache.nope, cache.nope, cache.nope, cache.nope,
 							cache.legL, cache.legR, living
@@ -224,7 +223,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelsealeather_chitin_armor cache = new Modelsealeather_chitin_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelsealeather_chitin_armor.LAYER_LOCATION));
+					SealeatherChitinArmorModel cache = new SealeatherChitinArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(SealeatherChitinArmorModel.LAYER_LOCATION));
 					return buildArmorModel(
 							defaultModel,cache.nope, cache.nope,cache.nope, cache.nope,
 							cache.bootL, cache.bootR, living
@@ -239,7 +238,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 		}
 	}
 
-	//public Modelsealeather_chitin_armor cache = null;
+	//public SealeatherChitinArmorModel cache = null;
 
 	@OnlyIn(Dist.CLIENT)
 	protected static HumanoidModel buildArmorModel(

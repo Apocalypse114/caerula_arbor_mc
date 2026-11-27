@@ -15,26 +15,28 @@ import net.minecraft.client.model.EntityModel;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-// Made with Blockbench 5.2.1
+// Made with Blockbench 5.2.2
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class Modeltypheous_sign<T extends Entity> extends EntityModel<T> {
+public class BeaconSignModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "modeltypheous_sign"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "beacon_sign"), "main");
 	public final ModelPart bone;
 
-	public Modeltypheous_sign(ModelPart root) {
+	public BeaconSignModel(ModelPart root) {
 		this.bone = root.getChild("bone");
 	}
 
 	public static LayerDefinition createBodyLayer() {
 		MeshDefinition meshdefinition = new MeshDefinition();
 		PartDefinition partdefinition = meshdefinition.getRoot();
-		PartDefinition bone = partdefinition.addOrReplaceChild("bone", CubeListBuilder.create().texOffs(-32, 0).addBox(-16.0F, 0.25F, -16.0F, 32.0F, 0.0F, 32.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.25F, 0.0F));
-		PartDefinition cube_r1 = bone.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(-32, 32).addBox(-24.0F, 0.0F, -8.0F, 32.0F, 0.0F, 32.0F, new CubeDeformation(0.0F)),
-				PartPose.offsetAndRotation(0.0F, 0.0F, -11.0F, 0.0F, 0.7854F, 0.0F));
-		return LayerDefinition.create(meshdefinition, 64, 64);
+		PartDefinition bone = partdefinition.addOrReplaceChild("bone",
+				CubeListBuilder.create().texOffs(-16, 0).addBox(-8.0F, 0.5F, -8.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)).texOffs(-16, 16).addBox(-8.0F, 0.5F, -24.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)),
+				PartPose.offset(0.0F, 0.0F, 0.0F));
+		PartDefinition cube_r1 = bone.addOrReplaceChild("cube_r1", CubeListBuilder.create().texOffs(-16, 16).addBox(-8.0F, 0.0F, -8.0F, 16.0F, 0.0F, 16.0F, new CubeDeformation(0.0F)),
+				PartPose.offsetAndRotation(0.0F, 0.5F, 16.0F, 0.0F, 3.1416F, 0.0F));
+		return LayerDefinition.create(meshdefinition, 32, 32);
 	}
 
 	@Override

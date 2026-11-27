@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.PrayerSplashEntity;
-import net.apocalypse.careunite.client.model.Modelfishbullet_Converted;
+import net.apocalypse.careunite.client.model.FishbulletModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class PrayerSplashRenderer extends EntityRenderer<PrayerSplashEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/splashbullet.png");
-	private final Modelfishbullet_Converted model;
+	private final FishbulletModel model;
 
 	public PrayerSplashRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelfishbullet_Converted(context.bakeLayer(Modelfishbullet_Converted.LAYER_LOCATION));
+		model = new FishbulletModel(context.bakeLayer(FishbulletModel.LAYER_LOCATION));
 	}
 
 	@Override

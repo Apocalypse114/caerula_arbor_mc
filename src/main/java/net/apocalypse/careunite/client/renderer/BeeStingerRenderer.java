@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.BeeStingerEntity;
-import net.apocalypse.careunite.client.model.Modelbee_stinger;
+import net.apocalypse.careunite.client.model.BeeStingerModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class BeeStingerRenderer extends EntityRenderer<BeeStingerEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/bee_stinger.png");
-	private final Modelbee_stinger model;
+	private final BeeStingerModel model;
 
 	public BeeStingerRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelbee_stinger(context.bakeLayer(Modelbee_stinger.LAYER_LOCATION));
+		model = new BeeStingerModel(context.bakeLayer(BeeStingerModel.LAYER_LOCATION));
 	}
 
 	@Override

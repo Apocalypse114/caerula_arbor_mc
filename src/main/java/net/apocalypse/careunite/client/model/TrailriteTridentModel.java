@@ -18,14 +18,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 // Made with Blockbench 4.12.6
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class ModelTrailriteTrident<T extends Entity> extends EntityModel<T> {
+public class TrailriteTridentModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "model_trailrite_trident"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "trailrite_trident"), "main");
 	public final ModelPart trident;
 	public final ModelPart tie;
 
-	public ModelTrailriteTrident(ModelPart root) {
+	public TrailriteTridentModel(ModelPart root) {
 		this.trident = root.getChild("trident");
 		this.tie = this.trident.getChild("tie");
 	}

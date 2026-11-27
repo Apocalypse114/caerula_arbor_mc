@@ -18,10 +18,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 // Made with Blockbench 5.2.1
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class Modelinquisition_armor<T extends Entity> extends EntityModel<T> {
+public class InquisitionArmorModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "modelinquisition_armor"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "inquisition_armor"), "main");
 	public final ModelPart Helmet;
 	public final ModelPart hat;
 	public final ModelPart LeftArm;
@@ -34,7 +34,7 @@ public class Modelinquisition_armor<T extends Entity> extends EntityModel<T> {
 	public final ModelPart LeftLeg;
 	public final ModelPart nope;
 
-	public Modelinquisition_armor(ModelPart root) {
+	public InquisitionArmorModel(ModelPart root) {
 		this.Helmet = root.getChild("Helmet");
 		this.hat = this.Helmet.getChild("hat");
 		this.LeftArm = root.getChild("LeftArm");

@@ -15,25 +15,25 @@ import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.entity.TombstoneUndertidesEntity;
 import net.apocalypse.careunite.client.model.animations.TombstoneUndertidesAnimation;
-import net.apocalypse.careunite.client.model.ModelTombstoneVariantDisplay;
-import net.apocalypse.careunite.client.model.ModelTombstoneUndertides;
+import net.apocalypse.careunite.client.model.TombstoneVariantDisplayModel;
+import net.apocalypse.careunite.client.model.TombstoneUndertidesModel;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-public class TombstoneUndertidesRenderer extends MobRenderer<TombstoneUndertidesEntity, ModelTombstoneUndertides<TombstoneUndertidesEntity>> {
+public class TombstoneUndertidesRenderer extends MobRenderer<TombstoneUndertidesEntity, TombstoneUndertidesModel<TombstoneUndertidesEntity>> {
 	public TombstoneUndertidesRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(ModelTombstoneUndertides.LAYER_LOCATION)), 0.5f);
-		this.addLayer(new RenderLayer<TombstoneUndertidesEntity, ModelTombstoneUndertides<TombstoneUndertidesEntity>>(this) {
+		super(context, new AnimatedModel(context.bakeLayer(TombstoneUndertidesModel.LAYER_LOCATION)), 0.5f);
+		this.addLayer(new RenderLayer<TombstoneUndertidesEntity, TombstoneUndertidesModel<TombstoneUndertidesEntity>>(this) {
 
 			@Override
 			public void render(PoseStack poseStack, MultiBufferSource bufferSource, int light, TombstoneUndertidesEntity entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
 				ResourceLocation 
 LAYER_TEXTURE = new ResourceLocation(getVariantDisplay(entity));
 				VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.eyes(LAYER_TEXTURE));
-				EntityModel model = new ModelTombstoneVariantDisplay(Minecraft.getInstance()
+				EntityModel model = new TombstoneVariantDisplayModel(Minecraft.getInstance()
 					.getEntityModels()
-					.bakeLayer(ModelTombstoneVariantDisplay.LAYER_LOCATION));
+					.bakeLayer(TombstoneVariantDisplayModel.LAYER_LOCATION));
 				this.getParentModel().copyPropertiesTo(model);
 				model.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
 				model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
@@ -51,7 +51,7 @@ LAYER_TEXTURE = new ResourceLocation(getVariantDisplay(entity));
 		return "caerula_arbor_reunite:textures/entities/tomb_variant_"+tomb.getEntityData().get(TombstoneUndertidesEntity.DATA_Varint)+".png";
 	}
 
-	private static final class AnimatedModel extends ModelTombstoneUndertides<TombstoneUndertidesEntity> {
+	private static final class AnimatedModel extends TombstoneUndertidesModel<TombstoneUndertidesEntity> {
 		private final ModelPart root;
 		private final HierarchicalModel animator = new HierarchicalModel<TombstoneUndertidesEntity>() {
 			@Override

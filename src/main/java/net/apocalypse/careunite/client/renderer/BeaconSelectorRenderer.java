@@ -9,9 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.BeaconSelectorEntity;
-import net.apocalypse.careunite.client.model.Modelbeacon_sign;
 
-import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.LightTexture;
@@ -21,7 +19,7 @@ public class BeaconSelectorRenderer extends EntityRenderer<BeaconSelectorEntity>
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/white.png");
 	private static final ResourceLocation nos = new ResourceLocation("caerula_arbor_reunite:textures/entities/white.png");
 
-//	private final Modelbeacon_sign model;
+//	private final BeaconSignModel model;
 
 	public BeaconSelectorRenderer(EntityRendererProvider.Context context) {
 		super(context);

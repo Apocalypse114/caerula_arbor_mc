@@ -12,21 +12,21 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.entity.SkeletonSlashEntity;
-import net.apocalypse.careunite.client.model.Modelwither_slash;
+import net.apocalypse.careunite.client.model.WitherSlashModel;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-public class SkeletonSlashRenderer extends MobRenderer<SkeletonSlashEntity, Modelwither_slash<SkeletonSlashEntity>> {
+public class SkeletonSlashRenderer extends MobRenderer<SkeletonSlashEntity, WitherSlashModel<SkeletonSlashEntity>> {
 	public SkeletonSlashRenderer(EntityRendererProvider.Context context) {
-		super(context, new Modelwither_slash<SkeletonSlashEntity>(context.bakeLayer(Modelwither_slash.LAYER_LOCATION)), 0.5f);
-		this.addLayer(new RenderLayer<SkeletonSlashEntity, Modelwither_slash<SkeletonSlashEntity>>(this) {
+		super(context, new WitherSlashModel<SkeletonSlashEntity>(context.bakeLayer(WitherSlashModel.LAYER_LOCATION)), 0.5f);
+		this.addLayer(new RenderLayer<SkeletonSlashEntity, WitherSlashModel<SkeletonSlashEntity>>(this) {
 			final ResourceLocation LAYER_TEXTURE = new ResourceLocation("caerula_arbor_reunite:textures/entities/skeleton_slash.png");
 
 			@Override
 			public void render(PoseStack poseStack, MultiBufferSource bufferSource, int light, SkeletonSlashEntity entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
 				VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.eyes(LAYER_TEXTURE));
-				EntityModel model = new Modelwither_slash(Minecraft.getInstance().getEntityModels().bakeLayer(Modelwither_slash.LAYER_LOCATION));
+				EntityModel model = new WitherSlashModel(Minecraft.getInstance().getEntityModels().bakeLayer(WitherSlashModel.LAYER_LOCATION));
 				this.getParentModel().copyPropertiesTo(model);
 				model.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
 				model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);

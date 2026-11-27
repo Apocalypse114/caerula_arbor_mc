@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.client.model.InquisitionArmorModel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -24,8 +25,6 @@ import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.client.model.Modelinquisition_armor;
 
 import java.util.function.Consumer;
 import java.util.List;
@@ -37,7 +36,7 @@ import java.util.UUID;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 public abstract class InquisitionArmorItem extends ArmorItem {
-	//public Modelinquisition_armor cache = null;
+	//public InquisitionArmorModel cache = null;
 
 	public InquisitionArmorItem(ArmorItem.Type type, Item.Properties properties) {
 		super(new ArmorMaterial() {
@@ -118,7 +117,7 @@ public abstract class InquisitionArmorItem extends ArmorItem {
 			consumer.accept(new IClientItemExtensions() {
 				@Override
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelinquisition_armor cache = new Modelinquisition_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelinquisition_armor.LAYER_LOCATION));
+					InquisitionArmorModel cache = new InquisitionArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(InquisitionArmorModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(defaultModel,
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.nope, cache.nope,
  cache.Helmet,
@@ -145,7 +144,7 @@ public abstract class InquisitionArmorItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelinquisition_armor cache = new Modelinquisition_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelinquisition_armor.LAYER_LOCATION));
+					InquisitionArmorModel cache = new InquisitionArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(InquisitionArmorModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(defaultModel,
 							cache.nope, cache.Chestplate, cache.RightArm, cache.LeftArm, cache.nope, cache.nope,
 							living);
@@ -170,7 +169,7 @@ public abstract class InquisitionArmorItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelinquisition_armor cache = new Modelinquisition_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelinquisition_armor.LAYER_LOCATION));
+					InquisitionArmorModel cache = new InquisitionArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(InquisitionArmorModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(defaultModel,
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.RightLeg, cache.LeftLeg,
 							living);
@@ -199,7 +198,7 @@ public abstract class InquisitionArmorItem extends ArmorItem {
 				@Override
 				@OnlyIn(Dist.CLIENT)
 				public HumanoidModel getHumanoidArmorModel(LivingEntity living, ItemStack stack, EquipmentSlot slot, HumanoidModel defaultModel) {
-					Modelinquisition_armor cache = new Modelinquisition_armor(Minecraft.getInstance().getEntityModels().bakeLayer(Modelinquisition_armor.LAYER_LOCATION));
+					InquisitionArmorModel cache = new InquisitionArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(InquisitionArmorModel.LAYER_LOCATION));
 					return SealeatherChitinItem.buildArmorModel(defaultModel,
 							cache.nope, cache.nope, cache.nope, cache.nope, cache.RightBoots, cache.LeftBoots,
 							living);

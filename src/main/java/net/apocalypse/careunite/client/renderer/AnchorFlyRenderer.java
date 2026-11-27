@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.AnchorFlyEntity;
-import net.apocalypse.careunite.client.model.Modelanchor_52_fly;
+import net.apocalypse.careunite.client.model.AnchorFlyModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class AnchorFlyRenderer extends EntityRenderer<AnchorFlyEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/weapon_anchor_fly.png");
-	private final Modelanchor_52_fly model;
+	private final AnchorFlyModel model;
 
 	public AnchorFlyRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelanchor_52_fly(context.bakeLayer(Modelanchor_52_fly.LAYER_LOCATION));
+		model = new AnchorFlyModel(context.bakeLayer(AnchorFlyModel.LAYER_LOCATION));
 	}
 
 	@Override

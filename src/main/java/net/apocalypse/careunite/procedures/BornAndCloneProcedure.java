@@ -14,13 +14,6 @@ public class BornAndCloneProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		double coef = 0;
-		double coef_cur = 0;
-		double attack_index = 0;
-		double percentage = 0;
-		double armor_index = 0;
-		double n = 0;
-		double health_index = 0;
 		if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.POWER_OF_ANCHOR.get()))) {
 			if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed > 0) {
 				if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring"))) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanspawn")))

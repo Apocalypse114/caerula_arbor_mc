@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.ElectShootEntity;
-import net.apocalypse.careunite.client.model.Modelfleefish;
+import net.apocalypse.careunite.client.model.FleeFishModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ElectShootRenderer extends EntityRenderer<ElectShootEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/elec_shoot.png");
-	private final Modelfleefish model;
+	private final FleeFishModel model;
 
 	public ElectShootRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelfleefish(context.bakeLayer(Modelfleefish.LAYER_LOCATION));
+		model = new FleeFishModel(context.bakeLayer(FleeFishModel.LAYER_LOCATION));
 	}
 
 	@Override

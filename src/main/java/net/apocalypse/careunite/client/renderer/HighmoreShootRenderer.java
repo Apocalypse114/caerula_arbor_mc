@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.HighmoreShootEntity;
-import net.apocalypse.careunite.client.model.Modelhighmore_shoot;
+import net.apocalypse.careunite.client.model.HighmoreShootModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class HighmoreShootRenderer extends EntityRenderer<HighmoreShootEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/highmore_spell.png");
-	private final Modelhighmore_shoot model;
+	private final HighmoreShootModel model;
 
 	public HighmoreShootRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelhighmore_shoot(context.bakeLayer(Modelhighmore_shoot.LAYER_LOCATION));
+		model = new HighmoreShootModel(context.bakeLayer(HighmoreShootModel.LAYER_LOCATION));
 	}
 
 	@Override

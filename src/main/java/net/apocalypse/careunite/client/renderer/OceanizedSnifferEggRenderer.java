@@ -9,11 +9,11 @@ import net.minecraft.client.model.HierarchicalModel;
 
 import net.apocalypse.careunite.entity.OceanizedSnifferEggEntity;
 import net.apocalypse.careunite.client.model.animations.OceanizedSnifferEggAnimation;
-import net.apocalypse.careunite.client.model.ModelOceanizedSnifferEgg;
+import net.apocalypse.careunite.client.model.OceanizedSnifferEggModel;
 
-public class OceanizedSnifferEggRenderer extends MobRenderer<OceanizedSnifferEggEntity, ModelOceanizedSnifferEgg<OceanizedSnifferEggEntity>> {
+public class OceanizedSnifferEggRenderer extends MobRenderer<OceanizedSnifferEggEntity, OceanizedSnifferEggModel<OceanizedSnifferEggEntity>> {
 	public OceanizedSnifferEggRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(ModelOceanizedSnifferEgg.LAYER_LOCATION)), 0.5f);
+		super(context, new AnimatedModel(context.bakeLayer(OceanizedSnifferEggModel.LAYER_LOCATION)), 0.5f);
 	}
 
 	@Override
@@ -21,7 +21,7 @@ public class OceanizedSnifferEggRenderer extends MobRenderer<OceanizedSnifferEgg
 		return new ResourceLocation("caerula_arbor_reunite:textures/entities/oceanized_sniffer_egg.png");
 	}
 
-	private static final class AnimatedModel extends ModelOceanizedSnifferEgg<OceanizedSnifferEggEntity> {
+	private static final class AnimatedModel extends OceanizedSnifferEggModel<OceanizedSnifferEggEntity> {
 		private final ModelPart root;
 		private final HierarchicalModel animator = new HierarchicalModel<OceanizedSnifferEggEntity>() {
 			@Override

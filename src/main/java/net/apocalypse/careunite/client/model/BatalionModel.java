@@ -18,10 +18,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 // Made with Blockbench 5.2.2
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class Modelbatalion<T extends Entity> extends EntityModel<T> {
+public class BatalionModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "modelbatalion"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "batalion"), "main");
 	public final ModelPart Head;
 	public final ModelPart Head2;
 	public final ModelPart Waist;
@@ -35,7 +35,7 @@ public class Modelbatalion<T extends Entity> extends EntityModel<T> {
 	public final ModelPart Left_Leg;
 	public final ModelPart Right_Leg;
 
-	public Modelbatalion(ModelPart root) {
+	public BatalionModel(ModelPart root) {
 		this.Head = root.getChild("Head");
 		this.Head2 = this.Head.getChild("Head2");
 		this.Waist = root.getChild("Waist");

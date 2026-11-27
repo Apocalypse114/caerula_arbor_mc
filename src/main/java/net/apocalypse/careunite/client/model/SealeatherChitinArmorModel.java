@@ -18,10 +18,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 // Made with Blockbench 5.2.2
 // Exported for Minecraft version 1.17 or later with Mojang mappings
 // Paste this class into your mod and generate all required imports
-public class Modelsealeather_chitin_armor<T extends Entity> extends EntityModel<T> {
+public class SealeatherChitinArmorModel<T extends Entity> extends EntityModel<T> {
 	// This layer location should be baked with EntityRendererProvider.Context in
 	// the entity renderer and passed into this model's constructor
-	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "modelsealeather_chitin_armor"), "main");
+	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(new ResourceLocation("caerula_arbor_reunite", "sealeather_chitin_armor"), "main");
 	public final ModelPart Head;
 	public final ModelPart helmet;
 	public final ModelPart Body;
@@ -38,7 +38,7 @@ public class Modelsealeather_chitin_armor<T extends Entity> extends EntityModel<
 	public final ModelPart bootL;
 	public final ModelPart nope;
 
-	public Modelsealeather_chitin_armor(ModelPart root) {
+	public SealeatherChitinArmorModel(ModelPart root) {
 		this.Head = root.getChild("Head");
 		this.helmet = this.Head.getChild("helmet");
 		this.Body = root.getChild("Body");

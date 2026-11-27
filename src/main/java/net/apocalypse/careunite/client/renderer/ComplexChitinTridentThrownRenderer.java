@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.ComplexChitinTridentThrownEntity;
-import net.apocalypse.careunite.client.model.Modelchitin_trident_thrown;
+import net.apocalypse.careunite.client.model.ChitinTridentThrownModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -18,11 +18,11 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 
 public class ComplexChitinTridentThrownRenderer extends EntityRenderer<ComplexChitinTridentThrownEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/trident_complex_chitin.png");
-	private final Modelchitin_trident_thrown model;
+	private final ChitinTridentThrownModel model;
 
 	public ComplexChitinTridentThrownRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelchitin_trident_thrown(context.bakeLayer(Modelchitin_trident_thrown.LAYER_LOCATION));
+		model = new ChitinTridentThrownModel(context.bakeLayer(ChitinTridentThrownModel.LAYER_LOCATION));
 	}
 
 	@Override

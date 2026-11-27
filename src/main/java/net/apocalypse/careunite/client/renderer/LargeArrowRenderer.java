@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.LargeArrowEntity;
-import net.apocalypse.careunite.client.model.Modellarge_arrow;
+import net.apocalypse.careunite.client.model.LargeArrowModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class LargeArrowRenderer extends EntityRenderer<LargeArrowEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/large_arrow.png");
-	private final Modellarge_arrow model;
+	private final LargeArrowModel model;
 
 	public LargeArrowRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modellarge_arrow(context.bakeLayer(Modellarge_arrow.LAYER_LOCATION));
+		model = new LargeArrowModel(context.bakeLayer(LargeArrowModel.LAYER_LOCATION));
 	}
 
 	@Override

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.FleefishBulletEntity;
-import net.apocalypse.careunite.client.model.Modelfleefish;
+import net.apocalypse.careunite.client.model.FleeFishModel;
 
 import com.mojang.math.Axis;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -17,11 +17,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class FleefishBulletRenderer extends EntityRenderer<FleefishBulletEntity> {
 	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/fleefishbullet.png");
-	private final Modelfleefish model;
+	private final FleeFishModel model;
 
 	public FleefishBulletRenderer(EntityRendererProvider.Context context) {
 		super(context);
-		model = new Modelfleefish(context.bakeLayer(Modelfleefish.LAYER_LOCATION));
+		model = new FleeFishModel(context.bakeLayer(FleeFishModel.LAYER_LOCATION));
 	}
 
 	@Override

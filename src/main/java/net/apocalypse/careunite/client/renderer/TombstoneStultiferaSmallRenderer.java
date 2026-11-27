@@ -15,21 +15,21 @@ import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.entity.TombstoneStultiferaSmallEntity;
 import net.apocalypse.careunite.client.model.animations.TombstoneStultiferaSmallAnimation;
-import net.apocalypse.careunite.client.model.ModelTombstoneVariantDisplay;
-import net.apocalypse.careunite.client.model.ModelTombstoneStultiferaSmall;
+import net.apocalypse.careunite.client.model.TombstoneVariantDisplayModel;
+import net.apocalypse.careunite.client.model.TombstoneStultiferaSmallModel;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
-public class TombstoneStultiferaSmallRenderer extends MobRenderer<TombstoneStultiferaSmallEntity, ModelTombstoneStultiferaSmall<TombstoneStultiferaSmallEntity>> {
+public class TombstoneStultiferaSmallRenderer extends MobRenderer<TombstoneStultiferaSmallEntity, TombstoneStultiferaSmallModel<TombstoneStultiferaSmallEntity>> {
 	public TombstoneStultiferaSmallRenderer(EntityRendererProvider.Context context) {
-		super(context, new AnimatedModel(context.bakeLayer(ModelTombstoneStultiferaSmall.LAYER_LOCATION)), 0.4f);
-		this.addLayer(new RenderLayer<TombstoneStultiferaSmallEntity, ModelTombstoneStultiferaSmall<TombstoneStultiferaSmallEntity>>(this) {
+		super(context, new AnimatedModel(context.bakeLayer(TombstoneStultiferaSmallModel.LAYER_LOCATION)), 0.4f);
+		this.addLayer(new RenderLayer<TombstoneStultiferaSmallEntity, TombstoneStultiferaSmallModel<TombstoneStultiferaSmallEntity>>(this) {
 			
 			@Override
 			public void render(PoseStack poseStack, MultiBufferSource bufferSource, int light, TombstoneStultiferaSmallEntity entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
 				VertexConsumer vertexConsumer = bufferSource.getBuffer(RenderType.eyes(getVariantDisplay(entity)));
-				EntityModel model = new ModelTombstoneVariantDisplay(Minecraft.getInstance().getEntityModels().bakeLayer(ModelTombstoneVariantDisplay.LAYER_LOCATION));
+				EntityModel model = new TombstoneVariantDisplayModel(Minecraft.getInstance().getEntityModels().bakeLayer(TombstoneVariantDisplayModel.LAYER_LOCATION));
 				this.getParentModel().copyPropertiesTo(model);
 				model.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
 				model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
@@ -47,7 +47,7 @@ public class TombstoneStultiferaSmallRenderer extends MobRenderer<TombstoneStult
 		return new ResourceLocation("caerula_arbor_reunite:textures/entities/tomb_variant_"+tomb.getEntityData().get(TombstoneStultiferaSmallEntity.DATA_Varint)+".png");
 	}
 
-	private static final class AnimatedModel extends ModelTombstoneStultiferaSmall<TombstoneStultiferaSmallEntity> {
+	private static final class AnimatedModel extends TombstoneStultiferaSmallModel<TombstoneStultiferaSmallEntity> {
 		private final ModelPart root;
 		private final HierarchicalModel animator = new HierarchicalModel<TombstoneStultiferaSmallEntity>() {
 			@Override
