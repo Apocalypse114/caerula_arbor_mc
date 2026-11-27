@@ -27,7 +27,7 @@ public class IreneBurnBrandAroundProcedure {
 							|| toBeBurn.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_STOP.get() || toBeBurn.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_SOLID.get() || toBeBurn.getBlock() == CaerulaArborModBlocks.TRAIL_PULSE.get()) {
 						BurndownTrailProcedure.execute(world, toBeBurn, px, py, pz);
 						if (world instanceof ServerLevel _level)
-							_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), (x + 0.5), (y + 1), (z + 0.5), 16, 0.75, 0.75, 0.75, 0.15);
+							_level.sendParticles(CaerulaArborModParticleTypes.PURPLE_FLAME.get(), (x + 0.5), (y + 1), (z + 0.5), 16, 0.75, 0.75, 0.75, 0.15);
 					}
 				}
 			}

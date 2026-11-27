@@ -36,7 +36,7 @@ public class ReduceEchoTimeProcedure {
 			}
 		} else {
 			tLeft = 1600;
-			for (int i = (int) 7; i >= (int) 0; i--) {
+			for (int i = 7; i >= 0; i--) {
 				t = GetEchoProcedure.execute(entity, i);
 				if (t > 0) {
 					fff = true;

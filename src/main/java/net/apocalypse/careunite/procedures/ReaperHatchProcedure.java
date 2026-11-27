@@ -21,7 +21,7 @@ public class ReaperHatchProcedure {
 		if (blockstate.getBlock().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _getbp1 && blockstate.getValue(_getbp1)) {
 			if (Math.random() < 0.2) {
 				{
-					int _value = (int) ((blockstate.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _getip3 ? blockstate.getValue(_getip3) : -1) + 1);
+					int _value = (blockstate.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _getip3 ? blockstate.getValue(_getip3) : -1) + 1;
 					BlockPos _pos = BlockPos.containing(x, y, z);
 					BlockState _bs = world.getBlockState(_pos);
 					if (_bs.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
@@ -31,7 +31,7 @@ public class ReaperHatchProcedure {
 		}
 		if ((blockstate.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _getip6 ? blockstate.getValue(_getip6) : -1) >= 10) {
 			{
-				int _value = (int) ((blockstate.getBlock().getStateDefinition().getProperty("hatch") instanceof IntegerProperty _getip8 ? blockstate.getValue(_getip8) : -1) + 1);
+				int _value = (blockstate.getBlock().getStateDefinition().getProperty("hatch") instanceof IntegerProperty _getip8 ? blockstate.getValue(_getip8) : -1) + 1;
 				BlockPos _pos = BlockPos.containing(x, y, z);
 				BlockState _bs = world.getBlockState(_pos);
 				if (_bs.getBlock().getStateDefinition().getProperty("hatch") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))

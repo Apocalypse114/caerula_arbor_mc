@@ -36,7 +36,7 @@ public class AlchemyParticleParticle extends TextureSheetParticle {
 		super(world, x, y, z);
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
-		this.lifetime = (int) Math.max(1, 24 + (this.random.nextInt(24) - 12));
+		this.lifetime = Math.max(1, 24 + (this.random.nextInt(24) - 12));
 		this.gravity = 0.5f;
 		this.hasPhysics = true;
 		this.xd = vx * 0.1;

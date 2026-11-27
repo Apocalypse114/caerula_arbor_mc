@@ -37,7 +37,7 @@ public class NervousImpairmentParticle extends TextureSheetParticle {
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
 		this.quadSize *= 0.75f;
-		this.lifetime = (int) Math.max(1, 6 + (this.random.nextInt(4) - 2));
+		this.lifetime = Math.max(1, 6 + (this.random.nextInt(4) - 2));
 		this.gravity = 0f;
 		this.hasPhysics = false;
 		this.xd = vx * 0.25;

@@ -47,7 +47,7 @@ public class WanderingTicksProcedure {
 			_datEntSetI.getEntityData().set(OceanizedWanderingTraderEntity.DATA_INVISIBLE_TICK, (int) (invis - 1));
 		if (entity.isAlive()) {
 			phase = entity instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWanderingTraderEntity.DATA_PHASE) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			actionT = entity instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWanderingTraderEntity.DATA_ACTION_TICK) : 0;
 			curAction = entity instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWanderingTraderEntity.DATA_CURRENT_ACTION) : 0;
 			if (actionT > 0) {

@@ -27,7 +27,7 @@ public class CenserTicksProcedure {
 		double atk = 0;
 		if (entity.isAlive()) {
 			sklp = entity instanceof ConfessionCenserEntity _datEntI ? _datEntI.getEntityData().get(ConfessionCenserEntity.DATA_SKILL_P) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp > -20) {
 				if (sklp > 0) {
 					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

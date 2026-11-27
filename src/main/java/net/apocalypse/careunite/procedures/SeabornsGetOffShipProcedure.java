@@ -36,7 +36,7 @@ public class SeabornsGetOffShipProcedure {
 		Entity eee = null;
 		Entity boat = null;
 		if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanelite"))) && ModGriefSettingsProcedure.execute(world)) {
-			eee = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			eee = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(eee == null) && eee.isAlive()) {
 				boat = entity.getVehicle();
 				if (boat instanceof Boat) {

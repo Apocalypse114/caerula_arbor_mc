@@ -21,8 +21,8 @@ public class SnifferDoHurtTargetProcedure {
 					(float) (sourceentity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
 		});
 		if (sourceentity instanceof OceanizedSnifferEntity _datEntSetI)
-			_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_duration, (int) ((sourceentity instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(OceanizedSnifferEntity.DATA_duration) : 0) + 25));
+			_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_duration, (sourceentity instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(OceanizedSnifferEntity.DATA_duration) : 0) + 25);
 		if (sourceentity instanceof OceanizedSnifferEntity _datEntSetI)
-			_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_skillp1, (int) ((sourceentity instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(OceanizedSnifferEntity.DATA_skillp1) : 0) + 1));
+			_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_skillp1, (sourceentity instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(OceanizedSnifferEntity.DATA_skillp1) : 0) + 1);
 	}
 }

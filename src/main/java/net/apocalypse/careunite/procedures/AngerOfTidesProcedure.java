@@ -34,7 +34,7 @@ public class AngerOfTidesProcedure {
 		if (entity instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.SEABORN_DECREASE.get())) {
 			return;
 		}
-		curEnemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		curEnemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(curEnemy == null) && curEnemy.isAlive()) {
 			return;
 		}

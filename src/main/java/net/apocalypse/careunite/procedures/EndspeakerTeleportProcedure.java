@@ -10,7 +10,7 @@ public class EndspeakerTeleportProcedure {
 			return;
 		Entity enemy = null;
 		boolean canAttack = false;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		canAttack = !(enemy == null) && enemy.isAlive();
 		if (canAttack) {
 			{

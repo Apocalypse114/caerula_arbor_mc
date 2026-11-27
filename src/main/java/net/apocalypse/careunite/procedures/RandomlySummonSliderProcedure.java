@@ -28,8 +28,8 @@ public class RandomlySummonSliderProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
 		boolean huge = false;
 		huge = true;
-		for (int dx = (int) (-1); dx <= (int) 1; dx++) {
-			for (int dz = (int) (-1); dz <= (int) 1; dz++) {
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
 				if (!((world.getBlockState(BlockPos.containing(x + dx, y, z + dz))).getBlock() == CaerulaArborModBlocks.VIVIPAROUS_LILY.get())) {
 					huge = false;
 					break;
@@ -40,8 +40,8 @@ public class RandomlySummonSliderProcedure {
 			}
 		}
 		if (huge) {
-			for (int dx = (int) (-1); dx <= (int) 1; dx++) {
-				for (int dz = (int) (-1); dz <= (int) 1; dz++) {
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dz = -1; dz <= 1; dz++) {
 					if (!(dx == 0 && dz == 0)) {
 						world.setBlock(BlockPos.containing(x + dx, y, z + dz), Blocks.AIR.defaultBlockState(), 3);
 						if (world instanceof Level _level) {

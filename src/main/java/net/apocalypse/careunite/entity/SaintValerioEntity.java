@@ -307,7 +307,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			if (!this.isStunned() && !this.isDeadOrDying())
 				pEntity.invulnerableTime = 0;
 				if (this.level() instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PRESAINT_HIT.get()), 
+					_level.sendParticles(CaerulaArborModParticleTypes.PRESAINT_HIT.get(),
 						pEntity.getX(), (pEntity.getY() + pEntity.getBbHeight() * 0.5), pEntity.getZ(), 1, 0.2, 0.2, 0.2, 0);
 				if (this.getPhase() > 0){
 					AttributeInstance inst = this.getAttribute(Attributes.ATTACK_DAMAGE);

@@ -29,8 +29,8 @@ public class EssenceResistanceWithIceProcedure {
 		if (entity == null)
 			return;
 		if (entity.tickCount % 2 == 0 && entity instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.ESSENCE_RESISTANCE.get())) {
-			if(entity.getTicksFrozen() < 140) entity.setTicksFrozen((int) Math.max(entity.getTicksFrozen() - 1, 0));
-			entity.setRemainingFireTicks((int) Math.max(entity.getRemainingFireTicks() - 1, 0));
+			if(entity.getTicksFrozen() < 140) entity.setTicksFrozen(Math.max(entity.getTicksFrozen() - 1, 0));
+			entity.setRemainingFireTicks(Math.max(entity.getRemainingFireTicks() - 1, 0));
 		}
 	}
 }

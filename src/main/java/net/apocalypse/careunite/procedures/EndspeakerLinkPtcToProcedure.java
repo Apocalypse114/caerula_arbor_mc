@@ -31,7 +31,7 @@ public class EndspeakerLinkPtcToProcedure {
 		}
 		for (int index0 = 0; index0 < (int) size; index0++) {
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ENDSPEAKER_INV.get()), (fromX + (vx / size) * index0), (fromY + (vy / size) * index0 + 0.5), (fromZ + (vz / size) * index0), 8, 0.32, 0.5, 0.32, 0.05);
+				_level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_INV.get(), (fromX + (vx / size) * index0), (fromY + (vy / size) * index0 + 0.5), (fromZ + (vz / size) * index0), 8, 0.32, 0.5, 0.32, 0.05);
 		}
 	}
 }

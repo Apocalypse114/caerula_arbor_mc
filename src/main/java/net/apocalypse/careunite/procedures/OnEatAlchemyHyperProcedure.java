@@ -21,6 +21,6 @@ public class OnEatAlchemyHyperProcedure {
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 300, 1, false, false));
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get()), (entity.getX()), (entity.getY() + 0.8), (entity.getZ()), 24, 0.8, 0.8, 0.8, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get(), (entity.getX()), (entity.getY() + 0.8), (entity.getZ()), 24, 0.8, 0.8, 0.8, 0.1);
 	}
 }

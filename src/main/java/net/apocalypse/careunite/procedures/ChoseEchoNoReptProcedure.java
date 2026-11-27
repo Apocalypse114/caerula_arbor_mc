@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class ChoseEchoNoReptProcedure {
 	public static double execute(Entity entity){
-		return (double) execute1(entity);
+		return execute1(entity);
 	}
 	private static int execute1(Entity entity) {
 		if (entity == null)

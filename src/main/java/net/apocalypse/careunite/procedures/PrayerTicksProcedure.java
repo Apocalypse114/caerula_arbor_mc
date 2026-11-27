@@ -79,7 +79,7 @@ public class PrayerTicksProcedure {
 		} else {
 			if (entity instanceof CompassionPrayerEntity animatable)
 				animatable.setTexture("compassion_prayer_a");
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			d = entity instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 			if (entity.tickCount % 20 == 0) {
 				{

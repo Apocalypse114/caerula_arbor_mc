@@ -20,7 +20,7 @@ public class PotatoServererExplodeProcedure {
 		if (entity == null)
 			return;
 		if (entity.tickCount % 20 == 10) {
-			itemstack.setDamageValue((int) Math.min(100 + itemstack.getDamageValue(), 800));
+			itemstack.setDamageValue(Math.min(100 + itemstack.getDamageValue(), 800));
 			if (itemstack.getDamageValue() >= 799) {
 				if (Math.random() < 0.2 && !world.isClientSide()) {
 					if (world instanceof Level _level && !_level.isClientSide())

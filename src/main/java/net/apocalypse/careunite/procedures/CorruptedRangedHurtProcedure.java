@@ -28,7 +28,7 @@ public class CorruptedRangedHurtProcedure {
 		double ddd = 0;
 		double dama = 0;
 		ddd = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		{
 			final Vec3 _center = new Vec3(x, y, z);
 			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();

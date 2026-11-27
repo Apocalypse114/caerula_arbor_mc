@@ -32,7 +32,7 @@ public class TellerSkillreleaseProcedure {
 			if (entity instanceof FirstTellerEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(FirstTellerEntity.DATA_sklp, (int) (sklp + 1));
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null) && enemy.isAlive()) {
 			if (sklp >= 400) {
 				if (!world.isClientSide() && (enemy != null ? entity.distanceTo(enemy) : -1) <= 8) {

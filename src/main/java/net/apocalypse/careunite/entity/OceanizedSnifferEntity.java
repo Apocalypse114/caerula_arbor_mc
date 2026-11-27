@@ -353,7 +353,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.setAnimation("animation.oceanized_sniffer.merge");
 		this.entityData.set(DATA_duration, 40);
 		AttributeInstance brr = this.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get());
-		if (brr != null) brr.setBaseValue((float)this.getMaxHealth());
+		if (brr != null) brr.setBaseValue(this.getMaxHealth());
 		return retval;
 	}
 

@@ -23,7 +23,7 @@ public class EndspeakerChopProcedure {
 		double atk = 0;
 		boolean canAttack = false;
 		atk = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		canAttack = !(enemy == null) && enemy.isAlive();
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {

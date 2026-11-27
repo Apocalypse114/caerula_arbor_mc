@@ -92,7 +92,7 @@ public class OceanWitherTickProcedure {
 			if (entity instanceof OceanizedWitherEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedWitherEntity.DATA_duration, (int) (duration - 1));
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (skillp > 0) {
 			if (entity instanceof OceanizedWitherEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedWitherEntity.DATA_skillp, (int) (skillp - 1));

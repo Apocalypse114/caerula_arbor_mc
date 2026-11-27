@@ -40,7 +40,7 @@ public class PrayerHealTryProcedure {
 						if (entityiterator.isAlive()) {
 							LivingHeal1Procedure.execute(entityiterator, atk);
 							if (world instanceof ServerLevel _level)
-								_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.SEA_SPLASH.get()), (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 24, 1, 1, 1, 0.1);
+								_level.sendParticles(CaerulaArborModParticleTypes.SEA_SPLASH.get(), (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 24, 1, 1, 1, 0.1);
 							count = count + 1;
 							if (count >= 3) {
 								break;

@@ -45,7 +45,7 @@ import java.util.Collections;
 
 public class CrisisTableBlock extends BaseEntityBlock implements EntityBlock {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 1);
-	public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, (int) 4);
+	public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 4);
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
 
 	public CrisisTableBlock() {

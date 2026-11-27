@@ -17,7 +17,7 @@ public class GetIsharmlaSkillIndexProcedure {
 	public static double execute(LevelAccessor world, double x, double y, double z) {
 		Entity ent = null;
 		double ind = 0;
-		ent = (Entity) world.getEntitiesOfClass(IsharmlaEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true)
+		ent = world.getEntitiesOfClass(IsharmlaEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true)
 		.stream()
 		.sorted(compareDistOf(x, y, z))
 		.findFirst().orElse(null);

@@ -20,7 +20,7 @@ public class WitchSkillsProcedure {
 		if (entity.isAlive()) {
 			sklp = entity instanceof OceanziedWitchEntity _datEntI ? _datEntI.getEntityData().get(OceanziedWitchEntity.DATA_skillp) : 0;
 			if (sklp <= 0) {
-				enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) <= 9) {
 					if (entity instanceof OceanziedWitchEntity) {
 						((OceanziedWitchEntity) entity).setAnimation("animation.oceanized_witch.throw");

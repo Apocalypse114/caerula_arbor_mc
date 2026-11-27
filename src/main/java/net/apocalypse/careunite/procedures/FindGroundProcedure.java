@@ -10,7 +10,7 @@ public class FindGroundProcedure {
 		BlockState target = Blocks.AIR.defaultBlockState();
 		double findY = 0;
 		findY = 114514;
-		for (int dy = (int) 0; dy <= (int) 3; dy++) {
+		for (int dy = 0; dy <= 3; dy++) {
 			target = (world.getBlockState(BlockPos.containing(xx, yy + dy, zz)));
 			if (target.canBeReplaced() && world.getBlockFloorHeight(BlockPos.containing(xx, yy + dy - 1, zz)) > 0) {
 				findY = yy + dy;

@@ -38,7 +38,7 @@ public class IllusionerSkillsProcedure {
 		sklp1 = entity instanceof OceanizedIllusionerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedIllusionerEntity.DATA_spellP) : 0;
 		sklp2 = entity instanceof OceanizedIllusionerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedIllusionerEntity.DATA_mirrorP) : 0;
 		dura = entity instanceof OceanizedIllusionerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedIllusionerEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof OceanizedIllusionerEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedIllusionerEntity.DATA_duration, (int) (dura - 1));

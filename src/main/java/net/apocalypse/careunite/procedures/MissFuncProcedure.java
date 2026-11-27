@@ -67,7 +67,7 @@ public class MissFuncProcedure {
 					missr = ev.getMissRate();
 					if (missr > 0 && _livingEntity0.getRandom().nextDouble() * 100 < missr) {
 						if (world instanceof ServerLevel _level)
-							_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MISS.get()), x, y, z, 1, 1, 1, 1, 0.1);
+							_level.sendParticles(CaerulaArborModParticleTypes.MISS.get(), x, y, z, 1, 1, 1, 1, 0.1);
 						if (entity instanceof PredatorAbyssalEntity) {
 							((PredatorAbyssalEntity) entity).setAnimation("animation.predator.miss");
 						}

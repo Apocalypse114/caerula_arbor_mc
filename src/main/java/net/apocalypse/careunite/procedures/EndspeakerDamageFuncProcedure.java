@@ -34,7 +34,7 @@ public class EndspeakerDamageFuncProcedure {
 			return;
 		if (sourceentity instanceof Endspeaker3Entity && amount > 0) {
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get()), x, (y + 0.75), z, 8, 0.75, 0.75, 0.75, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get(), x, (y + 0.75), z, 8, 0.75, 0.75, 0.75, 0.1);
 			if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.4) {
 				if (sourceentity instanceof LivingEntity _entity)
 					_entity.setHealth((float) ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + amount * 1.4));

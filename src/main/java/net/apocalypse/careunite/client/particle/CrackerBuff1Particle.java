@@ -36,7 +36,7 @@ public class CrackerBuff1Particle extends TextureSheetParticle {
 		super(world, x, y, z);
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
-		this.lifetime = (int) Math.max(1, 28 + (this.random.nextInt(14) - 7));
+		this.lifetime = Math.max(1, 28 + (this.random.nextInt(14) - 7));
 		this.gravity = -0.2f;
 		this.hasPhysics = true;
 		this.xd = vx * 0.1;

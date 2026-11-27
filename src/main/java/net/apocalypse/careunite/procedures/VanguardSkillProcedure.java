@@ -22,7 +22,7 @@ public class VanguardSkillProcedure {
 				if (entity instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(CorrectinalPhalaxVanguardEntity.DATA_skillp, (int) (sklp1 - 1));
 			} else {
-				enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null)) {
 					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 5 && enemy.isAlive()) {
 						if (entity instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)

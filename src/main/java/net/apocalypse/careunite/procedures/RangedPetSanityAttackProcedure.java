@@ -47,8 +47,8 @@ public class RangedPetSanityAttackProcedure {
 				});
 			}
 		}.timedLoop(0, 4, 2);
-		owner = entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		owner = entity instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 40, 0, false, false));
 		if (entity instanceof CreeperPetEntity _datEntL5 && _datEntL5.getEntityData().get(CreeperPetEntity.DATA_CHARGED)) {

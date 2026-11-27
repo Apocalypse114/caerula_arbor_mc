@@ -29,7 +29,7 @@ public class CorruptedPhaseBonusProcedure {
 		Entity enemy = null;
 		ddd = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 		healPerc = 0.1;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (phase > 0.5) {
 			healPerc = 0.2;
 		}

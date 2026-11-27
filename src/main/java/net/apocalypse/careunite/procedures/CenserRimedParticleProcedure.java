@@ -14,7 +14,7 @@ public class CenserRimedParticleProcedure {
 		for (int index0 = 0; index0 < 120; index0++) {
 			angle = index0 * 3;
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.SPECTER_GLITTER.get()), (x + d * Math.sin(angle)), y, (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + d * Math.sin(angle)), y, (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
 		}
 	}
 }

@@ -51,7 +51,7 @@ public class FlameSeabornsProcedure {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				for (int index0 = 0; index0 < 120; index0++) {
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), (x + 2 * (timedloopiterator + 1) * Math.sin(Math.toRadians(index0 * 3))), y,
+						_level.sendParticles(CaerulaArborModParticleTypes.PURPLE_FLAME.get(), (x + 2 * (timedloopiterator + 1) * Math.sin(Math.toRadians(index0 * 3))), y,
 								(z + 2 * (timedloopiterator + 1) * Math.cos(Math.toRadians(index0 * 3))), 4, 0.15, 0.2, 0.15, 0.1);
 				}
 				final int tick2 = ticks;

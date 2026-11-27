@@ -91,7 +91,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 					double dx = this.wantedX - BoneFishEntity.this.getX();
 					double dy = this.wantedY - BoneFishEntity.this.getY();
 					double dz = this.wantedZ - BoneFishEntity.this.getZ();
-					float f = (float) (Mth.atan2(dz, dx) * (double) (180 / Math.PI)) - 90;
+					float f = (float) (Mth.atan2(dz, dx) * (180 / Math.PI)) - 90;
 					float f1 = (float) (this.speedModifier * BoneFishEntity.this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
 					BoneFishEntity.this.setYRot(this.rotlerp(BoneFishEntity.this.getYRot(), f, 10));
 					BoneFishEntity.this.yBodyRot = BoneFishEntity.this.getYRot();

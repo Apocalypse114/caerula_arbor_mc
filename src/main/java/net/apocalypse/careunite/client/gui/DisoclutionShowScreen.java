@@ -66,7 +66,7 @@ public class DisoclutionShowScreen extends AbstractContainerScreen<DisoclutionSh
 
 		int centerX = this.leftPos + 40;
 		int centerY = this.topPos + 56;
-		double mouthD = Math.sqrt((double)(Math.pow(mouseX - guiGraphics.guiWidth()/2, 2) + Math.pow(mouseY - guiGraphics.guiHeight()/2, 2)));
+		double mouthD = Math.sqrt(Math.pow(mouseX - guiGraphics.guiWidth()/2, 2) + Math.pow(mouseY - guiGraphics.guiHeight()/2, 2));
 		
 		if (!attention && !blood && !flesh && !neuro) {
 			guiGraphics.drawString(this.font, Component.literal("NO INFO"), centerX, centerY, 0x353535, false);

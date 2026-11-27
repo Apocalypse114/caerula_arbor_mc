@@ -32,7 +32,7 @@ public class FastHatchProcedure {
 				}
 			}.checkGamemode(entity)) {
 				{
-					int _value = (int) ((blockstate.getBlock().getStateDefinition().getProperty("hatch") instanceof IntegerProperty _getip4 ? blockstate.getValue(_getip4) : -1) + 1);
+					int _value = (blockstate.getBlock().getStateDefinition().getProperty("hatch") instanceof IntegerProperty _getip4 ? blockstate.getValue(_getip4) : -1) + 1;
 					BlockPos _pos = BlockPos.containing(x, y, z);
 					BlockState _bs = world.getBlockState(_pos);
 					if (_bs.getBlock().getStateDefinition().getProperty("hatch") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
@@ -41,7 +41,7 @@ public class FastHatchProcedure {
 				(entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
 			} else {
 				{
-					int _value = (int) ((blockstate.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _getip9 ? blockstate.getValue(_getip9) : -1) + 1);
+					int _value = (blockstate.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _getip9 ? blockstate.getValue(_getip9) : -1) + 1;
 					BlockPos _pos = BlockPos.containing(x, y, z);
 					BlockState _bs = world.getBlockState(_pos);
 					if (_bs.getBlock().getStateDefinition().getProperty("process") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))

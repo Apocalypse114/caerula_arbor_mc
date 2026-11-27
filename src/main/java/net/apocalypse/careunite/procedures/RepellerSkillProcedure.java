@@ -44,7 +44,7 @@ public class RepellerSkillProcedure {
 					}
 				}
 				if (num >= 2 || (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-					enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+					enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 					if (!(enemy == null) && (enemy != null ? entity.distanceTo(enemy) : -1) <= 4) {
 						entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
 						if (entity instanceof TideDeathrepellerEntity) {

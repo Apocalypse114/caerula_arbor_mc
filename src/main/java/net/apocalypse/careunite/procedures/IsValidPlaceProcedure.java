@@ -15,7 +15,7 @@ public class IsValidPlaceProcedure {
 				_level.playLocalSound(xx, yy, zz, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.enderman.ambient")), SoundSource.HOSTILE, 0, 1, false);
 			}
 		}
-		for (int dy = (int) 0; dy <= (int) 3; dy++) {
+		for (int dy = 0; dy <= 3; dy++) {
 			if (world.getBlockFloorHeight(BlockPos.containing(xx, yy + dy, zz)) > 0) {
 				return false;
 			}

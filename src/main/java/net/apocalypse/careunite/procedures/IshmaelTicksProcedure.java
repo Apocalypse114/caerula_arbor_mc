@@ -48,7 +48,7 @@ public class IshmaelTicksProcedure {
 				if (entity instanceof IshmaelEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(IshmaelEntity.DATA_DURATION, (int) (duration - 1));
 			}
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (skillP > -300) {
 				if (skillP > 0) {
 					if (entity instanceof IshmaelEntity _datEntSetI)
@@ -95,7 +95,7 @@ public class IshmaelTicksProcedure {
 				if (entity instanceof IshmaelEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(IshmaelEntity.DATA_CHARGED_SPELL, (int) (spell + 1));
 				if (entity instanceof IshmaelEntity _datEntSetI)
-					_datEntSetI.getEntityData().set(IshmaelEntity.DATA_CHARGE_P, (int) (entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_MAX_CHARGE_P) : 0));
+					_datEntSetI.getEntityData().set(IshmaelEntity.DATA_CHARGE_P, entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_MAX_CHARGE_P) : 0);
 			}
 			if (entity.tickCount % 30 == 30) {
 				IreneBurnBrandAroundProcedure.execute(world, x, y, z);

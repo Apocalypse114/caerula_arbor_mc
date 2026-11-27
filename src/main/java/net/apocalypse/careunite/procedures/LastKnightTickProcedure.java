@@ -32,7 +32,7 @@ public class LastKnightTickProcedure {
 		entity.setTicksFrozen(0);
 		if (entity instanceof LivingEntity _entity)
 			_entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (skillp > 0) {
 			if (entity instanceof TheLastKnightEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(TheLastKnightEntity.DATA_skillp, (int) (skillp - 1));

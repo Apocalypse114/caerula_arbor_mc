@@ -43,7 +43,7 @@ public class HollowArmorTickProcedure {
 					_datEntSetI.getEntityData().set(HollowArmorEntity.DATA_DURATION, (int) (dura - 1));
 			}
 			sklp = entity instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(HollowArmorEntity.DATA_SKILL_P) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp > -400) {
 				if (sklp > 0) {
 					if (sklp % 5 == 2) {

@@ -41,7 +41,7 @@ public class FlamarineSkillsProcedure {
 		sklp1 = entity instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(FlamarineGolemEntity.DATA_skillP1) : 0;
 		sklp2 = entity instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(FlamarineGolemEntity.DATA_skillP2) : 0;
 		dura = entity instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(FlamarineGolemEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof FlamarineGolemEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(FlamarineGolemEntity.DATA_duration, (int) (dura - 1));

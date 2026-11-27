@@ -22,7 +22,7 @@ public class WardenRangedProcedure {
 		Entity enemy = null;
 		double damage = 0;
 		double r = 0;
-		enemy = obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		r = 3;
 		if (isSonic) {
 			r = 4.5;

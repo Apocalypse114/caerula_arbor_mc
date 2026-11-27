@@ -15,8 +15,8 @@ public class DogSittingProcedure {
 			return;
 		Entity owner = null;
 		Entity enemy = null;
-		owner = entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		owner = entity instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (entity instanceof OceanizedDogEntity _datEntL2 && _datEntL2.getEntityData().get(OceanizedDogEntity.DATA_sitting)) {
 			entity.setShiftKeyDown(true);
 			if (!(entity instanceof LivingEntity _livEnt4 && _livEnt4.hasEffect(MobEffects.MOVEMENT_SLOWDOWN))) {

@@ -24,7 +24,7 @@ public class VexTicksProcedure {
 		double sklp1 = 0;
 		String uuid = "";
 		if (entity.isAlive()) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			sklp1 = entity instanceof OceanizedVexEntity _datEntI ? _datEntI.getEntityData().get(OceanizedVexEntity.DATA_leftSurvivalTick) : 0;
 			if (sklp1 <= 0) {
 				entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.STARVE)), (float) Math.max(0.075 * (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1), 1));

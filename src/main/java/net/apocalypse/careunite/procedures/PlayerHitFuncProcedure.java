@@ -69,7 +69,7 @@ public class PlayerHitFuncProcedure {
 		if (EnchantmentHelper.getItemEnchantmentLevel(CaerulaArborModEnchantments.MUTE_ATTACK.get(), mainHandItem) != 0) {
 			if (Math.random() < 0.2 * mainHandItem.getEnchantmentLevel(CaerulaArborModEnchantments.MUTE_ATTACK.get())) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), (int) (30 * mainHandItem.getEnchantmentLevel(CaerulaArborModEnchantments.MUTE_ATTACK.get())), 0, false, false));
+					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 30 * mainHandItem.getEnchantmentLevel(CaerulaArborModEnchantments.MUTE_ATTACK.get()), 0, false, false));
 			}
 		}
 		if (!event.isCanceled()) {

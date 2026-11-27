@@ -15,7 +15,7 @@ public class OnEatAlchemyBaseProcedure {
 			return;
 		LivingHeal1Procedure.execute(entity, (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 0.25);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get()), (entity.getX()), (entity.getY() + 0.75), (entity.getZ()), 16, 0.75, 0.75, 0.75, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get(), (entity.getX()), (entity.getY() + 0.75), (entity.getZ()), 16, 0.75, 0.75, 0.75, 0.1);
 		if (entity instanceof Player _player)
 			_player.giveExperiencePoints(4);
 	}

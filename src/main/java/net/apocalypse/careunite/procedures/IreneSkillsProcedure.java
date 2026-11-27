@@ -36,7 +36,7 @@ public class IreneSkillsProcedure {
 		skillp2 = entity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp2) : 0;
 		dura = entity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_duration) : 0;
 		tap = entity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_tapTick) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof IreneEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IreneEntity.DATA_duration, (int) (dura - 1));
@@ -105,7 +105,7 @@ public class IreneSkillsProcedure {
 						}
 					});
 					for (int index0 = 0; index0 < 10; index0++) {
-						CaerulaArborMod.queueServerWork((int) Math.toIntExact(Math.round(20 + index0 * 3.778)), () -> {
+						CaerulaArborMod.queueServerWork(Math.toIntExact(Math.round(20 + index0 * 3.778)), () -> {
 							if (entity.isAlive()) {
 								IreneRangedGunProcedure.execute(world, x, y, z, entity);
 							}

@@ -18,7 +18,7 @@ public class PostWitherShootProcedure {
 				immediatesourceentity.discard();
 			return;
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (enemy == null || !enemy.isAlive()) {
 			if (!immediatesourceentity.level().isClientSide())
 				immediatesourceentity.discard();

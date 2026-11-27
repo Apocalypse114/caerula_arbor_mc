@@ -15,7 +15,7 @@ public class EatPeduncleProcedure {
 			return;
 		DeductPlayerSanityProcedure.execute(entity, 60);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), x, (y + 0.9), z, 16, 0.55, 1, 0.55, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), x, (y + 0.9), z, 16, 0.55, 1, 0.55, 0.1);
 		entity.push((Mth.nextDouble(RandomSource.create(), -0.1, 0.1)), (Mth.nextDouble(RandomSource.create(), 0, 0.1)), (Mth.nextDouble(RandomSource.create(), -0.1, 0.1)));
 	}
 }

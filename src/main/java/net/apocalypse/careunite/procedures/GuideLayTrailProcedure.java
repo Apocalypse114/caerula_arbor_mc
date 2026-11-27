@@ -45,7 +45,7 @@ public class GuideLayTrailProcedure {
 									}
 								}
 								if (entity instanceof GuideAbyssalEntity _datEntSetI)
-									_datEntSetI.getEntityData().set(GuideAbyssalEntity.DATA_laylimit, (int) ((entity instanceof GuideAbyssalEntity _datEntI ? _datEntI.getEntityData().get(GuideAbyssalEntity.DATA_laylimit) : 0) - 1));
+									_datEntSetI.getEntityData().set(GuideAbyssalEntity.DATA_laylimit, (entity instanceof GuideAbyssalEntity _datEntI ? _datEntI.getEntityData().get(GuideAbyssalEntity.DATA_laylimit) : 0) - 1);
 							}
 						}
 					} else if ((entity instanceof OceanizedHorseEntity _datEntI ? _datEntI.getEntityData().get(OceanizedHorseEntity.DATA_lay_limit) : 0) > 0) {
@@ -65,7 +65,7 @@ public class GuideLayTrailProcedure {
 									}
 								}
 								if (entity instanceof OceanizedHorseEntity _datEntSetI)
-									_datEntSetI.getEntityData().set(OceanizedHorseEntity.DATA_lay_limit, (int) ((entity instanceof OceanizedHorseEntity _datEntI ? _datEntI.getEntityData().get(OceanizedHorseEntity.DATA_lay_limit) : 0) - 1));
+									_datEntSetI.getEntityData().set(OceanizedHorseEntity.DATA_lay_limit, (entity instanceof OceanizedHorseEntity _datEntI ? _datEntI.getEntityData().get(OceanizedHorseEntity.DATA_lay_limit) : 0) - 1);
 							}
 						}
 					}

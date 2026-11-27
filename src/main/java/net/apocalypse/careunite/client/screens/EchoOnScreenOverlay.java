@@ -56,7 +56,7 @@ public class EchoOnScreenOverlay {
 		int renderingIcon = 0;
 		for(int i=0;i<8;i++){
 			int t = (int) GetEchoProcedure.execute(entity, i);
-			renderState[i] = (int) t;
+			renderState[i] = t;
 			if(t != 0) renderingIcon ++;
 		}
 		int dy = -1 * getDy(renderingIcon) + CaerulaConfigsConfiguration.Y_OFFSET_ECHO.get().intValue();

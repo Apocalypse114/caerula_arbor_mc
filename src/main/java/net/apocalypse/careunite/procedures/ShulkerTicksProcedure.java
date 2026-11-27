@@ -142,7 +142,7 @@ public class ShulkerTicksProcedure {
 				if (entity instanceof LivingEntity _entity)
 					_entity.removeEffect(CaerulaArborModMobEffects.SHULKER_BUFF.get());
 			}
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (shootDelay <= 0) {
 				if (!(enemy == null) && enemy.isAlive()) {
 					if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24) {

@@ -38,7 +38,7 @@ public class RangedSanityAttackProcedure {
 		new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), x, (y + 1), z, 64, 2.5, 2, 2.5, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), x, (y + 1), z, 64, 2.5, 2, 2.5, 0.1);
 				ThirsterRimedParticleProcedure.execute(world, x, y, z, timedloopiterator + 1);
 				final int tick2 = ticks;
 				CaerulaArborMod.queueServerWork(tick2, () -> {

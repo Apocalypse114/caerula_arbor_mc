@@ -12,7 +12,7 @@ public class CooldownProcedure {
 	public static void execute(Entity entity, ItemStack itemstack) {
 		if (entity == null)
 			return;
-		itemstack.setDamageValue((int) (itemstack.getDamageValue() + 1));
+		itemstack.setDamageValue(itemstack.getDamageValue() + 1);
 		if (itemstack.getDamageValue() >= 1199) {
 			if (entity instanceof Player _player) {
 				ItemStack _stktoremove = new ItemStack(CaerulaArborModItems.CANNED_BOILED_WATER.get());

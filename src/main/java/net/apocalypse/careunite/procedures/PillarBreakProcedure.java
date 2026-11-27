@@ -12,9 +12,9 @@ import java.util.Map;
 public class PillarBreakProcedure {
 	public static void execute(LevelAccessor world, double xx, double yy, double zz) {
 		double hdns = 0;
-		for (int dx = (int) (-1); dx <= (int) 1; dx++) {
-			for (int dy = (int) (-1); dy <= (int) 5; dy++) {
-				for (int dz = (int) (-1); dz <= (int) 1; dz++) {
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dy = -1; dy <= 5; dy++) {
+				for (int dz = -1; dz <= 1; dz++) {
 					hdns = (world.getBlockState(BlockPos.containing(xx + dx, yy + dy, zz + dz))).getDestroySpeed(world, BlockPos.containing(0, 0, 0));
 					if (hdns <= 6 && hdns > 0) {
 						world.destroyBlock(BlockPos.containing(xx + dx, yy + dy, zz + dz), false);

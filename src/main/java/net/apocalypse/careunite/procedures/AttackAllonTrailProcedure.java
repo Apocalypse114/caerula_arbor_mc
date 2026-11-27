@@ -57,7 +57,7 @@ public class AttackAllonTrailProcedure {
 					new Object() {
 						void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 							if (world instanceof ServerLevel _level)
-								_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.SEA_SPLASH.get()), (entityiterator.getX() + ((x - entityiterator.getX()) / 40) * timedloopiterator),
+								_level.sendParticles(CaerulaArborModParticleTypes.SEA_SPLASH.get(), (entityiterator.getX() + ((x - entityiterator.getX()) / 40) * timedloopiterator),
 										(entityiterator.getY() + 9 + ((y - (entityiterator.getY() + 9)) / 40) * timedloopiterator), (entityiterator.getZ() + ((z - entityiterator.getZ()) / 40) * timedloopiterator), 1, 0.1, 0.1, 0.1, 0.01);
 							final int tick2 = ticks;
 							CaerulaArborMod.queueServerWork(tick2, () -> {

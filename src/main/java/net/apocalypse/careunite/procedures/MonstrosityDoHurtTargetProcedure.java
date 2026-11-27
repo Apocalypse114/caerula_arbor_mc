@@ -34,7 +34,7 @@ public class MonstrosityDoHurtTargetProcedure {
 				}
 			});
 			if (sourceentity instanceof IberiaMonstrosityEntity _datEntSetI)
-				_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_DURATION, (int) ((entity instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(IberiaMonstrosityEntity.DATA_DURATION) : 0) + 40));
+				_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_DURATION, (entity instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(IberiaMonstrosityEntity.DATA_DURATION) : 0) + 40);
 		}
 	}
 }

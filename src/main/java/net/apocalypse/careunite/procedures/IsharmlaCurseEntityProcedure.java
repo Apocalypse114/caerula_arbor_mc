@@ -29,7 +29,7 @@ public class IsharmlaCurseEntityProcedure {
 		d = (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.25 * (amplifier + 1);
 		entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:isharmla_cursed")))), (float) d);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ISHARMLA_CURSE_PARTICLE.get()), x, (y + 0.8), z, 32, 0.8, 0.8, 0.8, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.ISHARMLA_CURSE_PARTICLE.get(), x, (y + 0.8), z, 32, 0.8, 0.8, 0.8, 0.1);
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_0")), SoundSource.HOSTILE, 2, 1);

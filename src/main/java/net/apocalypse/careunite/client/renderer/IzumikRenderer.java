@@ -113,7 +113,7 @@ public class IzumikRenderer extends GeoEntityRenderer<IzumikEntity> {
 			poseStack.translate(0, 1.5f, 0);
 			if (r > 0){
 				renderFrame(poseStack, bufferSource, r, (int)R, (int)G ,(int)B, w);
-				if (t > 28) renderDodecagon(poseStack, bufferSource, r, (float)R/255f, (float)G/255f, (float)B/255f, (74f - t) / 74f);
+				if (t > 28) renderDodecagon(poseStack, bufferSource, r, R /255f, G /255f, B /255f, (74f - t) / 74f);
 			}
 			t -= 2;
 			if (t>=32 && t<= 74){

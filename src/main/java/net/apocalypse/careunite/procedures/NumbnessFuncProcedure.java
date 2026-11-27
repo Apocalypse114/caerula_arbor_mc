@@ -47,7 +47,7 @@ public class NumbnessFuncProcedure {
 				if (sourceentity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
 					_livingEntity2.getAttribute(CaerulaArborModAttributes.NUMB.get()).setBaseValue((numb - 1));
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NUMBNESS.get()), (sourceentity.getX()), (sourceentity.getY() + 1), (sourceentity.getZ()), 1, 1, 1, 1, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.NUMBNESS.get(), (sourceentity.getX()), (sourceentity.getY() + 1), (sourceentity.getZ()), 1, 1, 1, 1, 0.1);
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:numbness")), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));

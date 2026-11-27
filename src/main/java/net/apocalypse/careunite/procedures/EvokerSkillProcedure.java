@@ -25,7 +25,7 @@ public class EvokerSkillProcedure {
 		double sklp2 = 0;
 		double dist = 0;
 		if (entity.isAlive()) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			sklp1 = entity instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedEvokerEntity.DATA_skillp1) : 0;
 			sklp2 = entity instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedEvokerEntity.DATA_skillp2) : 0;
 			if (sklp1 <= 0) {

@@ -22,7 +22,7 @@ public class SkadiCorruptedParticlesProcedure {
 		for (int index0 = 0; index0 < (int) (phase + 1); index0++) {
 			r = Mth.nextDouble(RandomSource.create(), 2, 3.5);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.CORRUPTED_FISH.get()), (x + r * Math.sin(ang)), (y + 0.25), (z + r * Math.cos(ang)), 1, 0, 0, 0, 0.2);
+				_level.sendParticles(CaerulaArborModParticleTypes.CORRUPTED_FISH.get(), (x + r * Math.sin(ang)), (y + 0.25), (z + r * Math.cos(ang)), 1, 0, 0, 0, 0.2);
 		}
 	}
 }

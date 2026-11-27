@@ -39,7 +39,7 @@ public class CarmenSkillsProcedure {
 		bullet = entity instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(SaintCarmenEntity.DATA_bullet) : 0;
 		reloadP = entity instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(SaintCarmenEntity.DATA_reloadP) : 0;
 		dura = entity instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(SaintCarmenEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof SaintCarmenEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(SaintCarmenEntity.DATA_duration, (int) (dura - 1));

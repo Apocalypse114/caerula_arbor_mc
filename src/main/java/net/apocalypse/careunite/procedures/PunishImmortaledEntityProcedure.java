@@ -14,7 +14,7 @@ public class PunishImmortaledEntityProcedure {
 			return;
 		if (entity.getPersistentData().getBoolean("immortalTriggered")) {
 			entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:immortal_punishment")))),
-					(float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2));
+                    (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2);
 		}
 		entity.getPersistentData().putBoolean("immortalTriggered", false);
 	}

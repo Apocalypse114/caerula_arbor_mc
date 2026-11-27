@@ -23,7 +23,7 @@ public class HeadToOwnerProcedure {
 			return;
 		Entity owner = null;
 		Entity tgt = null;
-		owner = (Entity) world.getEntitiesOfClass(BishopFishEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
+		owner = world.getEntitiesOfClass(BishopFishEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
 			Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 				return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 			}
@@ -36,7 +36,7 @@ public class HeadToOwnerProcedure {
 				_entity.getNavigation().stop();
 		}
 		if (!(entity instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
-			tgt = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			tgt = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(null == tgt)) {
 				if ((tgt != null ? entity.distanceTo(tgt) : -1) <= 3.5) {
 					if (tgt instanceof LivingEntity _entity && !_entity.level().isClientSide())

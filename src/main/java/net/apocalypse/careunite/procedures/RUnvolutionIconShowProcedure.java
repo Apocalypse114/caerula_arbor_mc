@@ -19,16 +19,16 @@ public class RUnvolutionIconShowProcedure {
 		ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 		if (IsRunvoltuionInPhaseProcedure.execute(entity)) {
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.SEORDS_ICON.get()), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+				_level.sendParticles(CaerulaArborModParticleTypes.SEORDS_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.BOW_ICON.get()), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+				_level.sendParticles(CaerulaArborModParticleTypes.BOW_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
 		} else {
 			if (GetHealthPercProcedure.execute(entity) <= 0.5) {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.SEORDS_ICON.get()), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+					_level.sendParticles(CaerulaArborModParticleTypes.SEORDS_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
 			} else {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.BOW_ICON.get()), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+					_level.sendParticles(CaerulaArborModParticleTypes.BOW_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
 			}
 		}
 	}

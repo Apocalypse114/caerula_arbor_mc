@@ -10,6 +10,6 @@ public class FoxSelfHealProcedure {
 		Entity enemy = null;
 		double damage = 0;
 		if (sourceentity instanceof LivingEntity _entity)
-			_entity.setHealth((float) ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + 2));
+			_entity.setHealth((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + 2);
 	}
 }

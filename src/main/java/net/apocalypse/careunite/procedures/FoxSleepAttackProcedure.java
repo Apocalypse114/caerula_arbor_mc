@@ -50,7 +50,7 @@ public class FoxSleepAttackProcedure {
 			}
 			entity.setShiftKeyDown(sneak);
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null) && enemy.isAlive()) {
 			entity.setShiftKeyDown(false);
 			if (entity instanceof OceanizedFoxEntity _datEntSetL)

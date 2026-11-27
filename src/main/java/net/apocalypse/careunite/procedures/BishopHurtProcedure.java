@@ -62,7 +62,7 @@ public class BishopHurtProcedure {
 						_datEntSetI.getEntityData().set(BishopFishEntity.DATA_sklp, 500);
 				}
 				if (entity instanceof BishopFishEntity _datEntSetI)
-					_datEntSetI.getEntityData().set(BishopFishEntity.DATA_duration, (int) ((entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_duration) : 0) + 20));
+					_datEntSetI.getEntityData().set(BishopFishEntity.DATA_duration, (entity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_duration) : 0) + 20);
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_flap")), SoundSource.HOSTILE, 3, 1);

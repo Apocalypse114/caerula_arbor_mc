@@ -11,7 +11,7 @@ public class GetBarMigraProcedure {
 		if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration >= 4) {
 			return 18;
 		}
-		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_migration / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_migration + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_migration / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_migration + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 		if (rate > 1) {
 			rate = 1;
 		}

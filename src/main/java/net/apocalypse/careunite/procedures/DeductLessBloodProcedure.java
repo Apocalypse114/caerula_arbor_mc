@@ -23,7 +23,7 @@ public class DeductLessBloodProcedure {
 				if (entity instanceof LivingEntity _entity)
 					_entity.setHealth((float) health_cur);
 				for (int index0 = 0; index0 < 24; index0++) {
-					world.addParticle((SimpleParticleType) (CaerulaArborModParticleTypes.BLOODOOZE.get()), x, (y + 1.33), z, (Mth.nextDouble(RandomSource.create(), -1.25, 1.25)), (Mth.nextDouble(RandomSource.create(), -0.05, 0.05)),
+					world.addParticle(CaerulaArborModParticleTypes.BLOODOOZE.get(), x, (y + 1.33), z, (Mth.nextDouble(RandomSource.create(), -1.25, 1.25)), (Mth.nextDouble(RandomSource.create(), -0.05, 0.05)),
 							(Mth.nextDouble(RandomSource.create(), -1.25, 1.25)));
 				}
 			}

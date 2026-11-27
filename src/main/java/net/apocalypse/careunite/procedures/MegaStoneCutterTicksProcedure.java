@@ -19,11 +19,11 @@ public class MegaStoneCutterTicksProcedure {
 		Entity enemy = null;
 		sklp = entity instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(MegaStonecutterEntity.DATA_SKILL_TICk) : 0;
 		cooldown = entity instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(MegaStonecutterEntity.DATA_SKILL_COOLDOWN) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (sklp >= 1) {
 			if (entity instanceof MegaStonecutterEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(MegaStonecutterEntity.DATA_SKILL_TICk, (int) (sklp - 1));
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
 				if (entity instanceof MegaStonecutterEntity _datEntSetL)
 					_datEntSetL.getEntityData().set(MegaStonecutterEntity.DATA_SHOOTINGGG, ((enemy != null ? entity.distanceTo(enemy) : -1) <= 24));

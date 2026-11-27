@@ -53,7 +53,7 @@ public class ElectMobsTridentProcedure {
 		if (entity == null || immediatesourceentity == null)
 			return;
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ELECT_SPARK.get()), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
 		//if (immediatesourceentity.tickCount % 2 != 0) return;
 		final Vec3 _center = new Vec3(x, y, z);
 		List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class, 
@@ -67,7 +67,7 @@ public class ElectMobsTridentProcedure {
 			if (chosenOne.hurt(getSource(immediatesourceentity, entity, world), amount)){
 				chosenOne.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1));
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ELECT_SPARK.get()), 
+					_level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(),
 						chosenOne.getX(), chosenOne.getY()+0.75, chosenOne.getZ(), 4, 0.75, 0.75, 0.75, 0.1);
 			}
 		}

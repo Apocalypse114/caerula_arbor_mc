@@ -34,8 +34,8 @@ public class GivePetrepaerBufProcedure {
 			if (entity instanceof Mob _entity)
 				_entity.setTarget(null);
 		}
-		owner = entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		owner = entity instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
 			if (entity instanceof Mob _entity)
 				_entity.setTarget(null);
@@ -50,7 +50,7 @@ public class GivePetrepaerBufProcedure {
 				for (int index0 = 0; index0 < 120; index0++) {
 					angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), (x + 4 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
+						_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 4 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
 				}
 				{
 					final Vec3 _center = new Vec3(x, y, z);

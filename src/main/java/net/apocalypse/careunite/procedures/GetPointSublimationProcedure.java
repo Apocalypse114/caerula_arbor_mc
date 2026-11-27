@@ -12,6 +12,6 @@ public class GetPointSublimationProcedure {
 			return "§dFinished";
 		}
 		return Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_sublimation) + "§d/"
-				+ Math.round(12 * Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+				+ Math.round(12 * Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 	}
 }

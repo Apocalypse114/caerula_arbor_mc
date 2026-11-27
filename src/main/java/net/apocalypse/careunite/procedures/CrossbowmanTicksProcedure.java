@@ -24,7 +24,7 @@ public class CrossbowmanTicksProcedure {
 		double less = 0;
 		if (entity.isAlive()) {
 			sklp = entity instanceof PenalBatallionCrossbowmanEntity _datEntI ? _datEntI.getEntityData().get(PenalBatallionCrossbowmanEntity.DATA_SKILLP) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp > -300) {
 				if (sklp > 0) {
 					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

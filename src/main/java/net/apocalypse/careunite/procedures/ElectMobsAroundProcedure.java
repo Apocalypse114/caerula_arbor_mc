@@ -42,7 +42,7 @@ public class ElectMobsAroundProcedure {
 		if (entity == null || immediatesourceentity == null)
 			return;
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ELECT_SPARK.get()), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
 		if (immediatesourceentity.tickCount % 2 == 0) return;
 		double ddd = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 		final Vec3 _center = new Vec3(x, y, z);

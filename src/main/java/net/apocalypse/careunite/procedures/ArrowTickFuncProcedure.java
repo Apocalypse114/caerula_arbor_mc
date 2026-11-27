@@ -32,7 +32,7 @@ public class ArrowTickFuncProcedure {
 		if (entity instanceof Arrow) {
 			if (entity.getPersistentData().getDouble("TrailriteLink") > 4) {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MOIST_BOOM.get()), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
 			}
 		}
 	}

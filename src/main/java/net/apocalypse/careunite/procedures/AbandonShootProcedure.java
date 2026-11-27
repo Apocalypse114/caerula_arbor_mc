@@ -32,7 +32,7 @@ public class AbandonShootProcedure {
 			if (entity instanceof TheAbandonedEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(TheAbandonedEntity.DATA_skillp, (int) (sklp - 1));
 		} else {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) < 7) {
 				if (entity instanceof TheAbandonedEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(TheAbandonedEntity.DATA_skillp, 100);

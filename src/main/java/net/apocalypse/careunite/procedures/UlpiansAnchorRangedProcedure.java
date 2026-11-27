@@ -33,7 +33,7 @@ public class UlpiansAnchorRangedProcedure {
 		double damage = 0;
 		double r = 0;
 		double d = 0;
-		enemy = obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		r = 6;
 		damage = (obj instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate;
 		if (world instanceof Level _level) {

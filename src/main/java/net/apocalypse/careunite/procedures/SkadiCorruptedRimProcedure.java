@@ -20,7 +20,7 @@ public class SkadiCorruptedRimProcedure {
 			ang = Math.toRadians(index0 * 6 + t * 4);
 			r = 11.5 + Math.sin(index0 * 12);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.CORRUPTED_FISH.get()), (x + r * Math.sin(ang)), (y + 0.15), (z + r * Math.cos(ang)), 1, 0, 0.25, 0, 0.2);
+				_level.sendParticles(CaerulaArborModParticleTypes.CORRUPTED_FISH.get(), (x + r * Math.sin(ang)), (y + 0.15), (z + r * Math.cos(ang)), 1, 0, 0.25, 0, 0.2);
 		}
 	}
 }

@@ -36,7 +36,7 @@ public class GuardianTickProcedure {
 			if (lockT > 0) {
 				if (entity instanceof PromotedGuardianEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(PromotedGuardianEntity.DATA_LOCK_TICK, (int) (lockT - 1));
-				enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null) && enemy.isAlive()) {
 					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
 					if (lockT == 29) {

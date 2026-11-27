@@ -34,7 +34,7 @@ public class ValerioPierceAttackProcedure {
 								new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), entity),
 								(float) atk);
 						if (world instanceof ServerLevel _level)
-							_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PRESAINT_HIT.get()), (entityiterator.getX()), (entityiterator.getY() + entityiterator.getBbHeight() * 0.5), (entityiterator.getZ()), 1, 0.2, 0.2, 0.2,
+							_level.sendParticles(CaerulaArborModParticleTypes.PRESAINT_HIT.get(), (entityiterator.getX()), (entityiterator.getY() + entityiterator.getBbHeight() * 0.5), (entityiterator.getZ()), 1, 0.2, 0.2, 0.2,
 									0);
 					}
 				}

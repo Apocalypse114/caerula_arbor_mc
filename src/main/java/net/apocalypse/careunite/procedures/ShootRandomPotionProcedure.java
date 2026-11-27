@@ -28,7 +28,7 @@ public class ShootRandomPotionProcedure {
 		Entity enemy = null;
 		boolean isUndead = false;
 		if (obj.isAlive()) {
-			enemy = obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null)) {
 				obj.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + enemy.getBbHeight() * 0.9), (enemy.getZ())));
 			}

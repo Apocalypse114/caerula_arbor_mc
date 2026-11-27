@@ -73,7 +73,7 @@ public class EmployInquisitionsProcedure {
 		if (entity instanceof Player player && type != null && world instanceof ServerLevel _level){
 			if (exp >= expCost || isCreative){
 				if (shouldFlame) _level.sendParticles(
-					(SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), 
+                        CaerulaArborModParticleTypes.PURPLE_FLAME.get(),
 					(x + 0.5), (y + 1.5), (z + 0.5), 32, 0.75, 0.75, 0.75, 0.1);
 				Entity entityToSpawn = type.spawn(_level, 
 					BlockPos.containing(x + direction.getStepX(), y + direction.getStepY(), z + direction.getStepZ()),

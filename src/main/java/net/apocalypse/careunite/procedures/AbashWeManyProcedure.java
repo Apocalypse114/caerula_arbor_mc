@@ -118,7 +118,7 @@ public class AbashWeManyProcedure {
 				stra = Component.translatable("gui.caerula_arbor_reunite.evo_tree.label_strategy_migration").getString();
 			}
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ENDSPEAKER_INV.get()), (x + 0.5), (y + 1), (z + 0.5), 32, 0.75, 1, 0.75, 0.15);
+				_level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_INV.get(), (x + 0.5), (y + 1), (z + 0.5), 32, 0.75, 1, 0.75, 0.15);
 			info = (Component.translatable("item.caerula_arbor_reunite.dictationless_chapter.use").getString()).replace("{stra}", stra);
 			if (!world.isClientSide() && world.getServer() != null)
 				world.getServer().getPlayerList().broadcastSystemMessage(Component.literal(((Component.translatable("item.caerula_arbor_reunite.dictationless_chapter.broadcast").getString()).replace("<player>", entity.getDisplayName().getString()))), false);

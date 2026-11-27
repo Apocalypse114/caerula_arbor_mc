@@ -19,7 +19,7 @@ public class UlpiansRangedPullProcedure {
 		Entity enemy = null;
 		double damage = 0;
 		double r = 0;
-		enemy = obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		r = 4.5;
 		{
 			final Vec3 _center = new Vec3(x, y, z);

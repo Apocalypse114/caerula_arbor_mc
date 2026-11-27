@@ -32,7 +32,7 @@ public class IsharmlaSkillsProcedure {
 		dura = entity instanceof IsharmlaEntity _datEntI ? _datEntI.getEntityData().get(IsharmlaEntity.DATA_DURATION) : 0;
 		absP = entity instanceof IsharmlaEntity _datEntI ? _datEntI.getEntityData().get(IsharmlaEntity.DATA_ABSORPTION) : 0;
 		isMonster = entity instanceof IsharmlaEntity _datEntL5 && _datEntL5.getEntityData().get(IsharmlaEntity.DATA_IS_MONSTER);
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof IsharmlaEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_DURATION, (int) (dura - 1));

@@ -9,6 +9,6 @@ public class RewardAxolotlHealProcedure {
 		if (sourceentity == null)
 			return;
 		if (sourceentity instanceof PromotedAxolotlEntity _datEntSetI)
-			_datEntSetI.getEntityData().set(PromotedAxolotlEntity.DATA_HEAL_PER_S, (int) Math.min((sourceentity instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(PromotedAxolotlEntity.DATA_HEAL_PER_S) : 0) + 2, 40));
+			_datEntSetI.getEntityData().set(PromotedAxolotlEntity.DATA_HEAL_PER_S, Math.min((sourceentity instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(PromotedAxolotlEntity.DATA_HEAL_PER_S) : 0) + 2, 40));
 	}
 }

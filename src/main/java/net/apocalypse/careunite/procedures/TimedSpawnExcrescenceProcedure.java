@@ -34,7 +34,7 @@ public class TimedSpawnExcrescenceProcedure {
 				return;
 			}
 			if (entity.tickCount % 120 == 75
-					&& GetSeabornNumProcedure.execute(world, x, y, z) < Math.min((double) CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
+					&& GetSeabornNumProcedure.execute(world, x, y, z) < Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
 				if (entity instanceof TideutantRockSpiderEntity) {
 					((TideutantRockSpiderEntity) entity).setAnimation("animation.tidutant_rock_spider.skill");
 				}

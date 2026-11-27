@@ -18,7 +18,7 @@ public class EatPedCanProcedure {
 			return;
 		DeductPlayerSanityProcedure.execute(entity, 120);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), x, (y + 0.9), z, 24, 0.55, 1, 0.55, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), x, (y + 0.9), z, 24, 0.55, 1, 0.55, 0.1);
 		entity.push((Mth.nextDouble(RandomSource.create(), -0.15, 0.15)), (Mth.nextDouble(RandomSource.create(), 0, 0.15)), (Mth.nextDouble(RandomSource.create(), -0.15, 0.15)));
 		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COUNTER_BACK.get(), 400, 0));

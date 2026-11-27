@@ -43,7 +43,7 @@ public class OnBeaconTickProcedure {
 			laserCooldown = entity instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(YirahelBeaconEntity.DATA_LASER_COOLDOWN) : 0;
 			skillT = entity instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(YirahelBeaconEntity.DATA_SKILL_T) : 0;
 			skillCooldown = entity instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(YirahelBeaconEntity.DATA_SKILL_COOLDOWN) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			mayRelease = !world.isClientSide() && !(enemy == null) && enemy.isAlive();
 			if (atkAnim > 0) {
 				if (entity instanceof YirahelBeaconEntity _datEntSetI)

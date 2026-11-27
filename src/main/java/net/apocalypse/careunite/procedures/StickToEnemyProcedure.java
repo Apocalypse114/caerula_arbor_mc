@@ -20,7 +20,7 @@ public class StickToEnemyProcedure {
 		double ToHurt = 0;
 		double amplifi = 0;
 		if (entity instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) {
-			obj = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			obj = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(obj == null)) {
 				if ((obj != null ? entity.distanceTo(obj) : -1) <= 4) {
 					{

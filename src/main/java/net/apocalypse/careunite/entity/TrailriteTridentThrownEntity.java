@@ -149,7 +149,7 @@ public class TrailriteTridentThrownEntity extends AbstractArrow {
       }
 
       Entity entity1 = this.getOwner();
-      DamageSource damagesource = this.damageSources().trident(this, (Entity)(entity1 == null ? this : entity1));
+      DamageSource damagesource = this.damageSources().trident(this, entity1 == null ? this : entity1);
       this.dealtDamage --;
       SoundEvent soundevent = SoundEvents.TRIDENT_HIT;
       if (entity.hurt(damagesource, f)) {

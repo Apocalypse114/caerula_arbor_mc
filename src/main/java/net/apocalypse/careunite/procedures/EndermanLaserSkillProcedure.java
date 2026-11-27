@@ -34,7 +34,7 @@ public class EndermanLaserSkillProcedure {
 		if (entity.isAlive()) {
 			sklp = entity instanceof OceanizedEndermanEntity _datEntI ? _datEntI.getEntityData().get(OceanizedEndermanEntity.DATA_skillp) : 0;
 			cool = entity instanceof OceanizedEndermanEntity _datEntI ? _datEntI.getEntityData().get(OceanizedEndermanEntity.DATA_cooldown) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
 				if (sklp <= 0) {
 					if (entity instanceof OceanizedEndermanEntity _datEntSetI)

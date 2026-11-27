@@ -37,7 +37,7 @@ public class SpecterCharsParticle extends TextureSheetParticle {
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
 		this.quadSize *= 2f;
-		this.lifetime = (int) Math.max(1, 27 + (this.random.nextInt(6) - 3));
+		this.lifetime = Math.max(1, 27 + (this.random.nextInt(6) - 3));
 		this.gravity = -0.15f;
 		this.hasPhysics = true;
 		this.xd = vx * 0.5;

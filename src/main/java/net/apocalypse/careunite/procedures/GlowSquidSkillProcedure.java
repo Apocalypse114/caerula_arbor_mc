@@ -35,7 +35,7 @@ public class GlowSquidSkillProcedure {
 				if (entity instanceof PromotedGlowSquidEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(PromotedGlowSquidEntity.DATA_SKILL_P, (int) (skillP - 1));
 			} else if (transT <= 0) {
-				enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) < 6) {
 					if (entity instanceof PromotedGlowSquidEntity _datEntSetI)
 						_datEntSetI.getEntityData().set(PromotedGlowSquidEntity.DATA_SKILL_P, 240);

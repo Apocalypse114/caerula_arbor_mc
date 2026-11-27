@@ -30,7 +30,7 @@ public class NautilusSKillsProcedure {
 			return;
 		}
 		dryTick = entity instanceof NautilusHeadhunterEntity _datEntI ? _datEntI.getEntityData().get(NautilusHeadhunterEntity.DATA_DRY_TICK) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		isMounting = entity.isPassenger();
 		if (entity.isInWaterRainOrBubble() || isMounting) {
 			if (entity instanceof NautilusHeadhunterEntity _datEntSetI)

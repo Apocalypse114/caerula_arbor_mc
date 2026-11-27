@@ -40,7 +40,7 @@ public class MonstrositySkillsProcedure {
 		rangedT = entity instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(IberiaMonstrosityEntity.DATA_RANGED_SKILL_TICK) : 0;
 		shootP = entity instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(IberiaMonstrosityEntity.DATA_SHOOT_P) : 0;
 		entity.clearFire();
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof IberiaMonstrosityEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IberiaMonstrosityEntity.DATA_DURATION, (int) (dura - 1));

@@ -46,7 +46,7 @@ public class ActivateTwoEchoProcedure {
 						}
 					}
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MOIST_BOOM.get()), x, (y + 0.5), z, 8, 0.5, 0.5, 0.5, 0.1);
+						_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, (y + 0.5), z, 8, 0.5, 0.5, 0.5, 0.1);
 					ResetRewardLimitProcedure.execute(entity, rejection, 4800);
 					itemstack.getOrCreateTag().putBoolean("used", true);
 				}

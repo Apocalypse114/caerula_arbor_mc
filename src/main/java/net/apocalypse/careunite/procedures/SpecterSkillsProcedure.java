@@ -31,7 +31,7 @@ public class SpecterSkillsProcedure {
 		sklp1 = entity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_skillp1) : 0;
 		skillp2 = entity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_skillp2) : 0;
 		dura = entity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof SpecterEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(SpecterEntity.DATA_duration, (int) (dura - 1));

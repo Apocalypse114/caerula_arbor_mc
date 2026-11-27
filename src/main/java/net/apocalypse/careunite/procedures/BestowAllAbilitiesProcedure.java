@@ -11,7 +11,7 @@ public class BestowAllAbilitiesProcedure {
 		double ind = 0;
 		String info = "";
 		for (int index0 = 0; index0 < 6; index0++) {
-			BestowAbilityProcedure.execute(world, (double) index0);
+			BestowAbilityProcedure.execute(world, index0);
 		}
 		info = Component.translatable("command.endspeaker.bestow.all").getString();
 		{

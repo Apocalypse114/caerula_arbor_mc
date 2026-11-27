@@ -46,7 +46,7 @@ public class WitheriaTickProcedure {
 				_datEntSetI.getEntityData().set(OceannizedWitheriaEntity.DATA_duration, (int) (duration - 1));
 		}
 		if ((entity.getDisplayName().getString()).equals(entity.getType().getDescription().getString())) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			idle = entity instanceof OceannizedWitheriaEntity _datEntI ? _datEntI.getEntityData().get(OceannizedWitheriaEntity.DATA_idle_time) : 0;
 			if (enemy == null || !enemy.isAlive()) {
 				if (entity instanceof OceannizedWitheriaEntity _datEntSetI)

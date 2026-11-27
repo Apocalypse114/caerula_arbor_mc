@@ -26,7 +26,7 @@ public class ThirsterMapAttackProcedure {
 		double num = 0;
 		Entity enemy = null;
 		num = GetLimbNumProcedure.execute(world, x, y, z, entity);
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (num > 0) {
 			{
 				final Vec3 _center = new Vec3(x, y, z);

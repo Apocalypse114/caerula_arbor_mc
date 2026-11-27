@@ -74,7 +74,7 @@ public class CARenderUtil {
         float physicalHeight = vSize / 16.0F;
 
         float uMin = (float) uOffset / wide;
-        float uMax = (float) (uOffset + uSize) / wide;
+        float uMax = (uOffset + uSize) / wide;
         float vMin = (float) vOffset / height;
         float vMax = (float) (vOffset + vSize) / height;
 

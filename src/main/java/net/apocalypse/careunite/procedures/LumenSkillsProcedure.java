@@ -38,7 +38,7 @@ public class LumenSkillsProcedure {
 		double blink = 0;
 		double dura = 0;
 		if (entity.isAlive()) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			sklp1 = entity instanceof LumenEntity _datEntI ? _datEntI.getEntityData().get(LumenEntity.DATA_SKILLP_1) : 0;
 			sklp2 = entity instanceof LumenEntity _datEntI ? _datEntI.getEntityData().get(LumenEntity.DATA_SKILLP_2) : 0;
 			blink = entity instanceof LumenEntity _datEntI ? _datEntI.getEntityData().get(LumenEntity.DATA_BLINK_T) : 0;

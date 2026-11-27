@@ -25,7 +25,7 @@ public class SeabornAttackHuntersProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return;
-		Entity enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		Entity enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null) && enemy.isAlive()) {
 			return;
 		}

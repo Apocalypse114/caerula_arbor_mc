@@ -174,7 +174,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.goalSelector.addGoal(14, new RandomStrollGoal(this, 1, 20) {
 			@Override
 			protected Vec3 getPosition() {
-				FleeFishEntity fish = (FleeFishEntity) FleeFishEntity.this;
+				FleeFishEntity fish = FleeFishEntity.this;
 				if (fish.walking()) return super.getPosition();
 				RandomSource random = FleeFishEntity.this.getRandom();
 				double dir_x = FleeFishEntity.this.getX() + ((random.nextFloat() * 2 - 1) * 16);
@@ -184,7 +184,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 			@Override
 			public boolean canUse() {
-				FleeFishEntity fish = (FleeFishEntity) FleeFishEntity.this;
+				FleeFishEntity fish = FleeFishEntity.this;
 				return super.canUse() && !fish.walking();
 			}
 
@@ -282,7 +282,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				this.rangedAttackMob.performRangedAttack(this.target, f1);
 				this.attackTime = Mth.floor(f * (float) (this.attackIntervalMax - this.attackIntervalMin) + (float) this.attackIntervalMin);
 			} else if (this.attackTime < 0) {
-				this.attackTime = Mth.floor(Mth.lerp(Math.sqrt(d0) / (double) this.attackRadius, (double) this.attackIntervalMin, (double) this.attackIntervalMax));
+				this.attackTime = Mth.floor(Mth.lerp(Math.sqrt(d0) / (double) this.attackRadius, this.attackIntervalMin, this.attackIntervalMax));
 			} else
 				((FleeFishEntity) rangedAttackMob).entityData.set(SHOOT, false);
 		}

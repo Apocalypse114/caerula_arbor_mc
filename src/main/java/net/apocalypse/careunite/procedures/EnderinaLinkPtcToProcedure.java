@@ -18,7 +18,7 @@ public class EnderinaLinkPtcToProcedure {
 		size = Math.max(Math.min(Math.round(Math.sqrt(Math.pow(vx, 2) + Math.pow(vy, 2) + Math.pow(vz, 2))), 32), 1);
 		for (int index0 = 0; index0 < (int) size; index0++) {
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EDERMAN_PTC.get()), (fromX + (vx / size) * index0), (fromY + (vy / size) * index0 + 1), (fromZ + (vz / size) * index0), 1, 0, 0, 0, 0.01);
+				_level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (fromX + (vx / size) * index0), (fromY + (vy / size) * index0 + 1), (fromZ + (vz / size) * index0), 1, 0, 0, 0, 0.01);
 		}
 	}
 }

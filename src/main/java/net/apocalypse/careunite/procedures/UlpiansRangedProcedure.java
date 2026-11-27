@@ -31,7 +31,7 @@ public class UlpiansRangedProcedure {
 		Entity enemy = null;
 		double damage = 0;
 		double r = 0;
-		enemy = obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		r = 3;
 		if (obj instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.PATH_TO_UNCOVER.get())) {
 			if (world instanceof Level _level) {

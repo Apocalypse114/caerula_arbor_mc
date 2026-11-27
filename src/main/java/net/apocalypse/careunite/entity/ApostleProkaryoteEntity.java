@@ -367,7 +367,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double dx = this.wantedX - entity.getX();
 				double dy = this.wantedY - entity.getY();
 				double dz = this.wantedZ - entity.getZ();
-				float f = (float) (Mth.atan2(dz, dx) * (double) (180 / Math.PI)) - 90;
+				float f = (float) (Mth.atan2(dz, dx) * (180 / Math.PI)) - 90;
 				float f1 = (float) (this.speedModifier * entity.getAttribute(ForgeMod.SWIM_SPEED.get()).getValue());
 				entity.setYRot(this.rotlerp(entity.getYRot(), f, 10));
 				entity.yBodyRot = entity.getYRot();

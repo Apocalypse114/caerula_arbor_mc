@@ -30,7 +30,7 @@ public class RunvolutionMatrixAttackProcedure {
 		Entity owner = null;
 		double d = 0;
 		double n = 0;
-		owner = (Entity) world.getEntitiesOfClass(RunvolutionEntity.class, AABB.ofSize(new Vec3(x, y, z), 24, 24, 24), e -> true).stream().sorted(new Object() {
+		owner = world.getEntitiesOfClass(RunvolutionEntity.class, AABB.ofSize(new Vec3(x, y, z), 24, 24, 24), e -> true).stream().sorted(new Object() {
 			Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 				return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 			}

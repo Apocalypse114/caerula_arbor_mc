@@ -57,7 +57,7 @@ public class DragonBreathPurchaseProcedure {
 				}
 			}.entityFromStringUUID(uuid1, (Level) world);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EDERMAN_PTC.get()), x, (y + 0.25), z, 3, 0.1, 0.1, 0.1, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), x, (y + 0.25), z, 3, 0.1, 0.1, 0.1, 0.1);
 			if (!(enemy == null) && enemy.isAlive()) {
 				entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 0.5), (enemy.getZ())));
 				if (entity.tickCount > 20) {
@@ -68,7 +68,7 @@ public class DragonBreathPurchaseProcedure {
 					}
 				}
 			} else {
-				enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(enemy == null) && enemy.isAlive()) {
 					if (entity instanceof MoistDragonBreathEntity _datEntSetS)
 						_datEntSetS.getEntityData().set(MoistDragonBreathEntity.DATA_TARGET, (enemy.getStringUUID()));

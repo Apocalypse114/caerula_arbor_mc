@@ -131,7 +131,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public EntityDimensions getDimensions(Pose p_33597_) {
-		return super.getDimensions(p_33597_).scale((float) 1.125f);
+		return super.getDimensions(p_33597_).scale(1.125f);
 	}
 
 	@Override
@@ -243,7 +243,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				this.rangedAttackMob.performRangedAttack(this.target, f1);
 				this.attackTime = Mth.floor(f * (float) (this.attackIntervalMax - this.attackIntervalMin) + (float) this.attackIntervalMin);
 			} else if (this.attackTime < 0) {
-				this.attackTime = Mth.floor(Mth.lerp(Math.sqrt(d0) / (double) this.attackRadius, (double) this.attackIntervalMin, (double) this.attackIntervalMax));
+				this.attackTime = Mth.floor(Mth.lerp(Math.sqrt(d0) / (double) this.attackRadius, this.attackIntervalMin, this.attackIntervalMax));
 			} else
 				((PromotedElderGuardianEntity) rangedAttackMob).entityData.set(SHOOT, false);
 		}

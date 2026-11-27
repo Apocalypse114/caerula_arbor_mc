@@ -90,7 +90,7 @@ public class EnderinaSkillsProcedure {
 		} else {
 			entity.setShiftKeyDown(false);
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_DURATION, (int) (dura - 1));
@@ -118,18 +118,18 @@ public class EnderinaSkillsProcedure {
 					}
 				}
 				for (int index0 = 0; index0 < 8; index0++) {
-					CaerulaArborMod.queueServerWork((int) 12 + index0 * 5, () -> {
+					CaerulaArborMod.queueServerWork(12 + index0 * 5, () -> {
 						if (entity.isAlive()) {
 							CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, Mth.nextInt(RandomSource.create(), 0, 1));
 						}
 					});
 					if (P > 0.5) {
-						CaerulaArborMod.queueServerWork((int) 14 + index0 * 5, () -> {
+						CaerulaArborMod.queueServerWork(14 + index0 * 5, () -> {
 							if (entity.isAlive()) {
 								CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, Mth.nextInt(RandomSource.create(), 0, 1));
 							}
 						});
-						CaerulaArborMod.queueServerWork((int) 15 + index0 * 5, () -> {
+						CaerulaArborMod.queueServerWork(15 + index0 * 5, () -> {
 							if (entity.isAlive()) {
 								CastDragonBreathProcedure.execute(world, entity.getX(), entity.getY() + 3, entity.getZ(), entity, entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, Mth.nextInt(RandomSource.create(), 0, 1));
 							}

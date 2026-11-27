@@ -41,7 +41,7 @@ public class LancXiaoChopProcedure {
 				_serverPlayer.connection.teleport(tx, ty, tz, _ent.getYRot(), _ent.getXRot());
 		}
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get()), tx, (ty + 0.75), tz, 18, 0.75, 0.75, 0.75, 0.15);
+			_level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get(), tx, (ty + 0.75), tz, 18, 0.75, 0.75, 0.75, 0.15);
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(tx, ty, tz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:endspeaker_attack_hit")), SoundSource.PLAYERS, (float) 1.5, 1);

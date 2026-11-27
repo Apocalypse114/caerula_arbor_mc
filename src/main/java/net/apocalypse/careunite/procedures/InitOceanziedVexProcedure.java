@@ -11,6 +11,6 @@ public class InitOceanziedVexProcedure {
 		if (entity == null)
 			return;
 		if (entity instanceof OceanizedVexEntity _datEntSetI)
-			_datEntSetI.getEntityData().set(OceanizedVexEntity.DATA_leftSurvivalTick, (int) (600 + Mth.nextInt(RandomSource.create(), 0, 1800)));
+			_datEntSetI.getEntityData().set(OceanizedVexEntity.DATA_leftSurvivalTick, 600 + Mth.nextInt(RandomSource.create(), 0, 1800));
 	}
 }

@@ -42,7 +42,7 @@ public class CommandFuncProcedure {
 		double nowLvl = 0;
 		if (command.contains("surgingWaves")) {
 			if ((!world.isClientSide() && world.getServer() != null) ? ((ServerLifecycleHooks.getCurrentServer().getDefaultGameType()) == (GameType.SURVIVAL)) : false) {
-				lvl = (double) IntegerArgumentType.getInteger(arguments, "value");
+				lvl = IntegerArgumentType.getInteger(arguments, "value");
 				nowLvl = (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES));
 				if (lvl > nowLvl) {
 					if (nowLvl < 12 && lvl >= 12) {

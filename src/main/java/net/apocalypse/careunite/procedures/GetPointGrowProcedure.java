@@ -12,6 +12,6 @@ public class GetPointGrowProcedure {
 			return "§bFinished";
 		}
 		return Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_grow) + "§b/"
-				+ Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_grow + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+				+ Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_grow + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 	}
 }

@@ -39,7 +39,7 @@ public class SnifferSkillsProcedure {
 		dTime = entity instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(OceanizedSnifferEntity.DATA_dig_time) : 0;
 		P = entity instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(OceanizedSnifferEntity.DATA_phase) : 0;
 		perc = GetHealthPercProcedure.execute(entity);
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (perc <= 0.671 && P == 0) {
 			if (entity instanceof OceanizedSnifferEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedSnifferEntity.DATA_phase, 1);

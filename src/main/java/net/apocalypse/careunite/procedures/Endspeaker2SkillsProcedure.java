@@ -65,7 +65,7 @@ public class Endspeaker2SkillsProcedure {
 		EndspeakerTickFuncProcedure.execute(world, entity);
 		sklp1 = entity instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(Endspeaker2Entity.DATA_skillp) : 0;
 		dura = entity instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(Endspeaker2Entity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof Endspeaker2Entity _datEntSetI)
 				_datEntSetI.getEntityData().set(Endspeaker2Entity.DATA_duration, (int) (dura - 1));

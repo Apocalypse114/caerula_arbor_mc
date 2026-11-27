@@ -75,7 +75,7 @@ public class EntitySpawnHelper {
         if (entity instanceof OceanizedWardenisEntity www) {
 			 AttributeInstance mh = www.getAttribute(Attributes.MAX_HEALTH);
 			 if(mh != null) mh.setBaseValue(mh.getBaseValue() * 0.35);
-			 www.setHealth((float)(www.getMaxHealth()));
+			 www.setHealth(www.getMaxHealth());
         }
         if(shouldLog()) CaerulaArborMod.LOGGER.info("Izumik offspring at {}, {}, {} changes into {}", x, y, z, regname(entityType));
         return true;

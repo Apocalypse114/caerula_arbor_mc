@@ -45,7 +45,7 @@ public class SanifferRangedProcedure {
 			}
 		}
 		ddd = entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		SnifferDigParticleProcedure.execute(world, x, y, z);
 		{
 			final Vec3 _center = new Vec3(x, y, z);

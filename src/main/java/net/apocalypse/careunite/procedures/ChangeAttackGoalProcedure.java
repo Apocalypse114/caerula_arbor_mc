@@ -29,7 +29,7 @@ public class ChangeAttackGoalProcedure {
 		Entity enemy = null;
 		Entity other = null;
 		if (entity.tickCount % 30 == 1 && entity instanceof LivingEntity) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (enemy == null) {
 				return;
 			}

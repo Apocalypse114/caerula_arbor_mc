@@ -329,7 +329,7 @@ public class RenderSkyFuncProcedure {
 			RenderSystem.setShader(GameRenderer::getPositionShader);
 			BufferBuilder bufferBuilder = Tesselator.getInstance().getBuilder();
 			bufferBuilder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
-			RandomSource randomsource = RandomSource.create((long) seed);
+			RandomSource randomsource = RandomSource.create(seed);
 			for (int i = 0; i < amount; ++i) {
 				float f0 = randomsource.nextFloat() * 2.0F - 1.0F;
 				float f1 = randomsource.nextFloat() * 2.0F - 1.0F;

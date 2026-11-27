@@ -25,7 +25,7 @@ public class MaleficentReapProcedure {
 		double angle = 0;
 		Entity eeee = null;
 		if (entity.isAlive() && entity.tickCount % 20 == 0) {
-			eeee = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			eeee = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(eeee == null) && eeee.isAlive()) {
 				for (int index0 = 0; index0 < 120; index0++) {
 					angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);

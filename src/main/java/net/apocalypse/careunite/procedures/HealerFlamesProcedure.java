@@ -91,7 +91,7 @@ public class HealerFlamesProcedure {
 					void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 						for (int index0 = 0; index0 < 60; index0++) {
 							if (world instanceof ServerLevel _level)
-								_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), (entity.getX() + 1 * (timedloopiterator + 1) * Math.sin(Math.toRadians(index0 * 6))), (entity.getY()),
+								_level.sendParticles(CaerulaArborModParticleTypes.PURPLE_FLAME.get(), (entity.getX() + 1 * (timedloopiterator + 1) * Math.sin(Math.toRadians(index0 * 6))), (entity.getY()),
 										(entity.getZ() + 1 * (timedloopiterator + 1) * Math.cos(Math.toRadians(index0 * 6))), 2, 0.1, 0.15, 0.1, 0.1);
 						}
 						final int tick2 = ticks;

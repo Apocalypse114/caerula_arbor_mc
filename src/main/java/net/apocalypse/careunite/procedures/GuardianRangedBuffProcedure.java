@@ -52,7 +52,7 @@ public class GuardianRangedBuffProcedure {
 				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.elder_guardian.curse")), SoundSource.HOSTILE, (float) 2.5, 1, false);
 			}
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (GetGuardianNumProcedure.execute(world, x, y, z) < 15) {
 			DistributeGuardianProcedure.execute(world, x, y, z, entity);
 		}

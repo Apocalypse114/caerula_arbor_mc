@@ -87,7 +87,7 @@ public class OnArrowHitProcedure {
 				TrailroiteArrowFuncProcedure.execute(world, x, entity.getY(), z, arrow, damagesource.getEntity(), amount, lll);
 				if (lll > 4) {
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MOIST_BOOM.get()), x, (y + 0.5), z, 2, 0.1, 0.1, 0.1, 0.1);
+						_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, (y + 0.5), z, 2, 0.1, 0.1, 0.1, 0.1);
 					DeductPlayerSanityProcedure.execute(entity, amount * 5);
 					GiveLessArmorProcedure.execute(entity, 16);
 				}

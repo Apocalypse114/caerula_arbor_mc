@@ -16,7 +16,7 @@ public class DireswineTicksProcedure {
 		double bonus = 0;
 		Entity tgt = null;
 		bonus = entity instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(TiderageDireswineEntity.DATA_RUN_BONUS) : 0;
-		tgt = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		tgt = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(tgt == null) && tgt.isAlive() && GetSpeedProcedure.execute(entity) > 0.1) {
 			if (bonus < 8 && entity.tickCount % 10 == 5) {
 				if (!world.isClientSide()

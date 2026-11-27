@@ -50,17 +50,17 @@ public class LumenSingleHealProcedure {
 				}
 				for (int index0 = 0; index0 < 9; index0++) {
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LUMEN_ICON.get()), (tx + index0 - 4), ty, (tz + 4), 1, 0, 0, 0, 0.1);
+						_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), (tx + index0 - 4), ty, (tz + 4), 1, 0, 0, 0, 0.1);
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LUMEN_ICON.get()), (tx + index0 - 4), ty, (tz - 4), 1, 0, 0, 0, 0.1);
+						_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), (tx + index0 - 4), ty, (tz - 4), 1, 0, 0, 0, 0.1);
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LUMEN_ICON.get()), (tx - 4), ty, (tz + index0 - 4), 1, 0, 0, 0, 0.1);
+						_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), (tx - 4), ty, (tz + index0 - 4), 1, 0, 0, 0, 0.1);
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LUMEN_ICON.get()), (tx + 4), ty, (tz + index0 - 4), 1, 0, 0, 0, 0.1);
+						_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), (tx + 4), ty, (tz + index0 - 4), 1, 0, 0, 0, 0.1);
 				}
 			} else {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LUMEN_ICON.get()), tx, ty, tz, 6, 0.75, 0.75, 0.75, 0.25);
+					_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), tx, ty, tz, 6, 0.75, 0.75, 0.75, 0.25);
 			}
 		}
 	}

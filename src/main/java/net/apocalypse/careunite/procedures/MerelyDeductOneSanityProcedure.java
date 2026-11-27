@@ -13,6 +13,6 @@ public class MerelyDeductOneSanityProcedure {
 			return;
 		DeductPlayerSanityProcedure.execute(entity, amplifier + 1);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), x, (y + 1), z, (int) (amplifier + 1), 0.5, 0.8, 0.5, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), x, (y + 1), z, (int) (amplifier + 1), 0.5, 0.8, 0.5, 0.1);
 	}
 }

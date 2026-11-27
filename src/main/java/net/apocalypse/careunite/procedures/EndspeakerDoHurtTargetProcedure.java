@@ -46,7 +46,7 @@ public class EndspeakerDoHurtTargetProcedure {
 				}
 			});
 			if (sourceentity instanceof Endspeaker3Entity _datEntSetI)
-				_datEntSetI.getEntityData().set(Endspeaker3Entity.DATA_duration, (int) ((entity instanceof Endspeaker3Entity _datEntI ? _datEntI.getEntityData().get(Endspeaker3Entity.DATA_duration) : 0) + 30));
+				_datEntSetI.getEntityData().set(Endspeaker3Entity.DATA_duration, (entity instanceof Endspeaker3Entity _datEntI ? _datEntI.getEntityData().get(Endspeaker3Entity.DATA_duration) : 0) + 30);
 		} else if (sourceentity instanceof Endspeaker2Entity) {
 			CaerulaArborMod.queueServerWork(13, () -> {
 				if (sourceentity.isAlive()) {

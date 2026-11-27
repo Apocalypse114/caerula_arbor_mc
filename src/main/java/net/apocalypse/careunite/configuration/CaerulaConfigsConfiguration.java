@@ -102,8 +102,8 @@ public class CaerulaConfigsConfiguration {
 		BARR_ALPHA = BUILDER.comment("可视化生物屏障渲染透明度，有效范围为0~1").define("visilble_living_barrier_alpha", (double) 1);
 		ALC_DY = BUILDER.comment("塑能基质可视化渲染纵向偏移").define("alchemy_render_dy", (double) 0);
 		ALC_DX = BUILDER.comment("塑能基质可视化渲染横向偏移").define("alchemy_render_dx", (double) 0);
-		ALC_ALPHA = BUILDER.comment("塑能基质可视化渲染透明度").define("alchemy_render_alpha", (double) 0.85);
-		LAYER_ALPHA = BUILDER.comment("层序屏障可视化渲染透明度").define("layered_barrier_render_alpha", (double) 0.85);
+		ALC_ALPHA = BUILDER.comment("塑能基质可视化渲染透明度").define("alchemy_render_alpha", 0.85);
+		LAYER_ALPHA = BUILDER.comment("层序屏障可视化渲染透明度").define("layered_barrier_render_alpha", 0.85);
 		BUILDER.pop();
 
 		SPEC = BUILDER.build();

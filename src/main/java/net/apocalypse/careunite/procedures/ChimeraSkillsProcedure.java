@@ -45,7 +45,7 @@ public class ChimeraSkillsProcedure {
 		dura = entity instanceof TideChimeraEntity _datEntI ? _datEntI.getEntityData().get(TideChimeraEntity.DATA_duration) : 0;
 		tap = entity instanceof TideChimeraEntity _datEntI ? _datEntI.getEntityData().get(TideChimeraEntity.DATA_summonP) : 0;
 		perc = GetHealthPercProcedure.execute(entity);
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof TideChimeraEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(TideChimeraEntity.DATA_duration, (int) (dura - 1));

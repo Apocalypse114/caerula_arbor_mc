@@ -36,7 +36,7 @@ public class BloodoozeParticle extends TextureSheetParticle {
 		super(world, x, y, z);
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
-		this.lifetime = (int) Math.max(1, 30 + (this.random.nextInt(10) - 5));
+		this.lifetime = Math.max(1, 30 + (this.random.nextInt(10) - 5));
 		this.gravity = 0.55f;
 		this.hasPhysics = true;
 		this.xd = vx * 0.05;

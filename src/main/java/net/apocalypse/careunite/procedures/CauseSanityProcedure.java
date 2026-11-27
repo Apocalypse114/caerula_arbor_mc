@@ -17,7 +17,7 @@ public class CauseSanityProcedure {
 		new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), x, (y + 0.5 * entity.getBbHeight()), z, 24, 0.86, 1.2, 0.86, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), x, (y + 0.5 * entity.getBbHeight()), z, 24, 0.86, 1.2, 0.86, 0.1);
 				final int tick2 = ticks;
 				CaerulaArborMod.queueServerWork(tick2, () -> {
 					if (timedlooptotal > timedloopiterator + 1) {

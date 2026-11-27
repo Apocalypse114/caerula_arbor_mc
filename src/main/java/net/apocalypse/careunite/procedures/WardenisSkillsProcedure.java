@@ -85,7 +85,7 @@ public class WardenisSkillsProcedure {
 		sklp1 = entity instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWardenisEntity.DATA_skillp1) : 0;
 		sklp2 = entity instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWardenisEntity.DATA_skillp2) : 0;
 		dura = entity instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWardenisEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof OceanizedWardenisEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizedWardenisEntity.DATA_duration, (int) (dura - 1));

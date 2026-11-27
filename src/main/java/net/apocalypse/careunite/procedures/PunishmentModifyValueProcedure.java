@@ -42,9 +42,9 @@ public class PunishmentModifyValueProcedure {
 			event.setAmount(1);
 		}
 		if (damagesource.is(PUNISH)) {
-			event.setAmount(Math.max(amount, (float) (entity.getMaxHealth() * 2)));
+			event.setAmount(Math.max(amount, entity.getMaxHealth() * 2));
 		} else if (damagesource.is(CHOKER)){
-			event.setAmount(Math.max(amount, (float) (entity.getMaxHealth() * 99)));
+			event.setAmount(Math.max(amount, entity.getMaxHealth() * 99));
 		}
 	}
 

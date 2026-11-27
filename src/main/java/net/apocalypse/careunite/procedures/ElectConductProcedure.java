@@ -39,11 +39,11 @@ public class ElectConductProcedure {
 		entity.invulnerableTime = 0;
 		ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ELECT_SPARK.get()), (x + 2 * Math.sin(ang)), (y + 0.8), (z + 2 * Math.cos(ang)), (int) Math.ceil(Math.min(amplifier * 0.5, 2)), 0.75, 0.75, 0.75, 0.2);
+			_level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), (x + 2 * Math.sin(ang)), (y + 0.8), (z + 2 * Math.cos(ang)), (int) Math.ceil(Math.min(amplifier * 0.5, 2)), 0.75, 0.75, 0.75, 0.2);
 		if (ElectFuncGapProcedure.execute(amplifier, entity.tickCount)) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 5, 3, false, false));
-			player = (Entity) world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
+			player = world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 					return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 				}

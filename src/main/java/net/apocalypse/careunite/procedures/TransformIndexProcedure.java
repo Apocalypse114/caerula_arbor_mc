@@ -115,7 +115,7 @@ public class TransformIndexProcedure {
 		if (!world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.OCEANIZATION_MODE)) return false;
 
 		if (entity instanceof LivingEntity living && world instanceof ServerLevel _level){
-			if (GetSeabornAroundProcedure.execute(world, x, y, z, entity) >= Math.min((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)), (double) CaerulaConfigsConfiguration.CLONE_NUM.get()) * 2) {
+			if (GetSeabornAroundProcedure.execute(world, x, y, z, entity) >= Math.min((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)), CaerulaConfigsConfiguration.CLONE_NUM.get()) * 2) {
 				return false;
 			}
 			EntityType<?> toSpawn = tryExecute(living);

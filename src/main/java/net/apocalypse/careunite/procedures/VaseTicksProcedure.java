@@ -23,7 +23,7 @@ public class VaseTicksProcedure {
 		double less = 0;
 		if (entity.isAlive()) {
 			sklp = entity instanceof UsherVaseEntity _datEntI ? _datEntI.getEntityData().get(UsherVaseEntity.DATA_SKILLP) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp > -420) {
 				if (sklp > 0) {
 					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
@@ -31,7 +31,7 @@ public class VaseTicksProcedure {
 					if (!world.isClientSide()) {
 						if (!(enemy == null) && enemy.isAlive() && (enemy != null ? entity.distanceTo(enemy) : -1) <= 16) {
 							if (entity instanceof UsherVaseEntity _datEntSetI)
-								_datEntSetI.getEntityData().set(UsherVaseEntity.DATA_TARGET_ID, (int) enemy.getId());
+								_datEntSetI.getEntityData().set(UsherVaseEntity.DATA_TARGET_ID, enemy.getId());
 							if (sklp % 20 == 10) {
 								if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
 									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 30, 0, false, false));

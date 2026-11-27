@@ -21,7 +21,7 @@ public class PostWitherShootBlockProcedure {
 				immediatesourceentity.discard();
 			return;
 		}
-		enemy = sourceentity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = sourceentity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (enemy == null || !enemy.isAlive()) {
 			if (!immediatesourceentity.level().isClientSide())
 				immediatesourceentity.discard();

@@ -16,7 +16,7 @@ public class AdditionWithriaShootProcedure {
 		if ((obj instanceof OceannizedWitheriaEntity _datEntI ? _datEntI.getEntityData().get(OceannizedWitheriaEntity.DATA_duration) : 0) > 0) {
 			return;
 		}
-		enemy = obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (enemy == null || !enemy.isAlive()) {
 			return;
 		}

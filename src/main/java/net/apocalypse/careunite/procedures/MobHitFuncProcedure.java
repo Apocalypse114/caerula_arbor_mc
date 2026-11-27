@@ -189,7 +189,7 @@ public class MobHitFuncProcedure {
 										}
 									}.timedLoop(0, 3, 5);
 									if (entity instanceof LivingEntity _entity)
-										_entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + 8));
+										_entity.setHealth((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + 8);
 								}
 							}
 						}
@@ -199,7 +199,7 @@ public class MobHitFuncProcedure {
 							if (!IsSeabornBossProcedure.execute(entity) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanspawn"))) && !IsSeabornPetProcedure.execute(entity)) {
 								if (Math.random() < 0.01 * CaerulaArborModVariables.MapVariables.get(world).strategy_silence && !(sourceentity == entity)) {
 									if (GetSeabornAroundProcedure.execute(world, x, y, z, entity) < Math.min((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)),
-											(double) CaerulaConfigsConfiguration.CLONE_NUM.get())) {
+                                            CaerulaConfigsConfiguration.CLONE_NUM.get())) {
 										if (entity instanceof LivingEntity _livingEntity40 && _livingEntity40.getAttributes().hasAttribute(CaerulaArborModAttributes.SUMMONABLE.get())
 												&& (entity instanceof LivingEntity _livingEntity41 && _livingEntity41.getAttributes().hasAttribute(CaerulaArborModAttributes.SUMMONABLE.get())
 														? _livingEntity41.getAttribute(CaerulaArborModAttributes.SUMMONABLE.get()).getBaseValue()

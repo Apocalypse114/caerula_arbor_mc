@@ -11,7 +11,7 @@ public class GetBarBreedProcedure {
 		if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
 			return 18;
 		}
-		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_breed / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_breed + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_breed / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_breed + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 		if (rate > 1) {
 			rate = 1;
 		}

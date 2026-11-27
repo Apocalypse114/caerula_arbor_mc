@@ -34,7 +34,7 @@ public class XLPJRabbitSkillsProcedure {
 			return;
 		}
 		sklp1 = entity instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(OceanizeRabbitEntity.DATA_swallowP) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (sklp1 > 0) {
 			if (entity instanceof OceanizeRabbitEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(OceanizeRabbitEntity.DATA_swallowP, (int) (sklp1 - 1));

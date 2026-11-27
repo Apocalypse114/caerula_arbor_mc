@@ -11,7 +11,7 @@ public class GetBarGrowProcedure {
 		if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
 			return 18;
 		}
-		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_grow / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_grow + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_grow / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_grow + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 		if (rate > 1) {
 			rate = 1;
 		}

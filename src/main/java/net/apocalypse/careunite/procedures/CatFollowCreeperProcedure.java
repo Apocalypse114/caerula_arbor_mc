@@ -16,12 +16,12 @@ public class CatFollowCreeperProcedure {
 			return;
 		Entity creeper = null;
 		Entity enemy = null;
-		creeper = (Entity) world.getEntitiesOfClass(CreeperFishEntity.class, AABB.ofSize(new Vec3(x, y, z), 24, 24, 24), e -> true).stream().sorted(new Object() {
+		creeper = world.getEntitiesOfClass(CreeperFishEntity.class, AABB.ofSize(new Vec3(x, y, z), 24, 24, 24), e -> true).stream().sorted(new Object() {
 			Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 				return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 			}
 		}.compareDistOf(x, y, z)).findFirst().orElse(null);
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (creeper == null) {
 			return;
 		}

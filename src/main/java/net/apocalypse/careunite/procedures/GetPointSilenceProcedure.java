@@ -12,6 +12,6 @@ public class GetPointSilenceProcedure {
 			return "§4^&$%!!";
 		}
 		return Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_silence) + "§c/"
-				+ Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get() * 8);
+				+ Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get() * 8);
 	}
 }

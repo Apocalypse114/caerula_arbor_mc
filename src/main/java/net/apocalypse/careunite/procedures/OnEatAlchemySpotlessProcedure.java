@@ -26,6 +26,6 @@ public class OnEatAlchemySpotlessProcedure {
 		if (entity instanceof Player _player)
 			_player.giveExperiencePoints(16);
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get()), (entity.getX()), (entity.getY() + 0.9), (entity.getZ()), 32, 0.85, 0.85, 0.85, 0.1);
+			_level.sendParticles(CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get(), (entity.getX()), (entity.getY() + 0.9), (entity.getZ()), 32, 0.85, 0.85, 0.85, 0.1);
 	}
 }

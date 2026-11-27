@@ -134,11 +134,11 @@ public class TrailriteTridentItem extends TridentItem {
 		f2 *= f5 / f4;
 		f3 *= f5 / f4;
 		float scale = ((float)(20 + j * 3)) / 20f;
-		player.push((double)(f1 * scale), (double)(f2 * scale), (double)(f3 * scale));
+		player.push(f1 * scale, f2 * scale, f3 * scale);
 		player.startAutoSpinAttack(20 + j * 3);
 		if (player.onGround()) {
 			float f6 = 1.1999999F;
-			player.move(MoverType.SELF, new Vec3(0.0D, (double)1.1999999F, 0.0D));
+			player.move(MoverType.SELF, new Vec3(0.0D, 1.1999999F, 0.0D));
 		}
 		if (player.getRandom().nextFloat() < Math.min(j * 0.15f, 0.45f)){
 			player.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 20 + j * 3, 0, false, false));

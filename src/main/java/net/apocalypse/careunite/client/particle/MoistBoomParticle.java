@@ -37,7 +37,7 @@ public class MoistBoomParticle extends TextureSheetParticle {
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
 		this.quadSize *= 4f;
-		this.lifetime = (int) Math.max(1, 31 + (this.random.nextInt(2) - 1));
+		this.lifetime = Math.max(1, 31 + (this.random.nextInt(2) - 1));
 		this.gravity = 0f;
 		this.hasPhysics = false;
 		this.xd = vx * 0;

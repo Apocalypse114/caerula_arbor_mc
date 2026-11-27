@@ -97,13 +97,13 @@ public class TrailriteArrowRangedProcedure {
 			ty = y + 0.5 + d1 * Math.sin(h);
 			tz = z + d * Math.cos(angle);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), tx, ty, tz, 2, 0, 0, 0, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), tx, ty, tz, 2, 0, 0, 0, 0.1);
 			d1 = r * Math.sin(angle);
 			tx = x + d1 * Math.cos(h1);
 			ty = y + 0.5 + d1 * Math.sin(h1);
 			tz = z + r * Math.cos(angle);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), tx, ty, tz, 1, 0, 0, 0, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), tx, ty, tz, 1, 0, 0, 0, 0.1);
 		}
 	}
 }

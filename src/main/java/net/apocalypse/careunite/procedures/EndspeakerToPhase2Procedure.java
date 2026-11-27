@@ -66,7 +66,7 @@ public class EndspeakerToPhase2Procedure {
 				for (int index0 = 0; index0 < 3; index0++) {
 					if (sacrifice.isAlive()) {
 						sacrifice.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))),
-								(float) ((sacrifice instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2));
+                                (sacrifice instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2);
 					}
 				}
 			}
@@ -77,7 +77,7 @@ public class EndspeakerToPhase2Procedure {
 		}
 		if (world instanceof ServerLevel _level)
 {
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get()), tx, (ty + 1), tz, 128, 1, 1, 1, 0.075);
+			_level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_PARTICLE.get(), tx, (ty + 1), tz, 128, 1, 1, 1, 0.075);
 			Entity entityToSpawn = null;
 			if (phase == 1) {
 				entityToSpawn = CaerulaArborModEntities.ENDSPEAKER_1.get()

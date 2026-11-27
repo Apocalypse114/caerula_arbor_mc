@@ -55,7 +55,7 @@ public class SanityRateFunctionsProcedure {
 				new Object() {
 					void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 						if (world instanceof ServerLevel _level)
-							_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), x, (y + entity.getBbHeight() * 0.5), z,
+							_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), x, (y + entity.getBbHeight() * 0.5), z,
 									(int) (Math.min(16,
 											Math.max((sourceentity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
 													? _livingEntity5.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getValue()

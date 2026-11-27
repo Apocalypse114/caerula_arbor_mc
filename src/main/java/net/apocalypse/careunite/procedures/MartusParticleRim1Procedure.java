@@ -20,8 +20,8 @@ public class MartusParticleRim1Procedure {
 			r = 1.5 + 0.5 * Math.sin(Math.toRadians(index0 * 36));
 			tx = x + r * Math.sin(Math.toRadians(t));
 			yz = z + r * Math.cos(Math.toRadians(t));
-			world.addParticle((SimpleParticleType) (CaerulaArborModParticleTypes.MARTUS_CHARS.get()), tx, (y + 1), yz, 0, 0.15, 0);
-			world.addParticle((SimpleParticleType) (CaerulaArborModParticleTypes.MARTUS_CHARS.get()), tx, (y + 0.8), yz, 0, (-0.08), 0);
+			world.addParticle(CaerulaArborModParticleTypes.MARTUS_CHARS.get(), tx, (y + 1), yz, 0, 0.15, 0);
+			world.addParticle(CaerulaArborModParticleTypes.MARTUS_CHARS.get(), tx, (y + 0.8), yz, 0, (-0.08), 0);
 		}
 	}
 }

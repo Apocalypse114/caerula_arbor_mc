@@ -34,7 +34,7 @@ public class TypheousTicksProcedure {
 		if (entity.isAlive()) {
 			dura = entity instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(TyphoeusEntity.DATA_DURATION) : 0;
 			skill1t = entity instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(TyphoeusEntity.DATA_AFLOAT_T) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			canAttack = !(enemy == null) && enemy.isAlive();
 			if (dura > 0) {
 				if (entity instanceof TyphoeusEntity _datEntSetI)

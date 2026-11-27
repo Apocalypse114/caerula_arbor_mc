@@ -34,7 +34,7 @@ public class BarrierFuncProcedure {
 		Level level = living.level();
 		if (damagesource == null || living == null)
  return;
-		living.getPersistentData().putDouble("caerula.lastHurtByTime", (double)living.tickCount);
+		living.getPersistentData().putDouble("caerula.lastHurtByTime", living.tickCount);
 		if (damagesource.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || damagesource.is(DamageTypeTags.BYPASSES_EFFECTS)) {
 			return;
 		}
@@ -44,7 +44,7 @@ public class BarrierFuncProcedure {
 			newAmount = HandleLayeredBarrier(living, newAmount, level, damagesource);
 		}
 		if (newAmount > 0){
-			newAmount = (float) OnLivingBarrierFuncProcedure.execute(damagesource, living, (float) newAmount);
+			newAmount = (float) OnLivingBarrierFuncProcedure.execute(damagesource, living, newAmount);
 			newAmount = handleLivingBarrier(living, newAmount, level, damagesource);
 		}
 		if (newAmount < amount) event.setAmount(newAmount);
@@ -78,7 +78,7 @@ public class BarrierFuncProcedure {
 				level.playLocalSound(x, y, z, CaerulaArborModSounds.LIVING_BARRIER.get(), SoundSource.HOSTILE, 2, pitch, false);
 			}
 			if (level instanceof ServerLevel _level){
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LIVING_BARRIER_SHOW.get()), x, (y + 0.75), z, (int) Math.min(disp * 0.5, 24), 0.75, 0.75, 0.75, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.LIVING_BARRIER_SHOW.get(), x, (y + 0.75), z, (int) Math.min(disp * 0.5, 24), 0.75, 0.75, 0.75, 0.1);
 			}
 		}
 		return finalAmount;

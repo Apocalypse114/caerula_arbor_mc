@@ -26,7 +26,7 @@ public class BishopDoHurtTargetProcedure {
 			return;
 		double amplifi = 0;
 		if (sourceentity instanceof BishopFishEntity _datEntSetI)
-			_datEntSetI.getEntityData().set(BishopFishEntity.DATA_duration, (int) ((sourceentity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_duration) : 0) + 40));
+			_datEntSetI.getEntityData().set(BishopFishEntity.DATA_duration, (sourceentity instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(BishopFishEntity.DATA_duration) : 0) + 40);
 		CaerulaArborMod.queueServerWork(12, () -> {
 			for (int index0 = 0; index0 < 120; index0++) {
 				if (world instanceof ServerLevel _level)

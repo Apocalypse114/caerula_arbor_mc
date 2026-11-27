@@ -36,7 +36,7 @@ public class LumenIconParticle extends TextureSheetParticle {
 		super(world, x, y, z);
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
-		this.lifetime = (int) Math.max(1, 20 + (this.random.nextInt(10) - 5));
+		this.lifetime = Math.max(1, 20 + (this.random.nextInt(10) - 5));
 		this.gravity = -0.15f;
 		this.hasPhysics = false;
 		this.xd = vx * 0.5;

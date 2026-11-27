@@ -35,7 +35,7 @@ public class ComchitinSkillProcedure {
 		BackToHomeCompProcedure.execute(x, y, z, entity);
 		sklp1 = entity instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(ComplexChitinGolemEntity.DATA_skillp) : 0;
 		dura = entity instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(ComplexChitinGolemEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof ComplexChitinGolemEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(ComplexChitinGolemEntity.DATA_duration, (int) (dura - 1));
@@ -84,7 +84,7 @@ public class ComchitinSkillProcedure {
 						}
 					});
 					for (int index0 = 0; index0 < 16; index0++) {
-						CaerulaArborMod.queueServerWork((int) index0 * 3 + 26, () -> {
+						CaerulaArborMod.queueServerWork(index0 * 3 + 26, () -> {
 							if (entity.isAlive()) {
 								GolemRangedProcedure.execute(world, entity);
 							}

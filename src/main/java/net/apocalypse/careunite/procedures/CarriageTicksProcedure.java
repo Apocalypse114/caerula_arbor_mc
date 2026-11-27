@@ -30,7 +30,7 @@ public class CarriageTicksProcedure {
 		if (sprT > 0) {
 			if (entity instanceof PumpkinCarriageEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(PumpkinCarriageEntity.DATA_SPRINT_T, (int) (sprT - 1));
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sprT == 19) {
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {

@@ -40,7 +40,7 @@ public class UpgradeSublimationProcedure {
 			CaerulaArborModVariables.MapVariables.get(world).evo_point_sublimation = CaerulaArborModVariables.MapVariables.get(world).evo_point_sublimation + point;
 			CaerulaArborModVariables.MapVariables.get(world).syncData(world);
 			if (stra < 4) {
-				if (CaerulaArborModVariables.MapVariables.get(world).evo_point_sublimation >= Math.pow(stra + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get() * 12) {
+				if (CaerulaArborModVariables.MapVariables.get(world).evo_point_sublimation >= Math.pow(stra + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get() * 12) {
 					CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation = stra + 1;
 					CaerulaArborModVariables.MapVariables.get(world).syncData(world);
 					stra = stra + 1;

@@ -14,7 +14,7 @@ public class LumenRimArrowProcedure {
 		for (int index0 = 0; index0 < 90; index0++) {
 			angle = index0 * 4;
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.LUMEN_ICON.get()), (x + d * Math.sin(angle)), (y + 0.5), (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.LUMEN_ICON.get(), (x + d * Math.sin(angle)), (y + 0.5), (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
 		}
 	}
 }

@@ -16,8 +16,8 @@ public class ChieslerSittingProcedure {
 			return;
 		Entity owner = null;
 		Entity enemy = null;
-		owner = entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		owner = entity instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (entity instanceof ChieslerPetEntity _datEntL2 && _datEntL2.getEntityData().get(ChieslerPetEntity.DATA_SITTING)) {
 			if (!(entity instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(MobEffects.MOVEMENT_SLOWDOWN))) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

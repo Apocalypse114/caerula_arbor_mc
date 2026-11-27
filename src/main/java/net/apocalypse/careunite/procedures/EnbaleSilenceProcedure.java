@@ -32,7 +32,7 @@ public class EnbaleSilenceProcedure {
 				}
 			}
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MOIST_BOOM.get()), x, (y + 2), z, 32, 2, 2, 2, 0.33);
+				_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, (y + 2), z, 32, 2, 2, 2, 0.33);
 			if (!world.isClientSide() && world.getServer() != null)
 				world.getServer().getPlayerList().broadcastSystemMessage(Component.literal(((Component.translatable("item.caerula_arbor_reunite.leviathan_animus.broadcast").getString()).replace("<player>", entity.getDisplayName().getString()))), false);
 			if (!world.isClientSide() && world.getServer() != null)

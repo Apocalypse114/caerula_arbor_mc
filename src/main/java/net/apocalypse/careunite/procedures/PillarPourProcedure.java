@@ -19,7 +19,7 @@ public class PillarPourProcedure {
 		}
 		sklp = entity instanceof OceanizedPillagerEntity _datEntI ? _datEntI.getEntityData().get(OceanizedPillagerEntity.DATA_skillp) : 0;
 		if (sklp <= 0) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
 				if ((entity instanceof LivingEntity _liveEnt && enemy != null ? _liveEnt.hasLineOfSight(enemy) : false) && (enemy != null ? entity.distanceTo(enemy) : -1) <= 12) {
 					if (entity instanceof OceanizedPillagerEntity) {

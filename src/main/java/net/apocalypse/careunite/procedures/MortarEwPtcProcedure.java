@@ -20,7 +20,7 @@ public class MortarEwPtcProcedure {
 		for (int index1 = 0; index1 < 120; index1++) {
 			angle = index1 * 3;
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EW_FLAME.get()), (x + d * Math.sin(angle)), (y + 0.25), (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.EW_FLAME.get(), (x + d * Math.sin(angle)), (y + 0.25), (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
 		}
 	}
 }

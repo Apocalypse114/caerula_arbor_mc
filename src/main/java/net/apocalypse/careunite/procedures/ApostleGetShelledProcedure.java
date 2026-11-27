@@ -26,9 +26,9 @@ public class ApostleGetShelledProcedure {
 		double perc = 0;
 		if (entity.isAlive()) {
 			if (!(entity instanceof ApostleProkaryoteEntity _datEntL1 && _datEntL1.getEntityData().get(ApostleProkaryoteEntity.DATA_shelled))) {
-				for (int dx = (int) (-2); dx <= (int) 2; dx++) {
-					for (int dy = (int) (-2); dy <= (int) 3; dy++) {
-						for (int dz = (int) (-2); dz <= (int) 2; dz++) {
+				for (int dx = -2; dx <= 2; dx++) {
+					for (int dy = -2; dy <= 3; dy++) {
+						for (int dz = -2; dz <= 2; dz++) {
 							if ((world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz))).getBlock() == CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()) {
 								entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((x + dx), (y + dy), (z + dz)));
 								world.destroyBlock(BlockPos.containing(x + dx, y + dy, z + dz), false);

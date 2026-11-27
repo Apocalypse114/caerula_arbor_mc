@@ -10,7 +10,7 @@ public class InitAbserLimbProcedure {
 		if (entity == null)
 			return;
 		if (entity instanceof LivingEntity _entity)
-			_entity.setHealth((float) (((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) / 3));
+			_entity.setHealth(((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) / 3);
 		if (entity instanceof AbsorberLimbEntity) {
 			((AbsorberLimbEntity) entity).setAnimation("animation.absorber_limb.start");
 		}

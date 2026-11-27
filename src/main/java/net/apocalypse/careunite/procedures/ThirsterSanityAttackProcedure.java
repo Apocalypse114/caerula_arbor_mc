@@ -43,7 +43,7 @@ public class ThirsterSanityAttackProcedure {
 			}
 		}
 		if (entity instanceof ThirsterEntity _datEntSetI)
-			_datEntSetI.getEntityData().set(ThirsterEntity.DATA_DIZZY_NUM, (int) ((entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_DIZZY_NUM) : 0) + 1));
+			_datEntSetI.getEntityData().set(ThirsterEntity.DATA_DIZZY_NUM, (entity instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(ThirsterEntity.DATA_DIZZY_NUM) : 0) + 1);
 		{
 			final Vec3 _center = new Vec3(x, y, z);
 			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();

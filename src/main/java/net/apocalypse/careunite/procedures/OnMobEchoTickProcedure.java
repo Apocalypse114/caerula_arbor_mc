@@ -16,7 +16,7 @@ public class OnMobEchoTickProcedure {
 			return;
 		Entity enemy = null;
 		double migEvo = 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (enemy instanceof Player) {
 			if (GetEchoExploreProcedure.execute(enemy) != 0) {
 				migEvo = CaerulaArborModVariables.MapVariables.get(world).strategy_migration;

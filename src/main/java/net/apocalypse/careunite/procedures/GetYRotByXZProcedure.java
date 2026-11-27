@@ -9,6 +9,6 @@ public class GetYRotByXZProcedure {
 			return 0;
 		double dx = b.getX() - a.getX();
 		double dz = b.getZ() - a.getZ();
-		return (Mth.atan2(dz, dx) * (double)(180F / Math.PI)) - 90D;
+		return (Mth.atan2(dz, dx) * (180F / Math.PI)) - 90D;
 	}
 }

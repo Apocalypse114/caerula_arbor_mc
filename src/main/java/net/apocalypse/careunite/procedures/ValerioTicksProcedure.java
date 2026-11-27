@@ -85,7 +85,7 @@ public class ValerioTicksProcedure {
 				if (entity instanceof SaintValerioEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(SaintValerioEntity.DATA_ATTACK_ANIM, (int) (atkAnim - 1));
 			}
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			mayRelease = !(enemy == null) && enemy.isAlive();
 			if (skillPierceT > 0) {
 				if (entity instanceof SaintValerioEntity _datEntSetI)

@@ -266,7 +266,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public void travel(Vec3 dir) {
-		Entity entity = this.getPassengers().isEmpty() ? null : (Entity) this.getPassengers().get(0);
+		Entity entity = this.getPassengers().isEmpty() ? null : this.getPassengers().get(0);
 		if (this.isVehicle()) {
 			this.setYRot(entity.getYRot());
 			this.yRotO = this.getYRot();

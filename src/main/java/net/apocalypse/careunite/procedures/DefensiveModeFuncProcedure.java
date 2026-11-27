@@ -35,7 +35,7 @@ public class DefensiveModeFuncProcedure {
 		Entity curEnemy = null;
 		if (entity.tickCount % 30 == 15 && world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.DEFENSIVE_MODE)) {
 			minDist = 999;
-			curEnemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			curEnemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(curEnemy == null) && curEnemy.isAlive()) {
 				return;
 			}

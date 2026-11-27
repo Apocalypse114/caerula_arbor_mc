@@ -33,7 +33,7 @@ public class UlpiansSkillsProcedure {
 		sklp1 = entity instanceof UlpiansEntity _datEntI ? _datEntI.getEntityData().get(UlpiansEntity.DATA_skillp1) : 0;
 		skillp2 = entity instanceof UlpiansEntity _datEntI ? _datEntI.getEntityData().get(UlpiansEntity.DATA_skillp2) : 0;
 		dura = entity instanceof UlpiansEntity _datEntI ? _datEntI.getEntityData().get(UlpiansEntity.DATA_duration) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof UlpiansEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(UlpiansEntity.DATA_duration, (int) (dura - 1));

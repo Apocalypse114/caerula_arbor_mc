@@ -11,7 +11,7 @@ public class GetBarSubsisProcedure {
 		if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4) {
 			return 18;
 		}
-		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_subsisting / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+		rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_subsisting / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 		if (rate > 1) {
 			rate = 1;
 		}

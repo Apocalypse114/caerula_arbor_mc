@@ -49,13 +49,13 @@ public class MoistEnderCrystalRenderer extends GeoEntityRenderer<MoistEnderCryst
 	}
 
 	private double lerpX(Entity entity, float pPartialTicks){
-		return Mth.lerp((double)pPartialTicks, entity.xo, entity.getX());
+		return Mth.lerp(pPartialTicks, entity.xo, entity.getX());
 	}
 	private double lerpY(Entity entity, float pPartialTicks){
-		return Mth.lerp((double)pPartialTicks, entity.yo, entity.getY());
+		return Mth.lerp(pPartialTicks, entity.yo, entity.getY());
 	}
 	private double lerpZ(Entity entity, float pPartialTicks){
-		return Mth.lerp((double)pPartialTicks, entity.zo, entity.getZ());
+		return Mth.lerp(pPartialTicks, entity.zo, entity.getZ());
 	}
 
 	@Override
@@ -87,8 +87,8 @@ public class MoistEnderCrystalRenderer extends GeoEntityRenderer<MoistEnderCryst
 		float f1 = Mth.sqrt(pX * pX + pY * pY + pZ * pZ);
 		pPoseStack.pushPose();
 		pPoseStack.translate(0.0F, 1F, 0.0F);
-		pPoseStack.mulPose(Axis.YP.rotation((float)(-Math.atan2((double)pZ, (double)pX)) - ((float)Math.PI / 2F)));
-		pPoseStack.mulPose(Axis.XP.rotation((float)(-Math.atan2((double)f, (double)pY)) - ((float)Math.PI / 2F)));
+		pPoseStack.mulPose(Axis.YP.rotation((float)(-Math.atan2(pZ, pX)) - ((float)Math.PI / 2F)));
+		pPoseStack.mulPose(Axis.XP.rotation((float)(-Math.atan2(f, pY)) - ((float)Math.PI / 2F)));
 		VertexConsumer vertexconsumer = pBuffer.getBuffer(BEAM);
 		float f2 = 0.0F - ((float)pTickCount + pPartialTick) * 0.01F;
 		float f3 = Mth.sqrt(pX * pX + pY * pY + pZ * pZ) / 32.0F - ((float)pTickCount + pPartialTick) * 0.01F;

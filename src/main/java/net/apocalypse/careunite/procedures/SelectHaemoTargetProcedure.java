@@ -18,7 +18,7 @@ public class SelectHaemoTargetProcedure {
 			return;
 		Entity tgt_ent = null;
 		double max_h = 0;
-		tgt_ent = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		tgt_ent = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (tgt_ent == null || tgt_ent instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get())) {
 			tgt_ent = (entity instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
 		}

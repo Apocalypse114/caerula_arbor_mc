@@ -50,7 +50,7 @@ public class LastKnightAndHorseTickProcedure {
 					}
 				}
 			}
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
 				add = entity instanceof LastKnightAndHorseEntity _datEntI ? _datEntI.getEntityData().get(LastKnightAndHorseEntity.DATA_addiiton) : 0;
 				if (add < 20) {
@@ -76,7 +76,7 @@ public class LastKnightAndHorseTickProcedure {
 			if (entity instanceof LastKnightAndHorseEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(LastKnightAndHorseEntity.DATA_duration, (int) (duration - 1));
 		}
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (skillp > 0) {
 			if (entity instanceof LastKnightAndHorseEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(LastKnightAndHorseEntity.DATA_skillp, (int) (skillp - 1));

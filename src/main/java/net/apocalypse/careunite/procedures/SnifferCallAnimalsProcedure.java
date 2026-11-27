@@ -23,7 +23,7 @@ public class SnifferCallAnimalsProcedure {
 		double atk = 0;
 		ItemStack result = ItemStack.EMPTY;
 		Entity eee = null;
-		eee = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		eee = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (eee == null) {
 			return;
 		}

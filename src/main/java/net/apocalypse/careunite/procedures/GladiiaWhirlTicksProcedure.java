@@ -68,7 +68,7 @@ public class GladiiaWhirlTicksProcedure {
 						continue;
 					}
 				}
-				enemy = entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				enemy = entityiterator instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
 					if (new Object() {
 						public boolean checkGamemode(Entity _ent) {
@@ -136,7 +136,7 @@ public class GladiiaWhirlTicksProcedure {
 					if (entityiterator instanceof GladiiaWhirlEntity) {
 						continue;
 					}
-					enemy = entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+					enemy = entityiterator instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 					if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
 						if (new Object() {
 							public boolean checkGamemode(Entity _ent) {

@@ -35,7 +35,7 @@ public class UmbrellaRimProcedure {
 			angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 			d = Mth.nextDouble(RandomSource.create(), 3.75, 5.25);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
 		}
 		if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 3) {
 			for (int index1 = 0; index1 < 9; index1++) {
@@ -46,7 +46,7 @@ public class UmbrellaRimProcedure {
 				angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 				d = Mth.nextDouble(RandomSource.create(), 6.5, 7.5);
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.15, 0.15, 0.15, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.15, 0.15, 0.15, 0.1);
 			}
 		}
 		if (entity.tickCount % 20 == 0) {

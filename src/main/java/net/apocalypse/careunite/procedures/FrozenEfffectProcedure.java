@@ -33,7 +33,7 @@ public class FrozenEfffectProcedure {
 		dh = entity.getBbHeight() * 0.5;
 		dw = entity.getBbWidth() * 0.5;
 		if (world instanceof ServerLevel _level)
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ICE_FLAKE.get()), x, (y + dh), z, 8, dw, dh, dw, 0.05);
+			_level.sendParticles(CaerulaArborModParticleTypes.ICE_FLAKE.get(), x, (y + dh), z, 8, dw, dh, dw, 0.05);
 		if (world instanceof ServerLevel _level)
 			_level.sendParticles(ParticleTypes.ITEM_SNOWBALL, x, (y + dh), z, 2, dw, dh, dw, 0.05);
 	}

@@ -40,7 +40,7 @@ public class ElderGuardianTickProcedure {
 		if (entity.isAlive()) {
 			lockT = entity instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(PromotedElderGuardianEntity.DATA_LOCK_TICK) : 0;
 			dura = entity instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(PromotedElderGuardianEntity.DATA_DURATION) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (dura > 0) {
 				if (entity instanceof PromotedElderGuardianEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(PromotedElderGuardianEntity.DATA_DURATION, (int) (dura - 1));

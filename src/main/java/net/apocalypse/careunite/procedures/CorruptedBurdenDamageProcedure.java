@@ -46,7 +46,7 @@ public class CorruptedBurdenDamageProcedure {
 			if (amount > (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
 				return;
 			}
-			skadiCorrupted = (Entity) world.getEntitiesOfClass(SkadiCorruptedEntity.class, AABB.ofSize(new Vec3(x, y, z), 32, 32, 32), e -> true).stream().sorted(new Object() {
+			skadiCorrupted = world.getEntitiesOfClass(SkadiCorruptedEntity.class, AABB.ofSize(new Vec3(x, y, z), 32, 32, 32), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 					return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 				}

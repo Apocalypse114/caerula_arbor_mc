@@ -9,7 +9,7 @@ public class PurchaseEnemyProcedure {
 		if (entity == null)
 			return;
 		Entity enemy = null;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (!(enemy == null) && enemy.isAlive()) {
 			if ((enemy != null ? entity.distanceTo(enemy) : -1) > 4) {
 				{

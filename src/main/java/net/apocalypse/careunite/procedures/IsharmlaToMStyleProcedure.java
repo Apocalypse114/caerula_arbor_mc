@@ -14,12 +14,12 @@ public class IsharmlaToMStyleProcedure {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				for (int index0 = 0; index0 < 120; index0++) {
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EDERMAN_PTC.get()), (x + timedloopiterator * Math.sin(Math.toRadians(3 * index0))), (y + 0.125),
+						_level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + timedloopiterator * Math.sin(Math.toRadians(3 * index0))), (y + 0.125),
 								(z + timedloopiterator * Math.cos(Math.toRadians(3 * index0))), 2, 0.05, 0.05, 0.05, 0.1);
 					if (world instanceof ServerLevel _level)
 						_level.sendParticles(ParticleTypes.END_ROD, (x + timedloopiterator * Math.sin(Math.toRadians(3 * index0))), (y + 0.125), (z + timedloopiterator * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EDERMAN_PTC.get()), (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + timedloopiterator * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 2,
+						_level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + timedloopiterator * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 2,
 								0.05, 0.05, 0.05, 0.1);
 					if (world instanceof ServerLevel _level)
 						_level.sendParticles(ParticleTypes.END_ROD, (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + timedloopiterator * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);

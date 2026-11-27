@@ -41,7 +41,7 @@ public class UpgradeSilenceProcedure {
 				}
 			}
 			if (stra < 4) {
-				if (CaerulaArborModVariables.MapVariables.get(world).evo_point_silence >= Math.pow(stra + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get() * 8) {
+				if (CaerulaArborModVariables.MapVariables.get(world).evo_point_silence >= Math.pow(stra + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get() * 8) {
 					CaerulaArborModVariables.MapVariables.get(world).strategy_silence = stra + 1;
 					CaerulaArborModVariables.MapVariables.get(world).syncData(world);
 					stra = CaerulaArborModVariables.MapVariables.get(world).strategy_silence;

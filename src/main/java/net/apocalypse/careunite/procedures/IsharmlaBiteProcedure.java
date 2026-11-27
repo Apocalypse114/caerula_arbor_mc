@@ -21,7 +21,7 @@ public class IsharmlaBiteProcedure {
 			return;
 		Entity enemy = null;
 		double d = 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		d = entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {

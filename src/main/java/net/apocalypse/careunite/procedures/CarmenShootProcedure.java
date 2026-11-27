@@ -28,7 +28,7 @@ public class CarmenShootProcedure {
 		double yy = 0;
 		double zz = 0;
 		double dama = 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (enemy == null) {
 			return;
 		}

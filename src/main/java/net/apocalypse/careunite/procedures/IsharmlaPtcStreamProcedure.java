@@ -19,7 +19,7 @@ public class IsharmlaPtcStreamProcedure {
 		sZ = sourceentity.getZ();
 		for (int index0 = 0; index0 < 12; index0++) {
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MOIST_BOOM.get()), sX, (sY + 10 + index0), sZ, 6, (index0 * 0.1), (index0 * 0.1), (index0 * 0.1), 0);
+				_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), sX, (sY + 10 + index0), sZ, 6, (index0 * 0.1), (index0 * 0.1), (index0 * 0.1), 0);
 		}
 	}
 }

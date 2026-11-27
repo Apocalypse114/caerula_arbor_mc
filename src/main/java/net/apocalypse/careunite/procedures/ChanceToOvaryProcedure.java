@@ -25,7 +25,7 @@ public class ChanceToOvaryProcedure {
 					if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
 						rate = 0.1;
 					}
-					if (GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min((double) CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)))) {
+					if (GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)))) {
 						return;
 					}
 					for (int index0 = 0; index0 < (int) GetMultilFronEvolutionProcedure.execute(world); index0++) {

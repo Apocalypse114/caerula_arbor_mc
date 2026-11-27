@@ -45,9 +45,9 @@ public class AbyssalHunterDoHurtTargetProcedure {
 			});
 		} else if (sourceentity instanceof SpecterEntity) {
 			if (sourceentity instanceof SpecterEntity _datEntSetI)
-				_datEntSetI.getEntityData().set(SpecterEntity.DATA_duration, (int) ((sourceentity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_duration) : 0) + 30));
+				_datEntSetI.getEntityData().set(SpecterEntity.DATA_duration, (sourceentity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_duration) : 0) + 30);
 			if (sourceentity instanceof SpecterEntity _datEntSetI)
-				_datEntSetI.getEntityData().set(SpecterEntity.DATA_skillp1, (int) ((sourceentity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_skillp1) : 0) + 1));
+				_datEntSetI.getEntityData().set(SpecterEntity.DATA_skillp1, (sourceentity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_skillp1) : 0) + 1);
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_attack")), SoundSource.HOSTILE, (float) 2.5,
@@ -87,7 +87,7 @@ public class AbyssalHunterDoHurtTargetProcedure {
 			});
 		} else if (sourceentity instanceof UlpiansEntity) {
 			if (sourceentity instanceof UlpiansEntity _datEntSetI)
-				_datEntSetI.getEntityData().set(UlpiansEntity.DATA_duration, (int) ((sourceentity instanceof UlpiansEntity _datEntI ? _datEntI.getEntityData().get(UlpiansEntity.DATA_duration) : 0) + 30));
+				_datEntSetI.getEntityData().set(UlpiansEntity.DATA_duration, (sourceentity instanceof UlpiansEntity _datEntI ? _datEntI.getEntityData().get(UlpiansEntity.DATA_duration) : 0) + 30);
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_pre")), SoundSource.HOSTILE, (float) 2.2, 1);

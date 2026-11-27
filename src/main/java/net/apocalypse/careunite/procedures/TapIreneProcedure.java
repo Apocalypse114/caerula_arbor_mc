@@ -33,7 +33,7 @@ public class TapIreneProcedure {
 		}
 		tap = entity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_tapTick) : 0;
 		if (tap <= 0) {
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (!(enemy == null) && enemy.isAlive()) {
 				return InteractionResult.PASS;
 			}

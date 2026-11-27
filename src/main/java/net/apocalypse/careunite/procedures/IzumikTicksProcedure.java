@@ -41,7 +41,7 @@ public class IzumikTicksProcedure {
 				_entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
 			if (entity instanceof LivingEntity _entity)
 				_entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			sklp = entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_skillp) : 0;
 			sklp1 = entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_skillp_1) : 0;
 			grow = entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_growth_p) : 0;

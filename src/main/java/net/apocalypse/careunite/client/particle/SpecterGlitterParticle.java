@@ -36,7 +36,7 @@ public class SpecterGlitterParticle extends TextureSheetParticle {
 		super(world, x, y, z);
 		this.spriteSet = spriteSet;
 		this.setSize(0.2f, 0.2f);
-		this.lifetime = (int) Math.max(1, 16 + (this.random.nextInt(8) - 4));
+		this.lifetime = Math.max(1, 16 + (this.random.nextInt(8) - 4));
 		this.gravity = 0.05f;
 		this.hasPhysics = false;
 		this.xd = vx * 0.33;

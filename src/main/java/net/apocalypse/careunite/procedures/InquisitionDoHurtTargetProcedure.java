@@ -77,9 +77,9 @@ public class InquisitionDoHurtTargetProcedure {
 		}
 		if (sourceentity instanceof IreneEntity) {
 			if (sourceentity instanceof IreneEntity _datEntSetI)
-				_datEntSetI.getEntityData().set(IreneEntity.DATA_skillp1, (int) ((sourceentity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp1) : 0) + 1));
+				_datEntSetI.getEntityData().set(IreneEntity.DATA_skillp1, (sourceentity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp1) : 0) + 1);
 			if (sourceentity instanceof IreneEntity _datEntSetI)
-				_datEntSetI.getEntityData().set(IreneEntity.DATA_skillp2, (int) ((sourceentity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp2) : 0) + 1));
+				_datEntSetI.getEntityData().set(IreneEntity.DATA_skillp2, (sourceentity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_skillp2) : 0) + 1);
 			CaerulaArborMod.queueServerWork(6, () -> {
 				if (sourceentity.isAlive()) {
 					if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 3) {

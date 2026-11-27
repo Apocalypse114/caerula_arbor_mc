@@ -19,11 +19,11 @@ public class AegirMortarInitProcedure {
 		if (entity == null)
 			return;
 		if (entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-			_livingEntity1.getAttribute(Attributes.MAX_HEALTH).setBaseValue(((double) CaerulaConfigsConfiguration.MORTAR_HEALTH.get()));
+			_livingEntity1.getAttribute(Attributes.MAX_HEALTH).setBaseValue(CaerulaConfigsConfiguration.MORTAR_HEALTH.get());
 		if (entity instanceof LivingEntity _entity)
 			_entity.setHealth(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
 		if (entity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-			_livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(((double) CaerulaConfigsConfiguration.MORTAR_ATTACK.get()));
+			_livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(CaerulaConfigsConfiguration.MORTAR_ATTACK.get());
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
 				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_deploy")), SoundSource.BLOCKS, 2, 1);

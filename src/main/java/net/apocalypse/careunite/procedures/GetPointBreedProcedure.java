@@ -12,6 +12,6 @@ public class GetPointBreedProcedure {
 			return "§bFinished";
 		}
 		return Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_breed) + "§b/"
-				+ Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_breed + 1, 3) * (double) CaerulaConfigsConfiguration.COEFFICIENT.get());
+				+ Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_breed + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
 	}
 }

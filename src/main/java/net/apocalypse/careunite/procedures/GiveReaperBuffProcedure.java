@@ -39,7 +39,7 @@ public class GiveReaperBuffProcedure {
 				for (int index0 = 0; index0 < 120; index0++) {
 					angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 					if (world instanceof ServerLevel _level)
-						_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get()), (x + 5 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
+						_level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 5 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
 				}
 				{
 					final Vec3 _center = new Vec3(x, y, z);

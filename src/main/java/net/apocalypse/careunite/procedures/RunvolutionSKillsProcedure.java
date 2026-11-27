@@ -46,7 +46,7 @@ public class RunvolutionSKillsProcedure {
 		entity.stopRiding();
 		sklp1 = entity instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(RunvolutionEntity.DATA_SKILL_P) : 0;
 		dura = entity instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(RunvolutionEntity.DATA_DURATION) : 0;
-		enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (dura > 0) {
 			if (entity instanceof RunvolutionEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(RunvolutionEntity.DATA_DURATION, (int) (dura - 1));

@@ -106,7 +106,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 					double dx = this.wantedX - NautilusHeadhunterEntity.this.getX();
 					double dy = this.wantedY - NautilusHeadhunterEntity.this.getY();
 					double dz = this.wantedZ - NautilusHeadhunterEntity.this.getZ();
-					float f = (float) (Mth.atan2(dz, dx) * (double) (180 / Math.PI)) - 90;
+					float f = (float) (Mth.atan2(dz, dx) * (180 / Math.PI)) - 90;
 					float f1 = (float) (this.speedModifier * NautilusHeadhunterEntity.this.getAttribute(Attributes.MOVEMENT_SPEED).getValue());
 					NautilusHeadhunterEntity.this.setYRot(this.rotlerp(NautilusHeadhunterEntity.this.getYRot(), f, 10));
 					NautilusHeadhunterEntity.this.yBodyRot = NautilusHeadhunterEntity.this.getYRot();

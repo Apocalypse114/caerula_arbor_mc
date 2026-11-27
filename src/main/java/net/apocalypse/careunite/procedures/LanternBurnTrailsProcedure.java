@@ -39,7 +39,7 @@ public class LanternBurnTrailsProcedure {
 				|| blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_STOP.get() || blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_SOLID.get() || blockstate.getBlock() == CaerulaArborModBlocks.TRAIL_PULSE.get()) {
 			BurndownTrailProcedure.execute(world, blockstate, x, y, z);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), (x + 0.5), (y + 1), (z + 0.5), 48, 0.75, 0.75, 0.75, 0.15);
+				_level.sendParticles(CaerulaArborModParticleTypes.PURPLE_FLAME.get(), (x + 0.5), (y + 1), (z + 0.5), 48, 0.75, 0.75, 0.75, 0.15);
 			for (Direction directioniterator : Direction.values()) {
 				output = (world.getBlockState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ())));
 				if (output.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_INIT.get() || output.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWING.get() || output.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWN.get()
@@ -75,7 +75,7 @@ public class LanternBurnTrailsProcedure {
 				world.destroyBlock(_pos, false);
 			}
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), (x + 0.5), (y + 1), (z + 0.5), 48, 0.75, 0.75, 0.75, 0.15);
+				_level.sendParticles(CaerulaArborModParticleTypes.PURPLE_FLAME.get(), (x + 0.5), (y + 1), (z + 0.5), 48, 0.75, 0.75, 0.75, 0.15);
 			for (Direction directioniterator : Direction.values()) {
 				output = (world.getBlockState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ())));
 				if (output.getBlock() == CaerulaArborModBlocks.TRAIL_LEAVE.get()) {
@@ -102,7 +102,7 @@ public class LanternBurnTrailsProcedure {
 			}
 			world.destroyBlock(BlockPos.containing(x, y, z), false);
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.PURPLE_FLAME.get()), (x + 0.5), (y + 1), (z + 0.5), 48, 0.75, 0.75, 0.75, 0.15);
+				_level.sendParticles(CaerulaArborModParticleTypes.PURPLE_FLAME.get(), (x + 0.5), (y + 1), (z + 0.5), 48, 0.75, 0.75, 0.75, 0.15);
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.fire.extinguish")), SoundSource.BLOCKS, 1, 1);

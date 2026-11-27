@@ -32,8 +32,8 @@ public class SpreadTrailRoundProcedure {
 		double dltx = 0;
 		double dltz = 0;
 		for (Direction directioniterator : Direction.Plane.HORIZONTAL) {
-			for (int dy = (int) 0; dy <= (int) 2; dy++) {
-				for (int dist = (int) 1; dist <= (int) 2; dist++) {
+			for (int dy = 0; dy <= 2; dy++) {
+				for (int dist = 1; dist <= 2; dist++) {
 					if (Math.random() < 0.25) {
 						toReplace = (world.getBlockState(BlockPos.containing(x + directioniterator.getStepX() * dist, y + dy, z + directioniterator.getStepZ() * dist)));
 						if (toReplace.canBeReplaced()
@@ -93,7 +93,7 @@ public class SpreadTrailRoundProcedure {
 				break;
 			}
 			if (!put) {
-				for (int dist = (int) 1; dist <= (int) 2; dist++) {
+				for (int dist = 1; dist <= 2; dist++) {
 					if (Math.random() < 0.25 && CanDropTrailProcedure.execute(world, x + directioniterator.getStepX() * dist, y - 1, z + directioniterator.getStepZ() * dist)) {
 						if (world instanceof ServerLevel _level)
 							FallingBlockEntity.fall(_level, BlockPos.containing(x + directioniterator.getStepX() * dist, y - 1, z + directioniterator.getStepZ() * dist), CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState());
@@ -106,7 +106,7 @@ public class SpreadTrailRoundProcedure {
 		if (!put) {
 			dltx = 1;
 			dltz = 1;
-			for (int dy = (int) 0; dy >= (int) 2; dy--) {
+			for (int dy = 0; dy >= 2; dy--) {
 				if (Math.random() < 0.25) {
 					toReplace = (world.getBlockState(BlockPos.containing(x + dltx, y + dy, z + dltz)));
 					if (toReplace.canBeReplaced() && CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState().canSurvive(world, BlockPos.containing(x + dltx, y + dy, z + dltz))) {
@@ -166,7 +166,7 @@ public class SpreadTrailRoundProcedure {
 		if (!put) {
 			dltx = 1;
 			dltz = -1;
-			for (int dy = (int) 0; dy >= (int) 2; dy--) {
+			for (int dy = 0; dy >= 2; dy--) {
 				if (Math.random() < 0.25) {
 					toReplace = (world.getBlockState(BlockPos.containing(x + dltx, y + dy, z + dltz)));
 					if (toReplace.canBeReplaced() && CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState().canSurvive(world, BlockPos.containing(x + dltx, y + dy, z + dltz))) {
@@ -226,7 +226,7 @@ public class SpreadTrailRoundProcedure {
 		if (!put) {
 			dltx = -1;
 			dltz = 1;
-			for (int dy = (int) 0; dy >= (int) 2; dy--) {
+			for (int dy = 0; dy >= 2; dy--) {
 				if (Math.random() < 0.25) {
 					toReplace = (world.getBlockState(BlockPos.containing(x + dltx, y + dy, z + dltz)));
 					if (toReplace.canBeReplaced() && CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState().canSurvive(world, BlockPos.containing(x + dltx, y + dy, z + dltz))) {
@@ -286,7 +286,7 @@ public class SpreadTrailRoundProcedure {
 		if (!put) {
 			dltx = -1;
 			dltz = -1;
-			for (int dy = (int) 0; dy >= (int) 2; dy--) {
+			for (int dy = 0; dy >= 2; dy--) {
 				if (Math.random() < 0.25) {
 					toReplace = (world.getBlockState(BlockPos.containing(x + dltx, y + dy, z + dltz)));
 					if (toReplace.canBeReplaced() && CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState().canSurvive(world, BlockPos.containing(x + dltx, y + dy, z + dltz))) {
@@ -410,7 +410,7 @@ public class SpreadTrailRoundProcedure {
 				}
 			}
 			{
-				int _value = (int) ((blockstate.getBlock().getStateDefinition().getProperty("nurtr") instanceof IntegerProperty _getip106 ? blockstate.getValue(_getip106) : -1) - 1);
+				int _value = (blockstate.getBlock().getStateDefinition().getProperty("nurtr") instanceof IntegerProperty _getip106 ? blockstate.getValue(_getip106) : -1) - 1;
 				BlockPos _pos = BlockPos.containing(x, y, z);
 				BlockState _bs = world.getBlockState(_pos);
 				if (_bs.getBlock().getStateDefinition().getProperty("nurtr") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
@@ -418,7 +418,7 @@ public class SpreadTrailRoundProcedure {
 			}
 		}
 		{
-			int _value = (int) ((blockstate.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _getip109 ? blockstate.getValue(_getip109) : -1) - 1);
+			int _value = (blockstate.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _getip109 ? blockstate.getValue(_getip109) : -1) - 1;
 			BlockPos _pos = BlockPos.containing(x, y, z);
 			BlockState _bs = world.getBlockState(_pos);
 			if (_bs.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))

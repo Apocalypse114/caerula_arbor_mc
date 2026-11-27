@@ -38,7 +38,7 @@ public class ReduceManyEchoTimeProcedure {
 			}
 		} else {
 			tLeft = 6400;
-			for (int i = (int) 7; i >= (int) 0; i--) {
+			for (int i = 7; i >= 0; i--) {
 				t = GetEchoProcedure.execute(entity, i);
 				if (t > 0) {
 					fff = true;
@@ -60,7 +60,7 @@ public class ReduceManyEchoTimeProcedure {
 					}
 				}
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.MOIST_BOOM.get()), x, (y + 0.5), z, 6, 0.5, 0.5, 0.5, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, (y + 0.5), z, 6, 0.5, 0.5, 0.5, 0.1);
 				itemstack.getOrCreateTag().putBoolean("used", true);
 			}
 		}

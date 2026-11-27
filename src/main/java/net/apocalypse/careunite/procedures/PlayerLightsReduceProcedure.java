@@ -59,7 +59,7 @@ public class PlayerLightsReduceProcedure {
 		if (!event.isCanceled()) {
 			if (sourceentity instanceof Player) {
 				if (weapon.is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:self_mendable")))) {
-					dama = weapon.getDamageValue() - Mth.nextInt(RandomSource.create(), 1, (int) (5 + weapon.getEnchantmentLevel(Enchantments.UNBREAKING)));
+					dama = weapon.getDamageValue() - Mth.nextInt(RandomSource.create(), 1, 5 + weapon.getEnchantmentLevel(Enchantments.UNBREAKING));
 					if (dama <= 0) {
 						(sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).setDamageValue(0);
 					} else {

@@ -29,7 +29,7 @@ public class LlamaTickProcedure {
 			sklP = entity instanceof OceanizedLlamaEntity _datEntI ? _datEntI.getEntityData().get(OceanizedLlamaEntity.DATA_POUR_P) : 0;
 			if (charged) {
 				if (world instanceof ServerLevel _level)
-					_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.ELECT_SPARK.get()), x, (y + 0.8), z, 1, 0.75, 0.8, 0.75, 0.1);
+					_level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, (y + 0.8), z, 1, 0.75, 0.8, 0.75, 0.1);
 				if (entity instanceof OceanizedLlamaEntity animatable)
 					animatable.setTexture("oceanized_llama_charged");
 			} else {
@@ -46,7 +46,7 @@ public class LlamaTickProcedure {
 						}
 					}
 				}
-				eee = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+				eee = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 				if (!(eee == null)) {
 					entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((eee.getX()), (eee.getY()), (eee.getZ())));
 				}

@@ -12,7 +12,7 @@ public class CArmenShowBulletsProcedure {
 			return;
 		if (entity.tickCount % 2 == 0) {
 			for (int index0 = 0; index0 < (int) b; index0++) {
-				world.addParticle((SimpleParticleType) (CaerulaArborModParticleTypes.BULLETS.get()), (x + 1), (y + 1.5 + index0 * 0.25), (z + 1), 0, 0, 0);
+				world.addParticle(CaerulaArborModParticleTypes.BULLETS.get(), (x + 1), (y + 1.5 + index0 * 0.25), (z + 1), 0, 0, 0);
 			}
 		}
 	}

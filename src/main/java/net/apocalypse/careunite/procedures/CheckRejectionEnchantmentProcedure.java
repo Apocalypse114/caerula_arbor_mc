@@ -34,7 +34,7 @@ public class CheckRejectionEnchantmentProcedure {
 			return false;
 		ItemStack armor = ItemStack.EMPTY;
 		for (int index0 = 0; index0 < 4; index0++) {
-			armor = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.byTypeAndIndex(EquipmentSlot.Type.ARMOR, (int) index0)) : ItemStack.EMPTY).copy();
+			armor = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.byTypeAndIndex(EquipmentSlot.Type.ARMOR, index0)) : ItemStack.EMPTY).copy();
 			if (EnchantmentHelper.getItemEnchantmentLevel(CaerulaArborModEnchantments.REJECTION_CURSE.get(), armor) != 0) {
 				return true;
 			}

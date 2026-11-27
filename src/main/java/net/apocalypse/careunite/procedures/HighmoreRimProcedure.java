@@ -94,7 +94,7 @@ public class HighmoreRimProcedure {
 					}
 				}
 			}
-			eennnee = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			eennnee = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp1 <= 0 && !(entity instanceof LivingEntity _livEnt19 && _livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
 				if (!(null == eennnee) && eennnee.isAlive()) {
 					if (entity instanceof HighmoreEntity) {

@@ -46,7 +46,7 @@ public class DoElementalBurnProcedure {
 				}
 			}
 			if (world instanceof ServerLevel _level)
-				_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EW_FLAME.get()), (entity.getX()), (entity.getY() + 0.75), (entity.getZ()), 32, 0.75, 0.75, 0.75, 0.1);
+				_level.sendParticles(CaerulaArborModParticleTypes.EW_FLAME.get(), (entity.getX()), (entity.getY() + 0.75), (entity.getZ()), 32, 0.75, 0.75, 0.75, 0.1);
 			entity.invulnerableTime = 0;
 			entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real")))), 24);
 		}

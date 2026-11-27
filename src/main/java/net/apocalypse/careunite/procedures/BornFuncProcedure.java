@@ -65,9 +65,9 @@ public class BornFuncProcedure {
 			health_index = 1 + 0.3 * CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting;
 			attack_index = 1 + 0.25 * CaerulaArborModVariables.MapVariables.get(world).strategy_grow;
 			armor_index = 1;
-			health_index = Math.max((double) CaerulaConfigsConfiguration.HEALTH_MULT.get(), 0.1) * health_index;
-			attack_index = Math.max((double) CaerulaConfigsConfiguration.ATTACK_MULT.get(), 0.1) * attack_index;
-			armor_index = Math.max((double) CaerulaConfigsConfiguration.ARMOR_MULT.get(), 0.1) * armor_index;
+			health_index = Math.max(CaerulaConfigsConfiguration.HEALTH_MULT.get(), 0.1) * health_index;
+			attack_index = Math.max(CaerulaConfigsConfiguration.ATTACK_MULT.get(), 0.1) * attack_index;
+			armor_index = Math.max(CaerulaConfigsConfiguration.ARMOR_MULT.get(), 0.1) * armor_index;
 		}
 		if (isSeaborn) {
 			if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:marinemobs")))) {

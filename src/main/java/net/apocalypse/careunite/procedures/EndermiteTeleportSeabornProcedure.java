@@ -26,7 +26,7 @@ public class EndermiteTeleportSeabornProcedure {
 		landingX = (Math.random() - 0.5) * 1.5;
 		landingY = (Math.random() - 0.5) * 0.5;
 		landingZ = (Math.random() - 0.5) * 1.5;
-		world.addParticle((SimpleParticleType) (CaerulaArborModParticleTypes.EDERMAN_PTC.get()), (x + landingX), (y + 0.175 + landingY), (z + landingZ), ((-0.1) * landingX), ((-0.1) * landingY), ((-0.1) * landingZ));
+		world.addParticle(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + landingX), (y + 0.175 + landingY), (z + landingZ), ((-0.1) * landingX), ((-0.1) * landingY), ((-0.1) * landingZ));
 		if ((entity instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 15) {
 			target = GetLeastHealthSeabornProcedure.execute(world, x, y, z, entity);
 			if (!(target == null)) {

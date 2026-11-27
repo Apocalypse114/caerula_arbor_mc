@@ -25,7 +25,7 @@ public class EvokeRandomFlyProcedure {
 		double tx = 0;
 		double tz = 0;
 		double rd = 0;
-		if (GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min((double) CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
+		if (GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
 			return;
 		}
 		angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
@@ -58,7 +58,7 @@ public class EvokeRandomFlyProcedure {
 				entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
 				EmrelySyncTeamProcedure.execute(entity, entityToSpawn);
 			}
-			_level.sendParticles((SimpleParticleType) (CaerulaArborModParticleTypes.EDERMAN_PTC.get()), tx, (y + 2), tz, 16, 0.5, 0.5, 0.5, 0.15);
+			_level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), tx, (y + 2), tz, 16, 0.5, 0.5, 0.5, 0.15);
 		}
 	}
 }

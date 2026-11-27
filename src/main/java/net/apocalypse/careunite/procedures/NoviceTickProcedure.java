@@ -27,7 +27,7 @@ public class NoviceTickProcedure {
 		double dura = 0;
 		if (entity.isAlive()) {
 			sklp = entity instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(NoviceAlchemistEntity.DATA_SKILL_P) : 0;
-			enemy = entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+			enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 			if (sklp > 0) {
 				if (entity instanceof NoviceAlchemistEntity _datEntSetI)
 					_datEntSetI.getEntityData().set(NoviceAlchemistEntity.DATA_SKILL_P, (int) (sklp - 1));
