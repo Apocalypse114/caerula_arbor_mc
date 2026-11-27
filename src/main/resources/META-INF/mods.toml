@@ -1,11 +1,11 @@
 modLoader="javafml"
-loaderVersion="[47,)"
-license="GNU General Public License version 3 (GPLv3)"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
 
 [[mods]]
-modId="caerula_arbor_reunite"
-version="1.13.4.2"
-displayName="Caerula Arbor Reunite"
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
 displayURL="https://modrinth.com/mod/caerula-arbor"
 logoFile="logo.png"
 credits="\u54C8\u57FA\u7396\uFF0CPigeon0129\uFF0C\u7FCA\u51E4xanters\uFF0C\u98FC\u98FC\uFF0CGoodsquid\uFF0CRanita,  \u6C38\u4E16\u4E45\uFF0C\u675C\u683CDoggo\uFF0CEE\u514B\uFF0C\u6C90\u5F71\uFF0C\u82DF\u4F3C\u767D, PNaClNH3\uFF0CAilianAilian_Joe\uFF0CMolisparkle"
@@ -15,45 +15,45 @@ description="From game Arknights"
 # Start of user code block mod configuration
 # End of user code block mod configuration
 
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="minecraft"
     mandatory=true
     versionRange="[1.20.1]"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="geckolib"
     mandatory=true
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="jade"
     mandatory=false
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="patchouli"
     mandatory=false
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="geckolib"
     mandatory=false
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="jei"
     mandatory=false
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
-[[dependencies.caerula_arbor_reunite]]
+[[dependencies.${mod_id}]]
     modId="babel"
     mandatory=true
     versionRange="[0,)"
