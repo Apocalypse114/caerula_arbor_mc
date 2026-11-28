@@ -7,8 +7,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.LivingEntity;
+import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
 
-import net.apocalypse.careunite.procedures.Revive15SanityProcedure;
 
 public class CaramelMorItem extends Item {
 	public CaramelMorItem() {
@@ -21,7 +21,7 @@ public class CaramelMorItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		Revive15SanityProcedure.execute(entity);
+		RevivesPlayerSanityProcedure.execute(entity, 15);
 		return retval;
 	}
 }

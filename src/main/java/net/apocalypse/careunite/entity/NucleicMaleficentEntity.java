@@ -1,6 +1,28 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.*;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +30,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -50,18 +71,13 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.MaleficentReapProcedure;
-import net.apocalypse.careunite.procedures.InitNucleicSanityProcedure;
-import net.apocalypse.careunite.procedures.DeepmarineSeabornSpawnProcedure;
-import net.apocalypse.careunite.procedures.MarineDropTombProcedure;
-import net.apocalypse.careunite.procedures.NucleicDoHurtTargetProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.init.CaerulaArborModSounds;
-
 import javax.annotation.Nullable;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+
+import java.util.Comparator;
+import java.util.List;
 
 public class NucleicMaleficentEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(NucleicMaleficentEntity.class, EntityDataSerializers.BOOLEAN);
@@ -144,8 +160,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
-		NucleicDoHurtTargetProcedure.execute(this.level(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        if (pEntity != null && this != null) {
+            CaerulaArborMod.queueServerWork(12, () -> {
+                if (isAlive()) {
+                    if (distanceTo(pEntity) <= 2.5) {
+                        pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                (float) ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                    }
+                }
+            });
+        }
+        return true;
 	}
 
 	@Override
@@ -181,8 +207,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitNucleicSanityProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(45);
+            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                                ? _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                                : 0) + 6));
+        }
+        return retval;
 	}
 
 	@Override
@@ -201,8 +235,99 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		MaleficentReapProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double angle = 0;
+            Entity eeee = null;
+            if (isAlive() && tickCount % 20 == 0) {
+                eeee = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(eeee == null) && eeee.isAlive()) {
+                    for (int index0 = 0; index0 < 120; index0++) {
+                        angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (x + 5 * Math.sin(angle)), (y + 0.33), (z + 5 * Math.cos(angle)), 3, 0.1, 0.1, 0.1, 0.2);
+                    }
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) < 5) {
+                            LivingEntity _livingEntity8 = (LivingEntity) this;
+                            DeductPlayerSanityProcedure.execute(entityiterator,
+                                    (_livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 6);
+                        }
+                    }
+                    if (isInWater()) {
+                        if (this != null) {
+                            boolean once = false;
+                            double dx = 0;
+                            double dy = 0;
+                            double dz = 0;
+                            double hardness = 0;
+                            double lose = 0;
+                            BlockState block = Blocks.AIR.defaultBlockState();
+                            if (ModGriefSettingsProcedure.execute(world)) {
+                                once = false;
+                                dx = -1;
+                                for (int index0 = 0; index0 < 3; index0++) {
+                                    dz = -1;
+                                    for (int index1 = 0; index1 < 3; index1++) {
+                                        dy = 0;
+                                        for (int index2 = 0; index2 < 2; index2++) {
+                                            block = (world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)));
+                                            hardness = block.getDestroySpeed(world, BlockPos.containing(0, 0, 0));
+                                            if (hardness <= 5 && hardness >= 0 && world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0 || block.getBlock() == CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()) {
+                                                BlockPos _pos = BlockPos.containing(x + dx, y + dy, z + dz);
+                                                Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x, y, z), null);
+                                                world.destroyBlock(_pos, false);
+                                                if (world instanceof Level _level)
+                                                    _level.updateNeighborsAt(BlockPos.containing(x + dx, y + dy, z + dz), _level.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)).getBlock());
+                                                once = true;
+                                                if (block.getBlock() == CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()) {
+                                                    lose = lose + 0.1;
+                                                } else {
+                                                    if (hardness < 1) {
+                                                        lose = lose + 0.01;
+                                                    } else if (hardness < 2.5) {
+                                                        lose = lose + 0.025;
+                                                    } else {
+                                                        lose = lose + 0.05;
+                                                    }
+                                                }
+                                            }
+                                            dy = dy + 1;
+                                        }
+                                        dz = dz + 1;
+                                    }
+                                    dx = dx + 1;
+                                }
+                                if (once) {
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.NEUTRAL, 1, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.NEUTRAL, 1, 1, false);
+                                        }
+                                    }
+                                    hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:sanity_break")))),
+                                            (float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * lose));
+                                }
+                            }
+                        }
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAST_SWIM.get(), 20, 2, false, false));
+                    } else {
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MOVE_FASTER.get(), 20, 7, false, false));
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

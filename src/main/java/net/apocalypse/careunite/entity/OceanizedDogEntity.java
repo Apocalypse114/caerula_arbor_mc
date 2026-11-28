@@ -1,65 +1,51 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.WhenNotSittingProcedure;
-import net.apocalypse.careunite.procedures.SwitchSittingProcedure;
-import net.apocalypse.careunite.procedures.DogStandupProcedure;
-import net.apocalypse.careunite.procedures.DogSittingProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
@@ -119,7 +105,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canUse() && whenNotSitting(entity);
 			}
 
 			@Override
@@ -129,7 +115,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canContinueToUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && whenNotSitting(entity);
 			}
 		});
 		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this) {
@@ -140,7 +126,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canUse() && whenNotSitting(entity);
 			}
 
 			@Override
@@ -150,7 +136,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canContinueToUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && whenNotSitting(entity);
 			}
 		});
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setAlertOthers());
@@ -168,7 +154,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canUse() && whenNotSitting(entity);
 			}
 
 			@Override
@@ -178,7 +164,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canContinueToUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && whenNotSitting(entity);
 			}
 		});
 		this.goalSelector.addGoal(6, new RandomStrollGoal(this, 1) {
@@ -189,7 +175,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canUse() && whenNotSitting(entity);
 			}
 
 			@Override
@@ -199,7 +185,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedDogEntity.this.getZ();
 				Entity entity = OceanizedDogEntity.this;
 				Level world = OceanizedDogEntity.this.level();
-				return super.canContinueToUse() && WhenNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && whenNotSitting(entity);
 			}
 		});
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -228,8 +214,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		DogStandupProcedure.execute(this);
-		if (source.is(DamageTypes.DROWN))
+        if (this != null) {
+            if ((Entity) this instanceof OceanizedDogEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_sitting, false);
+        }
+        if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
 	}
@@ -295,14 +284,60 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return SwitchSittingProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if ((entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+            if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                    && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                if (entity instanceof OceanizedDogEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_sitting, (!(entity instanceof OceanizedDogEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_sitting))));
+                return InteractionResult.SUCCESS;
+            } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem().isEdible()) {
+LivingEntity _livEnt = (LivingEntity) entity;
+if (_livEnt.getHealth() < _livEnt.getMaxHealth()) {
+LivingEntity _entity = (LivingEntity) entity;
+_entity.setHealth(_entity.getMaxHealth());
+if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1, false);
+                        }
+                    }
+                    if ((LevelAccessor) world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 8, 0.6, 0.6, 0.6, 0.1);
+                    ((Entity) sourceentity instanceof LivingEntity _livEnt2 ? _livEnt2.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		DogSittingProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            Entity owner = null;
+            Entity enemy = null;
+            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if ((Entity) this instanceof OceanizedDogEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_sitting)) {
+                setShiftKeyDown(true);
+                if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                    if (!_datEntL2.level().isClientSide())
+                        _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+                }
+                _datEntL2.setTarget(null);
+            } else {
+                setShiftKeyDown(false);
+            }
+            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+                if ((Entity) this instanceof Mob _entity)
+                    _entity.setTarget(null);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -405,5 +440,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean whenNotSitting(Entity entity) {
+		if (entity == null)
+			return false;
+		return !(entity instanceof OceanizedDogEntity _datEntL0 && _datEntL0.getEntityData().get(OceanizedDogEntity.DATA_sitting));
 	}
 }

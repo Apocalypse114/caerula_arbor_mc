@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +11,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -63,10 +65,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.procedures.SeabornRidePolarProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.InitOceaVillagerProcedure;
-import net.apocalypse.careunite.procedures.ChangeIntowitchProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.procedures.IllagersDoHurtTargetProcedure;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
@@ -179,8 +177,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-		ChangeIntowitchProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-	}
+        LevelAccessor world = this.level();
+        if (this == null)
+            return;
+        if (world instanceof ServerLevel _level) {
+            Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_WITCH.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
+            if (entityToSpawn != null) {
+                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+            }
+        }
+        if (!level().isClientSide())
+            discard();
+    }
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
@@ -197,8 +205,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitOceaVillagerProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                                ? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                                : 0) + 6));
+        }
+        return retval;
 	}
 
 	@Override

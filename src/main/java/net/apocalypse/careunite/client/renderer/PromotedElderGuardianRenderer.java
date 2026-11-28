@@ -1,29 +1,26 @@
 
 package net.apocalypse.careunite.client.renderer;
 
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-
-import net.apocalypse.careunite.entity.model.PromotedElderGuardianModel;
-import net.apocalypse.careunite.entity.layer.PromotedElderGuardianLayer;
-import net.apocalypse.careunite.entity.PromotedElderGuardianEntity;
-
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
-import org.joml.Matrix3f;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.util.Mth;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.apocalypse.careunite.entity.PromotedElderGuardianEntity;
+import net.apocalypse.careunite.entity.layer.PromotedElderGuardianLayer;
+import net.apocalypse.careunite.entity.model.PromotedElderGuardianModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class PromotedElderGuardianRenderer extends GeoEntityRenderer<PromotedElderGuardianEntity> {
 	public PromotedElderGuardianRenderer(EntityRendererProvider.Context renderManager) {

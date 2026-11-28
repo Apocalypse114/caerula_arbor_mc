@@ -1,6 +1,10 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.AddLivingBarrierProcedure;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Rarity;
@@ -11,8 +15,6 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.EatNetherseaRiceProcedure;
 
 import java.util.List;
 
@@ -39,8 +41,12 @@ public class NetherseaRiceItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatNetherseaRiceProcedure.execute(entity);
-		if (itemstack.isEmpty()) {
+        if (entity != null) {
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 500, 13, false, false));
+            AddLivingBarrierProcedure.execute(entity, 8);
+        }
+        if (itemstack.isEmpty()) {
 			return retval;
 		} else {
 			if (entity instanceof Player player && !player.getAbilities().instabuild) {

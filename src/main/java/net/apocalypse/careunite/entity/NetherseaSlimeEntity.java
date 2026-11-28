@@ -1,58 +1,54 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.common.DungeonHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.SlimeAttrModifyProcedure;
-import net.apocalypse.careunite.procedures.PlaySlimeFallProcedure;
-import net.apocalypse.careunite.procedures.GetSlimeSizeProcedure;
-import net.apocalypse.careunite.procedures.DescaleSlimeProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.GetSlimeSizeProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.DungeonHooks;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class NetherseaSlimeEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(NetherseaSlimeEntity.class, EntityDataSerializers.BOOLEAN);
@@ -138,7 +134,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean causeFallDamage(float l, float d, DamageSource source) {
-		PlaySlimeFallProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
+		LevelAccessor world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+		if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.squish")), SoundSource.HOSTILE, 1, 1);
+			} else {
+				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.squish")), SoundSource.HOSTILE, 1, 1, false);
+			}
+		}
 		return super.causeFallDamage(l, d, source);
 	}
 
@@ -172,8 +178,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.baseTick();
 		CompoundTag tag = this.getPersistentData();
 		if(!tag.getBoolean("Resized")){
-			SlimeAttrModifyProcedure.execute(this);
-			tag.putBoolean("Resized", true);
+            if (this != null) {
+                double size = 0;
+                size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
+                if (size > 1) {
+                    LivingEntity _livingEntity2 = (LivingEntity) this;
+                    if (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
+                        _livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
+                                (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * Math.pow(size, 2));
+                    }
+                    LivingEntity _livingEntity4 = (LivingEntity) this;
+                    if (_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                        _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE)
+                                .setBaseValue((_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * size);
+                    }
+                    LivingEntity _livingEntity5 = (LivingEntity) this;
+                    if (_livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED))
+                        _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((0.2 + 0.025 * Math.max(size, 4)));
+                    LivingEntity _livingEntity6 = (LivingEntity) this;
+                    if (_livingEntity6.getAttributes().hasAttribute(Attributes.KNOCKBACK_RESISTANCE))
+                        _livingEntity6.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue((size * 0.2));
+                    LivingEntity _entity = (LivingEntity) this;
+                    _entity.setHealth(_entity.getMaxHealth());
+                }
+            }
+            tag.putBoolean("Resized", true);
 		}
 		this.refreshDimensions();
 	}
@@ -242,8 +271,39 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime >= 14) {
 			this.remove(NetherseaSlimeEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DescaleSlimeProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		}
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this == null)
+                return;
+            int size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
+            if (size > 1) {
+                size = (int) (size * 0.5);
+                Vec3 pos = new Vec3(x, y, z);
+                if (world instanceof ServerLevel _level) {
+                    RandomSource levelRandom = _level.getRandom();
+                    int t = Mth.nextInt(levelRandom, 2, 4);
+                    for (int index0 = 0; index0 < t; index0++) {
+                        Vec3 offset = new Vec3(Mth.nextDouble(levelRandom, -1, 1), 0, Mth.nextDouble(levelRandom, -1, 1));
+                        Entity entityToSpawn = CaerulaArborModEntities.NETHERSEA_SLIME.get().create(_level);
+                        if (entityToSpawn instanceof NetherseaSlimeEntity slime){
+                            slime.setPos(pos.add(offset));
+                            slime.getEntityData().set(DATA_SIZE, size);
+                            //SlimeAttrModifyProcedure.execute(slime);
+                            slime.setYRot(world.getRandom().nextFloat() * 360F);
+                            _level.addFreshEntity(slime);
+                        }
+                    }
+                }
+            } else if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TRAIL_CREAM.get()));
+                    entityToSpawn.setPickUpDelay(10);
+                    _level.addFreshEntity(entityToSpawn);
+                }
+            }
+        }
 	}
 
 	@Override

@@ -1,64 +1,65 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.IsHollowArmorDurativeProcedure;
-import net.apocalypse.careunite.procedures.HollowDoHurtTargetProcedure;
-import net.apocalypse.careunite.procedures.HollowArmorTickProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.core.AlchemyCreation;
-import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.tags.DamageTypeTags;
+import net.apocalypse.careunite.core.AlchemyCreation;
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.core.IMCRSyncable;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.apocalypse.careunite.procedures.GetBaseHeldProcedure;
+import net.apocalypse.careunite.procedures.IsAlchemyStunnedProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.Comparator;
+import java.util.List;
 
 public class HollowArmorEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> NETHERITE = SynchedEntityData.defineId(HollowArmorEntity.class, EntityDataSerializers.BOOLEAN);
@@ -206,13 +207,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			@Override
 			public boolean canUse() {
 				HollowArmorEntity entity = HollowArmorEntity.this;
-				return super.canUse() && IsHollowArmorDurativeProcedure.execute(entity) && !entity.inSkill();
+				return super.canUse() && isHollowArmorDurative(entity) && !entity.inSkill();
 			}
 
 			@Override
 			public boolean canContinueToUse() {
 				HollowArmorEntity entity = HollowArmorEntity.this;
-				return super.canContinueToUse() && IsHollowArmorDurativeProcedure.execute(entity) && !entity.inSkill();
+				return super.canContinueToUse() && isHollowArmorDurative(entity) && !entity.inSkill();
 			}
 
 		});
@@ -220,26 +221,26 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			@Override
 			public boolean canUse() {
 				Entity entity = HollowArmorEntity.this;
-				return super.canUse() && IsHollowArmorDurativeProcedure.execute(entity);
+				return super.canUse() && isHollowArmorDurative(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
 				Entity entity = HollowArmorEntity.this;
-				return super.canContinueToUse() && IsHollowArmorDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isHollowArmorDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this) {
 			@Override
 			public boolean canUse() {
 				Entity entity = HollowArmorEntity.this;
-				return super.canUse() && IsHollowArmorDurativeProcedure.execute(entity);
+				return super.canUse() && isHollowArmorDurative(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
 				Entity entity = HollowArmorEntity.this;
-				return super.canContinueToUse() && IsHollowArmorDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isHollowArmorDurative(entity);
 			}
 		});
 		//this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -267,8 +268,38 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			Mth.nextFloat(this.getRandom(), 0.8f, 1.2f));
 
 		CaerulaArborMod.queueServerWork(14, ()->{
-			if (!this.isStunned() && !this.isDeadOrDying())
-				HollowDoHurtTargetProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), pEntity, this);
+			if (!this.isStunned() && !this.isDeadOrDying()) {
+                LevelAccessor world = this.level();
+                double x = this.getX();
+                double y = this.getY();
+                double z = this.getZ();
+                if (pEntity == null || this == null)
+                    return;
+                double damage = 0;
+                damage = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                if (world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:hollow_armor_hit")), SoundSource.NEUTRAL, (float) 1.5,
+                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:hollow_armor_hit")), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                    }
+                }
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(7 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (!(entityiterator instanceof LivingEntity)) {
+                        continue;
+                    }
+                    if (entityiterator == this) {
+                        continue;
+                    }
+                    if (entityiterator == pEntity || EnemyTargets.forAlchemy(entityiterator, this)) {
+                        pEntity.invulnerableTime = 0;
+                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this), (float) damage);
+                    }
+                }
+            }
 			}
 		);
 		return true;
@@ -318,8 +349,79 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		HollowArmorTickProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double sklp = 0;
+            double atk = 0;
+            double dura = 0;
+            double base = 0;
+            if (!world.isClientSide()) {
+                base = GetBaseHeldProcedure.execute(this, false, 0);
+                if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+            }
+            if (isAlive()) {
+                if (base > 0) {
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 5, (int) (base - 1), false, false));
+                }
+                dura = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                if (dura > 0) {
+                    if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                }
+                sklp = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (sklp > -400) {
+                    if (sklp > 0) {
+                        if (sklp % 5 == 2) {
+                            LivingEntity _livingEntity8 = (LivingEntity) this;
+                            atk = _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                            if (this != null) {
+                                double damage = 0;
+                                double r = 0;
+                                r = 6;
+                                damage = 0.4 * atk;
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                for (Entity entityiterator : _entfound) {
+                                    if (!(entityiterator instanceof LivingEntity)) {
+                                        continue;
+                                    }
+                                    if (entityiterator == this) {
+                                        continue;
+                                    }
+                                    if (EnemyTargets.forAlchemy(entityiterator, this) && distanceTo(entityiterator) <= r) {
+                                        invulnerableTime = 0;
+                                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this), (float) damage);
+                                    }
+                                }
+                            }
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                }
+                            }
+                        }
+                    }
+                    if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+                } else {
+                    if (!(enemy == null) && enemy.isAlive() && base > 4 && distanceTo(enemy) <= 5.5) {
+                        if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	public boolean isNetherite(){
@@ -450,5 +552,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isHollowArmorDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		if (IsAlchemyStunnedProcedure.execute(entity)) {
+			return false;
+		}
+		return (entity instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(HollowArmorEntity.DATA_DURATION) : 0) <= 0;
 	}
 }

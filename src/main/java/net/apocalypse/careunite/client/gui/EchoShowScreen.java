@@ -1,5 +1,7 @@
 package net.apocalypse.careunite.client.gui;
 
+import net.apocalypse.careunite.client.EchoIcons;
+import net.apocalypse.careunite.core.Echo;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -11,15 +13,6 @@ import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.apocalypse.careunite.world.inventory.EchoShowMenu;
-
-import net.apocalypse.careunite.procedures.GetEchoExploreProcedure;
-import net.apocalypse.careunite.procedures.GetEchoFightProcedure;
-import net.apocalypse.careunite.procedures.GetEchoRemouldProcedure;
-import net.apocalypse.careunite.procedures.GetEchoVissiProcedure;
-import net.apocalypse.careunite.procedures.GetEchoFeedProcedure;
-import net.apocalypse.careunite.procedures.GetEchoCrowdProcedure;
-import net.apocalypse.careunite.procedures.GetEchoSpindlingProcedure;
-import net.apocalypse.careunite.procedures.GetEchoAdaptProcedure;
 
 import net.apocalypse.careunite.network.EchoShowButtonMessage;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -33,6 +26,7 @@ public class EchoShowScreen extends AbstractContainerScreen<EchoShowMenu> {
 	private final Level world;
 	private final int x, y, z;
 	private final Player entity;
+	private final double[] progressById = new double[Echo.BY_ID.size()];
 	ImageButton imagebutton_button_16_48;
 	ImageButton imagebutton_button_16_48_linked;
 	ImageButton imagebutton_button_16_481;
@@ -52,14 +46,6 @@ public class EchoShowScreen extends AbstractContainerScreen<EchoShowMenu> {
 	private static final ResourceLocation FRAME = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_frame.png");
 	private static final ResourceLocation PROGRESS = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_progress.png");
 
-	private static final ResourceLocation EXPLORE = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_explore.png");
-	private static final ResourceLocation FIGHT = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_fight.png");
-	private static final ResourceLocation REMOULD = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_remould.png");
-	private static final ResourceLocation VISSIS = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_vissisitude.png");
-	private static final ResourceLocation FEED = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_feed.png");
-	private static final ResourceLocation CROWD = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_crowd.png");
-	private static final ResourceLocation SPINDLING = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_spindling.png");
-	private static final ResourceLocation ADAPT = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_adapt.png");
 	private static final ResourceLocation BUTTON = new ResourceLocation("caerula_arbor_reunite:textures/screens/atlas/imagebutton_button_16_48.png");
 	private static final ResourceLocation BUTTON_1 = new ResourceLocation("caerula_arbor_reunite:textures/screens/atlas/imagebutton_button_16_48_linked.png");
 
@@ -67,45 +53,44 @@ public class EchoShowScreen extends AbstractContainerScreen<EchoShowMenu> {
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
-		
-		double exploreP = GetEchoExploreProcedure.execute(this.entity);
-		double fightP = GetEchoFightProcedure.execute(this.entity);
-		double remouldP = GetEchoRemouldProcedure.execute(this.entity);
-		double vissisP = GetEchoVissiProcedure.execute(this.entity);
-		double feedP = GetEchoFeedProcedure.execute(this.entity);
-		double crowdP = GetEchoCrowdProcedure.execute(this.entity);
-		double spindlingP = GetEchoSpindlingProcedure.execute(this.entity);
-		double adaptP = GetEchoAdaptProcedure.execute(this.entity);
 
-		int renderingEcho = boolToInt(exploreP) + boolToInt(fightP) + boolToInt(remouldP) + boolToInt(vissisP)
-			+ boolToInt(feedP) + boolToInt(crowdP) + boolToInt(spindlingP) + boolToInt(adaptP);
-		if(renderingEcho <= 0) return;
-		int gap = 132 / renderingEcho;
-		int dy = 0;
-		
-		if (renderEcho(guiGraphics, EXPLORE, "explore", dy, mouseX, mouseY, exploreP)) dy += gap;
-		if (renderEcho(guiGraphics, FIGHT, "fight", dy, mouseX, mouseY, fightP)) dy += gap;
-		if (renderEcho(guiGraphics, REMOULD, "remould", dy, mouseX, mouseY, remouldP)) dy += gap;
-		if (renderEcho(guiGraphics, VISSIS, "vissis", dy, mouseX, mouseY, vissisP)) dy += gap;
-		if (renderEcho(guiGraphics, FEED, "feed", dy, mouseX, mouseY, feedP)) dy += gap;
-		if (renderEcho(guiGraphics, CROWD, "crowd", dy, mouseX, mouseY, crowdP)) dy += gap;
-		if (renderEcho(guiGraphics, SPINDLING, "spindling", dy, mouseX, mouseY, spindlingP)) dy += gap;
-		renderEcho(guiGraphics, ADAPT, "adapt", dy, mouseX, mouseY, adaptP);
+		int visible = 0;
+		for (int id = 0; id < progressById.length; id++) {
+			double progress = Echo.BY_ID.get(id).ratio(entity);
+			progressById[id] = progress;
+			if (isVisible(progress)) {
+				visible++;
+			}
+		}
+		if (visible > 0) {
+			int gap = 132 / visible;
+			int dy = 0;
+			for (int id = 0; id < progressById.length; id++) {
+				double progress = progressById[id];
+				if (isVisible(progress)) {
+					renderEcho(guiGraphics, Echo.BY_ID.get(id), dy, mouseX, mouseY, progress);
+					dy += gap;
+				}
+			}
+		}
 	}
 
-	private boolean renderEcho(GuiGraphics guiGraphics, ResourceLocation res, String name, int dy, int mouseX, int mouseY, double progress){
-		if(progress > -0.0001 && progress <= 0) return false;
-		guiGraphics.blit(res, this.leftPos + 8, this.topPos + 4 + dy, 0, 0, 18, 18, 18, 18);
+	private static boolean isVisible(double progress) {
+		return !(progress > -0.0001 && progress <= 0);
+	}
+
+	private void renderEcho(GuiGraphics guiGraphics, Echo echo, int dy, int mouseX, int mouseY, double progress) {
+		String name = echo.key();
+		guiGraphics.blit(EchoIcons.get(echo), this.leftPos + 8, this.topPos + 4 + dy, 0, 0, 18, 18, 18, 18);
 		int p = progress < 0 ? 128 : Math.round((float)Mth.clamp(progress * 128, 0, 128));
 		guiGraphics.blit(FRAME, this.leftPos + 30, this.topPos + 4 + dy, 0, 0, 130, 18, 130, 18);
 		guiGraphics.blit(PROGRESS, this.leftPos + 31, this.topPos + 5 + dy, 0, 0, p, 16, 128, 16);
 		guiGraphics.drawString(this.font, getEchoTitle(name), this.leftPos+32, this.topPos+5+dy, -1, false);
 		guiGraphics.drawString(this.font, getEchoTooltip(name), this.leftPos+32, this.topPos+13+dy, -13108, false);
-		String timeLeft = progress < 0 ? "∞" : ""+(int)(progress * 2400)+"s";
+		String timeLeft = progress < 0 ? "∞" : ""+(int)(progress * Echo.BASE_DURATION)+"s";
 		guiGraphics.drawString(this.font, timeLeft, this.leftPos+128, this.topPos+5+dy, -1, false);
 		if (mouseX > leftPos + 8 && mouseX < leftPos + 26 && mouseY > topPos + 4 + dy && mouseY < topPos + 22 + dy)
-			guiGraphics.renderTooltip(font, getEchoLable(name), mouseX, mouseY);
-		return true;
+			guiGraphics.renderTooltip(font, getEchoLabel(name), mouseX, mouseY);
 	}
 	private static Component getEchoTooltip(String name){
 		return Component.translatable("gui.caerula_arbor_reunite.echo_show.tooltip_"+name+"_desc");
@@ -113,11 +98,8 @@ public class EchoShowScreen extends AbstractContainerScreen<EchoShowMenu> {
 	private static Component getEchoTitle(String name){
 		return Component.translatable("gui.caerula_arbor_reunite.echo_show.label_echo_"+name);
 	}
-	private static Component getEchoLable(String name){
+	private static Component getEchoLabel(String name){
 		return Component.translatable("gui.caerula_arbor_reunite.echo_show.label_"+name+"_desc");
-	}
-	private static int boolToInt(double p){
-		return (p > -0.0001 && p <= 0) ? 0 : 1;
 	}
 
 	@Override

@@ -1,67 +1,54 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.common.ForgeMod;
-
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.SquidSpawnProcedure;
-import net.apocalypse.careunite.procedures.GlowSquidSkillProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.procedures.SquidSquizProcedure;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
 import java.util.EnumSet;
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.ai.goal.BreedGoal;
 
 public class PromotedGlowSquidEntity extends Animal implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(PromotedGlowSquidEntity.class, EntityDataSerializers.BOOLEAN);
@@ -362,8 +349,52 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		GlowSquidSkillProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double skillP = 0;
+            double transT = 0;
+            double dura = 0;
+            Entity enemy = null;
+            if (isAlive()) {
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.GLOW, x, y, z, 1, 0.5, 0.5, 0.5, 0);
+                skillP = (Entity) this instanceof PromotedGlowSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                transT = (Entity) this instanceof PromotedGlowSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRANS_T) : 0;
+                dura = (Entity) this instanceof PromotedGlowSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                if (dura > 0) {
+                    if ((Entity) this instanceof PromotedGlowSquidEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                }
+                if (transT > 0) {
+                    if ((Entity) this instanceof PromotedGlowSquidEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_TRANS_T, (int) (transT - 1));
+                }
+                if (skillP > 0) {
+                    if ((Entity) this instanceof PromotedGlowSquidEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                } else if (transT <= 0) {
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 6) {
+                        if ((Entity) this instanceof PromotedGlowSquidEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
+                        if ((Entity) this instanceof PromotedGlowSquidEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_DURATION, 25);
+                        if (this instanceof PromotedGlowSquidEntity) {
+                            ((PromotedGlowSquidEntity) this).setAnimation("blast");
+                        }
+                        CaerulaArborMod.queueServerWork(13, () -> {
+                            if (isAlive()) {
+                                SquidSquizProcedure.execute(world, x, y, z, this, true);
+                            }
+                        });
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

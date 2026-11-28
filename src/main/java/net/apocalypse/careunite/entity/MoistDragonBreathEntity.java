@@ -1,6 +1,10 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +12,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -41,9 +44,26 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.DragonBreathPurchaseProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.entity.Entity;
+
+import java.util.List;
+import java.util.UUID;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import java.util.Comparator;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.util.Mth;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.util.RandomSource;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.phys.AABB;
 
 public class MoistDragonBreathEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(MoistDragonBreathEntity.class, EntityDataSerializers.BOOLEAN);
@@ -151,8 +171,79 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		DragonBreathPurchaseProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            String uuid2 = "";
+            String uuid1 = "";
+            Entity enemy = null;
+            if (tickCount >= 1200) {
+                if (!level().isClientSide())
+                    discard();
+            }
+            if (isAlive()) {
+                clearFire();
+                setAirSupply(20);
+                uuid2 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_TARGET) : "";
+                uuid1 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_OWNER) : "";
+                enemy = new Object() {
+                    Entity entityFromStringUUID(String uuid3, Level world) {
+                        Entity _uuidentity = null;
+                        if (world instanceof ServerLevel _server) {
+                            try {
+                                _uuidentity = _server.getEntity(UUID.fromString(uuid3));
+                            } catch (Exception e) {
+                            }
+                        }
+                        return _uuidentity;
+                    }
+                }.entityFromStringUUID(uuid2, (Level) world);
+                new Object() {
+                    Entity entityFromStringUUID(String uuid3, Level world) {
+                        Entity _uuidentity = null;
+                        if (world instanceof ServerLevel _server) {
+                            try {
+                                _uuidentity = _server.getEntity(UUID.fromString(uuid3));
+                            } catch (Exception e) {
+                            }
+                        }
+                        return _uuidentity;
+                    }
+                }.entityFromStringUUID(uuid1, (Level) world);
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), x, (y + 0.25), z, 3, 0.1, 0.1, 0.1, 0.1);
+                if (!(enemy == null) && enemy.isAlive()) {
+                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 0.5), (enemy.getZ())));
+                    if (tickCount > 20) {
+                        if (distanceTo(enemy) > 0.5) {
+                            if (this != null && enemy != null) {
+                                Vec3 offset = position()
+                                        .vectorTo(enemy.position().add(0, 0.25, 0));
+                                if (offset.lengthSqr() <= 0.05) {
+                                    setDeltaMovement(Vec3.ZERO);
+                                } else {
+                                    offset = offset.normalize().scale(0.4);
+                                    setDeltaMovement(offset);
+                                }
+                            }
+                        } else {
+                            dragonBreathExplode(world, x, y, z, this);
+                        }
+                    }
+                } else {
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if ((Entity) this instanceof MoistDragonBreathEntity _datEntSetS)
+                            _datEntSetS.getEntityData().set(DATA_TARGET, (enemy.getStringUUID()));
+                    } else {
+                        dragonBreathExplode(world, x, y, z, this);
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -287,5 +378,118 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void dragonBreathExplode(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return;
+		Entity owner = null;
+		Entity enemy = null;
+		String uuid = "";
+		String uuid1 = "";
+		double d = 0;
+		double T = 0;
+        boolean isFromPlayer = false;
+		if (world.isClientSide()) {
+			return;
+		}
+		d = entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		uuid = entity instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(MoistDragonBreathEntity.DATA_TARGET) : "";
+		uuid1 = entity instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(MoistDragonBreathEntity.DATA_OWNER) : "";
+		enemy = new Object() {
+			Entity entityFromStringUUID(String uuid, Level world) {
+				Entity _uuidentity = null;
+				if (world instanceof ServerLevel _server) {
+					try {
+						_uuidentity = _server.getEntity(UUID.fromString(uuid));
+					} catch (Exception e) {
+					}
+				}
+				return _uuidentity;
+			}
+		}.entityFromStringUUID(uuid, (Level) world);
+		owner = new Object() {
+			Entity entityFromStringUUID(String uuid, Level world) {
+				Entity _uuidentity = null;
+				if (world instanceof ServerLevel _server) {
+					try {
+						_uuidentity = _server.getEntity(UUID.fromString(uuid));
+					} catch (Exception e) {
+					}
+				}
+				return _uuidentity;
+			}
+		}.entityFromStringUUID(uuid1, (Level) world);
+		if (!(owner == null) && owner.isAlive()) {
+			d = owner instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		} else {
+			d = entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		}
+		if (d > 0) {
+			T = entity instanceof MoistDragonBreathEntity _datEntI ? _datEntI.getEntityData().get(MoistDragonBreathEntity.DATA_TYPE) : 0;
+			if (T > 0.5) {
+				d = d * 1.35;
+			}
+			isFromPlayer = owner instanceof Player;
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (!(entityiterator instanceof LivingEntity)) {
+                    continue;
+                }
+                if (entityiterator == owner) {
+                    continue;
+                }
+				boolean result = true;
+				if (entityiterator == null || enemy == null || owner == null) {
+					result = false;
+				} else {
+					Entity recentVictim = null;
+					Entity recentAttacker = null;
+					if (owner instanceof OceanizedEnderinaEntity) {
+						if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+							if (!(entityiterator == enemy)) {
+								result = false;
+							}
+						}
+					} else if (!(entityiterator instanceof Monster)) {
+						if (entityiterator != enemy) {
+							recentVictim = (owner instanceof LivingEntity _entity1) ? _entity1.getLastHurtMob() : null;
+							recentAttacker = (owner instanceof LivingEntity _entity1) ? _entity1.getLastHurtByMob() : null;
+							if (entityiterator != recentVictim) {
+								if (entityiterator != recentAttacker) {
+									if ((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) != owner) {
+										result = false;
+									}
+								}
+							}
+						}
+					}
+				}
+				if (result) {
+                    if (entity.distanceTo(entityiterator) <= 2.5) {
+                        entityiterator.hurt(
+                                new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), entity, owner),
+                                (float) d);
+                        DeductPlayerSanityProcedure.execute(entityiterator, d * 20);
+                        if (isFromPlayer) {
+                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 60, 0, false, false));
+                        }
+                    }
+                }
+            }
+            if (world instanceof Level _level) {
+				if (!_level.isClientSide()) {
+					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_explode")), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+				} else {
+					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_explode")), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+				}
+			}
+			if (world instanceof ServerLevel _level)
+				_level.sendParticles(ParticleTypes.DRAGON_BREATH, x, (y + 0.25), z, 32, 2, 2, 2, 0.18);
+		}
+		if (!entity.level().isClientSide())
+			entity.discard();
 	}
 }

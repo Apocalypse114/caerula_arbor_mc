@@ -1,66 +1,61 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.TapIreneProcedure;
-import net.apocalypse.careunite.procedures.IsIreneDurativeProcedure;
-import net.apocalypse.careunite.procedures.IreneSkillsProcedure;
-import net.apocalypse.careunite.procedures.CallSpecterProcedure;
-import net.apocalypse.careunite.procedures.InquisitionDoHurtTargetProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.Comparator;
+import java.util.List;
 
 public class IreneEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IreneEntity.class, EntityDataSerializers.BOOLEAN);
@@ -131,7 +126,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canUse() && isIreneDurative(entity);
 			}
 
 			@Override
@@ -141,7 +136,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canContinueToUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isIreneDurative(entity);
 			}
 
 		});
@@ -156,7 +151,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canUse() && isIreneDurative(entity);
 			}
 
 			@Override
@@ -166,7 +161,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canContinueToUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isIreneDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(7, new RandomStrollGoal(this, 1) {
@@ -177,7 +172,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canUse() && isIreneDurative(entity);
 			}
 
 			@Override
@@ -187,7 +182,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canContinueToUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isIreneDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this) {
@@ -198,7 +193,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canUse() && isIreneDurative(entity);
 			}
 
 			@Override
@@ -208,7 +203,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IreneEntity.this.getZ();
 				Entity entity = IreneEntity.this;
 				Level world = IreneEntity.this.level();
-				return super.canContinueToUse() && IsIreneDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isIreneDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(9, new FloatGoal(this));
@@ -241,8 +236,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		CallSpecterProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), source.getEntity());
-		return super.hurt(source, amount);
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity sourceentity = source.getEntity();
+        if (sourceentity != null) {
+            Mob _entity;
+            if (!(sourceentity instanceof Player) && !(sourceentity instanceof SpecterEntity)) {
+                _entity = world.getEntitiesOfClass(SpecterEntity.class, AABB.ofSize(new Vec3(x, y, z), 32, 32, 32), e -> true).stream().sorted(new Object() {
+                    Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                        return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                    }
+                }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                if (!(_entity == null)) {
+                    _entity.getNavigation().moveTo(x, y, z, 1);
+                    if (sourceentity instanceof LivingEntity _ent)
+                        _entity.setTarget(_ent);
+                }
+            }
+        }
+        return super.hurt(source, amount);
 	}
 
 	public int lastAttackTick = 0;
@@ -324,14 +338,247 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return TapIreneProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        double tap = 0;
+        Entity enemy = null;
+        if (!entity.isAlive()) {
+            return InteractionResult.PASS;
+        }
+        if (((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.PERSONNEL_TRANSPORTER.get()) : false) {
+            return InteractionResult.PASS;
+        }
+        if (EmployWildInquisitionProcedure.execute(world, x, y, z, entity, sourceentity, new ItemStack(CaerulaArborModItems.TREATY_DIAMOND.get()))) {
+            return InteractionResult.SUCCESS;
+        }
+        tap = entity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(DATA_tapTick) : 0;
+        if (tap <= 0) {
+            enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (!(enemy == null) && enemy.isAlive()) {
+                return InteractionResult.PASS;
+            }
+            if (!world.isClientSide()) {
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_interact")), SoundSource.NEUTRAL, 3, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_interact")), SoundSource.NEUTRAL, 3, 1, false);
+                    }
+                }
+            }
+            if (entity instanceof IreneEntity) {
+                ((IreneEntity) entity).setAnimation("animation.irene.interact");
+            }
+            if (entity instanceof IreneEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_tapTick, 35);
+            if (entity instanceof IreneEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_duration, 35);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		IreneSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double sklp1 = 0;
+            double dura = 0;
+            double skillp2 = 0;
+            double tap = 0;
+            if (isAlive()) {
+                if (tickCount % 40 == 15) {
+                    IreneBurnBrandAroundProcedure.execute(world, x, y, z);
+                }
+                sklp1 = (Entity) this instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+                skillp2 = (Entity) this instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+                dura = (Entity) this instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                tap = (Entity) this instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(DATA_tapTick) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (dura > 0) {
+                    if ((Entity) this instanceof IreneEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                }
+                if (tap > 0) {
+                    if ((Entity) this instanceof IreneEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_tapTick, (int) (tap - 1));
+                }
+                if (sklp1 >= 4 && dura <= 0) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 4) {
+                            if (this instanceof IreneEntity) {
+                                ((IreneEntity) this).setAnimation("animation.irene.skill_1");
+                            }
+                            if ((Entity) this instanceof IreneEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp1, 0);
+                            if ((Entity) this instanceof IreneEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, 27);
+                            CaerulaArborMod.queueServerWork(10, () -> {
+                                if (isAlive()) {
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_fly")), SoundSource.NEUTRAL, 3, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_fly")), SoundSource.NEUTRAL, 3, 1, false);
+                                        }
+                                    }
+                                    Mob _mobEnt = (Mob) this;
+                                    Entity enemy1 = (Entity) _mobEnt.getTarget();
+                                    if (enemy1 == null || this == null)
+                                        return;
+                                    enemy1.push(0, 0.4, 0);
+                                    if (world instanceof ServerLevel _level)
+                                        _level.sendParticles(ParticleTypes.FIREWORK, (enemy1.getX()), (enemy1.getY() + 1), (enemy1.getZ()), 48, 0.15, 1, 0.15, 0.15);
+                                    if (enemy1 instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                        _entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, (int) (double) 30, 0));
+                                    enemy1.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this),
+                                            (float) (((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (double) 3));
+                                    CaerulaArborMod.queueServerWork(6, () -> {
+                                        if (world instanceof Level _level) {
+                                            if (!_level.isClientSide()) {
+                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_gun")), SoundSource.NEUTRAL, 3, 1);
+                                            } else {
+                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_gun")), SoundSource.NEUTRAL, 3, 1, false);
+                                            }
+                                        }
+                                        if (world instanceof ServerLevel _level)
+                                            _level.sendParticles(ParticleTypes.END_ROD, (enemy1.getX()), (enemy1.getY() + 0.75), (enemy1.getZ()), 32, 0.75, 0.75, 0.75, 0.15);
+                                        enemy1.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this),
+                                                (float) (((Entity) this instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity14.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                                    });
+                                }
+                            });
+                        }
+                    }
+                } else if (skillp2 >= 16 && dura <= 0) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 6) {
+                            if (this instanceof IreneEntity) {
+                                ((IreneEntity) this).setAnimation("animation.irene.skill_2");
+                            }
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 9, false, false));
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill")), SoundSource.NEUTRAL, 3, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill")), SoundSource.NEUTRAL, 3, 1, false);
+                                }
+                            }
+                            if ((Entity) this instanceof IreneEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp2, 0);
+                            if ((Entity) this instanceof IreneEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, 70);
+                            CaerulaArborMod.queueServerWork(9, () -> {
+                                if (isAlive()) {
+                                    if (this == null)
+                                        return;
+                                    double damage = 0;
+                                    damage = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill_fly")), SoundSource.NEUTRAL, 3, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill_fly")), SoundSource.NEUTRAL, 3, 1, false);
+                                        }
+                                    }
+                                    final Vec3 _center = new Vec3(x, y, z);
+                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(14 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                    for (Entity entityiterator : _entfound) {
+                                        if (EnemyTargets.forIrene(entityiterator, this) && distanceTo(entityiterator) <= 7) {
+                                            entityiterator.push(0, 0.5, 0);
+                                            if (world instanceof ServerLevel _level)
+                                                _level.sendParticles(ParticleTypes.FIREWORK, (entityiterator.getX()), (entityiterator.getY() + 0.75), (entityiterator.getZ()), 48, 0.15, 1, 0.15, 0.15);
+                                            if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                                _entity1.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 80, 0));
+                                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this),
+                                                    (float) (damage * 3));
+                                        }
+                                    }
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(16, () -> {
+                                if (isAlive()) {
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill_loop")), SoundSource.NEUTRAL, 2, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill_loop")), SoundSource.NEUTRAL, 2, 1, false);
+                                        }
+                                    }
+                                }
+                            });
+                            for (int index0 = 0; index0 < 10; index0++) {
+                                CaerulaArborMod.queueServerWork(Math.toIntExact(Math.round(20 + index0 * 3.778)), () -> {
+                                    if (isAlive()) {
+                                        Entity selected = null;
+                                        double damage = 0;
+                                        double tx = 0;
+                                        double ty = 0;
+                                        double tz = 0;
+                                        damage = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                        Entity result = null;
+                                        Vec3 pos = position();
+                                        AABB area = new AABB(pos.add(-7, -7, -7), pos.add(7, 7, 7));
+                                        List<LivingEntity> entities = world.getEntitiesOfClass(LivingEntity.class, area, e1 -> {
+                                            return EnemyTargets.forIrene(e1, this)
+                                                    && e1.position().vectorTo(pos).horizontalDistanceSqr() <= 49;
+                                        });
+                                        if (!entities.isEmpty()) {
+                                            int index = Mth.nextInt(world.getRandom(), 0, entities.size() - 1);
+                                            result = entities.get(index);
+                                        }
+                                        selected = result;
+                                        if (selected == null) {
+                                            return;
+                                        }
+                                        tx = selected.getX();
+                                        ty = selected.getY();
+                                        tz = selected.getZ();
+                                        final Vec3 _center = new Vec3(tx, ty, tz);
+                                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                        for (Entity entityiterator : _entfound) {
+                                            if (EnemyTargets.forIrene(entityiterator, this) && selected.distanceTo(entityiterator) <= 3) {
+                                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this),
+                                                        (float) (damage * 2.5));
+                                                if (world instanceof Level _level) {
+                                                    if (!_level.isClientSide()) {
+                                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill_gun")), SoundSource.NEUTRAL, 3, 1);
+                                                    } else {
+                                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_skill_gun")), SoundSource.NEUTRAL, 3, 1, false);
+                                                    }
+                                                }
+                                                if (world instanceof ServerLevel _level)
+                                                    _level.sendParticles(ParticleTypes.END_ROD, (entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()), 72, 2.5, 2.5, 2.5, 0.1);
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                            CaerulaArborMod.queueServerWork(59, () -> {
+                                if (isAlive()) {
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_reload")), SoundSource.NEUTRAL, 3, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_reload")), SoundSource.NEUTRAL, 3, 1, false);
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+                }
+                VanguardBuffProcedure.execute(world, x, y, z, this);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -444,5 +691,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isIreneDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof IreneEntity _datEntI ? _datEntI.getEntityData().get(IreneEntity.DATA_duration) : 0) <= 0;
 	}
 }

@@ -1,14 +1,19 @@
 
 package net.apocalypse.careunite.potion;
 
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-
-import net.apocalypse.careunite.procedures.GiveFireResisProcedure;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.RecogEndspeakerProcedure;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.level.LevelAccessor;
 
 public class InvulnerableMobEffect extends MobEffect {
 	public InvulnerableMobEffect() {
@@ -18,8 +23,39 @@ public class InvulnerableMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		GiveFireResisProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, amplifier);
-	}
+        LevelAccessor world = entity.level();
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        if (entity == null)
+            return;
+        double ang = 0;
+        double phase = 0;
+        entity.invulnerableTime = 10;
+        ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+        if ((double) amplifier > 4) {
+            return;
+        }
+        if ((double) amplifier == 0) {
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.INV_PTC_BLUE.get(), (x + 2 * Math.sin(ang)), (y + 1.25), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+        } else if ((double) amplifier == 1) {
+            if (RecogEndspeakerProcedure.execute(entity)) {
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(CaerulaArborModParticleTypes.ENDSPEAKER_INV.get(), (x + 2 * Math.sin(ang)), (y + 1.25), (z + 2 * Math.cos(ang)), 4, 0.1, 2, 0.1, 0.2);
+            } else {
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(CaerulaArborModParticleTypes.INV_PTC.get(), (x + 2 * Math.sin(ang)), (y + 1.25), (z + 2 * Math.cos(ang)), 4, 0.1, 2, 0.1, 0.2);
+            }
+        } else {
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.INV_PTC_VOILET.get(), (x + 2 * Math.sin(ang)), (y + 1.25), (z + 2 * Math.cos(ang)), 4, 0.1, 2, 0.1, 0.2);
+            if ((Entity) entity instanceof IzumikEntity entity1 && ((Entity) entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_phase) : 0) == 0) {
+                phase = Math.floor(((Entity) entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(IzumikEntity.DATA_growth_p) : 0) / 5);
+entity1.setHealth((float) (entity1.getMaxHealth() * (0.4 + phase * 0.15)));
+}
+        }
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

@@ -1,72 +1,64 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
-import net.minecraft.world.entity.monster.Witch;
-import net.minecraft.world.entity.monster.Vindicator;
-import net.minecraft.world.entity.monster.Pillager;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraft.world.entity.animal.SnowGolem;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.TimedSpawnExcrescenceProcedure;
-import net.apocalypse.careunite.procedures.RockSpiderDieProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.IsRockSpiderDurativeProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
-import net.apocalypse.careunite.procedures.CallExcresProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.damagesource.DamageType;
-import net.minecraft.core.registries.Registries;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.core.Seaborn;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.procedures.GetSeabornNumProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.Comparator;
+import java.util.List;
 
 public class TideutantRockSpiderEntity extends Monster implements IMCRSyncable, Seaborn {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TideutantRockSpiderEntity.class, EntityDataSerializers.BOOLEAN);
@@ -139,7 +131,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TideutantRockSpiderEntity.this.getZ();
 				Entity entity = TideutantRockSpiderEntity.this;
 				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canUse() && IsRockSpiderDurativeProcedure.execute(entity);
+				return super.canUse() && isRockSpiderDurative(entity);
 			}
 
 			@Override
@@ -149,7 +141,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TideutantRockSpiderEntity.this.getZ();
 				Entity entity = TideutantRockSpiderEntity.this;
 				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canContinueToUse() && IsRockSpiderDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isRockSpiderDurative(entity);
 			}
 
 		});
@@ -172,7 +164,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TideutantRockSpiderEntity.this.getZ();
 				Entity entity = TideutantRockSpiderEntity.this;
 				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canUse() && IsRockSpiderDurativeProcedure.execute(entity);
+				return super.canUse() && isRockSpiderDurative(entity);
 			}
 
 			@Override
@@ -182,7 +174,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TideutantRockSpiderEntity.this.getZ();
 				Entity entity = TideutantRockSpiderEntity.this;
 				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canContinueToUse() && IsRockSpiderDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isRockSpiderDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(16, new RandomLookAroundGoal(this));
@@ -216,8 +208,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		CallExcresProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), source.getEntity());
-		if (source.is(DamageTypes.FALL))
+        LevelAccessor world = this.level();
+        Entity sourceentity = source.getEntity();
+        if (sourceentity != null) {
+            if (!(sourceentity instanceof TideutantRockSpiderEntity) && !(sourceentity instanceof TidutantExcrescenceEntity)) {
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator instanceof TidutantExcrescenceEntity entity) {
+                        if (sourceentity instanceof LivingEntity _ent)
+                            entity.setTarget(_ent);
+                    }
+                }
+            }
+        }
+        if (source.is(DamageTypes.FALL))
 			return false;
 		if (source.is(DamageTypes.DROWN))
 			return false;
@@ -263,8 +268,59 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		TimedSpawnExcrescenceProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double dura = 0;
+            if (isAlive()) {
+                dura = (Entity) this instanceof TideutantRockSpiderEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                if (dura > 0) {
+                    if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                }
+                double count = 0;
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator instanceof TidutantExcrescenceEntity) {
+                        count = count + 1;
+                    }
+                }
+                if (!(count > 32)) {
+                    if (tickCount % 120 == 75
+                            && GetSeabornNumProcedure.execute(world, x, y, z) < Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
+                        if (this instanceof TideutantRockSpiderEntity) {
+                            ((TideutantRockSpiderEntity) this).setAnimation("animation.tidutant_rock_spider.skill");
+                        }
+                        if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 20);
+                        CaerulaArborMod.queueServerWork(11, () -> {
+                            if (isAlive()) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1, false);
+                                    }
+                                }
+                                if (world instanceof ServerLevel _level) {
+                                    Entity entityToSpawn = CaerulaArborModEntities.TIDUTANT_EXCRESCENCE.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                                    if (entityToSpawn != null) {
+                                        entityToSpawn.setYRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                                        entityToSpawn.setYBodyRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                                        entityToSpawn.setYHeadRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                                        entityToSpawn.setDeltaMovement((Mth.nextDouble(RandomSource.create(), -0.2, 0.2)), 0, (Mth.nextDouble(RandomSource.create(), -0.2, 0.2)));
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -358,8 +414,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 15) {
 			this.remove(TideutantRockSpiderEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			RockSpiderDieProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-		}
+            LevelAccessor world = this.level();
+            for (int index0 = 0; index0 < 4; index0++) {
+                if (world instanceof ServerLevel _level) {
+                    Entity entityToSpawn = CaerulaArborModEntities.TIDUTANT_EXCRESCENCE.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
+                    if (entityToSpawn != null) {
+                        entityToSpawn.setYRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                        entityToSpawn.setYBodyRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                        entityToSpawn.setYHeadRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                        entityToSpawn.setDeltaMovement((Mth.nextDouble(RandomSource.create(), -0.2, 0.2)), 0, (Mth.nextDouble(RandomSource.create(), -0.2, 0.2)));
+                    }
+                }
+            }
+        }
 	}
 
 	public String getSyncedAnimation() {
@@ -380,5 +447,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isRockSpiderDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof TideutantRockSpiderEntity _datEntI ? _datEntI.getEntityData().get(TideutantRockSpiderEntity.DATA_duration) : 0) <= 0;
 	}
 }

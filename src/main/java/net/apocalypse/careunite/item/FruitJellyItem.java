@@ -1,16 +1,16 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.entity.LivingEntity;
+import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
+import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.EatJellyProcedure;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -31,7 +31,10 @@ public class FruitJellyItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatJellyProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            RevivesPlayerLightsProcedure.execute(entity, 16);
+            RevivesPlayerSanityProcedure.execute(entity, 150);
+        }
+        return retval;
 	}
 }

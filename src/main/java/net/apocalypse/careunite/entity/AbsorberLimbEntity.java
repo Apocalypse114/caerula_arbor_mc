@@ -1,57 +1,49 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.SetRootedProcedure;
-import net.apocalypse.careunite.procedures.ReduceThirsterAttrProcedure;
-import net.apocalypse.careunite.procedures.InitAbserLimbProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
-
-import javax.annotation.Nullable;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import javax.annotation.Nullable;
+import java.util.Comparator;
 
 public class AbsorberLimbEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(AbsorberLimbEntity.class, EntityDataSerializers.BOOLEAN);
@@ -138,14 +130,45 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		ReduceThirsterAttrProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-	}
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity thirster = null;
+        thirster = world.getEntitiesOfClass(ThirsterEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
+            Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+            }
+        }.compareDistOf(x, y, z)).findFirst().orElse(null);
+        if (!(thirster == null)) {
+LivingEntity _livingEntity3 = (LivingEntity) thirster;
+if (_livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
+_livingEntity3.getAttribute(BabelAttributes.DEFENSE.get())
+.setBaseValue(Math.max((_livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+? _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+: 0) - 1, 0));
+}
+LivingEntity _livingEntity5 = (LivingEntity) thirster;
+if (_livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())) {
+_livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+.setBaseValue(Math.max((_livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+? _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+: 0) - 5, 0));
+}
+        }
+    }
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitAbserLimbProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.setHealth((((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) / 3);
+            if (this instanceof AbsorberLimbEntity) {
+                ((AbsorberLimbEntity) this).setAnimation("animation.absorber_limb.start");
+            }
+        }
+        return retval;
 	}
 
 	@Override
@@ -164,8 +187,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		SetRootedProcedure.execute(this.level(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            setDeltaMovement(new Vec3(0, 0, 0));
+            if (tickCount >= 16 && ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+                hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL)), 999999);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

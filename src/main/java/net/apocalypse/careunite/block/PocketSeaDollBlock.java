@@ -1,7 +1,12 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -38,7 +43,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.CreeperDollJumpProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModBlockEntities;
 
 import javax.annotation.Nullable;
@@ -140,7 +144,24 @@ public class PocketSeaDollBlock extends BaseEntityBlock implements SimpleWaterlo
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = CreeperDollJumpProcedure.execute(world, x, y, z, entity);
-		return result;
+        InteractionResult result = InteractionResult.PASS;
+        if (entity != null) {
+            if (((Entity) entity instanceof LivingEntity _entity) ? _entity.isHolding(Items.FLINT_AND_STEEL) : false) {
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.primed")), SoundSource.BLOCKS, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.primed")), SoundSource.BLOCKS, 1, 1, false);
+                    }
+                }
+                int _value = 1;
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                BlockState _bs = world.getBlockState(_pos);
+                if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                result = InteractionResult.SUCCESS;
+            }
+        }
+        return result;
 	}
 }

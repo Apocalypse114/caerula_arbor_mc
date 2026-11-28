@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -41,9 +41,9 @@ import net.minecraft.core.BlockPos;
 import net.apocalypse.careunite.procedures.SaveWaterProcedure;
 import net.apocalypse.careunite.procedures.PokePlayerProcedure;
 import net.apocalypse.careunite.procedures.DamagedByNethseabrandProcedure;
-import net.apocalypse.careunite.procedures.CanPutTrailProcedure;
-import net.apocalypse.careunite.procedures.AgeAddMoreProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.resources.ResourceLocation;
 
 public class SeaTrailStopBlock extends Block implements SimpleWaterloggedBlock, BonemealableBlock {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
@@ -106,7 +106,7 @@ public class SeaTrailStopBlock extends Block implements SimpleWaterloggedBlock, 
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();
-			return CanPutTrailProcedure.execute(world, x, y, z);
+			return ((world.getBlockState(BlockPos.containing(x, y - 1, z)).isFaceSturdy(world, BlockPos.containing(x, y - 1, z), Direction.UP) || (world.getBlockState(BlockPos.containing(x, y - 1, z))).is(BlockTags.create(new ResourceLocation("caerula_arbor_reunite:trail_existable")))) && !((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.SEA_TRAIL_SOLID.get()));
 		}
 		return super.canSurvive(blockstate, worldIn, pos);
 	}
@@ -165,6 +165,21 @@ public class SeaTrailStopBlock extends Block implements SimpleWaterloggedBlock, 
 
 	@Override
 	public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
-		AgeAddMoreProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
-	}
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
+        if ((blockstate.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) < 1) {
+            int _value = 1;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        } else if ((blockstate.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _getip4 ? blockstate.getValue(_getip4) : -1) == 2) {
+            int _value = 3;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("grow_age") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        }
+    }
 }

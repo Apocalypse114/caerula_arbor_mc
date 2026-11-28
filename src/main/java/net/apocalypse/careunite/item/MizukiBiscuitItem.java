@@ -1,6 +1,11 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Rarity;
@@ -9,8 +14,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.EatMizukiBiscuitProcedure;
 
 import java.util.List;
 
@@ -32,7 +35,19 @@ public class MizukiBiscuitItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatMizukiBiscuitProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 640, 15, false, false));
+            RevivesPlayerLightsProcedure.execute(entity, 10);
+            if (Math.random() < 0.5) {
+                if ((Entity) entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.LAYERED_BARRIER.get()))
+                    _livingEntity2.getAttribute(CaerulaArborModAttributes.LAYERED_BARRIER.get())
+                            .setBaseValue(Math.max(1,
+                                    (Entity) entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.LAYERED_BARRIER.get())
+                                            ? _livingEntity1.getAttribute(CaerulaArborModAttributes.LAYERED_BARRIER.get()).getBaseValue()
+                                            : 0));
+            }
+        }
+        return retval;
 	}
 }

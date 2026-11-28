@@ -1,122 +1,130 @@
 
 package net.apocalypse.careunite.item;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoItem;
-
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-
-import net.apocalypse.careunite.procedures.SawMobsProcedure;
-import net.apocalypse.careunite.procedures.CutWoodProcedure;
-import net.apocalypse.careunite.item.renderer.CircularSawItemRenderer;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.CaerulaTiers;
-
-import java.util.function.Consumer;
-import java.util.List;
-
-import com.google.common.collect.Multimap;
-import com.google.common.collect.ImmutableMultimap;
-import net.minecraft.world.item.AxeItem;
+import net.apocalypse.careunite.item.renderer.CircularSawItemRenderer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.List;
+import java.util.function.Consumer;
 
 public class CircularSawItem extends AxeItem implements GeoItem {
-	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	public String animationprocedure = "empty";
-public void setAnimationProcedure(String an) {animationprocedure = an;}
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    public String animationprocedure = "empty";
 
-	public CircularSawItem() {
-		super(CaerulaTiers.AEGIR, 0, -2.4f, new Item.Properties().fireResistant());
-	}
+    public void setAnimationProcedure(String an) {
+        animationprocedure = an;
+    }
 
-	@Override
-	public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-		return false;
-	}
+    public CircularSawItem() {
+        super(CaerulaTiers.AEGIR, 0, -2.4f, new Item.Properties().fireResistant());
+    }
 
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		super.initializeClient(consumer);
-		consumer.accept(new IClientItemExtensions() {
-			private final BlockEntityWithoutLevelRenderer renderer = new CircularSawItemRenderer();
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return false;
+    }
 
-			@Override
-			public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-				return renderer;
-			}
-		});
-	}
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        super.initializeClient(consumer);
+        consumer.accept(new IClientItemExtensions() {
+            private final BlockEntityWithoutLevelRenderer renderer = new CircularSawItemRenderer();
 
-	@Override
-	public boolean isEnchantable(ItemStack pStack) {
-      return true;
-   }
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return renderer;
+            }
+        });
+    }
 
-	private PlayState idlePredicate(AnimationState event) {
-		if (this.animationprocedure.equals("empty")) {
-			event.getController().setAnimation(RawAnimation.begin().thenLoop("animation.circular_saw.idle"));
-			return PlayState.CONTINUE;
-		}
-		return PlayState.STOP;
-	}
+    @Override
+    public boolean isEnchantable(ItemStack pStack) {
+        return true;
+    }
 
-	String prevAnim = "empty";
+    private PlayState idlePredicate(AnimationState event) {
+        if (this.animationprocedure.equals("empty")) {
+            event.getController().setAnimation(RawAnimation.begin().thenLoop("animation.circular_saw.idle"));
+            return PlayState.CONTINUE;
+        }
+        return PlayState.STOP;
+    }
 
-	private PlayState procedurePredicate(AnimationState event) {
-		if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
-			if (!this.animationprocedure.equals(prevAnim))
-				event.getController().forceAnimationReset();
-			event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
-			if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
-				this.animationprocedure = "empty";
-				event.getController().forceAnimationReset();
-			}
-		} else if (this.animationprocedure.equals("empty")) {
-			prevAnim = "empty";
-			return PlayState.STOP;
-		}
-		prevAnim = this.animationprocedure;
-		return PlayState.CONTINUE;
-	}
+    String prevAnim = "empty";
 
-	@Override
-	public void registerControllers(AnimatableManager.ControllerRegistrar data) {
-		AnimationController procedureController = new AnimationController(this, "procedureController", 0, this::procedurePredicate);
-		data.add(procedureController);
-		AnimationController idleController = new AnimationController(this, "idleController", 0, this::idlePredicate);
-		data.add(idleController);
-	}
+    private PlayState procedurePredicate(AnimationState event) {
+        if (!this.animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
+            if (!this.animationprocedure.equals(prevAnim))
+                event.getController().forceAnimationReset();
+            event.getController().setAnimation(RawAnimation.begin().thenPlay(this.animationprocedure));
+            if (event.getController().getAnimationState() == AnimationController.State.STOPPED) {
+                this.animationprocedure = "empty";
+                event.getController().forceAnimationReset();
+            }
+        } else if (this.animationprocedure.equals("empty")) {
+            prevAnim = "empty";
+            return PlayState.STOP;
+        }
+        prevAnim = this.animationprocedure;
+        return PlayState.CONTINUE;
+    }
 
-	@Override
-	public AnimatableInstanceCache getAnimatableInstanceCache() {
-		return this.cache;
-	}
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar data) {
+        AnimationController procedureController = new AnimationController(this, "procedureController", 0, this::procedurePredicate);
+        data.add(procedureController);
+        AnimationController idleController = new AnimationController(this, "idleController", 0, this::idlePredicate);
+        data.add(idleController);
+    }
 
-	@Override
-	public float getDestroySpeed(ItemStack par1ItemStack, BlockState par2Block) {
-		return 3F;
-	}
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack par1ItemStack, BlockState par2Block) {
+        return 3F;
+    }
 
 //	@Override
 //	public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot equipmentSlot) {
@@ -130,30 +138,123 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 //		return super.getDefaultAttributeModifiers(equipmentSlot);
 //	}
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, level, list, flag);
-		list.add(Component.translatable("item.caerula_arbor_reunite.circular_saw.desc_0"));
-		list.add(Component.translatable("item.caerula_arbor_reunite.circular_saw.desc_1"));
-		list.add(Component.translatable("item.caerula_arbor_reunite.circular_saw.desc_2"));
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, level, list, flag);
+        list.add(Component.translatable("item.caerula_arbor_reunite.circular_saw.desc_0"));
+        list.add(Component.translatable("item.caerula_arbor_reunite.circular_saw.desc_1"));
+        list.add(Component.translatable("item.caerula_arbor_reunite.circular_saw.desc_2"));
+    }
 
-	@Override
-	public InteractionResult useOn(UseOnContext context) {
-		Player player = context.getPlayer();
-		if (player == null) return InteractionResult.PASS;
-		if (!player.isShiftKeyDown()) return super.useOn(context);
-		return CutWoodProcedure.execute(context.getLevel(), 
-			context.getClickedPos().getX(), context.getClickedPos().getY(), context.getClickedPos().getZ(), 
-			context.getLevel().getBlockState(context.getClickedPos()), 
-			context.getPlayer(),
- context.getItemInHand());
-	}
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null) return InteractionResult.PASS;
+        if (!player.isShiftKeyDown()) return super.useOn(context);
+        LevelAccessor world = context.getLevel();
+        double x = context.getClickedPos().getX();
+        double y = context.getClickedPos().getY();
+        double z = context.getClickedPos().getZ();
+        BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
+        Entity entity = context.getPlayer();
+        ItemStack itemstack = context.getItemInHand();
+        if (entity == null)
+            return InteractionResult.PASS;
+        BlockState tgt = Blocks.AIR.defaultBlockState();
+        if (blockstate.is(BlockTags.create(new ResourceLocation("minecraft:mineable/axe")))) {
+            if (entity.isShiftKeyDown()) {
+                {
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y, z + 0.5), null);
+                    world.destroyBlock(_pos, false);
+                }
+                for (int index0 = 0; index0 < 16; index0++) {
+                    tgt = (world.getBlockState(BlockPos.containing(x, y + index0 + 1, z)));
+                    if (tgt.is(BlockTags.create(new ResourceLocation("minecraft:mineable/axe")))) {
+                        BlockPos _pos = BlockPos.containing(x, y + index0 + 1, z);
+                        Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y + index0 + 1, z + 0.5), null);
+                        world.destroyBlock(_pos, false);
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if (!(new Object() {
+                public boolean checkGamemode(Entity _ent) {
+                    if (_ent instanceof ServerPlayer _serverPlayer) {
+                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                    }
+                    return false;
+                }
+            }.checkGamemode(entity))) {
+                ItemStack _ist = itemstack;
+                if (_ist.hurt(1, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
+    }
 
-	@Override
-	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		SawMobsProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, sourceentity, itemstack);
-		return retval;
-	}
+    @Override
+    public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+        boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+        LevelAccessor world = entity.level();
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        if (entity != null && sourceentity != null) {
+            if (((Entity) sourceentity instanceof Player _plr ? _plr.getAttackStrengthScale(0) : 0) >= 0.95) {
+                if (itemstack.getItem() instanceof CircularSawItem)
+                    itemstack.getOrCreateTag().putString("geckoAnim", "animation.circular_saw.saw");
+                if (world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_cut")), SoundSource.PLAYERS, 2, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_cut")), SoundSource.PLAYERS, 2, 1, false);
+                    }
+                }
+                CaerulaArborMod.queueServerWork(7, () -> {
+                    new Object() {
+                        void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                            if (entity.distanceTo(sourceentity) <= 3.5) {
+                                LivingEntity _livingEntity5 = (LivingEntity) sourceentity;
+                                entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:saw_cut"))), sourceentity),
+                                        (float) ((_livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                * 0.35));
+                            }
+                            final int tick2 = ticks;
+                            CaerulaArborMod.queueServerWork(tick2, () -> {
+                                if (timedlooptotal > timedloopiterator + 1) {
+                                    timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                }
+                            });
+                        }
+                    }.timedLoop(0, 7, 2);
+                });
+            }
+            if (!(new Object() {
+                public boolean checkGamemode(Entity _ent) {
+                    if (_ent instanceof ServerPlayer _serverPlayer) {
+                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                    }
+                    return false;
+                }
+            }.checkGamemode((Entity) entity))) {
+                ItemStack _ist = itemstack;
+                if (_ist.hurt(1, RandomSource.create(), null)) {
+                    _ist.shrink(1);
+                    _ist.setDamageValue(0);
+                }
+            }
+        }
+        return retval;
+    }
 }

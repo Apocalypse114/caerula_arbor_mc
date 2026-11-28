@@ -1,7 +1,9 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import org.checkerframework.checker.units.qual.h;
+import com.susen36.babel.init.BabelAttributes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -11,26 +13,21 @@ import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.Minecraft;
 
-import net.apocalypse.careunite.procedures.GetMissRateProcedure;
-import net.apocalypse.careunite.procedures.GetMagicResistanceBarProcedure;
-import net.apocalypse.careunite.procedures.GetMagicResisProcedure;
-import net.apocalypse.careunite.procedures.GetLivingBarrierProcedure;
 import net.apocalypse.careunite.procedures.GetLivingBarrierBarProcedure;
-import net.apocalypse.careunite.procedures.GetDefenseProcedure;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.gui.Font;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.client.gui.GuiGraphics;
+
+import java.text.DecimalFormat;
 
 @Mod.EventBusSubscriber({Dist.CLIENT})
 public class AttrShowOverlay {
@@ -70,11 +67,39 @@ public class AttrShowOverlay {
 		int dx = CaerulaConfigsConfiguration.X_OFFSET_ATTR.get().intValue();
 		int dy = CaerulaConfigsConfiguration.Y_OFFSET_ATTR.get().intValue();
 		if (entity.isAlive()) {
-			String defense = GetDefenseProcedure.execute(entity);
-			String resis = GetMagicResisProcedure.execute(entity);
-			String miss = GetMissRateProcedure.execute(entity);
-			String barrier = GetLivingBarrierProcedure.execute(entity);
-			GuiGraphics gui = event.getGuiGraphics();
+            String defense = "";
+            if (entity != null) {
+                double d2 = 0;
+                d2 = (Entity) entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()) ? _livingEntity2.getAttribute(BabelAttributes.DEFENSE.get()).getValue() : 0;
+                if (d2 > 0) {
+                    defense = new DecimalFormat("##.#").format(d2);
+                }
+            }
+            String resis = "";
+            if (entity != null) {
+                double d1 = 0;
+                d1 = (Entity) entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) ? _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getValue() : 0;
+                if (d1 > 0) {
+                    resis = new DecimalFormat("##.#").format(d1);
+                }
+            }
+            String miss = "";
+            if (entity != null) {
+                double d1 = 0;
+                d1 = (Entity) entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()) ? _livingEntity1.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).getValue() : 0;
+                if (d1 > 0) {
+                    miss = new DecimalFormat("##.#").format(d1);
+                }
+            }
+            String barrier = "";
+            if (entity != null) {
+                double d = 0;
+                d = (Entity) entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()) ? _livingEntity0.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()).getBaseValue() : 0;
+                if (d > 0) {
+                    barrier = new DecimalFormat("##.#").format(d);
+                }
+            }
+            GuiGraphics gui = event.getGuiGraphics();
 			int layered = getLayered(entity);
 			if (!defense.isEmpty()){
 				gui.blit(DEFENSE, 4+dx, h - 24+dy, 0, 0, 9, 9, 9, 9);
@@ -83,7 +108,13 @@ public class AttrShowOverlay {
 			}
 			if (!resis.isEmpty()){
 				gui.blit(RESIS, 4+dx, h - 13+dy, 0, 0, 9, 9, 9, 9);
-				int len = (int) GetMagicResistanceBarProcedure.execute(entity);
+                double result = 0;
+                if (entity != null) {
+                    double d = 0;
+                    d = (Entity) entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) ? _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getValue() : 0;
+                    result = d * 0.25;
+                }
+                int len = (int) result;
 				gui.blit(RESIS_BAR, 13+dx, h - 8+dy, 0, 0, 25, 3, 25, 6);
 				gui.blit(RESIS_BAR, 13+dx, h - 8+dy, 0, 3, len, 3, 25, 6);
 				gui.drawString(font, resis, 15+dx, h - 14+dy, -16777216, false);

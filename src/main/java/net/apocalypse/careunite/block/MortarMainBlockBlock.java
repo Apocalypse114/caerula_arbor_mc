@@ -1,24 +1,28 @@
 
 package net.apocalypse.careunite.block;
 
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.network.chat.Component;
-import net.minecraft.core.Direction;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.AssembleMortarProcedure;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.List;
 
@@ -51,7 +55,36 @@ public class MortarMainBlockBlock extends Block {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = AssembleMortarProcedure.execute(world, x, y, z);
-		return result;
+        InteractionResult result = InteractionResult.PASS;
+        boolean vvv = false;
+        boolean hhh = false;
+        vvv = (world.getBlockState(BlockPos.containing(x, (double) y + 1, z))).getBlock() == CaerulaArborModBlocks.MORTAR_MAIN_BLOCK.get() && (world.getBlockState(BlockPos.containing(x, (double) y + 2, z))).getBlock() == CaerulaArborModBlocks.MORTAR_MAIN_BLOCK.get();
+        hhh = true;
+        for (int index0 = 0; index0 < 3; index0++) {
+            for (int index1 = 0; index1 < 3; index1++) {
+                if (!((world.getBlockState(BlockPos.containing((double) x + index0 - 1, (double) y - 1, (double) z + index1 - 1))).getBlock() == CaerulaArborModBlocks.MOTAR_BASE_BLOCK.get())) {
+                    hhh = false;
+                    break;
+                }
+            }
+        }
+        if (vvv && hhh) {
+            world.destroyBlock(BlockPos.containing(x, y, z), false);
+            world.destroyBlock(BlockPos.containing(x, (double) y + 1, z), false);
+            world.destroyBlock(BlockPos.containing(x, (double) y + 2, z), false);
+            for (int index2 = 0; index2 < 3; index2++) {
+                for (int index3 = 0; index3 < 3; index3++) {
+                    world.destroyBlock(BlockPos.containing((double) x + index2 - 1, (double) y - 1, (double) z + index3 - 1), false);
+                }
+            }
+            if ((LevelAccessor) world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.AEGIR_MORTAR.get().spawn(_level, BlockPos.containing(x, (double) y - 1, z), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
+            result = InteractionResult.SUCCESS;
+        }
+        return result;
 	}
 }

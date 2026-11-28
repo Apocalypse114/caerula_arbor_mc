@@ -1,16 +1,15 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.ForgeMod;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class FadingshadowMobEffect extends MobEffect {
 	public FadingshadowMobEffect() {
@@ -22,8 +21,7 @@ public class FadingshadowMobEffect extends MobEffect {
 
 	@Override
 	public List<ItemStack> getCurativeItems() {
-		ArrayList<ItemStack> cures = new ArrayList<ItemStack>();
-		return cures;
+        return new ArrayList<ItemStack>();
 	}
 
 	@Override

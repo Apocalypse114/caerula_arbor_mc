@@ -1,65 +1,55 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.TameCorrectionalProcedure;
-import net.apocalypse.careunite.procedures.InfantrySkillProcedure;
-import net.apocalypse.careunite.procedures.InfantCounterProcedure;
-import net.apocalypse.careunite.procedures.InquisitionDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.procedures.InquisitionDoHurtTargetProcedure;
+import net.apocalypse.careunite.procedures.TameCorrectionalProcedure;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class CorrectionalPhalanxyInfantryEntity extends TamableAnimal implements IMCRSyncable {
@@ -156,7 +146,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		boolean flag = super.hurt(source, amount);
-		if(flag) InfantCounterProcedure.execute(this.level(), this, source.getEntity());
+		if(flag) {
+            LevelAccessor world = this.level();
+            Entity sourceentity = source.getEntity();
+            if (this != null && sourceentity != null) {
+                if (!(sourceentity instanceof Player)) {
+                    if (((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0) <= 0) {
+                        if (distanceTo(sourceentity) <= 5 && isAlive()) {
+                            if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp1, 100);
+                            if (this instanceof CorrectionalPhalanxyInfantryEntity) {
+                                ((CorrectionalPhalanxyInfantryEntity) this).setAnimation("animation.correctional_phalanx _infantry.heavyattack");
+                            }
+                            CaerulaArborMod.queueServerWork(20, () -> {
+                                sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack")))),
+                                        (float) (((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                                sourceentity.push((getLookAngle().x * 0.64), 0, (getLookAngle().z * 0.64));
+                            });
+                        }
+                    }
+                }
+            }
+        }
 		return flag;
 	}
 
@@ -239,8 +250,54 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		InfantrySkillProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double sklp1 = 0;
+            double sklp2 = 0;
+            Entity enemy = null;
+            if (isAlive()) {
+                sklp1 = (Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+                sklp2 = (Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+                if (sklp1 > 0) {
+                    if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                }
+                if (sklp2 > 0) {
+                    if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                } else {
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (!(enemy == null)) {
+                        if (distanceTo(enemy) <= 5 && enemy.isAlive()) {
+                            if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp2, 200);
+                            if (this instanceof CorrectionalPhalanxyInfantryEntity) {
+                                ((CorrectionalPhalanxyInfantryEntity) this).setAnimation("animation.correctional_phalanx _infantry.swing");
+                            }
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                            CaerulaArborMod.queueServerWork(16, () -> {
+                                if (isAlive()) {
+                                    if (this == null)
+                                        return;
+                                    final Vec3 _center = new Vec3((this.getX() + 2 * getLookAngle().x), (this.getY() + 2 * getLookAngle().y), (this.getZ() + 2 * getLookAngle().z));
+                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                    for (Entity entityiterator : _entfound) {
+                                        if (!(entityiterator instanceof Mob) || entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+                                            if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                                                continue;
+                                            }
+                                        }
+                                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack")))),
+                                                (float) (((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
+                                    }
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

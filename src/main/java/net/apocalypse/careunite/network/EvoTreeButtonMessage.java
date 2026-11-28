@@ -1,22 +1,20 @@
 
 package net.apocalypse.careunite.network;
 
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.world.inventory.EvoTreeMenu;
-import net.apocalypse.careunite.procedures.OpenStraGUIProcedure;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.procedures.OpenStraGUIProcedure;
+import net.apocalypse.careunite.world.inventory.EvoTreeMenu;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.network.NetworkEvent;
 
-import java.util.function.Supplier;
 import java.util.HashMap;
+import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class EvoTreeButtonMessage {
@@ -51,8 +49,10 @@ public class EvoTreeButtonMessage {
 			int x = message.x;
 			int y = message.y;
 			int z = message.z;
-			handleButtonAction(entity, buttonID, x, y, z);
-		});
+            if (entity != null) {
+                handleButtonAction(entity, buttonID, x, y, z);
+            }
+        });
 		context.setPacketHandled(true);
 	}
 

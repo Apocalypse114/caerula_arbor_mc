@@ -1,78 +1,55 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
-import net.minecraft.world.entity.monster.Witch;
-import net.minecraft.world.entity.monster.Vindicator;
-import net.minecraft.world.entity.monster.Pillager;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraft.world.entity.animal.SnowGolem;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.BreakDoorGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.ModGriefSettingsProcedure;
-import net.apocalypse.careunite.procedures.IsEndspeaker1StartingProcedure;
-import net.apocalypse.careunite.procedures.InitEndspeaker1Procedure;
-import net.apocalypse.careunite.procedures.EndspeakerReviveProcedure;
-import net.apocalypse.careunite.procedures.Endspeaker1SkillsProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-import net.minecraft.sounds.SoundSource;
 
 public class Endspeaker1Entity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(Endspeaker1Entity.class, EntityDataSerializers.BOOLEAN);
@@ -161,7 +138,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker1Entity.this.getZ();
 				Entity entity = Endspeaker1Entity.this;
 				Level world = Endspeaker1Entity.this.level();
-				return super.canUse() && IsEndspeaker1StartingProcedure.execute(entity);
+				return super.canUse() && isEndspeaker1Starting(entity);
 			}
 
 			@Override
@@ -171,7 +148,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker1Entity.this.getZ();
 				Entity entity = Endspeaker1Entity.this;
 				Level world = Endspeaker1Entity.this.level();
-				return super.canContinueToUse() && IsEndspeaker1StartingProcedure.execute(entity);
+				return super.canContinueToUse() && isEndspeaker1Starting(entity);
 			}
 
 		});
@@ -194,7 +171,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker1Entity.this.getZ();
 				Entity entity = Endspeaker1Entity.this;
 				Level world = Endspeaker1Entity.this.level();
-				return super.canUse() && IsEndspeaker1StartingProcedure.execute(entity);
+				return super.canUse() && isEndspeaker1Starting(entity);
 			}
 
 			@Override
@@ -204,7 +181,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker1Entity.this.getZ();
 				Entity entity = Endspeaker1Entity.this;
 				Level world = Endspeaker1Entity.this.level();
-				return super.canContinueToUse() && IsEndspeaker1StartingProcedure.execute(entity);
+				return super.canContinueToUse() && isEndspeaker1Starting(entity);
 			}
 		});
 		this.goalSelector.addGoal(17, new RandomLookAroundGoal(this) {
@@ -215,7 +192,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker1Entity.this.getZ();
 				Entity entity = Endspeaker1Entity.this;
 				Level world = Endspeaker1Entity.this.level();
-				return super.canUse() && IsEndspeaker1StartingProcedure.execute(entity);
+				return super.canUse() && isEndspeaker1Starting(entity);
 			}
 
 			@Override
@@ -225,7 +202,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker1Entity.this.getZ();
 				Entity entity = Endspeaker1Entity.this;
 				Level world = Endspeaker1Entity.this.level();
-				return super.canContinueToUse() && IsEndspeaker1StartingProcedure.execute(entity);
+				return super.canContinueToUse() && isEndspeaker1Starting(entity);
 			}
 		});
 		this.goalSelector.addGoal(18, new FloatGoal(this));
@@ -328,7 +305,55 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		Endspeaker1SkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		LevelAccessor world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+		if (this != null) {
+			double gap = 0;
+			double evo = 0;
+			if (isAlive()) {
+				if (tickCount >= 75) {
+					evo = (Entity) this instanceof Endspeaker1Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
+					if (evo > 0) {
+						if ((Entity) this instanceof Endspeaker1Entity _datEntSetL)
+							_datEntSetL.getEntityData().set(DATA_isEvolving, true);
+						LivingEntity _entity = (LivingEntity) this;
+						_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+						LivingEntity _livEnt6 = (LivingEntity) this;
+						if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+							if (!_entity.level().isClientSide())
+								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+						}
+						if (evo <= 260) {
+							LivingEntity _livEnt8 = (LivingEntity) this;
+							if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
+								if (!_entity.level().isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
+							}
+						}
+						if (evo == 1) {
+							EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 2);
+							if (!level().isClientSide())
+								discard();
+						}
+						if ((Entity) this instanceof Endspeaker1Entity _datEntSetI)
+							_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+					} else {
+						if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
+							_datEntSetL.getEntityData().set(Endspeaker0Entity.DATA_isEvolving, false);
+					}
+					gap = 600;
+					if ((Entity) this instanceof Endspeaker1Entity _datEntL13 && _datEntL13.getEntityData().get(DATA_isEvolving)) {
+						gap = 100;
+					}
+					if (tickCount % gap == 50 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
+						EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.085, 4);
+					}
+					EndspeakerTickFuncProcedure.execute(world, this);
+				}
+			}
+		}
 		this.refreshDimensions();
 	}
 
@@ -453,5 +478,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isEndspeaker1Starting(Entity entity) {
+		if (entity == null)
+			return false;
+		return entity.tickCount >= 50 && !(entity instanceof Endspeaker1Entity _datEntL1 && _datEntL1.getEntityData().get(Endspeaker1Entity.DATA_isEvolving));
 	}
 }

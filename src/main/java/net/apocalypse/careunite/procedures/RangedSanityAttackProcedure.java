@@ -1,6 +1,7 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.entity.CreeperFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.minecraft.client.Minecraft;
@@ -85,7 +86,7 @@ public class RangedSanityAttackProcedure {
             }.checkGamemode(entityiterator)) {
                 continue;
             }
-            if (IsValidEnemyForSeabornProcedure.execute(entityiterator, center)) {
+            if (EnemyTargets.forSeaborn(entityiterator, center)) {
                 if (center.distanceTo(entityiterator) <= 4) {
                     if (charged) {
                         entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real")))),

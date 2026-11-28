@@ -1,15 +1,15 @@
 
 package net.apocalypse.careunite.potion;
 
+import com.susen36.babel.util.EPUtils;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
-import net.apocalypse.careunite.procedures.ReviveSanityProcedure;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -28,8 +28,12 @@ public class SanityImmueMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		ReviveSanityProcedure.execute(entity);
-	}
+        if (entity == null)
+            return;
+        if (entity.isAlive() && (Entity) entity instanceof LivingEntity living) {
+			EPUtils.healSanity(living, 200);
+		}
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

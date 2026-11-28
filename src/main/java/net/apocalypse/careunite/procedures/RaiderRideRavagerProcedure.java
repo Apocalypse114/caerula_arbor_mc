@@ -1,8 +1,10 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.entity.OceanizedRavagerEntity;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 
 public class RaiderRideRavagerProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {
@@ -17,7 +19,7 @@ public class RaiderRideRavagerProcedure {
 			return;
 		}
 		if (entity.tickCount % 40 == 10 && Math.random() < 0.33) {
-			ravager = NearestRidableRavagerProcedure.execute(world, x, y, z, entity, 12);
+			ravager = nearestRidableRavager(world, x, y, z, entity, 12);
 			if (!(ravager == null) && ravager.isAlive()) {
 				if (!ravager.isVehicle()) {
 					if (entity instanceof Mob _entity)
@@ -27,7 +29,7 @@ public class RaiderRideRavagerProcedure {
 			}
 		}
 		if (entity.tickCount % 20 == 10) {
-			ravager = NearestRidableRavagerProcedure.execute(world, x, y, z, entity, 3);
+			ravager = nearestRidableRavager(world, x, y, z, entity, 3);
 			if (!(ravager == null) && ravager.isAlive()) {
 				if (ravager.isVehicle()) {
 					return;
@@ -39,5 +41,31 @@ public class RaiderRideRavagerProcedure {
 		if (!canOrWillRide) {
 			SeabornRidePolarProcedure.execute(world, x, y, z, entity);
 		}
+	}
+
+	private static Entity nearestRidableRavager(LevelAccessor world, double x, double y, double z, Entity entity, double distLimit) {
+		if (entity == null)
+			return null;
+		Entity enemy = null;
+		double minDist = 0;
+		double d = 0;
+		minDist = 999;
+		for (Entity entityiterator : world.getEntities(entity, new AABB((x + distLimit), (y + distLimit), (z + distLimit), (x - distLimit), (y - distLimit), (z - distLimit)))) {
+			if (!(entityiterator instanceof OceanizedRavagerEntity mobEnt)) {
+				continue;
+			}
+			if (entityiterator.isVehicle()) {
+				continue;
+			}
+			if ((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entityiterator || (Entity) mobEnt.getTarget() == entity) {
+				continue;
+			}
+			d = entity.distanceTo(entityiterator);
+			if (d < minDist && d < distLimit) {
+				minDist = d;
+				enemy = entityiterator;
+			}
+		}
+		return enemy;
 	}
 }

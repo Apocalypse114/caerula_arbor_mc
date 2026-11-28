@@ -1,7 +1,12 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.core.WorldEvolution;
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.world.Difficulty;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -32,9 +37,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.GiveOvaryAdvProcedure;
-import net.apocalypse.careunite.procedures.ChanceToOvaryRedProcedure;
 
 import java.util.List;
 
@@ -124,6 +126,22 @@ public class RedOvaryBlock extends Block implements SimpleWaterloggedBlock {
 		int x = pos.getX();
 		int y = pos.getY();
 		int z = pos.getZ();
-		ChanceToOvaryRedProcedure.execute(world, x, y, z);
-	}
+        double rate = 0;
+        if (!(world.getDifficulty() == Difficulty.PEACEFUL)) {
+            if (!(world.getBlockFloorHeight(BlockPos.containing(x, (double) y + 1, z)) > 0) && !(world.getBlockFloorHeight(BlockPos.containing(x, (double) y + 2, z)) > 0)) {
+                rate = 0.5;
+                if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 2) {
+                    rate = 0.65;
+                }
+                if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
+                    rate = 0.7;
+                }
+                if (GetSeabornNumProcedure.execute(world, x, y, z) < Math.min((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)), CaerulaConfigsConfiguration.CLONE_NUM.get())) {
+                    for (int index0 = 0; index0 < WorldEvolution.rollBroodSize(world); index0++) {
+                        SummonRandomSeabornProcedure.execute(world, rate, (double) x + 0.5, (double) y + 1.5, (double) z + 0.5);
+                    }
+                }
+            }
+        }
+    }
 }

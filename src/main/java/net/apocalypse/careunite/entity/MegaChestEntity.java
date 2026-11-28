@@ -1,66 +1,63 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.UnKneeledProcedure;
-import net.apocalypse.careunite.procedures.MobAliveProcedure;
-import net.apocalypse.careunite.procedures.MegaChestStartProcedure;
-import net.apocalypse.careunite.procedures.MegaChestInitProcedure;
-import net.apocalypse.careunite.procedures.InitSmagicProcedure;
-import net.apocalypse.careunite.procedures.GrandChestAvdProcedure;
-import net.apocalypse.careunite.procedures.MegachestDoHurtTargetProcedure;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.procedures.GrandChestAvdProcedure;
+import net.apocalypse.careunite.procedures.InitSmagicProcedure;
+import net.apocalypse.careunite.procedures.MegachestDoHurtTargetProcedure;
+import net.apocalypse.careunite.procedures.UnKneeledProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
+import java.util.Map;
 
 public class MegaChestEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(MegaChestEntity.class, EntityDataSerializers.BOOLEAN);
@@ -116,7 +113,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		return MobAliveProcedure.execute(entity);
+        return entity !=null && entity.isAlive();
 	}
 
 	@Override
@@ -203,7 +200,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (source.is(DamageTypes.DROWN))
 			return false;
 		boolean flag = super.hurt(source, amount);
-		if (flag) MegaChestStartProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		if (flag) megaChestStart(this.level(), this.getX(), this.getY(), this.getZ(), this);
 		return flag;
 	}
 
@@ -252,14 +249,67 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return MegaChestStartProcedure.execute(world, x, y, z, entity);
+		return megaChestStart(world, x, y, z, entity);
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		MegaChestInitProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            if (!((Entity) this instanceof MegaChestEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_released))) {
+                setShiftKeyDown(true);
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 8, false, false));
+            }
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (enemy == null || !enemy.isAlive()) {
+                if (!world.isClientSide()) {
+                    if (((Entity) this instanceof LivingEntity _entity ? _entity.getNoActionTime() : 0) >= 1200) {
+                        if (isAlive()) {
+                            if ((world.getBlockState(BlockPos.containing(x, y, z))).canBeReplaced()) {
+                                if (!level().isClientSide())
+                                    discard();
+                                BlockPos _bp = BlockPos.containing(x, y, z);
+                                BlockState _bs = (new Object() {
+                                    public BlockState with(BlockState _bs, Direction newValue) {
+                                        Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                                        if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+                                            return _bs.setValue(_dp, newValue);
+                                        _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                                        return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+                                    }
+                                }.with(CaerulaArborModBlocks.CHESTMEGA_SPAWNER.get().defaultBlockState(), (getDirection())));
+                                BlockState _bso = world.getBlockState(_bp);
+                                for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                                    Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                                    if (_property != null) {
+                                        _bs.getValue(_property);
+                                        try {
+                                            _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                                        } catch (Exception e) {
+                                        }
+                                    }
+                                }
+                                world.setBlock(_bp, _bs, 3);
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1, false);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -386,5 +436,29 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static InteractionResult megaChestStart(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return InteractionResult.PASS;
+		if (entity.isShiftKeyDown()) {
+			if (entity instanceof MegaChestEntity) {
+				((MegaChestEntity) entity).setAnimation("animation.chestmega.start");
+			}
+			if (world instanceof Level _level) {
+				if (!_level.isClientSide()) {
+					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.open")), SoundSource.HOSTILE, 1, 1);
+				} else {
+					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.open")), SoundSource.HOSTILE, 1, 1, false);
+				}
+			}
+			entity.setShiftKeyDown(false);
+			if (entity instanceof MegaChestEntity _datEntSetL)
+				_datEntSetL.getEntityData().set(MegaChestEntity.DATA_released, true);
+			if (entity instanceof LivingEntity _entity)
+				_entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+			return InteractionResult.SUCCESS;
+		}
+		return InteractionResult.PASS;
 	}
 }

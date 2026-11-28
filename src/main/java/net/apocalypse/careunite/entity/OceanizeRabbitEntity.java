@@ -1,6 +1,18 @@
 
 package net.apocalypse.careunite.entity;
 
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +20,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -55,10 +66,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.XLPJRabbitSkillsProcedure;
-import net.apocalypse.careunite.procedures.SwitchToXLPJProcedure;
-import net.apocalypse.careunite.procedures.RabbitSelectVariantProcedure;
-import net.apocalypse.careunite.procedures.DropCoralFromRabbitProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -161,8 +168,47 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		RabbitSelectVariantProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            double variant = 0;
+            double rrr = 0;
+            double curVar = 0;
+            curVar = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
+            if (curVar == 0) {
+                rrr = Math.random();
+                if (rrr < 0.35) {
+                    variant = 0;
+                } else if (rrr < 0.7) {
+                    variant = 2;
+                } else if (rrr < 0.82) {
+                    variant = 1;
+                } else if (rrr < 0.94) {
+                    variant = 4;
+                } else {
+                    variant = 3;
+                }
+                if (variant != 0) {
+                    if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_variant, (int) variant);
+                    if (variant != 2) {
+                        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                            _livingEntity3.getAttribute(Attributes.MAX_HEALTH)
+                                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.25));
+                        if ((Entity) this instanceof LivingEntity _entity)
+                            _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+                    }
+                    if (variant == 3) {
+                        if ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                            _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                    (((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25));
+                    }
+                }
+            } else {
+                variant = curVar;
+            }
+            if ((Entity) this instanceof OceanizeRabbitEntity animatable)
+                animatable.setTexture(("oceanized_rabbit_" + (int) variant));
+        }
+        return retval;
 	}
 
 	@Override
@@ -194,13 +240,88 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return SwitchToXLPJProcedure.execute(entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if ((entity instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0) > 4.5) {
+            return InteractionResult.PASS;
+        }
+        if ((Entity) sourceentity instanceof LivingEntity _srcEnt && _srcEnt.isHolding(CaerulaArborModItems.APOCALYPSE.get())) {
+            if (entity instanceof OceanizeRabbitEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_variant, 5);
+            if (entity instanceof OceanizeRabbitEntity animatable)
+                animatable.setTexture("oceanized_rabbit_bloody");
+            if (entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE)
+                        .setBaseValue(((entity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 10));
+            if (entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                _livingEntity8.getAttribute(Attributes.MAX_HEALTH)
+                        .setBaseValue(((entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity7.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 10));
+            if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                _livingEntity9.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(32.5);
+            if (entity instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity10.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(79.9);
+            if (entity instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.KNOCKBACK_RESISTANCE))
+                _livingEntity11.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 99999, 2));
+            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 99999, 2));
+            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 99999, 0));
+            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_IMMUE.get(), 99999, 0));
+            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 99999, 1));
+            if (entity instanceof LivingEntity _entity)
+                _entity.setHealth(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		XLPJRabbitSkillsProcedure.execute(this.level(), this);
+		LevelAccessor world = this.level();
+		if (this != null) {
+			Entity enemy = null;
+			double sklp1 = 0;
+			double curVar = 0;
+			curVar = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
+			if (curVar < 4.5) {
+				if ((Entity) this instanceof OceanizeRabbitEntity animatable)
+					animatable.setTexture(("oceanized_rabbit_" + (int) curVar));
+			} else {
+				if ((Entity) this instanceof OceanizeRabbitEntity animatable)
+					animatable.setTexture("oceanized_rabbit_bloody");
+				if (isAlive()) {
+					sklp1 = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_swallowP) : 0;
+					enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+					if (sklp1 > 0) {
+						if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
+							_datEntSetI.getEntityData().set(DATA_swallowP, (int) (sklp1 - 1));
+					} else {
+						if (!(enemy == null) && enemy.isAlive()) {
+							if (distanceTo(enemy) <= 5) {
+								if (this instanceof OceanizeRabbitEntity) {
+									((OceanizeRabbitEntity) this).setAnimation("animation.oceanized_rabbit.swallow");
+								}
+								if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
+									_datEntSetI.getEntityData().set(DATA_swallowP, 200);
+								if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+									_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15, 9, false, false));
+								CaerulaArborMod.queueServerWork(8, () -> {
+									if (isAlive() && !(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).isAlive()) {
+										((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.OUTSIDE_BORDER), this),
+												(float) (((Entity) this instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity19.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 7.99));
+									}
+								});
+							}
+						}
+					}
+				}
+			}
+		}
 		this.refreshDimensions();
 	}
 
@@ -278,8 +399,33 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(OceanizeRabbitEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropCoralFromRabbitProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		}
+            LevelAccessor world = this.level();
+            if (this == null)
+                return;
+            double vvv = 0;
+            ItemStack coral = ItemStack.EMPTY;
+            if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                vvv = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
+                if (vvv == 0) {
+                    coral = new ItemStack(Blocks.BRAIN_CORAL_FAN).copy();
+                } else if (vvv == 1) {
+                    coral = new ItemStack(Blocks.BUBBLE_CORAL_FAN).copy();
+                } else if (vvv == 2) {
+                    coral = new ItemStack(Blocks.HORN_CORAL_FAN).copy();
+                } else if (vvv == 3) {
+                    coral = new ItemStack(Blocks.FIRE_CORAL_FAN).copy();
+                } else if (vvv == 4) {
+                    coral = new ItemStack(Blocks.TUBE_CORAL_FAN).copy();
+                } else if (vvv == 5) {
+                    coral = new ItemStack(CaerulaArborModItems.BLOODY_RECORD.get()).copy();
+                }
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, this.getX(), this.getY(), this.getZ(), coral);
+                    entityToSpawn.setPickUpDelay(10);
+                    _level.addFreshEntity(entityToSpawn);
+                }
+            }
+        }
 	}
 
 	public String getSyncedAnimation() {

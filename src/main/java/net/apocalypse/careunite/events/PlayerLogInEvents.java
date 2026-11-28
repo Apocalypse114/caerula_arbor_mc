@@ -1,0 +1,66 @@
+package net.apocalypse.careunite.events;
+
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.server.ServerLifecycleHooks;
+
+@Mod.EventBusSubscriber
+public class PlayerLogInEvents {
+	@SubscribeEvent
+	public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+		execute(event.getEntity().level(), event.getEntity());
+	}
+
+    private static void execute(LevelAccessor world, Entity entity) {
+		if (entity == null)
+			return;
+		double nowLvl = 0;
+		String notice = "";
+		if (entity.getPersistentData().getBoolean("caerula_firstLoginDone")) {
+			entity.getPersistentData().putBoolean("caerula_firstLoginDone", true);
+			if (!(entity instanceof ServerPlayer _plr11 && _plr11.level() instanceof ServerLevel
+					&& _plr11.getAdvancements().getOrStartProgress(_plr11.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:surging_waves_notice"))).isDone())) {
+				if (entity instanceof ServerPlayer _player) {
+					Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:surging_waves_notice"));
+					AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
+					if (!_ap.isDone()) {
+						for (String criteria : _ap.getRemainingCriteria())
+							_player.getAdvancements().award(_adv, criteria);
+					}
+				}
+				if ((!world.isClientSide() && world.getServer() != null && ((ServerLifecycleHooks.getCurrentServer().getDefaultGameType()) == (GameType.SURVIVAL)))
+						|| (!world.isClientSide() && world.getServer() != null && ((ServerLifecycleHooks.getCurrentServer().getDefaultGameType()) == (GameType.ADVENTURE)))) {
+					nowLvl = (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES));
+					if (nowLvl >= 12) {
+						notice = Component.translatable("gameplay.caerula_arbor_reunite.n_warn_12").getString();
+					} else if (nowLvl >= 6) {
+						notice = Component.translatable("gameplay.caerula_arbor_reunite.n_warn_6").getString();
+					}
+					if (!(notice).isEmpty()) {
+						if (entity instanceof Player _player && !_player.level().isClientSide())
+							_player.displayClientMessage(Component.literal(notice), false);
+					}
+				} else {
+                    boolean _setval = false;
+                    entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                        capability.show_stats = _setval;
+                        capability.syncPlayerVariables(entity);
+                    });
+                }
+			}
+		}
+	}
+}

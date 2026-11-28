@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.block;
 
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -26,8 +35,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.SummonThirsterProcedure;
 
 public class ThirstCoralBlock extends Block implements SimpleWaterloggedBlock {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -97,7 +104,27 @@ public class ThirstCoralBlock extends Block implements SimpleWaterloggedBlock {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = SummonThirsterProcedure.execute(world, x, y, z, entity);
-		return result;
+        InteractionResult result = InteractionResult.SUCCESS;
+        if (entity == null) {
+            result = InteractionResult.PASS;
+        } else if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.WHIRL_EYE.get()) {
+            if ((LevelAccessor) world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.THIRSTER.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
+            ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+            if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                _player.displayClientMessage(Component.literal((Component.translatable("spawn.thirster").getString())), false);
+            world.destroyBlock(BlockPos.containing(x, y, z), false);
+        } else if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+            if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.thirst_coral.note").getString())), true);
+        } else {
+            result = InteractionResult.PASS;
+        }
+        return result;
 	}
 }

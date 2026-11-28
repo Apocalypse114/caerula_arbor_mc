@@ -1,12 +1,12 @@
 
 package net.apocalypse.careunite.potion;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class EssenceResistanceMobEffect extends MobEffect {
 	public EssenceResistanceMobEffect() {
@@ -15,8 +15,7 @@ public class EssenceResistanceMobEffect extends MobEffect {
 
 	@Override
 	public List<ItemStack> getCurativeItems() {
-		ArrayList<ItemStack> cures = new ArrayList<ItemStack>();
-		return cures;
+        return new ArrayList<ItemStack>();
 	}
 
 	@Override

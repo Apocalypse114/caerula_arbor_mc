@@ -1,6 +1,11 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.entity.RaidSignEntity;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.TooltipFlag;
@@ -14,7 +19,7 @@ import net.minecraft.network.chat.Component;
 
 import net.apocalypse.careunite.core.CaerulaUtil;
 
-import net.apocalypse.careunite.procedures.DrinkVengetideBottleProcedure;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
 
@@ -53,7 +58,17 @@ public class VengetideBottleItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		DrinkVengetideBottleProcedure.execute(world, entity, itemstack);
-		return retval;
+        if (entity != null) {
+            if ((LevelAccessor) world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.RAID_SIGN.get().spawn(_level, entity.blockPosition(), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn instanceof RaidSignEntity _datEntSetL &&
+                        (_level.isVillage(entity.blockPosition()) || itemstack.getDisplayName().getString().contains("hard"))) {
+                    _datEntSetL.getEntityData().set(RaidSignEntity.DATA_IS_HARD, true);
+                }
+                if (entityToSpawn != null) entityToSpawn.setPos(entity.position());
+            }
+            itemstack.shrink(1);
+        }
+        return retval;
 	}
 }

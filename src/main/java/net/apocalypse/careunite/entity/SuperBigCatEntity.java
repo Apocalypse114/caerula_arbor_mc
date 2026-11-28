@@ -1,77 +1,68 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
-import net.minecraft.world.entity.monster.Witch;
-import net.minecraft.world.entity.monster.Vindicator;
-import net.minecraft.world.entity.monster.Pillager;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraft.world.entity.animal.SnowGolem;
-import net.minecraft.world.entity.animal.Rabbit;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Cat;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.SummonLittleCatProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.InitCatSanityProcedure;
-import net.apocalypse.careunite.procedures.DropLittleCatsProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
-import net.apocalypse.careunite.procedures.SuperBCDoHurtTargetProcedure;
-import net.apocalypse.careunite.procedures.CallCatsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
+import net.apocalypse.careunite.procedures.FindValidYForCatProcedure;
+import net.apocalypse.careunite.procedures.GetSeabornAroundProcedure;
+import net.apocalypse.careunite.procedures.InitCatSanityProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.*;
+import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
+import java.util.Comparator;
+import java.util.List;
 
 public class SuperBigCatEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SuperBigCatEntity.class, EntityDataSerializers.BOOLEAN);
@@ -175,8 +166,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		CallCatsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), source.getEntity());
-		if (source.is(DamageTypes.FALL))
+        LevelAccessor world = this.level();
+        Entity sourceentity = source.getEntity();
+        if (sourceentity != null) {
+            if (!(sourceentity instanceof OceanizedCatEntity)) {
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator instanceof OceanizedCatEntity entity) {
+                        if (sourceentity instanceof LivingEntity _ent)
+                            entity.setTarget(_ent);
+                    }
+                }
+            }
+        }
+        if (source.is(DamageTypes.FALL))
 			return false;
 		if (source.is(DamageTypes.DROWN))
 			return false;
@@ -187,8 +191,34 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 16) return false;
-		SuperBCDoHurtTargetProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (pEntity != null && this != null) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cat.hiss")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cat.hiss")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
+                }
+            }
+            CaerulaArborMod.queueServerWork(9, () -> {
+                if (isAlive()) {
+                    if (distanceTo(pEntity) <= 10) {
+                        superCatRanged(world, pEntity.getX(), pEntity.getY(), pEntity.getY(), this);
+                    }
+                }
+            });
+            CaerulaArborMod.queueServerWork(14, () -> {
+                if (isAlive()) {
+                    if (distanceTo(pEntity) <= 15) {
+                        superCatRanged(world, pEntity.getX(), pEntity.getY(), pEntity.getY(), this);
+                    }
+                }
+            });
+        }
+        return true;
 	}
 
 	@Override
@@ -214,8 +244,24 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		SummonLittleCatProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double t = 0;
+            double angl = 0;
+            if (tickCount % 400 == 40) {
+                if (GetSeabornAroundProcedure.execute(world, x, y, z, this) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) {
+                    t = Mth.nextInt(RandomSource.create(), 2, 4);
+                    for (int index0 = 0; index0 < (int) t; index0++) {
+                        angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                        summonMyCatAt(world, x + 4 * Math.sin(angl), y + 1, z + 4 * Math.cos(angl), this);
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -321,8 +367,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 60) {
 			this.remove(SuperBigCatEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropLittleCatsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		}
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this == null)
+                return;
+            double t = 0;
+            double angl = 0;
+            double yyy = 0;
+            double xxx = 0;
+            double zzz = 0;
+            for (int index0 = 0; index0 < 6; index0++) {
+                angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                t = Mth.nextDouble(RandomSource.create(), 2, 6);
+                xxx = x + t * Math.sin(angl);
+                zzz = z + t * Math.cos(angl);
+                yyy = FindValidYForCatProcedure.execute(world, x, y, z, xxx, y + 1, zzz);
+                if (yyy < 114513) {
+                    summonMyCatAt(world, xxx, yyy, zzz, this);
+                }
+            }
+        }
 	}
 
 	public String getSyncedAnimation() {
@@ -343,5 +409,48 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void summonMyCatAt(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return;
+        if (world instanceof ServerLevel _level) {
+			Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_CAT.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+			if (entityToSpawn != null) {
+				entityToSpawn.setYRot(entity.getYRot());
+				EmrelySyncTeamProcedure.execute(entity, entityToSpawn);
+				entityToSpawn.setYBodyRot(entity.getYRot());
+				entityToSpawn.setYHeadRot(entity.getYRot());
+			}
+		}
+		
+	}
+
+	private static void superCatRanged(LevelAccessor world, double x, double y, double z, Entity obj) {
+		if (obj == null)
+			return;
+		Entity enemy = null;
+		double damage = 0;
+		enemy = obj instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                if (!(entityiterator == enemy)) {
+                    continue;
+                }
+            }
+            if (entityiterator == obj) {
+                continue;
+            }
+            if (new Vec3(x, y, z).distanceTo(new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()))) <= 5) {
+                damage = obj instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:super_cat_attack"))), obj),
+                        (float) damage);
+            }
+        }
 	}
 }

@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.phys.Vec3;
@@ -93,8 +94,20 @@ public class MortarFireExplodeProcedure {
 		if (type < 2) {
 			new Object() {
 				void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-					MortarRimPtcProcedure.execute(world, x, y, z, timedloopiterator * 2);
-					final int tick2 = ticks;
+                    double d1 = 0;
+                    double angle = 0;
+                    d1 = timedloopiterator * 2;
+                    for (int index0 = 0; index0 < 90; index0++) {
+                        angle = index0 * 4;
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.CLOUD, (x + d1 * Math.sin(angle)), (y + 0.25), (z + d1 * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+                    }
+                    for (int index1 = 0; index1 < 120; index1++) {
+                        angle = index1 * 3;
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.FLAME, (x + d1 * Math.sin(angle)), (y + 0.25), (z + d1 * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+                    }
+                    final int tick2 = ticks;
 					CaerulaArborMod.queueServerWork(tick2, () -> {
 						if (timedlooptotal > timedloopiterator + 1) {
 							timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
@@ -105,8 +118,20 @@ public class MortarFireExplodeProcedure {
 		} else {
 			new Object() {
 				void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-					MortarEwPtcProcedure.execute(world, x, y, z, timedloopiterator * 2);
-					final int tick2 = ticks;
+                    double d1 = 0;
+                    double angle = 0;
+                    d1 = timedloopiterator * 2;
+                    for (int index0 = 0; index0 < 90; index0++) {
+                        angle = index0 * 4;
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.CLOUD, (x + d1 * Math.sin(angle)), (y + 0.25), (z + d1 * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+                    }
+                    for (int index1 = 0; index1 < 120; index1++) {
+                        angle = index1 * 3;
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(CaerulaArborModParticleTypes.EW_FLAME.get(), (x + d1 * Math.sin(angle)), (y + 0.25), (z + d1 * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+                    }
+                    final int tick2 = ticks;
 					CaerulaArborMod.queueServerWork(tick2, () -> {
 						if (timedlooptotal > timedloopiterator + 1) {
 							timedLoop(timedloopiterator + 1, timedlooptotal, tick2);

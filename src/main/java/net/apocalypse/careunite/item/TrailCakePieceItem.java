@@ -1,14 +1,16 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
-
-import net.apocalypse.careunite.procedures.EatTrailCakeProcedure;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 
 public class TrailCakePieceItem extends Item {
 	public TrailCakePieceItem() {
@@ -21,7 +23,11 @@ public class TrailCakePieceItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatTrailCakeProcedure.execute(world, x, y, z, entity);
-		return retval;
+        if (entity != null) {
+            DeductPlayerSanityProcedure.execute(entity, 150);
+            if ((LevelAccessor) world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, (y + 0.7), z, 32, 0.5, 1.5, 0.5, 1);
+        }
+        return retval;
 	}
 }

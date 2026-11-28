@@ -1,9 +1,7 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.core.particles.SimpleParticleType;
-
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.world.level.LevelAccessor;
 
 public class BulletParticleProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z) {

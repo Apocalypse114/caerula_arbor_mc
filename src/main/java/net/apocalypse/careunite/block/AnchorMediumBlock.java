@@ -1,23 +1,29 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -28,10 +34,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.DetectActivityProcedure;
-import net.apocalypse.careunite.procedures.ActivateAnchorProcedure;
-import net.apocalypse.careunite.procedures.ActivateAnchorByRedstoneProcedure;
 
 public class AnchorMediumBlock extends Block {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 1);
@@ -102,8 +104,72 @@ public class AnchorMediumBlock extends Block {
 	public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
 		super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
 		if (world.getBestNeighborSignal(pos) > 0) {
-			ActivateAnchorByRedstoneProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
-		}
+            double x = pos.getX();
+            double y = pos.getY();
+            double z = pos.getZ();
+            if (!(blockstate.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _getbp1 && blockstate.getValue(_getbp1))) {
+                if ((world.getBlockState(BlockPos.containing(x, y + 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_UPPER.get() && (new Object() {
+                    public Direction getDirection(BlockPos pos1) {
+                        BlockState _bs = world.getBlockState(pos1);
+                        Property<?> property = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (property != null && _bs.getValue(property) instanceof Direction _dir)
+                            return _dir;
+                        else if (_bs.hasProperty(BlockStateProperties.AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.AXIS), Direction.AxisDirection.POSITIVE);
+                        else if (_bs.hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.HORIZONTAL_AXIS), Direction.AxisDirection.POSITIVE);
+                        return Direction.NORTH;
+                    }
+                }.getDirection(BlockPos.containing(x, y + 1, z))) == (new Object() {
+                    public Direction getDirection(BlockState _bs) {
+                        Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (_prop instanceof DirectionProperty _dp)
+                            return _bs.getValue(_dp);
+                        _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                        return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+                    }
+                }.getDirection(blockstate)) && (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_LOWER.get() && (new Object() {
+                    public Direction getDirection(BlockPos pos1) {
+                        BlockState _bs = world.getBlockState(pos1);
+                        Property<?> property = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (property != null && _bs.getValue(property) instanceof Direction _dir)
+                            return _dir;
+                        else if (_bs.hasProperty(BlockStateProperties.AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.AXIS), Direction.AxisDirection.POSITIVE);
+                        else if (_bs.hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.HORIZONTAL_AXIS), Direction.AxisDirection.POSITIVE);
+                        return Direction.NORTH;
+                    }
+                }.getDirection(BlockPos.containing(x, y - 1, z))) == (new Object() {
+                    public Direction getDirection(BlockState _bs) {
+                        Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (_prop instanceof DirectionProperty _dp)
+                            return _bs.getValue(_dp);
+                        _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                        return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+                    }
+                }.getDirection(blockstate))) {
+                    if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.activate")), SoundSource.NEUTRAL, 2, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.activate")), SoundSource.NEUTRAL, 2, 1, false);
+                        }
+                    }
+                    {
+                        int _value = 1;
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        BlockState _bs = world.getBlockState(_pos);
+                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                    }
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+world.setBlock(_pos, _bs.setValue(_booleanProp, true), 3);
+}
+            }
+        }
 	}
 
 	@Override
@@ -112,8 +178,130 @@ public class AnchorMediumBlock extends Block {
 		int x = pos.getX();
 		int y = pos.getY();
 		int z = pos.getZ();
-		DetectActivityProcedure.execute(world, x, y, z, blockstate);
-		world.scheduleTick(pos, this, 5);
+        double dx = 0;
+        double dy = 0;
+        double dz = 0;
+        BlockState target = Blocks.AIR.defaultBlockState();
+        BlockState beReplaced = Blocks.AIR.defaultBlockState();
+        if (blockstate.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _getbp1 && blockstate.getValue(_getbp1)) {
+            {
+                int _value = 1;
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                BlockState _bs = world.getBlockState(_pos);
+                if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+            }
+            if (!((world.getBlockState(BlockPos.containing(x, (double) y + 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_UPPER.get() && (new Object() {
+                public Direction getDirection(BlockPos pos1) {
+                    BlockState _bs = world.getBlockState(pos1);
+                    Property<?> property = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (property != null && _bs.getValue(property) instanceof Direction _dir)
+                        return _dir;
+                    else if (_bs.hasProperty(BlockStateProperties.AXIS))
+                        return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.AXIS), Direction.AxisDirection.POSITIVE);
+                    else if (_bs.hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                        return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.HORIZONTAL_AXIS), Direction.AxisDirection.POSITIVE);
+                    return Direction.NORTH;
+                }
+            }.getDirection(BlockPos.containing(x, (double) y + 1, z))) == (new Object() {
+                public Direction getDirection(BlockState _bs) {
+                    Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (_prop instanceof DirectionProperty _dp)
+                        return _bs.getValue(_dp);
+                    _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                    return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+                }
+            }.getDirection(blockstate)) && (world.getBlockState(BlockPos.containing(x, (double) y - 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_LOWER.get() && (new Object() {
+                public Direction getDirection(BlockPos pos1) {
+                    BlockState _bs = world.getBlockState(pos1);
+                    Property<?> property = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (property != null && _bs.getValue(property) instanceof Direction _dir)
+                        return _dir;
+                    else if (_bs.hasProperty(BlockStateProperties.AXIS))
+                        return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.AXIS), Direction.AxisDirection.POSITIVE);
+                    else if (_bs.hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                        return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.HORIZONTAL_AXIS), Direction.AxisDirection.POSITIVE);
+                    return Direction.NORTH;
+                }
+            }.getDirection(BlockPos.containing(x, (double) y - 1, z))) == (new Object() {
+                public Direction getDirection(BlockState _bs) {
+                    Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (_prop instanceof DirectionProperty _dp)
+                        return _bs.getValue(_dp);
+                    _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                    return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+                }
+            }.getDirection(blockstate)))) {
+                {
+                    int _value = 0;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                        world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                }
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
+if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.deactivate")), SoundSource.NEUTRAL, 2, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.deactivate")), SoundSource.NEUTRAL, 2, 1, false);
+                    }
+                }
+            }
+            for (int index0 = 0; index0 < 24; index0++) {
+                if ((LevelAccessor) world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.NAUTILUS, ((double) x + Mth.nextDouble(RandomSource.create(), -36, 37)), y, ((double) z + -36), 4, 0.5, 4, 0.5, 0.1);
+                if ((LevelAccessor) world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.NAUTILUS, ((double) x + Mth.nextDouble(RandomSource.create(), -36, 37)), y, ((double) z + 37), 4, 0.5, 4, 0.5, 0.1);
+                if ((LevelAccessor) world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.NAUTILUS, ((double) x + -36), y, ((double) z + Mth.nextDouble(RandomSource.create(), -36, 25)), 4, 0.5, 4, 0.5, 0.1);
+                if ((LevelAccessor) world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.NAUTILUS, ((double) x + 37), y, ((double) z + Mth.nextDouble(RandomSource.create(), -36, 37)), 4, 0.5, 4, 0.5, 0.1);
+            }
+            dy = -21 + (blockstate.getBlock().getStateDefinition().getProperty("detect_y") instanceof IntegerProperty _getip27 ? blockstate.getValue(_getip27) : -1);
+            for (int index1 = 0; index1 < 73; index1++) {
+                for (int index2 = 0; index2 < 73; index2++) {
+                    dx = index1 - 36;
+                    dz = index2 - 36;
+                    target = (world.getBlockState(BlockPos.containing((double) x + dx, (double) y + dy, (double) z + dz)));
+                    beReplaced = Blocks.BEDROCK.defaultBlockState();
+                    if (target.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWN.get()) {
+                        beReplaced = CaerulaArborModBlocks.SEA_TRAIL_STOP.get().defaultBlockState();
+                    } else if (target.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_INIT.get() || target.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWING.get()) {
+                        beReplaced = Blocks.AIR.defaultBlockState();
+                    } else if (target.getBlock() == CaerulaArborModBlocks.TRAIL_PULSE.get()) {
+                        beReplaced = CaerulaArborModBlocks.SEA_TRAIL_SOLID.get().defaultBlockState();
+                    }
+                    if (!(beReplaced.getBlock() == Blocks.BEDROCK)) {
+                        world.setBlock(BlockPos.containing((double) x + dx, (double) y + dy, (double) z + dz), beReplaced, 3);
+                    }
+                }
+            }
+            if (dy >= 22) {
+                dy = -22;
+            }
+int _value = (int) (dy + 22);
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("detect_y") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+for (Entity entityiterator : world.getEntities(null, new AABB(((double) x + 37), ((double) y + 22), ((double) z + 37), ((double) x - 36), ((double) y - 21), ((double) z - 36)))) {
+                if (!(entityiterator instanceof LivingEntity _livEnt36 && _livEnt36.hasEffect(CaerulaArborModMobEffects.POWER_OF_ANCHOR.get()))) {
+                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.POWER_OF_ANCHOR.get(), 30, 0, false, false));
+                }
+            }
+        } else {
+int _value = 0;
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+}
+        world.scheduleTick(pos, this, 5);
 	}
 
 	@Override
@@ -126,7 +314,116 @@ public class AnchorMediumBlock extends Block {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = ActivateAnchorProcedure.execute(world, x, y, z, blockstate, direction, entity);
-		return result;
+        InteractionResult result = InteractionResult.SUCCESS;
+        boolean finished = false;
+        if (direction == null || entity == null) {
+            result = InteractionResult.PASS;
+        } else {
+            if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                    && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem() && direction == (new Object() {
+                public Direction getDirection(BlockState _bs) {
+                    Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                    if (_prop instanceof DirectionProperty _dp)
+                        return _bs.getValue(_dp);
+                    _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                    return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
+                            ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
+                            : Direction.NORTH;
+                }
+            }.getDirection(blockstate))) {
+                if (blockstate.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _getbp5 && blockstate.getValue(_getbp5)) {
+                    if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.deactivate")), SoundSource.NEUTRAL, 2, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.deactivate")), SoundSource.NEUTRAL, 2, 1, false);
+                        }
+                    }
+                    {
+                        int _value = 0;
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        BlockState _bs = world.getBlockState(_pos);
+                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                    }
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+                        world.setBlock(_pos, _bs.setValue(_booleanProp, false), 3);
+                    finished = true;
+                } else if ((world.getBlockState(BlockPos.containing(x, (double) y + 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_UPPER.get() && (new Object() {
+                    public Direction getDirection(BlockPos pos1) {
+                        BlockState _bs = world.getBlockState(pos1);
+                        Property<?> property = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (property != null && _bs.getValue(property) instanceof Direction _dir)
+                            return _dir;
+                        else if (_bs.hasProperty(BlockStateProperties.AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.AXIS), Direction.AxisDirection.POSITIVE);
+                        else if (_bs.hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.HORIZONTAL_AXIS), Direction.AxisDirection.POSITIVE);
+                        return Direction.NORTH;
+                    }
+                }.getDirection(BlockPos.containing(x, (double) y + 1, z))) == (new Object() {
+                    public Direction getDirection(BlockState _bs) {
+                        Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (_prop instanceof DirectionProperty _dp)
+                            return _bs.getValue(_dp);
+                        _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                        return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
+                                ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
+                                : Direction.NORTH;
+                    }
+                }.getDirection(blockstate)) && (world.getBlockState(BlockPos.containing(x, (double) y - 1, z))).getBlock() == CaerulaArborModBlocks.ANCHOR_LOWER.get() && (new Object() {
+                    public Direction getDirection(BlockPos pos1) {
+                        BlockState _bs = world.getBlockState(pos1);
+                        Property<?> property = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (property != null && _bs.getValue(property) instanceof Direction _dir)
+                            return _dir;
+                        else if (_bs.hasProperty(BlockStateProperties.AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.AXIS), Direction.AxisDirection.POSITIVE);
+                        else if (_bs.hasProperty(BlockStateProperties.HORIZONTAL_AXIS))
+                            return Direction.fromAxisAndDirection(_bs.getValue(BlockStateProperties.HORIZONTAL_AXIS), Direction.AxisDirection.POSITIVE);
+                        return Direction.NORTH;
+                    }
+                }.getDirection(BlockPos.containing(x, (double) y - 1, z))) == (new Object() {
+                    public Direction getDirection(BlockState _bs) {
+                        Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                        if (_prop instanceof DirectionProperty _dp)
+                            return _bs.getValue(_dp);
+                        _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                        return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
+                                ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
+                                : Direction.NORTH;
+                    }
+                }.getDirection(blockstate))) {
+                    if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.activate")), SoundSource.NEUTRAL, 2, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.conduit.activate")), SoundSource.NEUTRAL, 2, 1, false);
+                        }
+                    }
+                    {
+                        int _value = 1;
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        BlockState _bs = world.getBlockState(_pos);
+                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                    }
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("activated") instanceof BooleanProperty _booleanProp)
+                        world.setBlock(_pos, _bs.setValue(_booleanProp, true), 3);
+                    finished = true;
+                } else {
+                    result = InteractionResult.FAIL;
+                    finished = true;
+                }
+            }
+            if (!finished) {
+                result = InteractionResult.PASS;
+            }
+        }
+        return result;
 	}
 }

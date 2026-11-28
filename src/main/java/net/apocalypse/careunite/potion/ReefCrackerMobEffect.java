@@ -1,6 +1,11 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -9,8 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
-import net.apocalypse.careunite.procedures.ParticleCrackerProcedure;
-import net.apocalypse.careunite.procedures.DeductBufflvlProcedure;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -29,14 +33,30 @@ public class ReefCrackerMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		ParticleCrackerProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, amplifier);
-	}
+        LevelAccessor world = entity.level();
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        if (entity == null)
+            return;
+        if (world instanceof ServerLevel _level)
+			_level.sendParticles(CaerulaArborModParticleTypes.CRACKER_BUFF_0.get(), x, (y + entity.getBbHeight() * 0.5), z, (int) ((double) amplifier + 1), 0.8, 1.5, 0.8, 0.3);
+        if ((double) amplifier > 6) {
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.CRACKER_BUFF_1.get(), x, y, z, 3, 1, 0.5, 1, 0.3);
+        }
+    }
 
 	@Override
 	public void removeAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
 		super.removeAttributeModifiers(entity, attributeMap, amplifier);
-		DeductBufflvlProcedure.execute(entity, amplifier);
-	}
+        if (entity == null)
+            return;
+        if ((double) amplifier >= 2) {
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REEF_CRACKER.get(), 60, (int) ((double) amplifier - 2), false, false));
+        }
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

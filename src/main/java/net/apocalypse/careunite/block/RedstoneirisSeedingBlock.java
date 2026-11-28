@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.block;
 
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,9 +19,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.properties.Property;
 
-import net.apocalypse.careunite.procedures.IrisGrowProcedure;
-import net.apocalypse.careunite.procedures.CanIrisGrowProcedure;
+import java.util.Map;
+
 
 public class RedstoneirisSeedingBlock extends FlowerBlock implements BonemealableBlock {
 	public RedstoneirisSeedingBlock() {
@@ -57,13 +59,17 @@ public class RedstoneirisSeedingBlock extends FlowerBlock implements Bonemealabl
 
 	@Override
 	public void randomTick(BlockState blockstate, ServerLevel world, BlockPos pos, RandomSource random) {
-		IrisGrowProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
+		irisGrow(world, pos.getX(), pos.getY(), pos.getZ());
 	}
 
 	@Override
 	public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, BlockState blockstate, boolean clientSide) {
 		if (worldIn instanceof LevelAccessor world) {
-			return CanIrisGrowProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
+            double x = pos.getX();
+            double y = pos.getY();
+            double z = pos.getZ();
+            return (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == Blocks.REDSTONE_ORE || (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == Blocks.REDSTONE_ORE
+                    || (world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == Blocks.DEEPSLATE_REDSTONE_ORE;
 		}
 		return false;
 	}
@@ -75,6 +81,25 @@ public class RedstoneirisSeedingBlock extends FlowerBlock implements Bonemealabl
 
 	@Override
 	public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
-		IrisGrowProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
+		irisGrow(world, pos.getX(), pos.getY(), pos.getZ());
+	}
+
+	private static void irisGrow(LevelAccessor world, double x, double y, double z) {
+		if (Math.random() < 0.05) {
+            BlockPos _bp = BlockPos.containing(x, y, z);
+            BlockState _bs = CaerulaArborModBlocks.REDSTONE_IRIS.get().defaultBlockState();
+            BlockState _bso = world.getBlockState(_bp);
+            for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+                Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+                if (_property != null) {
+                    _bs.getValue(_property);
+                    try {
+                        _bs = _bs.setValue(_property, (Comparable) entry.getValue());
+                    } catch (Exception e) {
+                    }
+                }
+            }
+            world.setBlock(_bp, _bs, 3);
+        }
 	}
 }

@@ -1,72 +1,63 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.util.RandomSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.InitChickenProcedure;
-import net.apocalypse.careunite.procedures.GetChickenSizeProcedure;
-import net.apocalypse.careunite.procedures.CreativeEggInteractProcedure;
-import net.apocalypse.careunite.procedures.ChickenRipeProcedure;
-import net.apocalypse.careunite.procedures.ChickenGrowUpProcedure;
-import net.apocalypse.careunite.procedures.ChickenFallProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
 import java.util.EnumSet;
 
 public class OceanizedChickenEntity extends Monster implements IMCRSyncable {
@@ -144,7 +135,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedChickenEntity.this.getZ();
 				Entity entity = OceanizedChickenEntity.this;
 				Level world = OceanizedChickenEntity.this.level();
-				return super.canUse() && ChickenRipeProcedure.execute(entity);
+				return super.canUse() && chickenRipe(entity);
 			}
 
 			@Override
@@ -154,7 +145,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedChickenEntity.this.getZ();
 				Entity entity = OceanizedChickenEntity.this;
 				Level world = OceanizedChickenEntity.this.level();
-				return super.canContinueToUse() && ChickenRipeProcedure.execute(entity);
+				return super.canContinueToUse() && chickenRipe(entity);
 			}
 
 		});
@@ -171,7 +162,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 					double z = OceanizedChickenEntity.this.getZ();
 					Entity entity = OceanizedChickenEntity.this;
 					Level world = OceanizedChickenEntity.this.level();
-					return ChickenRipeProcedure.execute(entity);
+					return chickenRipe(entity);
 				} else {
 					return false;
 				}
@@ -184,7 +175,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedChickenEntity.this.getZ();
 				Entity entity = OceanizedChickenEntity.this;
 				Level world = OceanizedChickenEntity.this.level();
-				return ChickenRipeProcedure.execute(entity) && OceanizedChickenEntity.this.getMoveControl().hasWanted() && OceanizedChickenEntity.this.getTarget() != null && OceanizedChickenEntity.this.getTarget().isAlive();
+				return chickenRipe(entity) && OceanizedChickenEntity.this.getMoveControl().hasWanted() && OceanizedChickenEntity.this.getTarget() != null && OceanizedChickenEntity.this.getTarget().isAlive();
 			}
 
 			@Override
@@ -256,14 +247,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		ChickenFallProcedure.execute(this);
-	}
+        if (this == null)
+            return;
+        push(0, (-0.64), 0);
+    }
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitChickenProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_GROW_TIME, 10000 - Mth.nextInt(RandomSource.create(), 0, 6000));
+            if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, 1200 + Mth.nextInt(RandomSource.create(), -100, 100));
+        }
+        return retval;
 	}
 
 	@Override
@@ -304,14 +302,109 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return CreativeEggInteractProcedure.execute(entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if (new Object() {
+            public boolean checkGamemode(Entity _ent) {
+                if (_ent instanceof ServerPlayer _serverPlayer) {
+                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                }
+                return false;
+            }
+        }.checkGamemode((Entity) sourceentity)) {
+            if (((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.NETHERSEA_CHICKEN_EGG.get()) : false) {
+                if (entity instanceof OceanizedChickenEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_IS_CHILD)) {
+                    if (entity instanceof OceanizedChickenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_GROW_TIME, 1);
+                } else {
+                    if (entity instanceof OceanizedChickenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, 1);
+                }
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		ChickenGrowUpProcedure.execute(this.level(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double lay = 0;
+            double grow = 0;
+            boolean is_child = false;
+            is_child = (Entity) this instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_IS_CHILD);
+            if (is_child) {
+                if ((Entity) this instanceof OceanizedChickenEntity animatable)
+                    animatable.setTexture("oceanized_chicken_child");
+                grow = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_GROW_TIME) : 0;
+                if (grow > 0) {
+                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_GROW_TIME, (int) (grow - 1));
+                } else {
+                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_IS_CHILD, false);
+                }
+            } else {
+                if ((Entity) this instanceof OceanizedChickenEntity animatable)
+                    animatable.setTexture("oceanized_chicken_adult");
+                lay = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_LAY_COOLDOWN) : 0;
+                if (lay > 0) {
+                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, (int) (lay - 1));
+                } else {
+                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, Mth.nextInt(RandomSource.create(), 2400, 4800));
+                    if (this instanceof OceanizedChickenEntity) {
+                        ((OceanizedChickenEntity) this).setAnimation("animation.oceanized_chicken.lay");
+                    }
+                    CaerulaArborMod.queueServerWork(5, () -> {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1);
+                            } else {
+                                _level.playLocalSound((getX()), (getY()), (getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1, false);
+                            }
+                        }
+                        if (world instanceof ServerLevel _level) {
+                            ItemStack result;
+                            if (this == null) {
+                                result = ItemStack.EMPTY;
+                            } else {
+                                ItemStack egg = ItemStack.EMPTY;
+                                double rrr = 0;
+                                double ooo = 0;
+                                double c = 0;
+                                egg = new ItemStack(CaerulaArborModItems.NETHERSEA_CHICKEN_EGG.get()).copy();
+                                rrr = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_EGG_RATE) : 0;
+                                ooo = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_EGG_OFFSET) : 0;
+                                c = Mth.nextInt(RandomSource.create(), 1, 16);
+                                if (c > 9) {
+                                    if (c <= 12) {
+                                        rrr = rrr + 0.05;
+                                    } else if (c <= 15) {
+                                        ooo = ooo + 1;
+                                    } else {
+                                        rrr = rrr + 0.05;
+                                        ooo = ooo + 1;
+                                    }
+                                }
+                                egg.getOrCreateTag().putDouble("rate", rrr);
+                                egg.getOrCreateTag().putDouble("offset", ooo);
+                                result = egg;
+                            }
+                            ItemEntity entityToSpawn = new ItemEntity(_level, (getX()), (getY()), (getZ()), result);
+                            entityToSpawn.setPickUpDelay(10);
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    });
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -321,7 +414,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		return super.getDimensions(p_33597_).scale((float) GetChickenSizeProcedure.execute(entity));
+        double result = 1;
+        if (entity == null) {
+            result = 0;
+        } else if (entity instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_IS_CHILD)) {
+            result = 0.5;
+        }
+        return super.getDimensions(p_33597_).scale((float) result);
 	}
 
 	@Override
@@ -423,5 +522,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean chickenRipe(Entity entity) {
+		if (entity == null)
+			return false;
+		return !(entity instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(OceanizedChickenEntity.DATA_IS_CHILD));
 	}
 }

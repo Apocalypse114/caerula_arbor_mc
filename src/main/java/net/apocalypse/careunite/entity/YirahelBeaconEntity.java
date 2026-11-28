@@ -1,73 +1,77 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.util.Mth;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.core.AlchemyCreation;
-import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.procedures.OnBeaconTickProcedure;
+import net.apocalypse.careunite.core.AlchemyCreation;
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.apocalypse.careunite.procedures.GetBaseHeldProcedure;
+import net.apocalypse.careunite.procedures.GetHealthPercProcedure;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
+import java.util.Comparator;
 import java.util.EnumSet;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.phys.Vec3;
+import java.util.List;
 
 public class YirahelBeaconEntity extends AlchemyCreation implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(YirahelBeaconEntity.class, EntityDataSerializers.BOOLEAN);
@@ -482,7 +486,149 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		if (!isStunned()) OnBeaconTickProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		if (!isStunned()) {
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this != null) {
+                Entity enemy = null;
+                boolean mayRelease = false;
+                double atkAnim = 0;
+                double laserT = 0;
+                double laserCooldown = 0;
+                double skillT = 0;
+                double skillCooldown = 0;
+                double enemyCount = 0;
+                double pp = 0;
+                if (isAlive()) {
+                    atkAnim = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
+                    laserT = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_LASER_T) : 0;
+                    laserCooldown = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_LASER_COOLDOWN) : 0;
+                    skillT = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_T) : 0;
+                    skillCooldown = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN) : 0;
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    mayRelease = !world.isClientSide() && !(enemy == null) && enemy.isAlive();
+                    if (atkAnim > 0) {
+                        if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atkAnim - 1));
+                        mayRelease = false;
+                    }
+                    if (laserT > 0) {
+                        if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_LASER_T, (int) (laserT - 1));
+                        if (laserT == 45) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser_pre")), SoundSource.NEUTRAL, 1,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser_pre")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                }
+                            }
+                        }
+                        if (laserT == 28) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser")), SoundSource.NEUTRAL, 1,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                }
+                            }
+                        }
+                        if (mayRelease) {
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), y, (enemy.getZ())));
+                        }
+                        if (laserT <= 27 && laserT >= 15) {
+                            double tickInSkill = laserT;
+                            tickInSkill = 45 - tickInSkill;
+                            double t = tickInSkill - 18;
+                            double beamLookX = ((Entity) this).getLookAngle().x;
+                            double beamLookZ = ((Entity) this).getLookAngle().z;
+                            double beamLookLen = Math.sqrt(beamLookX * beamLookX + beamLookZ * beamLookZ);
+                            if (beamLookLen > 0.001) {
+                                beamLookX = beamLookX / beamLookLen;
+                                beamLookZ = beamLookZ / beamLookLen;
+                                double beamDist = 1 + t * 1.5;
+                                double beamAtk = ((LivingEntity) this).getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? ((LivingEntity) this).getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                beamAtk = beamAtk * (1 + 0.3 * Math.max(GetBaseHeldProcedure.execute((Entity) this, false, 0), 0));
+                                for (Entity beamTarget : world.getEntities((Entity) this, new AABB((x + beamLookX * beamDist + 2.4), (y + 3), (z + beamLookZ * beamDist + 2.4), (x + beamLookX * beamDist - 2.4), (y - 8), (z + beamLookZ * beamDist - 2.4)))) {
+                                    if (EnemyTargets.forAlchemy(beamTarget, (Entity) this)) {
+                                        beamTarget.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), (Entity) this), (float) beamAtk);
+                                    }
+                                }
+                            }
+                        }
+                        mayRelease = false;
+                    } else {
+                        if (laserCooldown > 0) {
+                            if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_LASER_COOLDOWN, (int) (laserCooldown - 1));
+                        } else if (skillT <= 0) {
+                            if (mayRelease && distanceTo(enemy) < 10) {
+                                if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_LASER_COOLDOWN, 300);
+                                if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_LASER_T, 45);
+                                LivingEntity _entity = (LivingEntity) this;
+                                if (!_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 9, 0, false, false));
+                                if (!_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 9, false, false));
+                                laserT = 45;
+                            }
+                        }
+                    }
+                    if (skillT > 0) {
+                        if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_T, (int) (skillT - 1));
+                        setDeltaMovement(new Vec3(0, 0, 0));
+                        if (skillT == 85) {
+                            if (mayRelease) {
+                                putBeaconSelector(world, x, enemy.getY(), z, this);
+                            } else {
+                                putBeaconSelector(world, x, y, z, this);
+                            }
+                        }
+                        mayRelease = false;
+                    } else {
+                        if (skillCooldown > 0) {
+                            if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (skillCooldown - 1));
+                            setDeltaMovement(new Vec3(0, 0, 0));
+                        } else if (laserT <= 0) {
+                            if (mayRelease && tickCount % 5 == 0 && distanceTo(enemy) < 24) {
+                                pp = GetHealthPercProcedure.execute(this);
+                                if (pp > 0.6) {
+                                    final Vec3 _center = new Vec3(x, y, z);
+                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                    for (Entity entityiterator : _entfound) {
+                                        if (EnemyTargets.forAlchemy(entityiterator, this)) {
+                                            enemyCount = enemyCount + 1;
+                                        }
+                                        if (enemyCount >= 3) {
+                                            break;
+                                        }
+                                    }
+                                }
+                                if (pp <= 0.6 || enemyCount >= 3) {
+                                    if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                                        _datEntSetI.getEntityData().set(DATA_SKILL_T, 85);
+                                    if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
+                                        _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, 480);
+                                    LivingEntity _entity = (LivingEntity) this;
+                                    if (!_entity.level().isClientSide())
+                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 85, 9, false, false));
+                                    if (!_entity.level().isClientSide())
+                                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 85, 9, false, false));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
 		else this.entityData.set(DATA_ATTACK_ANIM, 0);
 		int vt = getInvTime();
 		if (vt > 0) setInvtime(vt - 1);
@@ -644,5 +790,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void putBeaconSelector(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return;
+		if (world instanceof ServerLevel _level) {
+			_level.playSound(null, x, y, z, CaerulaArborModSounds.BEACON_SKILL_RELEASE.get(), SoundSource.NEUTRAL, 1,
+				world.getRandom().nextFloat() * 0.2f + 0.9f);
+			Entity entityToSpawn = CaerulaArborModEntities.BEACON_SELECTOR.get().create(_level);
+			if (entityToSpawn instanceof BeaconSelectorEntity bb && entity instanceof LivingEntity ll) {
+				bb.setOwner(ll);
+				bb.setPos(x, y, z);
+				_level.addFreshEntity(bb);
+			}
+		}
 	}
 }

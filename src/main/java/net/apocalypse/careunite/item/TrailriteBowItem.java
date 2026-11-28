@@ -1,8 +1,8 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.procedures.BowTransformEnchantsProcedure;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -17,12 +17,14 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -46,8 +48,35 @@ public class TrailriteBowItem extends BowItem {
     @Override
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
-		BowTransformEnchantsProcedure.execute(itemstack);
-	}
+        double beforeLevel = 0;
+        double afterLevel = 0;
+        if (itemstack.getOrCreateTag().getBoolean("processed")) {
+            return;
+        }
+        beforeLevel = itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.REFLECTION.get());
+        afterLevel = itemstack.getEnchantmentLevel(Enchantments.POWER_ARROWS);
+        {
+            Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments(itemstack);
+            if (_enchantments.containsKey(CaerulaArborModEnchantments.REFLECTION.get())) {
+                _enchantments.remove(CaerulaArborModEnchantments.REFLECTION.get());
+                EnchantmentHelper.setEnchantments(_enchantments, itemstack);
+            }
+        }
+        if (beforeLevel > afterLevel) {
+            itemstack.enchant(Enchantments.POWER_ARROWS, (int) beforeLevel);
+        }
+        beforeLevel = itemstack.getEnchantmentLevel(CaerulaArborModEnchantments.METABOLISM.get());
+        afterLevel = itemstack.getEnchantmentLevel(Enchantments.INFINITY_ARROWS);
+        Map<Enchantment, Integer> _enchantments = EnchantmentHelper.getEnchantments(itemstack);
+        if (_enchantments.containsKey(CaerulaArborModEnchantments.METABOLISM.get())) {
+            _enchantments.remove(CaerulaArborModEnchantments.METABOLISM.get());
+            EnchantmentHelper.setEnchantments(_enchantments, itemstack);
+        }
+        if (beforeLevel > afterLevel) {
+			itemstack.enchant(Enchantments.INFINITY_ARROWS, (int) beforeLevel);
+		}
+        itemstack.getOrCreateTag().putBoolean("processed", true);
+    }
 
 	public static float getPowerForTime(int pCharge) {
         float f = (float) pCharge / 30.0F;

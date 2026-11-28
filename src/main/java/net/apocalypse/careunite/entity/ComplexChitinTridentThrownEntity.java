@@ -1,38 +1,43 @@
 
 package net.apocalypse.careunite.entity;
 
-import net.minecraftforge.network.PlayMessages;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.sounds.SoundSource;
-
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
-import javax.annotation.Nullable;
-import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraftforge.network.PlayMessages;
 
-import net.apocalypse.careunite.procedures.ElectMobsTridentProcedure;
-import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import javax.annotation.Nullable;
+import java.util.Comparator;
+import java.util.List;
 
 public class ComplexChitinTridentThrownEntity extends AbstractArrow {
 	public float damage;
@@ -105,7 +110,46 @@ public class ComplexChitinTridentThrownEntity extends AbstractArrow {
             ++this.clientSideReturnTridentTickCount;
          }
       }
-      if (this.inGroundTime <= 4 && this.isChanneling() && this.tickCount < 100) ElectMobsTridentProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this.damage * 0.5f, this);
+      if (this.inGroundTime <= 4 && this.isChanneling() && this.tickCount < 100) {
+          LevelAccessor world = this.level();
+          double x = this.getX();
+          double y = this.getY();
+          double z = this.getZ();
+          Entity entity1 = (Entity) this instanceof AbstractArrow arrow ? arrow.getOwner() : null;
+          if (entity1 != null) {
+              if (world instanceof ServerLevel _level)
+                  _level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);//if (immediatesourceentity.tickCount % 2 != 0) return;
+              final Vec3 _center = new Vec3(x, y, z);
+              List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class,
+                              new AABB(_center, _center).inflate(8), e -> {
+                                  if (entity1.is(e)) return false;
+                                  if (e instanceof Player) {
+                                      return false;
+                                  }
+                                  if (e instanceof Mob mob && !(e instanceof Monster)) {
+                                      return mob.getTarget() == entity1;
+                                  }
+                                  return !(distanceTo(e) > 8);
+                              })
+                      .stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+              if (!_entfound.isEmpty()) {
+                  int index = Mth.nextInt(world.getRandom(), 0, _entfound.size() - 1);
+                  LivingEntity chosenOne = _entfound.get(index);
+                  if (chosenOne != null) {
+                      chosenOne.invulnerableTime = 0;
+                      if (chosenOne.hurt(new DamageSource(
+                              world.registryAccess()
+                                      .registryOrThrow(Registries.DAMAGE_TYPE)
+                                      .getHolderOrThrow(DamageTypes.MAGIC), this, entity1), this.damage * 0.5f)) {
+                          chosenOne.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 1));
+                          if (world instanceof ServerLevel _level)
+                              _level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(),
+                                      chosenOne.getX(), chosenOne.getY() + 0.75, chosenOne.getZ(), 4, 0.75, 0.75, 0.75, 0.1);
+                      }
+                  }
+              }
+          }
+      }
       super.tick();
    }
 

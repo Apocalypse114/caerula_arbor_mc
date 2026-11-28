@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.init.CaerulaArborModEntityTypeTags;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.LevelAccessor;
@@ -15,7 +16,7 @@ public class GetSeabornNumProcedure {
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
         for (Entity entityiterator : _entfound) {
             if (IsSeabornProcedure.execute(entityiterator)) {
-                if (!(IsSeabornBossProcedure.execute(entityiterator) || IsSeabornPetProcedure.execute(entityiterator))) {
+                if (!(IsSeabornBossProcedure.execute(entityiterator) || entityiterator.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET))) {
                     count = count + 1;
                 }
             }

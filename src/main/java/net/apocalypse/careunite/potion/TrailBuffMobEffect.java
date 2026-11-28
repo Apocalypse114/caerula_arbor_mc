@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
 import net.minecraft.world.item.ItemStack;
@@ -12,9 +13,14 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
-import net.apocalypse.careunite.procedures.NetherseaBuffFuncProcedure;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -33,7 +39,41 @@ public class TrailBuffMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		NetherseaBuffFuncProcedure.execute(entity.level(), entity);
+		if (entity.isAlive()) {
+			if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+				if (CaerulaArborModVariables.MapVariables.get(entity.level()).strategy_silence >= 2) {
+                    double amount = entity.getMaxHealth() * 0.0025;
+                    if((Entity) entity instanceof LivingEntity living){
+                        living.heal((float) amount);
+                    }
+                } else if (CaerulaArborModVariables.MapVariables.get(entity.level()).strategy_subsisting >= 3) {
+                    double amount = entity.getMaxHealth() * 0.001;
+                    if((Entity) entity instanceof LivingEntity living){
+                        living.heal((float) amount);
+                    }
+                }
+				if (!entity.level().isClientSide())
+					entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.RUNNING_ON_TRAIL.get(), 5, 0, false, false));
+			} else if (entity instanceof Player entity1) {
+				if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization >= 3) {
+					if (CaerulaArborModVariables.MapVariables.get(entity.level()).strategy_silence >= 2) {
+                        double amount = entity1.getMaxHealth() * 0.0025;
+                        if((Entity) entity instanceof LivingEntity living){
+                            living.heal((float) amount);
+                        }
+                    } else if (CaerulaArborModVariables.MapVariables.get(entity.level()).strategy_subsisting >= 3) {
+                        double amount = entity1.getMaxHealth() * 0.001;
+                        if((Entity) entity instanceof LivingEntity living){
+                            living.heal((float) amount);
+                        }
+                    }
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.RUNNING_ON_TRAIL.get(), 5, 0, false, false));
+					if (!entity1.level().isClientSide())
+						entity1.addEffect(new MobEffectInstance(MobEffects.JUMP, 5, 0, false, false));
+				}
+			}
+		}
 	}
 
 	@Override

@@ -1,7 +1,17 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.block.*;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -16,12 +26,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
@@ -31,9 +35,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.DigCookedFishProcedure;
-import net.apocalypse.careunite.procedures.DesembleChestFishCookedProcedure;
 
 public class ChestFIshCookedBlock extends Block implements SimpleWaterloggedBlock {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 2);
@@ -130,8 +131,50 @@ public class ChestFIshCookedBlock extends Block implements SimpleWaterloggedBloc
 	@Override
 	public boolean onDestroyedByPlayer(BlockState blockstate, Level world, BlockPos pos, Player entity, boolean willHarvest, FluidState fluid) {
 		boolean retval = super.onDestroyedByPlayer(blockstate, world, pos, entity, willHarvest, fluid);
-		DigCookedFishProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate, entity);
-		return retval;
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
+        if (entity != null) {
+            double bs = 0;
+            bs = blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1;
+            if ((Entity) entity instanceof Player _plr ? !_plr.getAbilities().instabuild : true) {
+                if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
+                    if (bs == 0) {
+                        if ((LevelAccessor) world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModBlocks.CHEST_F_ISH_COOKED.get()));
+                            entityToSpawn.setPickUpDelay(10);
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    } else {
+                        if (bs == 1) {
+                            for (int index0 = 0; index0 < Mth.nextInt(RandomSource.create(), 3, 4); index0++) {
+                                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                                    ItemEntity entityToSpawn = new ItemEntity(_level, (x + 0.5), (y + 0.75), (z + 0.5), new ItemStack(CaerulaArborModItems.COOKED_PEDUNCLE.get()));
+                                    entityToSpawn.setPickUpDelay(5);
+                                    _level.addFreshEntity(entityToSpawn);
+                                }
+                            }
+                            for (int index1 = 0; index1 < Mth.nextInt(RandomSource.create(), 2, 4); index1++) {
+                                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                                    ItemEntity entityToSpawn = new ItemEntity(_level, (x + 0.5), (y + 0.75), (z + 0.5), new ItemStack(CaerulaArborModItems.CHITIN_COOKIE_DONE.get()));
+                                    entityToSpawn.setPickUpDelay(5);
+                                    _level.addFreshEntity(entityToSpawn);
+                                }
+                            }
+                        } else if (bs == 2) {
+                            for (int index2 = 0; index2 < Mth.nextInt(RandomSource.create(), 2, 4); index2++) {
+                                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                                    ItemEntity entityToSpawn = new ItemEntity(_level, (x + 0.5), (y + 0.75), (z + 0.5), new ItemStack(CaerulaArborModItems.CHITIN_COOKIE_DONE.get()));
+                                    entityToSpawn.setPickUpDelay(5);
+                                    _level.addFreshEntity(entityToSpawn);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return retval;
 	}
 
 	@Override
@@ -144,7 +187,51 @@ public class ChestFIshCookedBlock extends Block implements SimpleWaterloggedBloc
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = DesembleChestFishCookedProcedure.execute(world, x, y, z, blockstate, entity);
-		return result;
+        InteractionResult result = InteractionResult.PASS;
+        if (entity != null) {
+            double bs = 0;
+            bs = blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1;
+            if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                    && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                if (bs == 0) {
+                    for (int index0 = 0; index0 < Mth.nextInt(RandomSource.create(), 3, 4); index0++) {
+                        if ((LevelAccessor) world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, ((double) x + 0.5), ((double) y + 0.75), ((double) z + 0.5), new ItemStack(CaerulaArborModItems.COOKED_PEDUNCLE.get()));
+                            entityToSpawn.setPickUpDelay(5);
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    }
+                    int _value = 1;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                        world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                } else if (bs == 1) {
+                    for (int index1 = 0; index1 < Mth.nextInt(RandomSource.create(), 3, 4); index1++) {
+                        if ((LevelAccessor) world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, ((double) x + 0.5), ((double) y + 0.75), ((double) z + 0.5), new ItemStack(CaerulaArborModItems.COOKED_FIBRE.get()));
+                            entityToSpawn.setPickUpDelay(5);
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    }
+                    int _value = 2;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                        world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                } else if (bs == 2) {
+                    for (int index2 = 0; index2 < Mth.nextInt(RandomSource.create(), 2, 4); index2++) {
+                        if ((LevelAccessor) world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, ((double) x + 0.5), ((double) y + 0.75), ((double) z + 0.5), new ItemStack(CaerulaArborModItems.CHITIN_COOKIE_DONE.get()));
+                            entityToSpawn.setPickUpDelay(5);
+                            _level.addFreshEntity(entityToSpawn);
+                        }
+                    }
+                    world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
+                }
+                result = InteractionResult.SUCCESS;
+            }
+        }
+        return result;
 	}
 }

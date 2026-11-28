@@ -1,20 +1,17 @@
 
 package net.apocalypse.careunite.client.renderer;
 
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-
-import net.apocalypse.careunite.entity.model.LastKnightAndHorseModel;
-import net.apocalypse.careunite.entity.layer.LastKnightAndHorseLayer;
-import net.apocalypse.careunite.entity.LastKnightAndHorseEntity;
-
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.apocalypse.careunite.entity.LastKnightAndHorseEntity;
+import net.apocalypse.careunite.entity.layer.LastKnightAndHorseLayer;
+import net.apocalypse.careunite.entity.model.LastKnightAndHorseModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class LastKnightAndHorseRenderer extends GeoEntityRenderer<LastKnightAndHorseEntity> {
 	public LastKnightAndHorseRenderer(EntityRendererProvider.Context renderManager) {

@@ -1,14 +1,13 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
+import net.apocalypse.careunite.procedures.GiveLessArmorProcedure;
 import net.minecraft.world.entity.LivingEntity;
-
-import net.apocalypse.careunite.procedures.EatColleProcedure;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
 
 public class CollectorMeatItem extends Item {
 	public CollectorMeatItem() {
@@ -21,7 +20,9 @@ public class CollectorMeatItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatColleProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            GiveLessArmorProcedure.execute(entity, 0);
+        }
+        return retval;
 	}
 }

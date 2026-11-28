@@ -1,7 +1,16 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.block.state.properties.*;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -9,10 +18,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -38,15 +43,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.RandomlySummonSliderProcedure;
-import net.apocalypse.careunite.procedures.RandomDireProcedure;
-import net.apocalypse.careunite.procedures.CanLilyexistProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModBlockEntities;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Collections;
+import java.util.Map;
 
 public class ViviparousLilyBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, EntityBlock {
 	public static final IntegerProperty ANIMATION = IntegerProperty.create("animation", 0, 1);
@@ -117,7 +121,7 @@ public class ViviparousLilyBlock extends BaseEntityBlock implements SimpleWaterl
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();
-			return CanLilyexistProcedure.execute(world, x, y, z);
+			return (world.getBlockState(BlockPos.containing(x, y - 1, z)).isFaceSturdy(world, BlockPos.containing(x, y - 1, z), Direction.UP));
 		}
 		return super.canSurvive(blockstate, worldIn, pos);
 	}
@@ -146,8 +150,34 @@ public class ViviparousLilyBlock extends BaseEntityBlock implements SimpleWaterl
 	@Override
 	public void onPlace(BlockState blockstate, Level world, BlockPos pos, BlockState oldState, boolean moving) {
 		super.onPlace(blockstate, world, pos, oldState, moving);
-		RandomDireProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
-	}
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
+        Direction _dir = new Object() {
+            public Direction getValue() {
+                Direction _dir = Direction.NORTH;
+                int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+                if (_num == 1) {
+                    _dir = Direction.EAST;
+                } else if (_num == 2) {
+                    _dir = Direction.SOUTH;
+                } else if (_num == 3) {
+                    _dir = Direction.WEST;
+                }
+                return _dir;
+            }
+        }.getValue();
+        BlockPos _pos = BlockPos.containing(x, y, z);
+        BlockState _bs = world.getBlockState(_pos);
+        Property<?> _property = _bs.getBlock().getStateDefinition().getProperty("facing");
+        if (_property instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(_dir)) {
+            world.setBlock(_pos, _bs.setValue(_dp, _dir), 3);
+        } else {
+            _property = _bs.getBlock().getStateDefinition().getProperty("axis");
+            if (_property instanceof EnumProperty _ap && _ap.getPossibleValues().contains(_dir.getAxis()))
+                world.setBlock(_pos, _bs.setValue(_ap, _dir.getAxis()), 3);
+        }
+    }
 
 	@Override
 	public void tick(BlockState blockstate, ServerLevel world, BlockPos pos, RandomSource random) {
@@ -156,6 +186,87 @@ public class ViviparousLilyBlock extends BaseEntityBlock implements SimpleWaterl
 		int y = pos.getY();
 		int z = pos.getZ();
 
-		RandomlySummonSliderProcedure.execute(world, x, y, z, blockstate);
-	}
+        boolean huge = false;
+        huge = true;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (!((world.getBlockState(BlockPos.containing((double) x + dx, y, (double) z + dz))).getBlock() == CaerulaArborModBlocks.VIVIPAROUS_LILY.get())) {
+                    huge = false;
+                    break;
+                }
+            }
+            if (!huge) {
+                break;
+            }
+        }
+        if (huge) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (!(dx == 0 && dz == 0)) {
+                        world.setBlock(BlockPos.containing((double) x + dx, y, (double) z + dz), Blocks.AIR.defaultBlockState(), 3);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.fungus.break")), SoundSource.BLOCKS, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.fungus.break")), SoundSource.BLOCKS, 1, 1, false);
+                            }
+                        }
+                    }
+                }
+            }
+            if ((LevelAccessor) world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, ((double) x + 0.5), y, ((double) z + 0.5), 2, 0.1, 0.1, 0.1, 0.1);
+BlockPos _bp = BlockPos.containing(x, y, z);
+BlockState _bs = (new Object() {
+public BlockState with(BlockState _bs, Direction newValue) {
+Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+return _bs.setValue(_dp, newValue);
+_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+}
+}.with(CaerulaArborModBlocks.HUGE_LILY.get().defaultBlockState(), (new Object() {
+public Direction getDirection(BlockState _bs) {
+Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp)
+return _bs.getValue(_dp);
+_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis
+? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE)
+: Direction.NORTH;
+}
+}.getDirection(blockstate))));
+BlockState _bso = world.getBlockState(_bp);
+for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+if (_property != null) {
+_bs.getValue(_property);
+try {
+_bs = _bs.setValue(_property, (Comparable) entry.getValue());
+} catch (Exception e) {
+}
+}
+}
+world.setBlock(_bp, _bs, 3);
+} else {
+            if ((world.getBlockState(BlockPos.containing(x, (double) y - 1, z))).is(BlockTags.create(new ResourceLocation("caerula_arbor_reunite:trail")))) {
+                if (Math.random() < 0.33) {
+                    if ((LevelAccessor) world instanceof ServerLevel _level) {
+                        Entity entityToSpawn = CaerulaArborModEntities.SLIDER_FISH.get().spawn(_level, BlockPos.containing((double) x + 0.5, y, (double) z + 0.5), MobSpawnType.MOB_SUMMONED);
+                        if (entityToSpawn != null) {
+                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                        }
+                    }
+                    if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.puffer_fish.blow_out")), SoundSource.BLOCKS, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.puffer_fish.blow_out")), SoundSource.BLOCKS, 1, 1, false);
+                        }
+                    }
+                    world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
+                }
+            }
+        }
+    }
 }

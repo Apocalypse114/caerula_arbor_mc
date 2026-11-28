@@ -1,58 +1,58 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.IsCarmenDurativeProcedure;
-import net.apocalypse.careunite.procedures.CarmenSkillsProcedure;
-import net.apocalypse.careunite.procedures.CarmenDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.IreneBurnBrandAroundProcedure;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.projectile.Projectile;
 
 public class SaintCarmenEntity extends Animal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SaintCarmenEntity.class, EntityDataSerializers.BOOLEAN);
@@ -131,7 +131,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SaintCarmenEntity.this.getZ();
 				Entity entity = SaintCarmenEntity.this;
 				Level world = SaintCarmenEntity.this.level();
-				return super.canUse() && IsCarmenDurativeProcedure.execute(entity);
+				return super.canUse() && isCarmenDurative(entity);
 			}
 
 			@Override
@@ -141,7 +141,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SaintCarmenEntity.this.getZ();
 				Entity entity = SaintCarmenEntity.this;
 				Level world = SaintCarmenEntity.this.level();
-				return super.canContinueToUse() && IsCarmenDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isCarmenDurative(entity);
 			}
 
 		});
@@ -155,7 +155,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SaintCarmenEntity.this.getZ();
 				Entity entity = SaintCarmenEntity.this;
 				Level world = SaintCarmenEntity.this.level();
-				return super.canUse() && IsCarmenDurativeProcedure.execute(entity);
+				return super.canUse() && isCarmenDurative(entity);
 			}
 
 			@Override
@@ -165,7 +165,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SaintCarmenEntity.this.getZ();
 				Entity entity = SaintCarmenEntity.this;
 				Level world = SaintCarmenEntity.this.level();
-				return super.canContinueToUse() && IsCarmenDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isCarmenDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this) {
@@ -176,7 +176,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SaintCarmenEntity.this.getZ();
 				Entity entity = SaintCarmenEntity.this;
 				Level world = SaintCarmenEntity.this.level();
-				return super.canUse() && IsCarmenDurativeProcedure.execute(entity);
+				return super.canUse() && isCarmenDurative(entity);
 			}
 
 			@Override
@@ -186,7 +186,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SaintCarmenEntity.this.getZ();
 				Entity entity = SaintCarmenEntity.this;
 				Level world = SaintCarmenEntity.this.level();
-				return super.canContinueToUse() && IsCarmenDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isCarmenDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(6, new FloatGoal(this));
@@ -246,14 +246,221 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		CarmenSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double sklp1 = 0;
+            double dura = 0;
+            double sklp2 = 0;
+            double shootCooldown = 0;
+            double bullet = 0;
+            double reloadP = 0;
+            boolean canShoot = false;
+            if (isAlive()) {
+                if (tickCount % 40 == 20) {
+                    IreneBurnBrandAroundProcedure.execute(world, x, y, z);
+                }
+                sklp1 = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP1) : 0;
+                sklp2 = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP2) : 0;
+                shootCooldown = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_shootP) : 0;
+                bullet = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_bullet) : 0;
+                reloadP = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_reloadP) : 0;
+                dura = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (dura > 0) {
+                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                }
+                if (shootCooldown > 0) {
+                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_shootP, (int) (shootCooldown - 1));
+                }
+                if (sklp1 > 0) {
+                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillP1, (int) (sklp1 - 1));
+                } else if (dura <= 0) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 24) {
+                            if (this instanceof SaintCarmenEntity) {
+                                ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.melee_skill");
+                            }
+                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillP1, 240);
+                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, 33);
+                            dura = 33;
+                            CaerulaArborMod.queueServerWork(10, () -> {
+                                if (isAlive()) {
+                                    if (this == null)
+                                        return;
+                                    Entity enemy1 = null;
+                                    double xx = 0;
+                                    double yy = 0;
+                                    double zz = 0;
+                                    double dama = 0;
+                                    enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                    if (enemy1 == null) {
+                                        return;
+                                    }
+                                    if (!enemy1.isAlive()) {
+                                        return;
+                                    }
+                                    if (distanceTo(enemy1) > 24) {
+                                        return;
+                                    }
+                                    xx = enemy1.getX();
+                                    yy = enemy1.getY();
+                                    zz = enemy1.getZ();
+                                    LivingEntity _livingEntity7 = (LivingEntity) this;
+                                    dama = _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                    Entity _ent = this;
+                                    _ent.teleportTo((xx + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)), yy, (zz + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)));
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, 3, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, 3, 1, false);
+                                        }
+                                    }
+                                    enemy1.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), this),
+                                            (float) (dama * 2));
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(21, () -> {
+                                if (isAlive()) {
+                                    carmenShoot(world, x, y, z, this, 2);
+                                }
+                            });
+                        }
+                    }
+                }
+                canShoot = bullet > 0 && shootCooldown <= 0;
+                if (sklp2 > 0) {
+                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillP2, (int) (sklp2 - 1));
+                } else if (dura <= 0 && canShoot) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 24) {
+                            if (this instanceof SaintCarmenEntity) {
+                                ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.gun_skill");
+                            }
+                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillP2, 480);
+                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, 50);
+                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_shootP, 50);
+                            shootCooldown = 50;
+                            dura = 50;
+                            push((getLookAngle().x * (-1.5)), 0, (getLookAngle().z * (-1.5)));
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (getY() + 1.8), (enemy.getZ())));
+                            CaerulaArborMod.queueServerWork(12, () -> {
+                                if (isAlive()) {
+                                    carmenShootAbundant(world, x, y, z, this, 1);
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(23, () -> {
+                                if (isAlive()) {
+                                    carmenShootAbundant(world, x, y, z, this, 2);
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(35, () -> {
+                                if (isAlive()) {
+                                    carmenShootAbundant(world, x, y, z, this, 3);
+                                }
+                            });
+                        }
+                    }
+                }
+                if (canShoot) {
+                    if (dura <= 0) {
+                        if (!(enemy == null) && enemy.isAlive()) {
+                            if (distanceTo(enemy) <= 6) {
+                                if (this instanceof SaintCarmenEntity) {
+                                    ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.gun");
+                                }
+                                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_duration, 20);
+                                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_shootP, 80);
+                                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_bullet, (int) (bullet - 1));
+                                shootCooldown = 80;
+                                dura = 20;
+                                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (getY() + 1.8), (enemy.getZ())));
+                                CaerulaArborMod.queueServerWork(9, () -> {
+                                    if (isAlive()) {
+                                        carmenShoot(world, x, y, z, this, 2);
+                                    }
+                                });
+                            }
+                        }
+                    }
+                } else {
+                    if (reloadP > 0) {
+                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_reloadP, (int) (reloadP - 1));
+                    } else if (dura <= 0) {
+                        if (this instanceof SaintCarmenEntity) {
+                            ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.reload");
+                        }
+                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_bullet, 3);
+                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 20);
+                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_reloadP, 600);
+                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_shootP, 20);
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_reload")), SoundSource.NEUTRAL, 2, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_reload")), SoundSource.NEUTRAL, 2, 1, false);
+                            }
+                        }
+                    }
+                }
+                if (this != null) {
+                    if (tickCount % 2 == 0) {
+                        for (int index0 = 0; index0 < (int) bullet; index0++) {
+                            world.addParticle(CaerulaArborModParticleTypes.BULLETS.get(), (x + 1), (y + 1.5 + index0 * 0.25), (z + 1), 0, 0, 0);
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
-		CarmenDoHurtTargetProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (pEntity != null && this != null) {
+            CaerulaArborMod.queueServerWork(9, () -> {
+                if (isAlive()) {
+                    if (distanceTo(pEntity) <= 3) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, (float) 2.33,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, (float) 2.33, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                        pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), this),
+                                (float) ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                    }
+                }
+            });
+        }
+        return true;
 	}
 
 	@Override
@@ -375,5 +582,96 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isCarmenDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(SaintCarmenEntity.DATA_duration) : 0) <= 0;
+	}
+
+	private static void carmenShootAbundant(LevelAccessor world, double x, double y, double z, Entity entity, double t) {
+		if (entity == null)
+			return;
+		double dama = 0;
+		double xx = 0;
+		double yy = 0;
+		double zz = 0;
+		Entity enemy = null;
+		if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_big_shoot")), SoundSource.NEUTRAL, 3, 1);
+			} else {
+				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_big_shoot")), SoundSource.NEUTRAL, 3, 1, false);
+			}
+		}
+		dama = entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+		if (!(enemy == null) && enemy.isAlive()) {
+			xx = enemy.getX();
+			yy = enemy.getY();
+			zz = enemy.getZ();
+			entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3(xx, (yy + 1.8), zz));
+		}
+		for (int index0 = 0; index0 < (int) t; index0++) {
+			for (int index1 = 0; index1 < 3; index1++) {
+                Level projectileLevel = entity.level();
+                if (!projectileLevel.isClientSide()) {
+                    Projectile _entityToSpawn = new Object() {
+                        public Projectile getArrow(Level level, Entity shooter, float damage, int knockback, byte piercing) {
+                            AbstractArrow entityToSpawn = new CarmenBulletEntity(CaerulaArborModEntities.CARMEN_BULLET.get(), level);
+                            entityToSpawn.setOwner(shooter);
+                            entityToSpawn.setBaseDamage(damage);
+                            entityToSpawn.setKnockback(knockback);
+                            entityToSpawn.setSilent(true);
+                            entityToSpawn.setPierceLevel(piercing);
+                            return entityToSpawn;
+                        }
+                    }.getArrow(projectileLevel, entity, (float) dama, 0, (byte) 1);
+                    _entityToSpawn.setPos(entity.getX(), entity.getEyeY() - 0.1, entity.getZ());
+                    _entityToSpawn.shoot(entity.getLookAngle().x, entity.getLookAngle().y, entity.getLookAngle().z, (float) 1.75, 15);
+                    projectileLevel.addFreshEntity(_entityToSpawn);
+                }
+            }
+		}
+	}
+	private static void carmenShoot(LevelAccessor world, double x, double y, double z, Entity entity, double rate) {
+		if (entity == null)
+			return;
+		Entity enemy = null;
+		double xx = 0;
+		double yy = 0;
+		double zz = 0;
+		double dama = 0;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+		if (enemy == null) {
+			return;
+		}
+		if (!enemy.isAlive()) {
+			return;
+		}
+		if (entity.distanceTo(enemy) > 8) {
+			return;
+		}
+		xx = enemy.getX();
+		yy = enemy.getY();
+		zz = enemy.getZ();
+		entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3(xx, (yy + 1.8), zz));
+        LivingEntity _livingEntity8 = (LivingEntity) entity;
+        dama = _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), entity),
+				(float) (dama * rate));
+		if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_shoot")), SoundSource.NEUTRAL, 3, 1);
+			} else {
+				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_shoot")), SoundSource.NEUTRAL, 3, 1, false);
+			}
+		}
+		if (world instanceof ServerLevel _level)
+			_level.sendParticles(ParticleTypes.END_ROD, xx, (yy + 0.75), zz, 32, 0.75, 0.75, 0.75, 0.1);
 	}
 }

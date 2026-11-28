@@ -21,7 +21,7 @@ public class BurndownTrailProcedure {
 	public static boolean execute(LevelAccessor world, BlockState toBeBurn, double px, double py, double pz) {
 		BlockState output = Blocks.AIR.defaultBlockState();
 		boolean success = false;
-		boolean watered = false;
+		boolean watered;
 		if (toBeBurn.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_INIT.get() || toBeBurn.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWING.get()) {
 			output = Blocks.AIR.defaultBlockState();
 			success = true;
@@ -50,7 +50,7 @@ public class BurndownTrailProcedure {
                             _bs.getValue(_property);
                             try {
                                 _bs = _bs.setValue(_property, (Comparable) entry.getValue());
-                            } catch (Exception e) {
+                            } catch (Exception ignored) {
                             }
                         }
                     }
@@ -68,7 +68,7 @@ public class BurndownTrailProcedure {
                         _bs.getValue(_property);
                         try {
                             _bs = _bs.setValue(_property, (Comparable) entry.getValue());
-                        } catch (Exception e) {
+                        } catch (Exception ignored) {
                         }
                     }
                 }

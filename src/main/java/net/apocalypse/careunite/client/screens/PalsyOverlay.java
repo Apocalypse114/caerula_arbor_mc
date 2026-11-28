@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.client.screens;
 
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import org.checkerframework.checker.units.qual.h;
 
 import net.minecraftforge.fml.common.Mod;
@@ -16,7 +19,6 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.Minecraft;
 
 import net.apocalypse.careunite.procedures.IsPalsyProcedure;
-import net.apocalypse.careunite.procedures.GetPalsyProcedure;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -27,17 +29,7 @@ public class PalsyOverlay {
 	public static void eventHandler(RenderGuiEvent.Pre event) {
 		int w = event.getWindow().getGuiScaledWidth();
 		int h = event.getWindow().getGuiScaledHeight();
-		Level world = null;
-		double x = 0;
-		double y = 0;
-		double z = 0;
 		Player entity = Minecraft.getInstance().player;
-		if (entity != null) {
-			world = entity.level();
-			x = entity.getX();
-			y = entity.getY();
-			z = entity.getZ();
-		}
 		RenderSystem.disableDepthTest();
 		RenderSystem.depthMask(false);
 		RenderSystem.enableBlend();
@@ -49,15 +41,21 @@ public class PalsyOverlay {
 
 			event.getGuiGraphics().drawString(Minecraft.getInstance().font,
 
-					GetPalsyProcedure.execute(entity), w / 2 + 17, h / 2 + -3, -13421773, false);
+					getPalsy(entity), w / 2 + 17, h / 2 + -3, -13421773, false);
 			event.getGuiGraphics().drawString(Minecraft.getInstance().font,
 
-					GetPalsyProcedure.execute(entity), w / 2 + 16, h / 2 + -3, -1, false);
+					getPalsy(entity), w / 2 + 16, h / 2 + -3, -1, false);
 		}
 		RenderSystem.depthMask(true);
 		RenderSystem.defaultBlendFunc();
 		RenderSystem.enableDepthTest();
 		RenderSystem.disableBlend();
 		RenderSystem.setShaderColor(1, 1, 1, 1);
+	}
+
+	private static String getPalsy(Entity entity) {
+		if (entity == null)
+			return "";
+		return "" + Math.round(entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()) ? _livingEntity0.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue() : 0);
 	}
 }

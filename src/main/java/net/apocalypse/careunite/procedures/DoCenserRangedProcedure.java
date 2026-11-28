@@ -1,8 +1,11 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,10 +17,19 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
+// TODO: DoCenserRangedProcedure 的 execute 引用了多处调用的同类 helper: timedLoop(2 处)；未内联，请人工处理。
+
 public class DoCenserRangedProcedure {
 	public static void timedLoop(int timedloopiterator, int timedlooptotal, int ticks, double x, double y, double z, LevelAccessor world) {
-		CenserRimedParticleProcedure.execute(world, x, y, z, (timedloopiterator + 1) * 3.6);
-		final int tick2 = ticks;
+        double d = 0;
+        double angle = 0;
+        d = (timedloopiterator + 1) * 3.6;
+        for (int index0 = 0; index0 < 120; index0++) {
+            angle = index0 * 3;
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + d * Math.sin(angle)), y, (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
+        }
+        final int tick2 = ticks;
 		CaerulaArborMod.queueServerWork(tick2, () -> {
 			if (timedlooptotal > timedloopiterator + 1) {
 				timedLoop(timedloopiterator + 1, timedlooptotal, tick2, x, y, z, world);
@@ -31,7 +43,7 @@ public class DoCenserRangedProcedure {
 		timedLoop(0, 5, 1, x, y + 1, z, world);
         final Vec3 _center = new Vec3(x, y, z);
         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(36 / 2d),
-            e -> IsValidEnemyForAlchemyProcedure.execute(e, entity));
+            e -> EnemyTargets.forAlchemy(e, entity));
         if (_entfound.isEmpty()) return;
 
         int num = _entfound.size()/2;

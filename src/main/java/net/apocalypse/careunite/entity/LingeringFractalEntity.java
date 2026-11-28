@@ -1,6 +1,14 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +16,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -35,14 +42,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
@@ -55,12 +54,13 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.LingeringRebornProcedure;
 import net.apocalypse.careunite.procedures.FractalSummonProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
+import java.util.Comparator;
+import java.util.List;
 
 public class LingeringFractalEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(LingeringFractalEntity.class, EntityDataSerializers.BOOLEAN);
@@ -191,8 +191,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		LingeringRebornProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+		LevelAccessor world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+        if (tickCount > 1200 && tickCount % 20 == 7) {
+            if (world.getEntitiesOfClass(LineringPathshaperEntity.class,
+                    AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> LingeringRebornProcedure.checkSameTeam(this, e)).isEmpty()) {
+                final Vec3 _center = new Vec3(x, y, z);
+                List<LingeringFractalEntity> _entfound = world.getEntitiesOfClass(
+                                LingeringFractalEntity.class,
+                                new AABB(_center, _center).inflate(32),
+                                e -> LingeringRebornProcedure.checkSameTeam(this, e))
+                        .stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                if (!_entfound.isEmpty()) {
+                    for (LingeringFractalEntity entityiterator : _entfound) {
+                        entityiterator.hurt(
+                                new DamageSource(world.registryAccess()
+                                        .registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(LingeringRebornProcedure.key)),
+                                1145141919);
+                    }
+                    if (world instanceof ServerLevel _level) {
+                        Entity entityToSpawn = CaerulaArborModEntities.LINGERING_PATHSHAPER.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                        if (entityToSpawn != null) {
+                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                            EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

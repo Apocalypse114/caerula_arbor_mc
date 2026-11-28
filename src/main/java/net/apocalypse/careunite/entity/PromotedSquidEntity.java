@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.procedures.SquidSquizProcedure;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +12,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -32,14 +34,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.util.Mth;
@@ -52,8 +46,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.SquidSpawnProcedure;
-import net.apocalypse.careunite.procedures.SquidExplodeSkillProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -329,8 +321,47 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		SquidExplodeSkillProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double skillP = 0;
+            double transT = 0;
+            double dura = 0;
+            Entity enemy = null;
+            if (isAlive()) {
+                skillP = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                transT = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRANS_T) : 0;
+                dura = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                if (dura > 0) {
+                    if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                }
+                if (transT > 0) {
+                    if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_TRANS_T, (int) (transT - 1));
+                }
+                if (skillP > 0) {
+                    if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                } else if (transT <= 0) {
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 6) {
+                        if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
+                        if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_DURATION, 25);
+                        if (this instanceof PromotedSquidEntity) {
+                            ((PromotedSquidEntity) this).setAnimation("blast");
+                        }
+                        CaerulaArborMod.queueServerWork(13, () -> {
+                            if (isAlive()) {
+                                SquidSquizProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this, false);
+                            }
+                        });
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

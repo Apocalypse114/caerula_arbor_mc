@@ -64,7 +64,47 @@ public class SummonRandomSeabornProcedure {
 				} else if (rand == 7) {
 					type = CaerulaArborModEntities.SPLASHER_ABYSSAL.get();
 				} else {
-					return SummonRandomOceanizedProcedure.execute(world, xx, yy, zz);
+                    int rand1 = Mth.nextInt(world.getRandom(), 0, 13);
+                    EntityType<?> type1 = null;
+                    if (world instanceof ServerLevel _level1) {
+                        if (rand1 == 0) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_PIG.get();
+                        } else if (rand1 == 1) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_COW.get();
+                        } else if (rand1 == 2) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_SHEEP.get();
+                        } else if (rand1 == 3) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_HORSE.get();
+                        } else if (rand1 == 4) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_WOLF.get();
+                        } else if (rand1 == 5) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_SPIDER.get();
+                        } else if (rand1 == 6) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_VILLAGER.get();
+                        } else if (rand1 == 7) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_WITCH.get();
+                        } else if (rand1 == 8) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_FOX.get();
+                        } else if (rand1 == 9) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_POLAR_BEAR.get();
+                        } else if (rand1 == 10) {
+                            type1 = CaerulaArborModEntities.OCEANIZE_RABBIT.get();
+                        } else if (rand1 == 11) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_CAT.get();
+                        } else if (rand1 == 12) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_CHICKEN.get();
+                        } else if (rand1 == 13) {
+                            type1 = CaerulaArborModEntities.OCEANIZED_SILVERFISH.get();
+                        }
+                        if (type1 != null){
+                            Entity entityToSpawn = type1.spawn(_level1, BlockPos.containing(xx, yy, zz), MobSpawnType.MOB_SUMMONED);
+                            if (entityToSpawn != null) {
+                                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                return entityToSpawn;
+                            }
+                        }
+                    }
+                    return null;
 				}
 			}
 			if (type != null) {

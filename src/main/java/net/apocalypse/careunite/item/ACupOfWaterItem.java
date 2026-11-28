@@ -1,17 +1,18 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.InteractionResultHolder;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.minecraft.world.InteractionHand;
-
-import net.apocalypse.careunite.procedures.DrinkCupWaterProcedure;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 public class ACupOfWaterItem extends Item {
 	public ACupOfWaterItem() {
@@ -38,10 +39,12 @@ public class ACupOfWaterItem extends Item {
 	@Override
 	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
 		ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-		DrinkCupWaterProcedure.execute(entity, itemstack);
-		return retval;
+        itemstack.shrink(1);
+        if ((Entity) entity instanceof Player _player) {
+            ItemStack _setstack = new ItemStack(CaerulaArborModItems.OCEANGLASS_CUP.get()).copy();
+            _setstack.setCount(1);
+            ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+        }
+        return retval;
 	}
 }

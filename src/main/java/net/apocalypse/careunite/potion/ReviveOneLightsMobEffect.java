@@ -1,12 +1,10 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
-
-import net.apocalypse.careunite.procedures.SlowlyReviveOneLightsProcedure;
-import net.apocalypse.careunite.procedures.CheckDurationGapProcedure;
 
 public class ReviveOneLightsMobEffect extends MobEffect {
 	public ReviveOneLightsMobEffect() {
@@ -15,11 +13,13 @@ public class ReviveOneLightsMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		SlowlyReviveOneLightsProcedure.execute(entity);
-	}
+        if (entity == null)
+            return;
+        RevivesPlayerLightsProcedure.execute(entity, 0.25);
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return CheckDurationGapProcedure.execute(amplifier, duration);
+        return (double) duration % Math.max(5 - (double) amplifier, 2) == 1;
 	}
 }

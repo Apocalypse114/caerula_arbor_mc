@@ -1,6 +1,16 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.procedures.GetBaseHeldProcedure;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -10,11 +20,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.OwnableEntity;
-import net.apocalypse.careunite.procedures.BeaconExplodeProcedure;
 
 import net.minecraft.nbt.*;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -25,6 +33,8 @@ import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.sounds.SoundSource;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
@@ -140,8 +150,24 @@ public class BeaconSignEntity extends Entity implements OwnableEntity{
         if (target != null) this.setPos(target.position());
         int t = entityData.get(TIME);
         if (t == 85){
-            BeaconExplodeProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), getOwner(), this);
-            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), CaerulaArborModSounds.BEACON_SKILL_EXP.get(), SoundSource.NEUTRAL, 
+            LevelAccessor world = this.level();
+            Entity entity = getOwner();
+            if (entity != null && this != null) {
+                double atk = 0;
+                double bshd = 0;
+                atk = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                bshd = Math.min(4, Math.max(GetBaseHeldProcedure.execute(entity, false, 0), 0));
+                atk = atk * (1.5 + 0.5 * bshd);
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (EnemyTargets.forAlchemy(entityiterator, entity)) {
+                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real"))), this, entity),
+                                (float) atk);
+                    }
+                }
+            }
+            this.level().playSound(null, this.getX(), this.getY(), this.getZ(), CaerulaArborModSounds.BEACON_SKILL_EXP.get(), SoundSource.NEUTRAL,
         		1, this.level().getRandom().nextFloat() * 0.4f + 0.8f);
         }
         if (t >= 95){

@@ -22,7 +22,7 @@ public class ContainFishProcedure {
 		if (entity == null || sourceentity == null)
 			return InteractionResult.PASS;
 		boolean given = false;
-		if ((sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(Items.WATER_BUCKET) : false) {
+		if (sourceentity instanceof LivingEntity _entity && _entity.isHolding(Items.WATER_BUCKET)) {
 			if (entity instanceof RunFishEntity) {
 				if (sourceentity instanceof Player _player) {
 					ItemStack _setstack = new ItemStack(CaerulaArborModItems.BUCKET_RUNFISH.get()).copy();

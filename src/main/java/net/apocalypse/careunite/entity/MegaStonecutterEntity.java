@@ -1,6 +1,14 @@
 
 package net.apocalypse.careunite.entity;
 
+import com.susen36.babel.init.BabelAttributes;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +17,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -26,14 +33,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
@@ -48,10 +47,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.MegaStoneCutterTicksProcedure;
-import net.apocalypse.careunite.procedures.InitMegaStonecutterProcedure;
 import net.apocalypse.careunite.procedures.GetEntityCosineProcedure;
-import net.apocalypse.careunite.procedures.DropManyStonecutterProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -270,14 +266,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		DropManyStonecutterProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-	}
+        LevelAccessor world = this.level();
+        for (int index0 = 0; index0 < 32; index0++) {
+            if (world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.CHISELER_FISH.get().spawn(_level,
+                        BlockPos.containing(this.getX() + Mth.nextInt(RandomSource.create(), -1, 1), this.getY() + Mth.nextInt(RandomSource.create(), 0, 2), this.getZ() + Mth.nextInt(RandomSource.create(), -1, 1)), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
+        }
+    }
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitMegaStonecutterProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(44.4);
+            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(88);
+        }
+        return retval;
 	}
 
 	@Override
@@ -305,7 +315,50 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void tick(){
 		super.tick();
-		if (!this.level().isClientSide()) MegaStoneCutterTicksProcedure.execute(this);
+		if (!this.level().isClientSide()) {
+            if (this != null) {
+                double sklp = 0;
+                double cooldown = 0;
+                Entity enemy = null;
+                sklp = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_TICk) : 0;
+                cooldown = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (sklp >= 1) {
+                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_TICk, (int) (sklp - 1));
+                    Mob _mobEnt = (Mob) this;
+                    enemy = _mobEnt.getTarget();
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
+                            _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, distanceTo(enemy) <= 24);
+                        if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 20, 9, false, false));
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                    } else {
+                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
+                            _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
+                    }
+                } else {
+                    if (cooldown >= 1) {
+                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (cooldown - 1));
+                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
+                            _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
+                    } else {
+                        if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 20) {
+                            LivingEntity _entity = (LivingEntity) this;
+                            _entity.removeAllEffects();
+                            if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, 300);
+                            if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_TICk, 820);
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SUPER_DESTRUCTIVE_MODE.get(), 820, 0, false, false));
+                        }
+                    }
+                }
+            }
+        }
 		int sklt = entityData.get(DATA_SKILL_TICk);
 		if (sklt > 0 && entityData.get(DATA_SHOOTINGGG) && !this.isDeadOrDying()){
 			LivingEntity enemy = this.getTarget();

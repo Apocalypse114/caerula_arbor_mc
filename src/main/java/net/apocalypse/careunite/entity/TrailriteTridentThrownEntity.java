@@ -30,7 +30,6 @@ import net.minecraft.server.level.ServerLevel;
 import javax.annotation.Nullable;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 
-import net.apocalypse.careunite.procedures.ElectMobsTridentProcedure;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
 import net.apocalypse.careunite.procedures.GiveLessArmorProcedure;
 import net.minecraft.world.effect.MobEffectInstance;

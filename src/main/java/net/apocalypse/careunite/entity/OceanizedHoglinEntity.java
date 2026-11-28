@@ -1,68 +1,58 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.TemptGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.MakeNetheriteHoglinProcedure;
-import net.apocalypse.careunite.procedures.HoglinResetHealthProcedure;
-import net.apocalypse.careunite.procedures.HoglinDoHurtTargetProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
 
 public class OceanizedHoglinEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.BOOLEAN);
@@ -173,8 +163,41 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public boolean doHurtTarget(Entity pEntity){
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 14) return false;
 		lastAttackTick = this.tickCount;
-		HoglinDoHurtTargetProcedure.execute(this.level(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        if (pEntity != null && this != null) {
+            CaerulaArborMod.queueServerWork(9, () -> {
+                if (isAlive()) {
+                    if (distanceTo(pEntity) <= 3) {
+                        if (pEntity instanceof OceanizedHoglinEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_isNetherite)) {
+                            pEntity.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                    (float) (((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5
+                                            * Mth.nextInt(RandomSource.create(), 2, 7)));
+                            if (Math.random() <= 0.65) {
+                                if (!_datEntL2.level().isClientSide())
+                                    _datEntL2.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ATTACK_COUNTER_BACK.get(), 280, 0, false, false));
+                                pEntity.push(0, 0.33, 0);
+                            } else {
+                                pEntity.push(0, 0.4, 0);
+                            }
+                        } else {
+                            pEntity.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                    (float) (((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5
+                                            * Mth.nextInt(RandomSource.create(), 2, 6)));
+                            if (Math.random() <= 0.5) {
+                                if (pEntity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ATTACK_COUNTER_BACK.get(), 240, 0, false, false));
+                                pEntity.push(0, 0.33, 0);
+                            } else {
+                                pEntity.push(0, 0.4, 0);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        return true;
 	}
 
 	@Override
@@ -191,8 +214,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		MakeNetheriteHoglinProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(8);
+            if (Math.random() <= 0.15) {
+                if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                    _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE)
+                            .setBaseValue((1.25 * ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)));
+                if ((Entity) this instanceof OceanizedHoglinEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_isNetherite, true);
+                if ((Entity) this instanceof OceanizedHoglinEntity animatable)
+                    animatable.setTexture("oceanized_hoglin_netherite");
+            }
+        }
+        return retval;
 	}
 
 	@Override
@@ -214,8 +249,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		HoglinResetHealthProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            Entity passenger = null;
+            double myH = 0;
+            double myMaxH = 0;
+            double hisH = 0;
+            double hisMaxH = 0;
+            double perc = 0;
+            if (isVehicle() && isAlive()) {
+                passenger = getControllingPassenger();
+                if (!(passenger == null) && passenger.isAlive()) {
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 2, false, false));
+                    myH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
+                    hisH = passenger instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
+                    myMaxH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+                    hisMaxH = passenger instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+                    if (hisMaxH <= myMaxH && hisH > 0) {
+                        perc = (myH + hisH) / (myMaxH + hisMaxH);
+                        if (hisMaxH * perc > hisH) {
+                            if ((Entity) this instanceof LivingEntity _entity)
+                                _entity.setHealth((float) (myMaxH * perc));
+                            if (passenger instanceof LivingEntity _entity)
+                                _entity.setHealth((float) (hisMaxH * perc));
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

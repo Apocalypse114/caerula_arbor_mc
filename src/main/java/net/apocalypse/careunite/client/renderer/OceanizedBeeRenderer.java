@@ -1,20 +1,17 @@
 
 package net.apocalypse.careunite.client.renderer;
 
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-
-import net.apocalypse.careunite.entity.model.OceanizedBeeModel;
-import net.apocalypse.careunite.entity.layer.OceanizedBeeLayer;
-import net.apocalypse.careunite.entity.OceanizedBeeEntity;
-
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.apocalypse.careunite.entity.OceanizedBeeEntity;
+import net.apocalypse.careunite.entity.layer.OceanizedBeeLayer;
+import net.apocalypse.careunite.entity.model.OceanizedBeeModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class OceanizedBeeRenderer extends GeoEntityRenderer<OceanizedBeeEntity> {
 	public OceanizedBeeRenderer(EntityRendererProvider.Context renderManager) {

@@ -1,44 +1,41 @@
 
 package net.apocalypse.careunite.entity;
 
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.projectile.ItemSupplier;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.util.GeckoLibUtil;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.DealZhixuBurnProcedure;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.apocalypse.careunite.procedures.IsValidEnemyForAlchemyProcedure;
-import net.minecraft.server.level.ServerLevel;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
 import java.util.List;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import java.util.UUID;
-import software.bernie.geckolib.core.animation.AnimationController;
-import net.apocalypse.careunite.procedures.DealZhixuBurnProcedure;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class InquisitionFireEntity extends Entity implements GeoEntity {
@@ -100,7 +97,7 @@ public class InquisitionFireEntity extends Entity implements GeoEntity {
 			Entity owner = getOwner();
 			List<LivingEntity> _entfound = this.level().getEntitiesOfClass(LivingEntity.class, 
 				new AABB(this.position().add(-2.5, -1, -2.5), this.position().add(2.5, 2, 2.5)), 
-				e -> !this.is(e) && (owner == null ? e instanceof Monster: IsValidEnemyForAlchemyProcedure.execute(e, owner)));
+				e -> !this.is(e) && (owner == null ? e instanceof Monster: EnemyTargets.forAlchemy(e, owner)));
 			BlockPos myPos = this.blockPosition();
 			for (LivingEntity entityiterator : _entfound) {
 				BlockPos hisPos = entityiterator.blockPosition();

@@ -1,6 +1,19 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -26,8 +39,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.player.LocalPlayer;
 
-import net.apocalypse.careunite.procedures.MartusProtectPlayerProcedure;
-import net.apocalypse.careunite.procedures.MartusProtTriggerProcedure;
 import net.apocalypse.careunite.item.renderer.MartusBookItemRenderer;
 
 import java.util.function.Consumer;
@@ -127,13 +138,103 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double y = entity.getY();
 		double z = entity.getZ();
 
-		MartusProtTriggerProcedure.execute(world, x, y, z, entity, itemstack);
-		return ar;
+        if (entity != null) {
+            boolean isCreative = false;
+            if (!((Entity) entity instanceof Player _plrCldCheck1) || !_plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem())) {
+                isCreative = new Object() {
+                    public boolean checkGamemode(Entity _ent) {
+                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                        }
+                        return false;
+                    }
+                }.checkGamemode((Entity) entity);
+                if (((Entity) entity instanceof Player _plr ? _plr.experienceLevel : 0) >= 5 || isCreative) {
+                    if ((Entity) entity instanceof Player _player)
+                        _player.getCooldowns().addCooldown(itemstack.getItem(), 1200);
+                    if (itemstack.getItem() instanceof MartusBookItem)
+                        itemstack.getOrCreateTag().putString("geckoAnim", "animation.martus_book.use");
+                    if (!isCreative) {
+                        if ((Entity) entity instanceof Player _player)
+                            _player.giveExperienceLevels(-(5));
+                    }
+                    CaerulaArborMod.queueServerWork(10, () -> {
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.enchantment_table.use")), SoundSource.PLAYERS, 2, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.enchantment_table.use")), SoundSource.PLAYERS, 2, 1, false);
+                            }
+                        }
+                        if ((Entity) entity instanceof LivingEntity _entity)
+                            _entity.setHealth((float) Math.max(((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 + 1, (Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1));
+                        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MARTUS_PROTECTION.get(), 400, 0, false, false));
+                        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 9, false, false));
+                        if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 500, 6, false, false));
+                    });
+                }
+            }
+        }
+        return ar;
 	}
 
 	@Override
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
-		MartusProtectPlayerProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity, itemstack);
-	}
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        if (entity == null)
+            return;
+        boolean isCreative = false;
+        if (entity instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem())) {
+            return;
+        }
+        if (!entity.isAlive()) {
+            return;
+        }
+        isCreative = new Object() {
+            public boolean checkGamemode(Entity _ent) {
+                if (_ent instanceof ServerPlayer _serverPlayer) {
+                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                }
+                return false;
+            }
+        }.checkGamemode(entity);
+        if ((entity instanceof Player _plr ? _plr.experienceLevel : 0) < 5 && !isCreative) {
+            return;
+        }
+        if (entity.tickCount % 5 == 0) {
+            if ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.4) {
+                if (entity instanceof Player _player)
+                    _player.getCooldowns().addCooldown(itemstack.getItem(), 1200);
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.enchantment_table.use")), SoundSource.PLAYERS, 2, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.enchantment_table.use")), SoundSource.PLAYERS, 2, 1, false);
+                    }
+                }
+                if (entity instanceof LivingEntity _entity)
+                    _entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 + 1));
+                if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MARTUS_PROTECTION.get(), 400, 0, false, false));
+                if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 9, false, false));
+                if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 500, 5, false, false));
+                if (!isCreative) {
+                    if (entity instanceof Player _player)
+                        _player.giveExperienceLevels(-(5));
+                }
+            }
+        }
+    }
 }

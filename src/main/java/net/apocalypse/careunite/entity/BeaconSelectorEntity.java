@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -31,7 +32,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.OwnableEntity;
 
-import net.apocalypse.careunite.procedures.IsValidEnemyForAlchemyProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.minecraft.sounds.SoundSource;
 
@@ -141,7 +141,7 @@ public class BeaconSelectorEntity extends Entity implements OwnableEntity{
 	                    this.position().add(getDx() + 4, -3, -32));
 	            List<LivingEntity> list = serverLevel.getEntitiesOfClass(LivingEntity.class, aabb, 
 	                    e -> !e.isDeadOrDying() && !selectedUUIDs.contains(e.getUUID()) 
-	                    && IsValidEnemyForAlchemyProcedure.execute(ow, e));
+	                    && EnemyTargets.forAlchemy(ow, e));
 	            for (LivingEntity living: list){
 	                selectedUUIDs.add(living.getUUID());
 	                putSignOn(living);

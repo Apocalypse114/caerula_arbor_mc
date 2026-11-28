@@ -2,17 +2,16 @@
 package net.apocalypse.careunite.entity;
 
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.minecraft.world.entity.vehicle.Boat;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.entity.EntityType;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraft.world.level.Level;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
-
-import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraftforge.network.PlayMessages;
 
 public class NetherseaBoatEntity extends Boat {
 	public NetherseaBoatEntity(PlayMessages.SpawnEntity packet, Level world) {

@@ -1,20 +1,27 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Blaze;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.entity.monster.MagmaCube;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.common.ForgeMod;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-
-import net.apocalypse.careunite.procedures.FuncByHalfscdProcedure;
-import net.apocalypse.careunite.procedures.FrozenEfffectProcedure;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class FrozenMobEffect extends MobEffect {
 	public FrozenMobEffect() {
@@ -38,11 +45,34 @@ public class FrozenMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		FrozenEfffectProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
-	}
+        LevelAccessor world = entity.level();
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        if (entity == null)
+            return;
+        double dh = 0;
+        double dw = 0;
+        if (entity instanceof Creeper) {
+            if ((Entity) entity instanceof Creeper _creeper)
+                _creeper.setSwellDir(0);
+        }
+        if (entity instanceof Blaze) {
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.FREEZE)), 1);
+        }
+        if (entity instanceof MagmaCube) {
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.FREEZE)), 1);
+        }
+        dh = entity.getBbHeight() * 0.5;
+        dw = entity.getBbWidth() * 0.5;
+        if (world instanceof ServerLevel _level)
+            _level.sendParticles(CaerulaArborModParticleTypes.ICE_FLAKE.get(), x, (y + dh), z, 8, dw, dh, dw, 0.05);
+        if (world instanceof ServerLevel _level)
+            _level.sendParticles(ParticleTypes.ITEM_SNOWBALL, x, (y + dh), z, 2, dw, dh, dw, 0.05);
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return FuncByHalfscdProcedure.execute(duration);
+		return (duration % 10 == 0);
 	}
 }

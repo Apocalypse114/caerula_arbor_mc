@@ -1,6 +1,14 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
+import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
 import net.minecraft.world.item.ItemStack;
@@ -12,9 +20,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
-import net.apocalypse.careunite.procedures.ReviveSanityLightProcedure;
-import net.apocalypse.careunite.procedures.FuncByHalfscdProcedure;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 
 import java.util.List;
@@ -34,12 +39,23 @@ public class PowerOfAnchorMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		ReviveSanityLightProcedure.execute(entity);
-	}
+        if (entity == null)
+            return;
+        if (entity instanceof Player) {
+            RevivesPlayerLightsProcedure.execute(entity, 0.125);
+            RevivesPlayerSanityProcedure.execute(entity, 10);
+        } else if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"))) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:sea_divines")))
+                && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SEABORN_DECREASE.get(), 30, 0, false, false));
+        }
+        if ((Entity) entity instanceof LivingEntity _entity)
+            _entity.removeEffect(CaerulaArborModMobEffects.ANGER_OF_TIDE.get());
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return FuncByHalfscdProcedure.execute(duration);
+		return (duration % 10 == 0);
 	}
 
 	@Override

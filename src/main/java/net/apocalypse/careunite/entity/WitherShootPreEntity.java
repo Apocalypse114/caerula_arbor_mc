@@ -1,6 +1,10 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.procedures.GetNearestEnemyProcedure;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -18,9 +22,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 
-import net.apocalypse.careunite.procedures.PostWitherShootProcedure;
-import net.apocalypse.careunite.procedures.PostWitherShootBlockProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.util.Mth;
+import net.apocalypse.careunite.procedures.ShootWitherSkullProcedure;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class WitherShootPreEntity extends AbstractArrow implements ItemSupplier {
@@ -67,14 +71,85 @@ public class WitherShootPreEntity extends AbstractArrow implements ItemSupplier 
 	@Override
 	public void onHitEntity(EntityHitResult entityHitResult) {
 		super.onHitEntity(entityHitResult);
-		PostWitherShootBlockProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), entityHitResult.getEntity(), this, this.getOwner());
-	}
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity entity = entityHitResult.getEntity();
+        Entity sourceentity = this.getOwner();
+        if (entity == null || this == null || sourceentity == null)
+            return;
+        Entity enemy = null;
+        Entity otherOne = null;
+        Entity otherTwo = null;
+        if (entity instanceof OceanizedWitherEntity) {
+            return;
+        }
+        if ((sourceentity instanceof OceanizedWitherEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWitherEntity.DATA_duration) : 0) > 0) {
+            if (!level().isClientSide())
+                discard();
+            return;
+        }
+        enemy = sourceentity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if (enemy == null || !enemy.isAlive()) {
+            if (!level().isClientSide())
+                discard();
+            return;
+        }
+        shootWitherTo(world, sourceentity, enemy);
+        otherOne = GetNearestEnemyProcedure.execute(world, x, y, z, enemy, null, sourceentity);
+        if (otherOne != null) {
+            otherOne.isAlive();
+        }
+        otherOne = enemy;
+        shootWitherTo(world, sourceentity, otherOne);
+        otherTwo = GetNearestEnemyProcedure.execute(world, x, y, z, enemy, otherOne, sourceentity);
+        if (otherTwo == null || !otherTwo.isAlive()) {
+            otherTwo = enemy;
+        }
+        shootWitherTo(world, sourceentity, otherTwo);
+        if (!level().isClientSide())
+            discard();
+    }
 
 	@Override
 	public void tick() {
 		super.tick();
-		PostWitherShootProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this.getOwner(), this);
-		if (this.inGround)
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity entity = this.getOwner();
+        if (entity != null && this != null) {
+            Entity enemy = null;
+            Entity otherOne = null;
+            Entity otherTwo = null;
+            if ((entity instanceof OceanizedWitherEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWitherEntity.DATA_duration) : 0) > 0) {
+                if (!level().isClientSide())
+                    discard();
+            } else {
+                enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (enemy == null || !enemy.isAlive()) {
+                    if (!level().isClientSide())
+                        discard();
+                } else {
+                    shootWitherTo(world, entity, enemy);
+                    otherOne = GetNearestEnemyProcedure.execute(world, x, y, z, enemy, enemy, entity);
+                    if (otherOne == null || !otherOne.isAlive()) {
+                        otherOne = enemy;
+                    }
+                    shootWitherTo(world, entity, otherOne);
+                    otherTwo = GetNearestEnemyProcedure.execute(world, x, y, z, enemy, otherOne, entity);
+                    if (otherTwo == null || !otherTwo.isAlive()) {
+                        otherTwo = enemy;
+                    }
+                    shootWitherTo(world, entity, otherTwo);
+                    if (!level().isClientSide())
+                        discard();
+                }
+            }
+        }
+        if (this.inGround)
 			this.discard();
 	}
 
@@ -109,5 +184,17 @@ public class WitherShootPreEntity extends AbstractArrow implements ItemSupplier 
 		entityarrow.setCritArrow(false);
 		entity.level().addFreshEntity(entityarrow);
 		return entityarrow;
+	}
+
+	private static void shootWitherTo(LevelAccessor world, Entity from, Entity tgt) {
+		if (from == null || tgt == null)
+			return;
+		double vx = 0;
+		double vy = 0;
+		double vz = 0;
+		vx = tgt.getX() - from.getX();
+		vy = (tgt.getY() + tgt.getBbHeight() * 0.5) - (from.getY() + 2.7);
+		vz = tgt.getZ() - from.getZ();
+		ShootWitherSkullProcedure.execute(world, from, 0.1, vx, vy, vz, 1, Mth.nextDouble(RandomSource.create(), 0.42, 0.56), from.getX(), from.getY() + 2.7, from.getZ());
 	}
 }

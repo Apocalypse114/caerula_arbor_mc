@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +18,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -60,11 +68,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.SetLLamaChargedProcedure;
-import net.apocalypse.careunite.procedures.LlamaTickProcedure;
-import net.apocalypse.careunite.procedures.LlamaSyncHealthProcedure;
-import net.apocalypse.careunite.procedures.LlamaSpitProcedure;
-import net.apocalypse.careunite.procedures.LlamaSKillingProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -72,6 +75,8 @@ import javax.annotation.Nullable;
 import java.util.EnumSet;
 import net.minecraft.world.entity.ai.goal.FollowMobGoal;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.sounds.SoundEvents;
 
 public class OceanizedLlamaEntity extends Monster implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedLlamaEntity.class, EntityDataSerializers.BOOLEAN);
@@ -147,7 +152,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedLlamaEntity.this.getZ();
 				Entity entity = OceanizedLlamaEntity.this;
 				Level world = OceanizedLlamaEntity.this.level();
-				return super.canUse() && LlamaSKillingProcedure.execute(entity);
+				return super.canUse() && llamaSKilling(entity);
 			}
 
 			@Override
@@ -157,7 +162,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedLlamaEntity.this.getZ();
 				Entity entity = OceanizedLlamaEntity.this;
 				Level world = OceanizedLlamaEntity.this.level();
-				return super.canContinueToUse() && LlamaSKillingProcedure.execute(entity);
+				return super.canContinueToUse() && llamaSKilling(entity);
 			}
 		});
 		this.goalSelector.addGoal(10, new RandomLookAroundGoal(this) {
@@ -168,7 +173,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedLlamaEntity.this.getZ();
 				Entity entity = OceanizedLlamaEntity.this;
 				Level world = OceanizedLlamaEntity.this.level();
-				return super.canUse() && LlamaSKillingProcedure.execute(entity);
+				return super.canUse() && llamaSKilling(entity);
 			}
 
 			@Override
@@ -178,7 +183,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = OceanizedLlamaEntity.this.getZ();
 				Entity entity = OceanizedLlamaEntity.this;
 				Level world = OceanizedLlamaEntity.this.level();
-				return super.canContinueToUse() && LlamaSKillingProcedure.execute(entity);
+				return super.canContinueToUse() && llamaSKilling(entity);
 			}
 		});
 		this.goalSelector.addGoal(11, new FloatGoal(this));
@@ -312,8 +317,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-		SetLLamaChargedProcedure.execute(this);
-	}
+        if (this == null)
+            return;
+        if (!((Entity) this instanceof OceanizedLlamaEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_CHARGED))) {
+            if ((Entity) this instanceof OceanizedLlamaEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_CHARGED, true);
+            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 200, 4, false, false));
+            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                _livingEntity4.getAttribute(Attributes.MAX_HEALTH)
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity3.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.6));
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+        }
+    }
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
@@ -325,8 +342,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		LlamaSyncHealthProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                _livingEntity4.getAttribute(Attributes.MAX_HEALTH)
+                        .setBaseValue(((int) (((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity0.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0)
+                                * Math.min(2, Math.max(Mth.nextDouble(RandomSource.create(), 0.85, 2.25), 1)))));
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+            if ((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                _livingEntity8.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                                ? _livingEntity7.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                                : 0) + 20));
+        }
+        return retval;
 	}
 
 	@Override
@@ -357,8 +386,50 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		LlamaTickProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            boolean charged = false;
+            double sklP = 0;
+            Entity eee = null;
+            if (isAlive()) {
+                charged = (Entity) this instanceof OceanizedLlamaEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_CHARGED);
+                sklP = (Entity) this instanceof OceanizedLlamaEntity _datEntI ? _datEntI.getEntityData().get(DATA_POUR_P) : 0;
+                if (charged) {
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, (y + 0.8), z, 1, 0.75, 0.8, 0.75, 0.1);
+                    if ((Entity) this instanceof OceanizedLlamaEntity animatable)
+                        animatable.setTexture("oceanized_llama_charged");
+                } else {
+                    if ((Entity) this instanceof OceanizedLlamaEntity animatable)
+                        animatable.setTexture("oceanized_llama");
+                }
+                if (sklP > 0) {
+                    if (sklP == 60) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.angry")), SoundSource.HOSTILE, 2, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.angry")), SoundSource.HOSTILE, 2, 1, false);
+                            }
+                        }
+                    }
+                    Mob _mobEnt = (Mob) this;
+                    eee = _mobEnt.getTarget();
+                    if (!(eee == null)) {
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((eee.getX()), (eee.getY()), (eee.getZ())));
+                    }
+                    if ((Entity) this instanceof OceanizedLlamaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_POUR_P, (int) (sklP - 1));
+                    if (sklP > 10 && sklP <= 50 && sklP % 2 == 0) {
+                        llamaSpit(this);
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -370,7 +441,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void performRangedAttack(LivingEntity target, float flval) {
 		this.lookAt(target, 15, 15);
 		int rep = Mth.nextInt(this.random, 1, 3) + bonus;
-		for (int i = 0; i< rep; i++) LlamaSpitProcedure.execute(this);
+		for (int i = 0; i< rep; i++) llamaSpit(this);
 		if (this.entityData.get(DATA_POUR_P) <= 0){
 			if ((this.isCharged() && this.random.nextDouble() < 0.25 + bonus * 0.05)
 				||(!this.isCharged() && this.random.nextDouble() < 0.15 + bonus * 0.05)){
@@ -456,5 +527,40 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public boolean isCharged(){
 		return this.entityData.get(DATA_CHARGED);
+	}
+
+	private static boolean llamaSKilling(Entity entity) {
+		if (entity == null)
+			return false;
+		return (entity instanceof OceanizedLlamaEntity _datEntI ? _datEntI.getEntityData().get(OceanizedLlamaEntity.DATA_POUR_P) : 0) <= 0;
+	}
+
+	private static void llamaSpit(Entity entity) {
+		if (entity == null)
+			return;
+		entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+				SoundEvents.LLAMA_SPIT, SoundSource.HOSTILE, 1.0F, 
+				0.9F + entity.level().getRandom().nextFloat() * 0.2F);
+		if (entity instanceof OceanizedLlamaEntity _datEntL0 && _datEntL0.getEntityData().get(OceanizedLlamaEntity.DATA_CHARGED)) {
+			Level projectileLevel = entity.level();
+			if (!projectileLevel.isClientSide()) {
+                AbstractArrow entityToSpawn = new ElectShootEntity(CaerulaArborModEntities.ELECT_SHOOT.get(), projectileLevel);
+                entityToSpawn.setPos(
+                        _datEntL0.getX() -
+                                (double) (_datEntL0.getBbWidth() + 1.0F) * 0.5D * (double) Mth.sin(_datEntL0.yBodyRot * ((float) Math.PI / 180F)),
+                        _datEntL0.getEyeY() - (double) 0.1F,
+                        _datEntL0.getZ() +
+                                (double) (_datEntL0.getBbWidth() + 1.0F) * 0.5D * (double) Mth.cos(_datEntL0.yBodyRot * ((float) Math.PI / 180F)));
+                entityToSpawn.setOwner(_datEntL0);
+                entityToSpawn.setBaseDamage(4);
+                entityToSpawn.setKnockback(0);
+                entityToSpawn.setSilent(true);
+                entityToSpawn.setPierceLevel((byte) 4);
+                entityToSpawn.shoot(_datEntL0.getLookAngle().x, _datEntL0.getLookAngle().y + 0.15, _datEntL0.getLookAngle().z, 2, 15f);
+                projectileLevel.addFreshEntity(entityToSpawn);
+            }
+		} else {
+			llamaSpit(entity);
+		}
 	}
 }

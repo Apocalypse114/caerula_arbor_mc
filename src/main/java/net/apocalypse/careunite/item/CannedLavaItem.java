@@ -1,6 +1,11 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Rarity;
@@ -11,7 +16,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 
-import net.apocalypse.careunite.procedures.DrinkLavaProcedure;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 public class CannedLavaItem extends Item {
 	public CannedLavaItem() {
@@ -41,7 +46,16 @@ public class CannedLavaItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		DrinkLavaProcedure.execute(world, entity, itemstack);
-		return retval;
+        if (entity != null) {
+            itemstack.shrink(1);
+            if ((Entity) entity instanceof Player _player) {
+                ItemStack _setstack = new ItemStack(CaerulaArborModItems.EMPTY_CAN.get()).copy();
+                _setstack.setCount(1);
+                ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+            }
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.LAVA)), 27);
+            entity.setSecondsOnFire(12);
+        }
+        return retval;
 	}
 }

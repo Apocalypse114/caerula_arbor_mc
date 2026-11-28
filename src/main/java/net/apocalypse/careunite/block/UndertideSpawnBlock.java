@@ -1,7 +1,8 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.minecraft.world.level.block.state.properties.Property;
 
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.material.Fluids;
@@ -21,7 +22,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.RespawnBishopProcedure;
+import java.util.Map;
 
 public class UndertideSpawnBlock extends Block implements SimpleWaterloggedBlock {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -64,6 +65,25 @@ public class UndertideSpawnBlock extends Block implements SimpleWaterloggedBlock
 	@Override
 	public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
 		super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
-		RespawnBishopProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
-	}
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
+        if ((world.getBlockState(BlockPos.containing(x, y + 1, z))).getBlock() == CaerulaArborModBlocks.OCEAN_OVARY.get() || (world.getBlockState(BlockPos.containing(x, y + 1, z))).getBlock() == CaerulaArborModBlocks.RED_OVARY.get()) {
+            world.destroyBlock(BlockPos.containing(x, y + 1, z), false);
+BlockPos _bp = BlockPos.containing(x, y, z);
+BlockState _bs = CaerulaArborModBlocks.UNDERTIDE_TABLE.get().defaultBlockState();
+BlockState _bso = world.getBlockState(_bp);
+for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+if (_property != null) {
+_bs.getValue(_property);
+try {
+_bs = _bs.setValue(_property, (Comparable) entry.getValue());
+} catch (Exception e) {
+}
+}
+}
+world.setBlock(_bp, _bs, 3);
+}
+    }
 }

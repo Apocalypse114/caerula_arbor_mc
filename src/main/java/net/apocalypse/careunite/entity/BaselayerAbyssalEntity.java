@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.entity;
 
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +17,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -37,15 +45,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
@@ -58,12 +57,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.RareSeabornSpawnProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.LayTrailProcedure;
-import net.apocalypse.careunite.procedures.InitBaselayerSanityProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
-import net.apocalypse.careunite.procedures.BaselayerMuteHandlerProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -165,8 +158,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitBaselayerSanityProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                                ? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                                : 0) + 9));
+            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(20);
+        }
+        return retval;
 	}
 
 	@Override
@@ -188,8 +189,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		BaselayerMuteHandlerProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            if (isAlive()) {
+                if ((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
+                    if ((Entity) this instanceof BaselayerAbyssalEntity _datEntSetI) {
+                        _datEntSetI.getEntityData().set(DATA_mute_time,
+                                _datEntSetI.hasEffect(CaerulaArborModMobEffects.MUTE.get()) ? _datEntSetI.getEffect(CaerulaArborModMobEffects.MUTE.get()).getDuration() : 0);
+                    }
+                } else if (((Entity) this instanceof BaselayerAbyssalEntity _datEntI ? _datEntI.getEntityData().get(DATA_mute_time) : 0) == 1) {
+                    if ((Entity) this instanceof BaselayerAbyssalEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_mute_time, 0);
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -276,8 +289,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(BaselayerAbyssalEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			LayTrailProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		}
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this == null)
+                return;
+            if (CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState().canSurvive(world, BlockPos.containing(x, y, z)) && !(world.getBlockFloorHeight(BlockPos.containing(x, y, z)) > 0)) {
+                if (ModGriefSettingsProcedure.execute(world)) {
+                    if (((Entity) this instanceof BaselayerAbyssalEntity _datEntI ? _datEntI.getEntityData().get(DATA_mute_time) : 0) <= 0) {
+                        TrailReplaceProcedure.execute(world, CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState(), (world.getFluidState(BlockPos.containing(x, y, z)).createLegacyBlock()).getBlock() == Blocks.WATER, x, y, z);
+                    }
+                }
+            }
+            AbyssalDropTombProcedure.execute(world, x, y, z, this);
+        }
 	}
 
 	public String getSyncedAnimation() {

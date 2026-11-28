@@ -1,6 +1,17 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +20,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -50,10 +60,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.TypheousTicksProcedure;
-import net.apocalypse.careunite.procedures.TameInquisitorProcedure;
-import net.apocalypse.careunite.procedures.IsTypyoeusDurativeProcedure;
-import net.apocalypse.careunite.procedures.IsValidEnemyForIreneProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
@@ -68,6 +74,8 @@ import java.util.Comparator;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 
 public class TyphoeusEntity extends TamableAnimal implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TyphoeusEntity.class, EntityDataSerializers.BOOLEAN);
@@ -138,7 +146,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TyphoeusEntity.this.getZ();
 				Entity entity = TyphoeusEntity.this;
 				Level world = TyphoeusEntity.this.level();
-				return super.canUse() && IsTypyoeusDurativeProcedure.execute(entity);
+				return super.canUse() && isTypyoeusDurative(entity);
 			}
 
 			@Override
@@ -148,7 +156,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TyphoeusEntity.this.getZ();
 				Entity entity = TyphoeusEntity.this;
 				Level world = TyphoeusEntity.this.level();
-				return super.canContinueToUse() && IsTypyoeusDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isTypyoeusDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this) {
@@ -159,7 +167,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TyphoeusEntity.this.getZ();
 				Entity entity = TyphoeusEntity.this;
 				Level world = TyphoeusEntity.this.level();
-				return super.canUse() && IsTypyoeusDurativeProcedure.execute(entity);
+				return super.canUse() && isTypyoeusDurative(entity);
 			}
 
 			@Override
@@ -169,7 +177,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = TyphoeusEntity.this.getZ();
 				Entity entity = TyphoeusEntity.this;
 				Level world = TyphoeusEntity.this.level();
-				return super.canContinueToUse() && IsTypyoeusDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isTypyoeusDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -232,7 +240,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			LivingEntity livingentity = this.mob.getTarget();
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
-				return IsTypyoeusDurativeProcedure.execute(this.mob);
+				return isTypyoeusDurative(this.mob);
 			} else {
 				return false;
 			}
@@ -347,14 +355,165 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return TameInquisitorProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if (!entity.isAlive()) {
+			return InteractionResult.PASS;
+		}
+        if (((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.PERSONNEL_TRANSPORTER.get()) : false) {
+            return InteractionResult.PASS;
+        }
+        if (EmployWildInquisitionProcedure.execute(world, x, y, z, entity, sourceentity, new ItemStack(CaerulaArborModItems.TREATY_DIAMOND.get()))) {
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		TypheousTicksProcedure.execute(this.level(),this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double dura = 0;
+            double skill1cooldown = 0;
+            double skill2cooldown = 0;
+            double skill1t = 0;
+            double skill2t = 0;
+            double afloatShotLeft = 0;
+            Entity enemy = null;
+            boolean canAttack = false;
+            if (isAlive()) {
+                dura = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                skill1t = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_AFLOAT_T) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                canAttack = !(enemy == null) && enemy.isAlive();
+                if (dura > 0) {
+                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                }
+                if (skill1t > 0) {
+                    if (skill1t > 66) {
+                        afloatShotLeft = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_AFLOAT_SHOOT_LEFT) : 0;
+                        if (afloatShotLeft <= 0) {
+                            if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_AFLOAT_T, 40);
+                            if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_DURATION, 40);
+                            dura = 30;
+                        }
+                    } else {
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_AFLOAT_T, (int) (skill1t - 1));
+                        if (skill1t == 10) {
+                            if (this instanceof TyphoeusEntity) {
+                                ((TyphoeusEntity) this).setAnimation("quit_afloat");
+                            }
+                            LivingEntity _livingEntity12 = (LivingEntity) this;
+                            if (_livingEntity12.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+                                _livingEntity12.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(0);
+                        }
+                    }
+                } else {
+                    skill1cooldown = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN_1) : 0;
+                    if (skill1cooldown > 0) {
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_1, (int) (skill1cooldown - 1));
+                    } else if (dura <= 0 && canAttack) {
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_AFLOAT_T, 99);
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_AFLOAT_SHOOT_LEFT, 5);
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_DURATION, 30);
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_1, 300);
+                        dura = 30;
+                        skill1t = 30;
+                        LivingEntity _livingEntity19 = (LivingEntity) this;
+                        if (_livingEntity19.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+                            _livingEntity19.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(60);
+                        if (this instanceof TyphoeusEntity) {
+                            ((TyphoeusEntity) this).setAnimation("to_afloat");
+                        }
+                    }
+                }
+                skill2t = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_T) : 0;
+                if (skill2t > 0) {
+                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_T, (int) (skill2t - 1));
+                    LivingEntity _entity = (LivingEntity) this;
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+                    if (skill2t == 39) {
+                        if (world instanceof ServerLevel _level) {
+                            Entity entityToSpawn = CaerulaArborModEntities.TYPHEOUS_SIGN.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                            if (entityToSpawn instanceof TypheousSignEntity s) {
+                                s.withTarget(enemy);
+                            }
+                        }
+                    }
+                    if (skill2t == 32) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_post")), SoundSource.NEUTRAL, 2,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_post")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                            }
+                        }
+                    }
+                    if (skill2t == 12) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_shoot")), SoundSource.NEUTRAL, 2,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_shoot")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                    }
+                    if (skill2t == 10) {
+                        typhoeusDoSkillShoot(world, enemy, this, 0, 0);
+                    }
+                    if (skill2t == 8) {
+                        typhoeusDoSkillShoot(world, enemy, this, 3, 3);
+                    }
+                    if (skill2t == 6) {
+                        typhoeusDoSkillShoot(world, enemy, this, 3, -3);
+                    }
+                    if (skill2t == 4) {
+                        typhoeusDoSkillShoot(world, enemy, this, -3, 3);
+                    }
+                    if (skill2t == 2) {
+                        typhoeusDoSkillShoot(world, enemy, this, -3, -3);
+                    }
+                } else {
+                    skill2cooldown = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN_2) : 0;
+                    if (skill2cooldown > 0) {
+                        if (skill1t <= 0) {
+                            if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_2, (int) (skill2cooldown - 1));
+                        }
+                    } else if (skill1t <= 0 && dura <= 0 && canAttack) {
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_T, 40);
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_DURATION, 40);
+                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_2, 360);
+                        dura = 40;
+                    }
+                }
+                if (tickCount % 40 == 25) {
+                    IreneBurnBrandAroundProcedure.execute(world, x, y, z);
+                }
+                VanguardBuffProcedure.execute(world, x, y, z, this);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -390,7 +549,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		LargeArrowEntity.shoot(this, target, true);
 		final Vec3 _center = target.position();
 		List<LivingEntity> _entfound = this.level().getEntitiesOfClass(LivingEntity.class, 
-			new AABB(_center, _center).inflate(8), e -> e != target && IsValidEnemyForIreneProcedure.execute(e, this))
+			new AABB(_center, _center).inflate(8), e -> e != target && EnemyTargets.forIrene(e, this))
 				.stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
 		int count = 0;
 		for (LivingEntity entityiterator : _entfound) {
@@ -534,5 +693,67 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 	public int tickInSkill(){
 		return 40 - entityData.get(DATA_SKILL_T);
+	}
+
+	private static boolean isTypyoeusDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(TyphoeusEntity.DATA_DURATION) : 0) <= 0;
+	}
+
+	private static void typhoeusDoSkillShoot(LevelAccessor world, Entity center, Entity entity, double dx, double dz) {
+        if (center == null || entity == null)
+            return;
+        double tx = center.getX();
+        double ty = center.getY();
+        double tz = center.getZ();
+        entity.level().playSound(null, tx, ty, tz,
+                CaerulaArborModSounds.TYPHEOUS_SKILL_DESC.get(),
+                SoundSource.NEUTRAL, 1, 1f / (world.getRandom().nextFloat() * 0.5f + 1));
+        float atk = (float) (entity instanceof LivingEntity _livingEntity4
+                && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ?
+                _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
+        double deltaH = Mth.nextDouble(world.getRandom(), 6, 10);
+        if (world instanceof ServerLevel projectileLevel) {
+            Projectile _entityToSpawn = getArrow0(projectileLevel, entity, atk * 0.8f, 0, (byte) 6);
+            _entityToSpawn.setPos((tx + dx), (ty + deltaH), (tz + dz));
+            _entityToSpawn.shoot((dx * (-1)), (deltaH * (-1)), (dz * (-1)), 2, 0);
+            projectileLevel.addFreshEntity(_entityToSpawn);
+            for (int index0 = 0; index0 < 9; index0++) {
+                for (int index1 = 0; index1 < 9; index1++) {
+                    if (!(index0 == 4 && index1 == 4)) {
+                        _entityToSpawn = getArrow1(projectileLevel, entity,
+                                atk * 0.3f, 0);
+                        _entityToSpawn.setPos((tx + dx + index0 - 4), (ty + deltaH), (tz + dz + index1 - 4));
+                        _entityToSpawn.shoot((dx * (-1)), (deltaH * (-1)), (dz * (-1)), 2, 0);
+                        projectileLevel.addFreshEntity(_entityToSpawn);
+                    }
+                }
+            }
+        }
+	}
+
+	private static Projectile getArrow0(Level level, Entity shooter, float damage, int knockback, byte piercing) {
+		AbstractArrow entityToSpawn = new LargeArrowEntity(CaerulaArborModEntities.LARGE_ARROW.get(), level);
+		entityToSpawn.setOwner(shooter);
+		entityToSpawn.setBaseDamage(damage);
+		entityToSpawn.setKnockback(knockback);
+		entityToSpawn.setCritArrow(true);
+		//entityToSpawn.setSilent(true);
+		entityToSpawn.setPierceLevel(piercing);
+		//entityToSpawn.setNoGravity(true);
+		return entityToSpawn;
+	}
+
+	private static Projectile getArrow1(Level level, Entity shooter, float damage, int knockback) {
+		AbstractArrow entityToSpawn = new ShotOceanArrowEntity(CaerulaArborModEntities.SHOT_OCEAN_ARROW.get(), level);
+		entityToSpawn.setOwner(shooter);
+		entityToSpawn.setBaseDamage(damage);
+		entityToSpawn.setKnockback(knockback);
+		entityToSpawn.setSilent(true);
+		return entityToSpawn;
 	}
 }

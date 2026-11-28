@@ -1,35 +1,47 @@
 
 package net.apocalypse.careunite.entity;
 
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.projectile.ItemSupplier;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.util.RandomSource;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-
-import net.apocalypse.careunite.procedures.OceanArrowHitProcedure;
-import net.apocalypse.careunite.procedures.BombArrowProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundEvent;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.apocalypse.careunite.procedures.DedonateCopperProcedure;
+import net.apocalypse.careunite.procedures.DedonateTrialProcedure;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.Comparator;
+import java.util.List;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class ShotOceanArrowEntity extends AbstractArrow implements ItemSupplier {
@@ -81,13 +93,58 @@ public class ShotOceanArrowEntity extends AbstractArrow implements ItemSupplier 
 	@Override
 	public void onHitEntity(EntityHitResult entityHitResult) {
 		super.onHitEntity(entityHitResult);
-		OceanArrowHitProcedure.execute(this.level(), entityHitResult.getEntity(), this, this.getOwner());
-	}
+        LevelAccessor world = this.level();
+        Entity entity = entityHitResult.getEntity();
+        Entity sourceentity = this.getOwner();
+        if (entity == null || this == null || sourceentity == null)
+            return;
+        bombArrow(world, this);
+        if (entity != null && this != null && sourceentity != null) {
+            if (!(entity == sourceentity)) {
+                entity.invulnerableTime = 0;
+            }
+            CaerulaArborMod.queueServerWork(10, () -> {
+                if (!level().isClientSide())
+                    discard();
+            });
+        }
+        if (getPersistentData().getBoolean("batallionSkill")) {
+			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 160, 0, false, false));
+			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 300, 0, false, false));
+		}
+        if (sourceentity instanceof TuitionHandbowEntity livingEntity7) {
+double amount = livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+if (entity == null || this == null || sourceentity == null)
+return;
+double damage;
+double r;
+r = 3;
+damage = amount;
+final Vec3 _center = new Vec3(entity.getX(), entity.getY(), entity.getZ());
+List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+for (Entity entityiterator : _entfound) {
+if (!(entityiterator instanceof LivingEntity)) {
+continue;
+}
+if (entityiterator == sourceentity) {
+continue;
+}
+if (entityiterator == entity) {
+continue;
+}
+if (EnemyTargets.forAlchemy(entityiterator, sourceentity) && entity.distanceTo(entityiterator) <= r) {
+entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.ARROW), this, sourceentity), (float) damage);
+}
+}
+}
+    }
 
 	@Override
 	public void onHitBlock(BlockHitResult blockHitResult) {
 		super.onHitBlock(blockHitResult);
-		BombArrowProcedure.execute(this.level(), this);
+		bombArrow(this.level(), this);
 	}
 
 	@Override
@@ -167,4 +224,18 @@ public class ShotOceanArrowEntity extends AbstractArrow implements ItemSupplier 
     	return CaerulaArborModSounds.CROSSBOW_SPECIAL_SHOT.get();
     }
     public static final ResourceLocation SPECIAL = new ResourceLocation("caerula_arbor_reunite:crossbow_special_shot");
+
+	private static void bombArrow(LevelAccessor world, Entity immediatesourceentity) {
+		if (immediatesourceentity == null)
+			return;
+		if (immediatesourceentity.getPersistentData().getBoolean("ComplexChitinCB") || immediatesourceentity.getPersistentData().getBoolean("TrailriteCB")) {
+			if (immediatesourceentity.getPersistentData().getBoolean("TrailriteShotBomb")) {
+				DedonateCopperProcedure.execute(world, immediatesourceentity.getX(), immediatesourceentity.getY(), immediatesourceentity.getZ());
+			} else if (immediatesourceentity.getPersistentData().getBoolean("ComplexBomb")) {
+				DedonateTrialProcedure.execute(world, immediatesourceentity.getX(), immediatesourceentity.getY(), immediatesourceentity.getZ());
+			}
+			if (!immediatesourceentity.level().isClientSide())
+				immediatesourceentity.discard();
+		}
+	}
 }

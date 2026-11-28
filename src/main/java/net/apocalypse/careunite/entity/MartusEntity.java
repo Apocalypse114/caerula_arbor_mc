@@ -1,6 +1,26 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.item.FallingBlockEntity;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +28,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -17,9 +36,6 @@ import net.minecraftforge.common.ForgeMod;
 
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -55,8 +71,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.MartusSkillsProcedure;
-import net.apocalypse.careunite.procedures.InitMartusProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 
@@ -65,9 +79,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Difficulty;
 
 import javax.annotation.Nullable;
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerLevel;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 
 public class MartusEntity extends Monster implements IMCRSyncable {
 	private int releaseTime = 0;
@@ -292,8 +310,64 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitMartusProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		return retval;
+        LevelAccessor world1 = this.level();
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(16384);
+            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(100);
+            new Object() {
+                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                    double r = 0;
+                    double d = 0;
+                    double tx = 0;
+                    double tz = 0;
+                    double ty = 0;
+                    if (world1.getLevelData().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)) {
+                        for (int index0 = 0; index0 < 8; index0++) {
+                            r = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                            d = Mth.nextDouble(RandomSource.create(), 6, 12);
+                            tx = MartusEntity.this.getX() + d * Math.cos(r);
+                            ty = MartusEntity.this.getY() + Mth.nextDouble(RandomSource.create(), 4, 9);
+                            tz = MartusEntity.this.getZ() + d * Math.sin(r);
+                            if ((world1.getBlockState(BlockPos.containing(tx, ty, tz))).canBeReplaced()) {
+                                if (world1 instanceof ServerLevel _level)
+                                    FallingBlockEntity.fall(_level, BlockPos.containing(tx, ty, tz), (new Object() {
+                                        public BlockState with(BlockState _bs, Direction newValue) {
+                                            Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+                                            if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+                                                return _bs.setValue(_dp, newValue);
+                                            _prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+                                            return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+                                        }
+                                    }.with(CaerulaArborModBlocks.ABANDONED_SULPTURE.get().defaultBlockState(), new Object() {
+                                        public Direction getValue() {
+                                            Direction _dir = Direction.NORTH;
+                                            int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+                                            if (_num == 1) {
+                                                _dir = Direction.EAST;
+                                            } else if (_num == 2) {
+                                                _dir = Direction.SOUTH;
+                                            } else if (_num == 3) {
+                                                _dir = Direction.WEST;
+                                            }
+                                            return _dir;
+                                        }
+                                    }.getValue())));
+                                break;
+                            }
+                        }
+                    }
+                    final int tick2 = ticks;
+                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                        if (timedlooptotal > timedloopiterator + 1) {
+                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                        }
+                    });
+                }
+            }.timedLoop(0, 8, 1);
+        }
+        return retval;
 	}
 
 	@Override
@@ -330,8 +404,220 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		MartusSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity tgt = null;
+            double sklp1 = 0;
+            double sklp2 = 0;
+            double phase = 0;
+            if (isAlive()) {
+                sklp1 = (Entity) this instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+                sklp2 = (Entity) this instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+                phase = (Entity) this instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
+                if (tickCount % 100 == 0) {
+                    if (DistFromGroundProcedure.execute(world, x, y, z)) {
+                        push(0, (-0.64), 0);
+                    }
+                }
+                if (phase < 0.33) {
+                    if (tickCount % 2 == 0) {
+                        martusParticleRim(world, x, y, z);
+                    }
+                    if (!((Entity) this instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
+                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 10000, 9, false, false));
+                    }
+                    if (sklp1 > 0) {
+                        if ((Entity) this instanceof MartusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting > 3) {
+                            if ((Entity) this instanceof MartusEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                        }
+                    } else {
+                        if (tickCount % 10 == 0) {
+                            Entity result = null;
+                            if (this != null) {
+                                Entity tgt_ent = null;
+                                double num = 0;
+                                double max_h = 0;
+                                double limit = 0;
+                                limit = 2;
+                                if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting > 3) {
+                                    limit = 3;
+                                }
+                                for (Entity entityiterator : world.getEntities(this, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
+                                    if (NotSameTeamProcedure.execute(this, entityiterator)) {
+                                        continue;
+                                    }
+                                    if (!(entityiterator instanceof Mob livEnt)) {
+                                        continue;
+                                    }
+                                    if (!IsSeabornProcedure.execute(entityiterator)) {
+                                        continue;
+                                    }
+                                    if (entityiterator instanceof MartusEntity) {
+                                        continue;
+                                    }
+                                    if (entityiterator.getPersistentData().getBoolean("blessed")) {
+                                        num = num + 1;
+                                        continue;
+                                    }
+                                    if (num >= limit) {
+                                        break;
+                                    }
+                                    if (livEnt.getMaxHealth() > max_h) {
+                                        max_h = livEnt.getMaxHealth();
+                                        tgt_ent = entityiterator;
+                                    }
+                                }
+                                result = tgt_ent;
+                            }
+                            tgt = result;
+							if (this != null && tgt != null) {
+								if (tgt.isAlive() && !tgt.getPersistentData().getBoolean("blessed") && (Entity) this instanceof MartusEntity _datEntSetI && tgt instanceof LivingEntity _livEnt) {
+									_datEntSetI.getEntityData().set(DATA_skillp1, 400);
+									_datEntSetI.setAnimation("animation.martus.buff");
+									tgt.getPersistentData().putBoolean("blessed", true);
+									float perc = _livEnt.getHealth() / _livEnt.getMaxHealth();
+									AttributeInstance ai2 = _livEnt.getAttribute(Attributes.ATTACK_DAMAGE);
+									if (ai2 != null) {
+										ai2.setBaseValue(ai2.getBaseValue() * 2.5);
+									}
+									AttributeInstance ai1 = _livEnt.getAttribute(Attributes.MAX_HEALTH);
+									if (ai1 != null) {
+										ai1.setBaseValue(ai1.getBaseValue() * 2.5);
+									}
+									Attribute attr = CaerulaArborModAttributes.SANITY_RATE.get();
+									AttributeInstance ai = _livEnt.getAttribute(attr);
+									if (ai != null) {
+										ai.setBaseValue(ai.getBaseValue() + (double) 25);
+									}
+									_livEnt.setHealth(_livEnt.getMaxHealth() * perc);
+									_livEnt.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.GUIDED_EVO.get(), -1, 0));
+									_datEntSetI.tryLinkEntity(tgt);
+								}
+							}
+						}
+                    }
+                    if (tickCount % 300 == 0) {
+                        martusTimedSpawn(world, x, y, z, this);
+                    }
+                } else {
+                    LivingEntity _livEnt = (LivingEntity) this;
+                    if (_livEnt.getHealth() > _livEnt.getMaxHealth() * 0.33) {
+                        LivingEntity _livEnt15 = (LivingEntity) this;
+                        if (!_livEnt15.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 20, 9, false, false));
+                        }
+                        if (tickCount % 2 == 0) {
+                            martusParticleRim(world, x, y, z);
+                        }
+                    }
+                    if (sklp1 > 0) {
+                        if ((Entity) this instanceof MartusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                    } else {
+                        if (tickCount % 10 == 0 && GetSeabornAroundProcedure.execute(world, x, y, z, this) > 0) {
+                            if ((Entity) this instanceof MartusEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp1, 1000);
+                            if (this instanceof MartusEntity) {
+                                ((MartusEntity) this).setAnimation("animation.martus.cure");
+                            }
+                            new Object() {
+                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                    LivingEntity _livEnt = (LivingEntity) MartusEntity.this;
+                                    if (_livEnt.getHealth() > _livEnt.getMaxHealth() * 0.02) {
+                                        HurtMartusProcedure.execute(world, MartusEntity.this, null, 0, 0.02);
+                                    }
+                                    final int tick2 = ticks;
+                                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                                        if (timedlooptotal > timedloopiterator + 1) {
+                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                        }
+                                    });
+                                }
+                            }.timedLoop(0, 10, 20);
+                            CaerulaArborMod.queueServerWork(10, () -> {
+                                if (this == null)
+                                    return;
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                for (Entity entityiterator : _entfound) {
+                                    if (!(entityiterator instanceof Mob entity1)) {
+                                        continue;
+                                    }
+                                    if (!entityiterator.isAlive()) {
+                                        continue;
+                                    }
+                                    if (EnemyTargets.forSeaborn(entityiterator, this)) {
+                                        continue;
+                                    }
+                                    if (IsSeabornProcedure.execute(entityiterator) && !IsSeabornBossProcedure.execute(entityiterator)) {
+                                        if (!entity1.level().isClientSide())
+                                            entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1));
+                                        if (!entity1.level().isClientSide())
+                                            entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 0));
+                                        if (world instanceof ServerLevel _level)
+                                            _level.sendParticles(ParticleTypes.DOLPHIN, (entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()), 32, 0.85, 0.85, 0.85, 0.1);
+                                    }
+                                }
+                            });
+                        }
+                    }
+                    if (sklp2 > 0) {
+                        if ((Entity) this instanceof MartusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                    } else {
+                        if ((Entity) this instanceof MartusEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 600);
+                        if (this instanceof MartusEntity) {
+                            ((MartusEntity) this).setAnimation("animation.martus.reject");
+                        }
+                        CaerulaArborMod.queueServerWork(15, () -> {
+                            if (this == null)
+                                return;
+                            Entity tgt_ent = null;
+                            double max_h = 0;
+                            tgt_ent = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                            if (tgt_ent == null || tgt_ent instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get())) {
+                                tgt_ent = ((Entity) this instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
+                            }
+                            if (tgt_ent == null || tgt_ent instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get())) {
+                                for (Entity entityiterator : world.getEntities(this, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
+                                    if (!(entityiterator instanceof Mob livEnt)) {
+                                        continue;
+                                    }
+                                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                        continue;
+                                    }
+                                    if (livEnt.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get())) {
+                                        continue;
+                                    }
+                                    if (livEnt.getMaxHealth() > max_h) {
+                                        max_h = livEnt.getMaxHealth();
+                                        tgt_ent = entityiterator;
+                                    }
+                                }
+                            }
+                            if (!(tgt_ent == null) && !(tgt_ent instanceof LivingEntity _livEnt13 && _livEnt13.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get()))) {
+                                if (tgt_ent instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SUB_HAEMO.get(), 800, 0));
+                            }
+                        });
+                    }
+                    if (tickCount % 200 == 0) {
+                        martusTimedSpawn(world, x, y, z, this);
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 		if(this.releaseTime > 0) this.releaseTime --;
 	}
 
@@ -520,5 +806,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void martusParticleRim(LevelAccessor world, double x, double y, double z) {
+		double r = 0;
+		double t = 0;
+		double tx = 0;
+		double yz = 0;
+		double randint = 0;
+		randint = Mth.nextInt(RandomSource.create(), 0, 59);
+		for (int index0 = 0; index0 < 60; index0++) {
+			t = randint + index0 * 6;
+			r = 2.5 + 0.5 * Math.sin(Math.toRadians(index0 * 24));
+			tx = x + r * Math.sin(Math.toRadians(t));
+			yz = z + r * Math.cos(Math.toRadians(t));
+			world.addParticle(CaerulaArborModParticleTypes.MARTUS_CHARS.get(), tx, (y + 1), yz, 0, 0.15, 0);
+			world.addParticle(CaerulaArborModParticleTypes.MARTUS_CHARS.get(), tx, (y + 0.8), yz, 0, (-0.08), 0);
+		}
+	}
+	private static void martusTimedSpawn(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return;
+		Entity eee = null;
+		if (GetSeabornAroundProcedure.execute(world, x, y, z, entity) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) {
+			for (int index0 = 0; index0 < 2; index0++) {
+				eee = SummonRandomSeabornProcedure.execute(world, 0.33, x, y, z);
+				EmrelySyncTeamProcedure.execute(entity, eee);
+				if (world instanceof ServerLevel _level)
+					_level.sendParticles(ParticleTypes.CLOUD, x, y, z, 18, 0.6, 0.6, 0.6, 0.16);
+			}
+		}
 	}
 }

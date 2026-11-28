@@ -1,12 +1,19 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.InteractionResult;
 
-import net.apocalypse.careunite.procedures.PlaceSnifferEggOnBlockProcedure;
+import net.minecraft.world.level.LevelAccessor;
 
 public class NetherseaSnifferEggItem extends Item {
 	public NetherseaSnifferEggItem() {
@@ -16,6 +23,21 @@ public class NetherseaSnifferEggItem extends Item {
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		super.useOn(context);
-		return PlaceSnifferEggOnBlockProcedure.execute(context.getLevel(), context.getClickedPos().getX(), context.getClickedPos().getY(), context.getClickedPos().getZ(), context.getClickedFace(), context.getItemInHand());
+        LevelAccessor world = context.getLevel();
+        double x = context.getClickedPos().getX();
+        double y = context.getClickedPos().getY();
+        double z = context.getClickedPos().getZ();
+        Direction direction = context.getClickedFace();
+        ItemStack itemstack = context.getItemInHand();
+        if (direction == null)
+            return InteractionResult.PASS;
+        if (world instanceof ServerLevel _level) {
+            Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_SNIFFER_EGG.get().spawn(_level, BlockPos.containing(x + direction.getStepX(), y + direction.getStepY(), z + direction.getStepZ()), MobSpawnType.MOB_SUMMONED);
+            if (entityToSpawn != null) {
+                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+            }
+        }
+        itemstack.shrink(1);
+        return InteractionResult.SUCCESS;
 	}
 }

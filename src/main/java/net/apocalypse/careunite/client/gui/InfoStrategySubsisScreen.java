@@ -1,5 +1,10 @@
 package net.apocalypse.careunite.client.gui;
 
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.entity.GuideAbyssalEntity;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -14,22 +19,13 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.apocalypse.careunite.world.inventory.InfoStrategySubsisMenu;
-import net.apocalypse.careunite.procedures.IfSilenceProcedure;
-import net.apocalypse.careunite.procedures.IfCanSublimeProcedure;
-import net.apocalypse.careunite.procedures.GetStraSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetSilenceSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetPointSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetDescrSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetBarSubsisProcedure;
-import net.apocalypse.careunite.procedures.EntityGuideProcedure;
-import net.apocalypse.careunite.procedures.DescSublimationSubsisProcedure;
-import net.apocalypse.careunite.procedures.DescSublimationSubsis2Procedure;
 import net.apocalypse.careunite.network.InfoStrategySubsisButtonMessage;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 import java.util.HashMap;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.world.level.LevelAccessor;
 
 public class InfoStrategySubsisScreen extends AbstractContainerScreen<InfoStrategySubsisMenu> {
 	private final static HashMap<String, Object> guistate = InfoStrategySubsisMenu.guistate;
@@ -53,12 +49,18 @@ public class InfoStrategySubsisScreen extends AbstractContainerScreen<InfoStrate
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
-		if (EntityGuideProcedure.execute(world) instanceof LivingEntity livingEntity) {
+        if (((Entity) ((LevelAccessor) world instanceof Level _level ? new GuideAbyssalEntity(CaerulaArborModEntities.GUIDE_ABYSSAL.get(), _level) : null)) instanceof LivingEntity livingEntity) {
 			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + 29, this.topPos + 96, 20, 0f + (float) Math.atan((this.leftPos + 29 - mouseX) / 40.0), (float) Math.atan((this.topPos + 47 - mouseY) / 40.0), livingEntity);
 		}
 		this.renderTooltip(guiGraphics, mouseX, mouseY);
-		if (mouseX > leftPos + 244 && mouseX < leftPos + 253 && mouseY > topPos + 20 && mouseY < topPos + 92)
-			guiGraphics.renderTooltip(font, Component.literal(GetPointSubsisProcedure.execute(world)), mouseX, mouseY);
+		if (mouseX > leftPos + 244 && mouseX < leftPos + 253 && mouseY > topPos + 20 && mouseY < topPos + 92) {
+            String result = "§bFinished";
+            if (!(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4)) {
+                result = Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_subsisting) + "§b/"
+                        + Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
+            }
+            guiGraphics.renderTooltip(font, Component.literal(result), mouseX, mouseY);
+        }
 	}
 
 	@Override
@@ -69,9 +71,18 @@ public class InfoStrategySubsisScreen extends AbstractContainerScreen<InfoStrate
 
 		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/sidebar.png"), this.leftPos + -3, this.topPos + -3, 0, 0, 262, 174, 262, 174);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/bg_subsis.png"), this.leftPos + 0, this.topPos + 0, Mth.clamp((int) GetStraSubsisProcedure.execute(world) * 256, 0, 1024), 0, 256, 168, 1280, 168);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/bg_subsis.png"), this.leftPos + 0, this.topPos + 0, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting) * 256, 0, 1024), 0, 256, 168, 1280, 168);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/barevo.png"), this.leftPos + 244, this.topPos + 20, Mth.clamp((int) GetBarSubsisProcedure.execute(world) * 8, 0, 144), 0, 8, 72, 152, 72);
+        double result = 18;
+        double rate = 0;
+        if (!(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4)) {
+            rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_subsisting / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
+            if (rate > 1) {
+                rate = 1;
+            }
+            result = Math.round(18 * rate);
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/barevo.png"), this.leftPos + 244, this.topPos + 20, Mth.clamp((int) result * 8, 0, 144), 0, 8, 72, 152, 72);
 
 		RenderSystem.disableBlend();
 	}
@@ -91,20 +102,40 @@ public class InfoStrategySubsisScreen extends AbstractContainerScreen<InfoStrate
 		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_subsis.label_to_subsist_is_fundamental"), 1, 4, -1, false);
 		guiGraphics.drawString(this.font,
 
-				GetDescrSubsisProcedure.execute(world), 1, 100, -1, false);
+				(Component.translatable(("item.caerula_arbor_reunite.sample_subsisting.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting))).getString()), 1, 100, -1, false);
 		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_subsis.label_proceed"), 1, 172, -1, false);
-		if (IfSilenceProcedure.execute(world))
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0))
 			guiGraphics.drawString(this.font,
 
-					GetSilenceSubsisProcedure.execute(world), 1, 116, -26215, false);
-		if (IfCanSublimeProcedure.execute(world))
+					(Component.translatable(("item.caerula_arbor_reunite.sample_subsisting.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 5))).getString()), 1, 116, -26215, false);
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation)) {
+            String result = "";
+            double lvl = 0;
+            lvl = Math.min(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting, CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation);
+            if (!(lvl < 1)) {
+                result = Component.translatable(("evolution.caerula_aerbor.sublimation.subsis." + (int) lvl)).getString();
+            }
+            guiGraphics.drawString(this.font,
+
+                    result, 1, 132, -26113, false);
+        }
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation)) {
+			String result = "";
+			String desc = "";
+			String key = "";
+			double lvl = 0;
+			lvl = Math.min(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting, CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation);
+			if (!(lvl < 1)) {
+				key = "evolution.caerula_aerbor.sublimation.subsis." + (int) lvl + "_1";
+				desc = Component.translatable(key).getString();
+				if (!(desc).equals(key)) {
+					result = desc;
+				}
+			}
 			guiGraphics.drawString(this.font,
 
-					DescSublimationSubsisProcedure.execute(world), 1, 132, -26113, false);
-		if (IfCanSublimeProcedure.execute(world))
-			guiGraphics.drawString(this.font,
-
-					DescSublimationSubsis2Procedure.execute(world), 1, 148, -26113, false);
+					result, 1, 148, -26113, false);
+		}
 	}
 
 	@Override

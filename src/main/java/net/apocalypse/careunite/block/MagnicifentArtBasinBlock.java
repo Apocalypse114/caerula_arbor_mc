@@ -1,41 +1,48 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
-
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.core.Direction;
-import net.minecraft.core.BlockPos;
 import net.apocalypse.careunite.core.AlchemyCreation;
-import net.minecraft.world.entity.EntityType;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.minecraft.world.item.ItemStack;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
-import java.util.List;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraftforge.registries.ForgeRegistries;
 
-import net.apocalypse.careunite.procedures.BasinFillLiquidProcedure;
+import java.util.List;
 
 public class MagnicifentArtBasinBlock extends Block implements SimpleWaterloggedBlock, AlchemyCreation.Furnace {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 2);
@@ -123,7 +130,101 @@ public class MagnicifentArtBasinBlock extends Block implements SimpleWaterlogged
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = BasinFillLiquidProcedure.execute(world, x, y, z, blockstate, entity);
-		return result;
+        InteractionResult result = InteractionResult.PASS;
+        if (entity != null) {
+            double bstat = 0;
+            ItemStack mainhanditem = ItemStack.EMPTY;
+            mainhanditem = ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY);
+            if (!(mainhanditem.getItem() == ItemStack.EMPTY.getItem())) {
+                bstat = blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip5 ? blockstate.getValue(_getip5) : -1;
+                if (bstat == 0) {
+                    if (mainhanditem.getItem() == CaerulaArborModItems.CANNED_WATER.get()) {
+                        int _value = 1;
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        BlockState _bs = world.getBlockState(_pos);
+                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                        mainhanditem.shrink(1);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.empty")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.empty")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                        if ((Entity) entity instanceof Player _player) {
+                            ItemStack _setstack = new ItemStack(CaerulaArborModItems.EMPTY_CAN.get()).copy();
+                            _setstack.setCount(1);
+                            ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+                        }
+                        result = InteractionResult.SUCCESS;
+                    } else if (mainhanditem.getItem() == CaerulaArborModItems.CANNED_LAVA.get()) {
+                        int _value = 2;
+                        BlockPos _pos = BlockPos.containing(x, y, z);
+                        BlockState _bs = world.getBlockState(_pos);
+                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                        mainhanditem.shrink(1);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.empty_lava")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.empty_lava")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                        if ((Entity) entity instanceof Player _player) {
+                            ItemStack _setstack = new ItemStack(CaerulaArborModItems.EMPTY_CAN.get()).copy();
+                            _setstack.setCount(1);
+                            ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+                        }
+                        result = InteractionResult.SUCCESS;
+                    }
+                } else if (mainhanditem.getItem() == CaerulaArborModItems.EMPTY_CAN.get()) {
+                    int _value = 0;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                        world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                    mainhanditem.shrink(1);
+                    if (bstat == 1) {
+                        if ((world.getBlockState(BlockPos.containing(x, (double) y - 1, z))).is(BlockTags.create(new ResourceLocation("caerula_arbor_reunite:heat")))) {
+                            if ((Entity) entity instanceof Player _player) {
+                                ItemStack _setstack = new ItemStack(CaerulaArborModItems.CANNED_BOILED_WATER.get()).copy();
+                                _setstack.setCount(1);
+                                ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+                            }
+                        } else {
+                            if ((Entity) entity instanceof Player _player) {
+                                ItemStack _setstack = new ItemStack(CaerulaArborModItems.CANNED_WATER.get()).copy();
+                                _setstack.setCount(1);
+                                ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+                            }
+                        }
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.fill")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.fill")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                    } else {
+                        if ((Entity) entity instanceof Player _player) {
+                            ItemStack _setstack = new ItemStack(CaerulaArborModItems.CANNED_LAVA.get()).copy();
+                            _setstack.setCount(1);
+                            ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+                        }
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.fill_lava")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.bucket.fill_lava")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                    }
+                    result = InteractionResult.SUCCESS;
+                }
+            }
+        }
+        return result;
 	}
 }

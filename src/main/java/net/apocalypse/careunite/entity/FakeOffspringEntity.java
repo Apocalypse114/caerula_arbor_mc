@@ -1,6 +1,16 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +18,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -55,10 +64,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.StickToEnemyProcedure;
-import net.apocalypse.careunite.procedures.RandomlyDropFakeeggProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.FakeeggInitProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -166,8 +171,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		FakeeggInitProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_dx, Mth.nextInt(RandomSource.create(), -50, 50));
+            if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_dz, Mth.nextInt(RandomSource.create(), -50, 50));
+        }
+        return retval;
 	}
 
 	@Override
@@ -192,8 +202,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		StickToEnemyProcedure.execute(this.level(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            Entity obj = null;
+            double ToHurt = 0;
+            double amplifi = 0;
+            if ((Entity) this instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) {
+                obj = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(obj == null)) {
+                    if (distanceTo(obj) <= 4) {
+                        teleportTo((obj.getX() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dx) : 0) * 0.01), (obj.getY()),
+                                (obj.getZ() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dz) : 0) * 0.01));
+                    }
+                }
+            }
+            if (tickCount % 20 == 0) {
+                amplifi = 1;
+                if (tickCount >= 320) {
+                    amplifi = 10;
+                }
+                ToHurt = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.125 * amplifi;
+                if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > ToHurt) {
+                    if ((Entity) this instanceof LivingEntity _entity)
+                        _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) - ToHurt));
+                } else {
+                    hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))), 99999);
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -280,8 +317,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(FakeOffspringEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			RandomlyDropFakeeggProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-		}
+            LevelAccessor world = this.level();
+            if (Math.random() < 0.5 && world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, this.getX(), this.getY(), this.getZ(), new ItemStack(CaerulaArborModItems.FAKE_EGG.get()));
+                    entityToSpawn.setPickUpDelay(10);
+                    _level.addFreshEntity(entityToSpawn);
+                }
+            }
+        }
 	}
 
 	public String getSyncedAnimation() {

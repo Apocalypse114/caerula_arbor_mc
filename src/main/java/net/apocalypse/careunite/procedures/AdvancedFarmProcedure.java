@@ -26,7 +26,7 @@ public class AdvancedFarmProcedure {
                     _bs.getValue(_property);
                     try {
                         _bs = _bs.setValue(_property, (Comparable) entry.getValue());
-                    } catch (Exception e) {
+                    } catch (Exception ignored) {
                     }
                 }
             }

@@ -1,6 +1,20 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.context.UseOnContext;
@@ -16,14 +30,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.MopTrailProcedure;
-import net.apocalypse.careunite.procedures.CauseLeastSanityProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 
 import java.util.List;
 
 import com.google.common.collect.Multimap;
 import com.google.common.collect.ImmutableMultimap;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class TrailMopItem extends Item {
 	public TrailMopItem() {
@@ -44,8 +57,23 @@ public class TrailMopItem extends Item {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		itemstack.hurtAndBreak(2, entity, i -> i.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-		CauseLeastSanityProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
-		return true;
+        LevelAccessor world = entity.level();
+        if (entity != null) {
+            DeductPlayerSanityProcedure.execute(entity, 40);
+            new Object() {
+                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), entity.getX(), (entity.getY() + 0.5 * entity.getBbHeight()), entity.getZ(), 12, 0.86, 1.2, 0.86, 0.1);
+                    final int tick2 = ticks;
+                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                        if (timedlooptotal > timedloopiterator + 1) {
+                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                        }
+                    });
+                }
+            }.timedLoop(0, 3, 5);
+        }
+        return true;
 	}
 
 	@Override
@@ -94,7 +122,57 @@ public class TrailMopItem extends Item {
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		super.useOn(context);
-		return MopTrailProcedure.execute(context.getLevel(), context.getClickedPos().getX(), context.getClickedPos().getY(), context.getClickedPos().getZ(), context.getLevel().getBlockState(context.getClickedPos()), context.getPlayer(),
-				context.getItemInHand());
+        LevelAccessor world = context.getLevel();
+        double x = context.getClickedPos().getX();
+        double y = context.getClickedPos().getY();
+        double z = context.getClickedPos().getZ();
+        BlockState blockstate = context.getLevel().getBlockState(context.getClickedPos());
+        Entity entity = context.getPlayer();
+        ItemStack itemstack = context.getItemInHand();
+        if (entity == null)
+            return InteractionResult.PASS;
+        double rate = 0;
+        if (blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_INIT.get()) {
+            rate = 0.9;
+        } else if (blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWING.get()) {
+            rate = 0.65;
+        } else if (blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWN.get() || blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_STOP.get()) {
+            rate = 0.5;
+        } else if (blockstate.getBlock() == CaerulaArborModBlocks.SEA_TRAIL_SOLID.get() || blockstate.getBlock() == CaerulaArborModBlocks.TRAIL_PULSE.get()) {
+            rate = 0.33;
+        }
+        if (rate > 0) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.brush.brushing.generic")), SoundSource.PLAYERS, 1, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.brush.brushing.generic")), SoundSource.PLAYERS, 1, 1, false);
+                }
+            }
+            if (Math.random() < rate) {
+BlockPos _pos = BlockPos.containing(x, y, z);
+Block.dropResources(world.getBlockState(_pos), world, BlockPos.containing(x + 0.5, y, z + 0.5), null);
+world.destroyBlock(_pos, false);
+}
+            if (!(new Object() {
+                public boolean checkGamemode(Entity _ent) {
+                    if (_ent instanceof ServerPlayer _serverPlayer) {
+                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                    }
+                    return false;
+                }
+            }.checkGamemode(entity))) {
+ItemStack _ist = itemstack;
+if (_ist.hurt(1, RandomSource.create(), null)) {
+_ist.shrink(1);
+_ist.setDamageValue(0);
+}
+}
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 }

@@ -1,44 +1,22 @@
 package net.apocalypse.careunite.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.util.Mth;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.components.PlainTextButton;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.world.inventory.EvoTreeMenu;
-import net.apocalypse.careunite.procedures.IfSilenceProcedure;
-import net.apocalypse.careunite.procedures.IfCanSublimeProcedure;
-import net.apocalypse.careunite.procedures.GwtFinishedBreedProcedure;
-import net.apocalypse.careunite.procedures.GetStraSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetStraSilenceProcedure;
-import net.apocalypse.careunite.procedures.GetStraMigProcedure;
-import net.apocalypse.careunite.procedures.GetStraGrowProcedure;
-import net.apocalypse.careunite.procedures.GetStraBreedProcedure;
-import net.apocalypse.careunite.procedures.GetStartedSilenceProcedure;
-import net.apocalypse.careunite.procedures.GetSilenceSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetSilenceMigrationProcedure;
-import net.apocalypse.careunite.procedures.GetSilenceGrowProcedure;
-import net.apocalypse.careunite.procedures.GetSilenceBreedProcedure;
-import net.apocalypse.careunite.procedures.GetFinishedSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetFinishedMigProcedure;
-import net.apocalypse.careunite.procedures.GetFinishedGrowProcedure;
-import net.apocalypse.careunite.procedures.GetEvoSublimationProcedure;
-import net.apocalypse.careunite.procedures.GetDescrSubsisProcedure;
-import net.apocalypse.careunite.procedures.GetDescrMigraProcedure;
-import net.apocalypse.careunite.procedures.GetDescrGrowProcedure;
-import net.apocalypse.careunite.procedures.GetDescrBreedProcedure;
-import net.apocalypse.careunite.network.EvoTreeButtonMessage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.network.EvoTreeButtonMessage;
+import net.apocalypse.careunite.world.inventory.EvoTreeMenu;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.PlainTextButton;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 
 public class EvoTreeScreen extends AbstractContainerScreen<EvoTreeMenu> {
 	private final static HashMap<String, Object> guistate = EvoTreeMenu.guistate;
@@ -64,25 +42,25 @@ public class EvoTreeScreen extends AbstractContainerScreen<EvoTreeMenu> {
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 		this.renderTooltip(guiGraphics, mouseX, mouseY);
 		if (mouseX > leftPos + 33 && mouseX < leftPos + 158 && mouseY > topPos + 108 && mouseY < topPos + 140)
-			guiGraphics.renderTooltip(font, Component.literal(GetDescrGrowProcedure.execute(world)), mouseX, mouseY);
+			guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_grow.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_grow))).getString())), mouseX, mouseY);
 		if (mouseX > leftPos + 33 && mouseX < leftPos + 158 && mouseY > topPos + 68 && mouseY < topPos + 100)
-			guiGraphics.renderTooltip(font, Component.literal(GetDescrBreedProcedure.execute(world)), mouseX, mouseY);
+			guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_breed.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_breed))).getString())), mouseX, mouseY);
 		if (mouseX > leftPos + 33 && mouseX < leftPos + 158 && mouseY > topPos + 28 && mouseY < topPos + 61)
-			guiGraphics.renderTooltip(font, Component.literal(GetDescrSubsisProcedure.execute(world)), mouseX, mouseY);
+			guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_subsisting.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting))).getString())), mouseX, mouseY);
 		if (mouseX > leftPos + 33 && mouseX < leftPos + 158 && mouseY > topPos + 148 && mouseY < topPos + 181)
-			guiGraphics.renderTooltip(font, Component.literal(GetDescrMigraProcedure.execute(world)), mouseX, mouseY);
-		if (IfSilenceProcedure.execute(world))
+			guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_migration.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_migration))).getString())), mouseX, mouseY);
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0))
 			if (mouseX > leftPos + 176 && mouseX < leftPos + 200 && mouseY > topPos + 33 && mouseY < topPos + 57)
-				guiGraphics.renderTooltip(font, Component.literal(GetSilenceSubsisProcedure.execute(world)), mouseX, mouseY);
-		if (IfSilenceProcedure.execute(world))
+				guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_subsisting.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 5))).getString())), mouseX, mouseY);
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0))
 			if (mouseX > leftPos + 175 && mouseX < leftPos + 196 && mouseY > topPos + 116 && mouseY < topPos + 133)
-				guiGraphics.renderTooltip(font, Component.literal(GetSilenceGrowProcedure.execute(world)), mouseX, mouseY);
-		if (IfSilenceProcedure.execute(world))
+				guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_grow.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 5))).getString())), mouseX, mouseY);
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0))
 			if (mouseX > leftPos + 175 && mouseX < leftPos + 193 && mouseY > topPos + 78 && mouseY < topPos + 92)
-				guiGraphics.renderTooltip(font, Component.literal(GetSilenceBreedProcedure.execute(world)), mouseX, mouseY);
-		if (IfSilenceProcedure.execute(world))
+				guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_breed.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 5))).getString())), mouseX, mouseY);
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0))
 			if (mouseX > leftPos + 175 && mouseX < leftPos + 199 && mouseY > topPos + 151 && mouseY < topPos + 175)
-				guiGraphics.renderTooltip(font, Component.literal(GetSilenceMigrationProcedure.execute(world)), mouseX, mouseY);
+				guiGraphics.renderTooltip(font, Component.literal((Component.translatable(("item.caerula_arbor_reunite.sample_migration.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 5))).getString())), mouseX, mouseY);
 	}
 
 	@Override
@@ -91,28 +69,48 @@ public class EvoTreeScreen extends AbstractContainerScreen<EvoTreeMenu> {
 		RenderSystem.enableBlend();
 		RenderSystem.defaultBlendFunc();
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 40, Mth.clamp((int) GetFinishedSubsisProcedure.execute(world) * 161, 0, 161), 0, 161, 8, 322, 8);
+        double result2 = 0;
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4) {
+            result2 = 1;
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 40, Mth.clamp((int) result2 * 161, 0, 161), 0, 161, 8, 322, 8);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 80, Mth.clamp((int) GwtFinishedBreedProcedure.execute(world) * 161, 0, 161), 0, 161, 8, 322, 8);
+        double result4 = 0;
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
+            result4 = 1;
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 80, Mth.clamp((int) result4 * 161, 0, 161), 0, 161, 8, 322, 8);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 120, Mth.clamp((int) GetFinishedGrowProcedure.execute(world) * 161, 0, 161), 0, 161, 8, 322, 8);
+        double result = 0;
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+            result = 1;
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 120, Mth.clamp((int) result * 161, 0, 161), 0, 161, 8, 322, 8);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 160, Mth.clamp((int) GetFinishedMigProcedure.execute(world) * 161, 0, 161), 0, 161, 8, 322, 8);
+        double result1 = 0;
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration >= 4) {
+            result1 = 1;
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_arrow.png"), this.leftPos + 14, this.topPos + 160, Mth.clamp((int) result1 * 161, 0, 161), 0, 161, 8, 322, 8);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete_subs.png"), this.leftPos + 32, this.topPos + 28, Mth.clamp((int) GetStraSubsisProcedure.execute(world) * 128, 0, 512), 0, 128, 32, 640, 32);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete_subs.png"), this.leftPos + 32, this.topPos + 28, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting) * 128, 0, 512), 0, 128, 32, 640, 32);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete.png"), this.leftPos + 32, this.topPos + 68, Mth.clamp((int) GetStraBreedProcedure.execute(world) * 128, 0, 512), 0, 128, 32, 640, 32);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete.png"), this.leftPos + 32, this.topPos + 68, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_breed) * 128, 0, 512), 0, 128, 32, 640, 32);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete_grow.png"), this.leftPos + 32, this.topPos + 108, Mth.clamp((int) GetStraGrowProcedure.execute(world) * 128, 0, 512), 0, 128, 32, 640, 32);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete_grow.png"), this.leftPos + 32, this.topPos + 108, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_grow) * 128, 0, 512), 0, 128, 32, 640, 32);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete_mig.png"), this.leftPos + 32, this.topPos + 148, Mth.clamp((int) GetStraMigProcedure.execute(world) * 128, 0, 512), 0, 128, 32, 640, 32);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/evo_complete_mig.png"), this.leftPos + 32, this.topPos + 148, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_migration) * 128, 0, 512), 0, 128, 32, 640, 32);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/side_arrow.png"), this.leftPos + 176, this.topPos + 42, 0, Mth.clamp((int) GetStartedSilenceProcedure.execute(world) * 123, 0, 123), 39, 123, 39, 246);
+        double result3 = 0;
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 1) {
+            result3 = 1;
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/side_arrow.png"), this.leftPos + 176, this.topPos + 42, 0, Mth.clamp((int) result3 * 123, 0, 123), 39, 123, 39, 246);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/silence.png"), this.leftPos + 208, this.topPos + 86, Mth.clamp((int) GetStraSilenceProcedure.execute(world) * 29, 0, 116), 0, 29, 33, 145, 33);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/silence.png"), this.leftPos + 208, this.topPos + 86, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_silence) * 29, 0, 116), 0, 29, 33, 145, 33);
 
-		if (IfCanSublimeProcedure.execute(world)) {
-			guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/sublimation.png"), this.leftPos + 239, this.topPos + 87, Mth.clamp((int) GetEvoSublimationProcedure.execute(world) * 28, 0, 112), 0, 28, 32, 140, 32);
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation)) {
+			guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/sublimation.png"), this.leftPos + 239, this.topPos + 87, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation) * 28, 0, 112), 0, 28, 32, 140, 32);
 		}
 		RenderSystem.disableBlend();
 	}

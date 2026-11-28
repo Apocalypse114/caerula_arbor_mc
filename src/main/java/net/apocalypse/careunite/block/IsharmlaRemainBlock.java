@@ -1,7 +1,28 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.entity.SkadiCorruptedEntity;
+import net.apocalypse.careunite.entity.SkadiEntity;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.IsharmlaLinkPtcToEntityProcedure;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -16,12 +37,6 @@ import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
@@ -32,7 +47,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.IsharmlaRemainActivateProcedure;
+import java.util.Comparator;
 
 public class IsharmlaRemainBlock extends Block {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 1);
@@ -151,7 +166,94 @@ public class IsharmlaRemainBlock extends Block {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = IsharmlaRemainActivateProcedure.execute(world, x, y, z, blockstate, entity);
-		return result;
+        InteractionResult result = InteractionResult.PASS;
+        if (entity != null) {
+            double stat = 0;
+            Entity skadi = null;
+            if (world.getEntitiesOfClass(SkadiCorruptedEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).isEmpty()) {
+                stat = blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip3 ? blockstate.getValue(_getip3) : -1;
+                if (stat == 0) {
+                    if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.WHIRL_EYE.get()
+                            && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.CAERULA_HEART.get()) {
+                        skadi = world.getEntitiesOfClass(SkadiEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
+                            Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                                return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                            }
+                        }.compareDistOf((double) x, (double) y, (double) z)).findFirst().orElse(null);
+                        if (skadi == null) {
+                            if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                                _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.isharmla_remain.fail").getString())), true);
+                            result = InteractionResult.FAIL;
+                        } else {
+                            LivingEntity _entity = (LivingEntity) skadi;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ISHARMLA_CURSE.get(), 99999, 0));
+                            IsharmlaLinkPtcToEntityProcedure.execute(world, x, y, z, skadi);
+                            if ((LevelAccessor) world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_place")), SoundSource.BLOCKS, 3, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_place")), SoundSource.BLOCKS, 3, 1, false);
+                                }
+                            }
+                            ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                            ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).shrink(1);
+                            if ((Entity) entity instanceof ServerPlayer _player) {
+                                Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:unlock_calamity"));
+                                AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
+                                if (!_ap.isDone()) {
+                                    for (String criteria : _ap.getRemainingCriteria())
+                                        _player.getAdvancements().award(_adv, criteria);
+                                }
+                            }
+                            for (int index0 = 0; index0 < 3; index0++) {
+                                for (int index1 = 0; index1 < 3; index1++) {
+                                    for (int index2 = 0; index2 < 3; index2++) {
+                                        int _value = 1;
+                                        BlockPos _pos = BlockPos.containing((double) x + index0 - 1, (double) y + index1 - 1, (double) z + index2 - 1);
+                                        BlockState _bs = world.getBlockState(_pos);
+                                        if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                                            world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                                    }
+                                }
+                            }
+                            result = InteractionResult.SUCCESS;
+                        }
+                    } else if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                            && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                        if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.isharmla_remain.notice").getString())), true);
+                    }
+                } else if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.TEAR_ISHARMLA.get()) {
+                    if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.totem.use")), SoundSource.BLOCKS, 3, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.totem.use")), SoundSource.BLOCKS, 3, 1, false);
+                        }
+                    }
+                    ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                    if ((LevelAccessor) world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, ((double) x + 0.5), ((double) y + 0.5), ((double) z + 0.5), 24, 1, 1, 1, 0.1);
+                    for (int index3 = 0; index3 < 3; index3++) {
+                        for (int index4 = 0; index4 < 3; index4++) {
+                            for (int index5 = 0; index5 < 3; index5++) {
+                                int _value = 0;
+                                BlockPos _pos = BlockPos.containing((double) x + index3 - 1, (double) y + index4 - 1, (double) z + index5 - 1);
+                                BlockState _bs = world.getBlockState(_pos);
+                                if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                            }
+                        }
+                    }
+                    result = InteractionResult.SUCCESS;
+                } else if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                        && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                    if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                        _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.isharmla_remain.reset").getString())), true);
+                }
+            }
+        }
+        return result;
 	}
 }

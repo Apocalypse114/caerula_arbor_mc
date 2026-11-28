@@ -1,20 +1,15 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.RemovesBrutePowerBuffProcedure;
-import net.apocalypse.careunite.procedures.BruteAxeHitProcedure;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -50,8 +45,16 @@ public class BruteAxeItem extends AxeItem {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		BruteAxeHitProcedure.execute(sourceentity);
-		return retval;
+        double amp = 0;
+        if ((Entity) sourceentity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.BRUTE_POWER.get())) {
+            amp = Math.min((Entity) sourceentity instanceof LivingEntity _livEnt && _livEnt.hasEffect(CaerulaArborModMobEffects.BRUTE_POWER.get()) ? _livEnt.getEffect(CaerulaArborModMobEffects.BRUTE_POWER.get()).getAmplifier() : 0, 5);
+            if ((Entity) sourceentity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.BRUTE_POWER.get(), 100, (int) (amp + 1)));
+        } else {
+            if ((Entity) sourceentity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.BRUTE_POWER.get(), 100, 0));
+        }
+        return retval;
 	}
 
 	@Override
@@ -83,6 +86,11 @@ public class BruteAxeItem extends AxeItem {
 	@Override
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
-		RemovesBrutePowerBuffProcedure.execute(entity);
-	}
+        if (entity == null)
+            return;
+        if (!((entity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.BRUTE_AXE.get()) : false)) {
+            if (entity instanceof LivingEntity _entity)
+                _entity.removeEffect(CaerulaArborModMobEffects.BRUTE_POWER.get());
+        }
+    }
 }

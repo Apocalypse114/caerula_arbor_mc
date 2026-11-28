@@ -1,6 +1,20 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +23,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -28,15 +41,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.InteractionResult;
@@ -51,12 +55,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.WanderingTradingProcedure;
-import net.apocalypse.careunite.procedures.WanderingTicksProcedure;
-import net.apocalypse.careunite.procedures.WanderingSummonLlamaProcedure;
-import net.apocalypse.careunite.procedures.WanderingNotActioningProcedure;
-import net.apocalypse.careunite.procedures.WanderingAddPhaseProcedure;
-import net.apocalypse.careunite.procedures.CauseSanityProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
@@ -64,13 +62,11 @@ import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.CaerulaArborMod;
 import javax.annotation.Nullable;
 
-import java.util.EnumSet;
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
+
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.sounds.SoundSource;
-import java.util.UUID;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.particles.ParticleTypes;
@@ -214,14 +210,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			public boolean canUse(){
 				return OceanizedWanderingTraderEntity.this.phase() > 0 
 					&& OceanizedWanderingTraderEntity.this.level().getDifficulty() != Difficulty.PEACEFUL
-					&& WanderingNotActioningProcedure.execute(OceanizedWanderingTraderEntity.this)
+					&& wanderingNotActioning(OceanizedWanderingTraderEntity.this)
 					&& super.canUse();
 			}
 			@Override
 			public boolean canContinueToUse(){
 				return OceanizedWanderingTraderEntity.this.phase() > 0 
 					&& OceanizedWanderingTraderEntity.this.level().getDifficulty() != Difficulty.PEACEFUL
-					&& WanderingNotActioningProcedure.execute(OceanizedWanderingTraderEntity.this)
+					&& wanderingNotActioning(OceanizedWanderingTraderEntity.this)
 					&& super.canContinueToUse();
 			}
 			@Override
@@ -234,13 +230,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			@Override
 			public boolean canUse() {
 				Entity entity = OceanizedWanderingTraderEntity.this;
-				return super.canUse() && WanderingNotActioningProcedure.execute(entity);
+				return super.canUse() && wanderingNotActioning(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
 				Entity entity = OceanizedWanderingTraderEntity.this;
-				return super.canUse() && WanderingNotActioningProcedure.execute(entity);
+				return super.canUse() && wanderingNotActioning(entity);
 			}
 		});
 		this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -289,7 +285,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			LivingEntity livingentity = this.mob.getTarget();
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
-				return this.mob.phase() < 1 && WanderingNotActioningProcedure.execute(this.mob);
+				return this.mob.phase() < 1 && wanderingNotActioning(this.mob);
 			} else {
 				return false;
 			}
@@ -403,7 +399,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				super.setHealth(h);
 				return;
 			}
-			if (WanderingAddPhaseProcedure.execute(this)){
+            boolean result = false;
+            if (this != null) {
+                double p = 0;
+                p = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
+                if (p == 0) {
+                    if (this instanceof OceanizedWanderingTraderEntity) {
+                        ((OceanizedWanderingTraderEntity) this).setAnimation("to_2");
+                    }
+                    if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_ACTION_TICK, 13);
+                    if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_PHASE, 1);
+                    if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                        _livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE)
+                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 13, 9, false, false));
+                    result = true;
+                }
+            }
+            if (result){
 				super.setHealth(this.getMaxHealth());
 				return;
 			}
@@ -414,8 +430,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		WanderingSummonLlamaProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI) {
+                _datEntSetI.getEntityData().set(DATA_TRADE_LEFT, Mth.nextInt(RandomSource.create(), 8, 16));
+                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                    for (int index0 = 0; index0 < 2; index0++) {
+                        Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_LLAMA.get().spawn(_level, BlockPos.containing(this.getX() + Mth.nextInt(RandomSource.create(), -2, 2), this.getY(), this.getZ() + Mth.nextInt(RandomSource.create(), -2, 2)), MobSpawnType.MOB_SUMMONED);
+                        if (entityToSpawn instanceof Mob mob) {
+                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                            EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                            mob.setLeashedTo(this, true);
+                            _datEntSetI.putLlama(mob);
+                        }
+                    }
+                }
+            }
+        }
+        return retval;
 	}
 
 	@Override
@@ -478,14 +509,307 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return WanderingTradingProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        double trd = 0;
+        trd = entity instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRADE_LEFT) : 0;
+        if (wanderingNotActioning(entity) && (entity instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0) == 0 && trd > 0) {
+            if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.REDSTONE_INGOT.get()) {
+                if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getCount() >= 16) {
+                    ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(16);
+                    if (entity instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_TRADE_TICK, 15);
+                    if (entity instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_ACTION_TICK, 15);
+                    if (entity instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_TRADE_LEFT, (int) (trd - 1));
+                    if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.yes")), SoundSource.HOSTILE, 1,
+                                    (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.yes")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                        }
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.no")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.no")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                    }
+                }
+                return InteractionResult.FAIL;
+            }
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		WanderingTicksProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double cooldown = 0;
+            double phase = 0;
+            double curAction = 0;
+            double actionT = 0;
+            double nextAction = 0;
+            double invis = 0;
+            double trdT = 0;
+            boolean isFighting = false;
+            invis = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_INVISIBLE_TICK) : 0;
+            if (invis == 300) {
+                if ((Entity) this instanceof OceanizedWanderingTraderEntity animatable)
+                    animatable.setTexture("wandering_trader_empty");
+            } else if (invis == 1) {
+                if ((Entity) this instanceof OceanizedWanderingTraderEntity animatable)
+                    animatable.setTexture("wandering_trader");
+            }
+            if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_INVISIBLE_TICK, (int) (invis - 1));
+            if (isAlive()) {
+                phase = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                actionT = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_ACTION_TICK) : 0;
+                curAction = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_CURRENT_ACTION) : 0;
+                if (actionT > 0) {
+                    if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_ACTION_TICK, (int) (actionT - 1));
+                }
+                if (phase == 0) {
+                    if (actionT > 0) {
+                        trdT = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRADE_TICK) : 0;
+                        if (trdT > 0) {
+                            if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_TRADE_TICK, (int) (trdT - 1));
+                            if (trdT == 4) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.trade")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.trade")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15),
+                                                false);
+                                    }
+                                }
+                                if (world instanceof ServerLevel _level) {
+                                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TRADER_BOX.get()));
+                                    entityToSpawn.setPickUpDelay(5);
+                                    entityToSpawn.setUnlimitedLifetime();
+                                    _level.addFreshEntity(entityToSpawn);
+                                }
+                            }
+                        } else if (curAction == 0) {
+                            if (actionT == 15) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.item.pickup")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.item.pickup")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                            }
+                            if (actionT == 7 || actionT == 10) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.eat")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.eat")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                                EatEnchComplChitinAppleProcedure.execute(this);
+                            }
+                        } else if (curAction == 1) {
+                            if (actionT == 16) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.item.pickup")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.item.pickup")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                            }
+                            if (actionT == 10) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.drink_potion")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.drink_potion")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                            }
+                            if (actionT == 5) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.drink_potion")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.drink_potion")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 300, 79, false, false));
+                                if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_INVISIBLE_TICK, 300);
+                            }
+                        } else if (curAction == 2) {
+                            if (actionT == 17) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.return")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.return")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                            }
+                            if (actionT == 8) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.thunder")), SoundSource.HOSTILE, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.thunder")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                                if ((Entity) this instanceof OceanizedWanderingTraderEntity trd) {
+                                    LivingEntity llama = trd.lightLlama();
+                                    if (llama != null) {
+                                        if (world instanceof ServerLevel _level) {
+                                            LightningBolt entityToSpawn = EntityType.LIGHTNING_BOLT.create(_level);
+                                            entityToSpawn.moveTo(llama.position());
+                                            entityToSpawn.setVisualOnly(true);
+                                            _level.addFreshEntity(entityToSpawn);
+                                            llama.thunderHit(_level, entityToSpawn);
+                                        }
+                                    }
+                                }
+                            }
+                        } else if (curAction == 3) {
+                            if (actionT == 6) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.reappeared")), SoundSource.HOSTILE, (float) 1.5,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wandering_trader.reappeared")), SoundSource.HOSTILE, (float) 1.5,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                                if (this != null) {
+                                    if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetL) {
+                                        if (world instanceof ServerLevel _level) {
+                                            Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_LLAMA.get().spawn(_level, BlockPos.containing(x + Mth.nextInt(RandomSource.create(), -2, 2), y, z + Mth.nextInt(RandomSource.create(), -2, 2)), MobSpawnType.MOB_SUMMONED);
+                                            if (entityToSpawn instanceof Mob mob) {
+                                                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                                EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                                                _level.sendParticles(ParticleTypes.CLOUD, mob.getX(), mob.getY(), mob.getZ(), 8, 0.75, 0.75, 0.75, 0.1);
+                                                mob.setLeashedTo(this, true);
+                                                _datEntSetL.putLlama(mob);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_ACTION_TICK, 0);
+                        }
+                    } else {
+                        cooldown = (Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_ACTION_COOLDOWN) : 0;
+                        isFighting = !(enemy == null) && enemy.isAlive();
+                        if (!isFighting && tickCount % 10 == 5) {
+							if (this != null) {
+								Entity plr = null;
+								if (((Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0) > 0) {
+									if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetL)
+										_datEntSetL.getEntityData().set(DATA_SHOW_BOARD, false);
+								} else if (((Entity) this instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRADE_LEFT) : 0) <= 0) {
+									if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetL)
+										_datEntSetL.getEntityData().set(DATA_SHOW_BOARD, false);
+								} else {
+									plr = world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y, z), 16, 16, 16), e -> true).stream().sorted(new Object() {
+										Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+											return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+										}
+									}.compareDistOf(x, y, z)).findFirst().orElse(null);
+									if (!(plr == null)) {
+										if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetL) {
+											LivingEntity _livEnt = (LivingEntity) plr;
+											_datEntSetL.getEntityData().set(DATA_SHOW_BOARD, _livEnt.getMainHandItem().getItem() == CaerulaArborModItems.REDSTONE_INGOT.get());
+										}
+									} else {
+										if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetL)
+											_datEntSetL.getEntityData().set(DATA_SHOW_BOARD, false);
+									}
+								}
+							}
+						}
+                        if (cooldown > 0) {
+                            if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_ACTION_COOLDOWN, (int) (cooldown - 1));
+                        } else if (isFighting) {
+                            if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_ACTION_COOLDOWN, 160);
+                            double res = -1;
+                            if (this != null) {
+                                List<Integer> candidate = new ArrayList<>();
+                                if (curAction != 0) {
+                                    boolean result = false;
+                                    if ((Entity) this instanceof LivingEntity living) {
+                                        AttributeInstance ins = living.getAttribute(CaerulaArborModAttributes.LAYERED_BARRIER.get());
+                                        if (ins != null) {
+                                            result = ins.getBaseValue() <= 1;
+                                        }
+                                    }
+                                    if (result) candidate.add(0);
+                                }
+                                if (curAction != 1 && (Entity) this instanceof OceanizedWanderingTraderEntity trd && !trd.isGunmu())
+                                    candidate.add(1);
+                                if (curAction != 2 && (Entity) this instanceof OceanizedWanderingTraderEntity trd && trd.lightLlama() != null)
+                                    candidate.add(2);
+                                if (curAction != 3 && (Entity) this instanceof OceanizedWanderingTraderEntity trd && trd.canSummonLLama())
+                                    candidate.add(3);
+                                if (!candidate.isEmpty()) {
+                                    res = candidate.get(Mth.nextInt(level().random, 0, candidate.size() - 1));
+                                }
+                            }
+                            nextAction = res;
+                            if (nextAction > -0.5) {
+                                if (nextAction == 0) {
+                                    actionT = 20;
+                                } else if (nextAction == 1) {
+                                    actionT = 20;
+                                } else if (nextAction == 2) {
+                                    actionT = 30;
+                                } else {
+                                    actionT = 15;
+                                }
+                                if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_CURRENT_ACTION, (int) nextAction);
+                                if ((Entity) this instanceof OceanizedWanderingTraderEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_ACTION_TICK, (int) actionT);
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, (int) actionT, 9, false, false));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -635,5 +959,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (entityData.get(DATA_ACTION_TICK) <= 0) return -1;
 		if (entityData.get(DATA_TRADE_TICK) > 0) return 99;
 		return entityData.get(DATA_CURRENT_ACTION);
+	}
+
+	private static boolean wanderingNotActioning(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof OceanizedWanderingTraderEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWanderingTraderEntity.DATA_ACTION_TICK) : 0) <= 0;
 	}
 }

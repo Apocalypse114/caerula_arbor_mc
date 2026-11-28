@@ -1,6 +1,16 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +18,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -53,10 +62,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.WarriorSkillProcedure;
-import net.apocalypse.careunite.procedures.WarriorShieldHitProcedure;
-import net.apocalypse.careunite.procedures.TameWarriorPriestJProcedure;
-import net.apocalypse.careunite.procedures.InquisitionDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import java.util.List;
@@ -148,7 +153,40 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		boolean flag = super.hurt(source, amount);
-		if(flag) WarriorShieldHitProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, source.getEntity());
+		if(flag) {
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            Entity sourceentity = source.getEntity();
+            if (this != null && sourceentity != null) {
+                if (isAlive() && sourceentity.isAlive()) {
+                    if ((sourceentity != null ? distanceTo(sourceentity) : -1) <= 2.4 && ((Entity) this instanceof JuniorWarriorPriestEntity _datEntI ? _datEntI.getEntityData().get(DATA_skill_p) : 0) <= 0) {
+                        if (this instanceof JuniorWarriorPriestEntity) {
+                            ((JuniorWarriorPriestEntity) this).setAnimation("animation.warriorpriest.shieldattack");
+                        }
+                        if ((Entity) this instanceof JuniorWarriorPriestEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skill_p, 200);
+                        CaerulaArborMod.queueServerWork(15, () -> {
+                            if (sourceentity.isAlive()) {
+                                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("intentionally_empty")), SoundSource.HOSTILE, (float) 2.5, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("intentionally_empty")), SoundSource.HOSTILE, (float) 2.5, 1, false);
+                                    }
+                                }
+                                sourceentity.hurt(
+                                        new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), this),
+                                        (float) (((Entity) this instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
+                                sourceentity.push(0, 0.25, 0);
+                            }
+                        });
+                    }
+                }
+            }
+        }
 		return flag;
 	}
 
@@ -222,14 +260,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return TameWarriorPriestJProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if (EmployWildInquisitionProcedure.execute(world, x, y, z, entity, sourceentity, new ItemStack(CaerulaArborModItems.TREATY_COPPER.get()))) {
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		WarriorSkillProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            double sklp1 = 0;
+            if (isAlive()) {
+                sklp1 = (Entity) this instanceof JuniorWarriorPriestEntity _datEntI ? _datEntI.getEntityData().get(DATA_skill_p) : 0;
+                if (sklp1 > 0) {
+                    if ((Entity) this instanceof JuniorWarriorPriestEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skill_p, (int) (sklp1 - 1));
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

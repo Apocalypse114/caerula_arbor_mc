@@ -1,6 +1,18 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.GetHealthPercProcedure;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.TooltipFlag;
@@ -12,12 +24,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.SkadiSwordRangedProcedure;
-import net.apocalypse.careunite.procedures.SkadiSwordBonusProcedure;
-
+import java.util.Comparator;
 import java.util.List;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class SkadiSwordItem extends SwordItem {
 	public SkadiSwordItem() {
@@ -51,8 +64,44 @@ public class SkadiSwordItem extends SwordItem {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		SkadiSwordRangedProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, sourceentity);
-		return retval;
+        LevelAccessor world = entity.level();
+        if (entity != null && sourceentity != null) {
+            double damage = 0;
+            double r = 0;
+            Entity enemy = null;
+            Entity target = null;
+            r = 3;
+            enemy = ((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.getLastHurtMob() : null;
+            damage = (Entity) sourceentity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+            final Vec3 _center = new Vec3(entity.getX(), entity.getY(), entity.getZ());
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (!(entityiterator instanceof LivingEntity)) {
+                    continue;
+                }
+                if (!(entityiterator instanceof Monster)) {
+                    if (!(((Entity) entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity)) {
+                        continue;
+                    }
+                }
+                if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
+                    if (!(entityiterator == enemy)) {
+                        continue;
+                    }
+                }
+                if (entityiterator == sourceentity) {
+                    continue;
+                }
+                if (entityiterator == entity) {
+                    continue;
+                }
+                if (entity.distanceTo(entityiterator) <= r && EnemyTargets.forIrene(entityiterator, entity)) {
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), sourceentity),
+                            (float) damage);
+                }
+            }
+        }
+        return retval;
 	}
 
 	@Override
@@ -71,8 +120,18 @@ public class SkadiSwordItem extends SwordItem {
 	@Override
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected)
-			SkadiSwordBonusProcedure.execute(entity);
+		if (selected) {
+            if (entity == null)
+                return;
+            if (GetHealthPercProcedure.execute(entity) >= 0.5) {
+                if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.BOOST_OF_SILENCE.get()))) {
+                    if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.BOOST_OF_SILENCE.get(), 10, 6, false, false));
+                    if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_REACH.get(), 10, 2, false, false));
+                }
+            }
+        }
 	}
 
 	@Override

@@ -22,7 +22,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
-import net.apocalypse.careunite.procedures.GetLightProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.Entity;

@@ -1,6 +1,8 @@
 
 package net.apocalypse.careunite.item;
 
+import com.susen36.babel.util.EPUtils;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.TooltipFlag;
@@ -10,7 +12,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.ClearPlayerLessArmorProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
 import java.util.List;
@@ -56,7 +57,11 @@ public class TidelinkedShieldItem extends ShieldItem {
 	@Override
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected)
-			ClearPlayerLessArmorProcedure.execute(entity);
+		if (selected) {
+            if (entity == null)
+                return;
+            if (entity instanceof LivingEntity _entity)
+                EPUtils.healCorrosion(_entity, 9999);
+        }
 	}
 }

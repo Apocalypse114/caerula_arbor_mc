@@ -1,23 +1,28 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.OnEatAlchemySpotlessProcedure;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.procedures.IsAlchemistSuitProcedure;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.client.gui.screens.Screen;
 
 public class SpotlessAlchemyBaseItem extends Item {
 	public SpotlessAlchemyBaseItem() {
@@ -44,7 +49,22 @@ public class SpotlessAlchemyBaseItem extends Item {
 	@Override
 	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
 		ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-		OnEatAlchemySpotlessProcedure.execute(world, entity);
-		return retval;
+        if (entity != null) {
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get(), 900, 3, false, false));
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 900, 3, false, false));
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 7, false, false));
+            double amount = ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) * 0.5;
+            if((Entity) entity instanceof LivingEntity living){
+                living.heal((float) amount);
+            }
+            if ((Entity) entity instanceof Player _player)
+                _player.giveExperiencePoints(16);
+            if ((LevelAccessor) world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.ALCHEMY_PARTICLE.get(), (entity.getX()), (entity.getY() + 0.9), (entity.getZ()), 32, 0.85, 0.85, 0.85, 0.1);
+        }
+        return retval;
 	}
 }

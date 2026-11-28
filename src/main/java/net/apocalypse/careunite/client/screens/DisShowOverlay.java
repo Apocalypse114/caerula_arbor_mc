@@ -1,6 +1,8 @@
 
 package net.apocalypse.careunite.client.screens;
 
+import net.apocalypse.careunite.core.PlayerEvolution.Nexus;
+import net.apocalypse.careunite.core.PlayerEvolution;
 import org.checkerframework.checker.units.qual.h;
 
 import net.minecraftforge.fml.common.Mod;
@@ -21,10 +23,7 @@ import net.apocalypse.careunite.procedures.HasDisoFleshProcedure;
 import net.apocalypse.careunite.procedures.HasDisoBloodProcedure;
 import net.apocalypse.careunite.procedures.HasDisoAttentionProcedure;
 import net.apocalypse.careunite.procedures.IfShowProcedure;
-import net.apocalypse.careunite.procedures.CanPlayerEvoProcedure;
 
-import net.apocalypse.careunite.procedures.IsNexusNoRejectionSelectedProcedure;
-import net.apocalypse.careunite.procedures.IsNodesTerminateProcedure;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -73,10 +72,10 @@ public class DisShowOverlay {
 				event.getGuiGraphics().blit(FLESH, w - 37, h - 80 + degCos(t * 3 + 180), 0, 0, 32, 32, 32, 32);
 			}
 		}
-		if (CanPlayerEvoProcedure.execute(entity) && IfShowProcedure.execute(entity)){
-			if (IsNodesTerminateProcedure.execute(entity)){
+		if (PlayerEvolution.canEvolve(entity) && IfShowProcedure.execute(entity)){
+			if (PlayerEvolution.isComplete(entity)){
 				event.getGuiGraphics().blit(PEVO_1, w - 32, h - 32, 0, 0, 32, 32, 32, 32);
-			} else if (IsNexusNoRejectionSelectedProcedure.execute(entity)){
+			} else if (Nexus.NO_REJECTION.isSelected(entity)){
 				event.getGuiGraphics().blit(PEVO_0, w - 32, h - 32, 0, 0, 32, 32, 32, 32);
 			}
 		}

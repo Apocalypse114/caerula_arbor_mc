@@ -1,6 +1,20 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.ModGriefSettingsProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.items.ItemHandlerHelper;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +22,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -61,8 +74,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.procedures.InitPigSanityProcedure;
-import net.apocalypse.careunite.procedures.GiveCowBuffProcedure;
-import net.apocalypse.careunite.procedures.CutCowProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -195,14 +206,70 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return CutCowProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if ((((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(Items.SHEARS) : false) && entity instanceof OceanizedCowEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_skill)) {
+            if (entity instanceof OceanizedCowEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_skill, false);
+            if (entity instanceof OceanizedCowEntity animatable)
+                animatable.setTexture("oceanzied_cow_trailless");
+            if ((LevelAccessor) world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.mooshroom.shear")), SoundSource.PLAYERS, 1, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.mooshroom.shear")), SoundSource.PLAYERS, 1, 1, false);
+                }
+            }
+            for (int index0 = 0; index0 < Mth.nextInt(RandomSource.create(), 3, 5); index0++) {
+                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, (y + 0.65), z, new ItemStack(CaerulaArborModBlocks.TRAIL_MUSHROOM.get()));
+                    entityToSpawn.setPickUpDelay(10);
+                    _level.addFreshEntity(entityToSpawn);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.BUCKET
+                && (entity instanceof OceanizedCowEntity _datEntI ? _datEntI.getEntityData().get(DATA_milk_cooldown) : 0) <= 0) {
+            ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+            if ((Entity) sourceentity instanceof Player _player) {
+                ItemStack _setstack = new ItemStack(CaerulaArborModItems.NETHERSEA_MILK.get()).copy();
+                _setstack.setCount(1);
+                ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+            }
+            if (entity instanceof OceanizedCowEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_milk_cooldown, Mth.nextInt(RandomSource.create(), 1200, 2400));
+            if ((LevelAccessor) world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.milk")), SoundSource.PLAYERS, 1, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.milk")), SoundSource.PLAYERS, 1, 1, false);
+                }
+            }
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		GiveCowBuffProcedure.execute(this.level(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double milk = 0;
+            if (!((Entity) this instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.MUTE.get())) && (Entity) this instanceof OceanizedCowEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_skill)
+                    && ModGriefSettingsProcedure.execute(world)) {
+                if (!_datEntL1.hasEffect(CaerulaArborModMobEffects.COW_BUFF.get())) {
+                    if (!_datEntL1.level().isClientSide())
+                        _datEntL1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COW_BUFF.get(), 20, 0, false, false));
+                }
+            }
+            milk = (Entity) this instanceof OceanizedCowEntity _datEntI ? _datEntI.getEntityData().get(DATA_milk_cooldown) : 0;
+            if (milk > 0) {
+                if ((Entity) this instanceof OceanizedCowEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_milk_cooldown, (int) (milk - 1));
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

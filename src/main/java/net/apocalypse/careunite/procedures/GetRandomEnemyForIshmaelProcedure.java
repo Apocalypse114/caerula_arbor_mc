@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,7 +15,7 @@ public class GetRandomEnemyForIshmaelProcedure {
 		Vec3 pos = entity.position();
         AABB area = new AABB(pos.add(-24,-16,-24),pos.add(24,16,24));
         List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, area, e->{
-            return IsValidEnemyForIshmaelProcedure.execute(e, entity)
+            return EnemyTargets.forIshmael(e, entity)
             && e.position().vectorTo(pos).horizontalDistanceSqr()<= 576;
         });
         if(entities.size() <= 0) return null;

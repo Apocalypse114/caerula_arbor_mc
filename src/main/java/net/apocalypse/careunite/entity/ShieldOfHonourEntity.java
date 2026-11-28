@@ -8,7 +8,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -38,11 +37,10 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.ShieldHonourTickProcedure;
-import net.apocalypse.careunite.procedures.IsShieldHonourDurativeProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.procedures.IsAlchemyStunnedProcedure;
 
 public class ShieldOfHonourEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ShieldOfHonourEntity.class, EntityDataSerializers.BOOLEAN);
@@ -118,7 +116,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ShieldOfHonourEntity.this.getZ();
 				Entity entity = ShieldOfHonourEntity.this;
 				Level world = ShieldOfHonourEntity.this.level();
-				return super.canUse() && IsShieldHonourDurativeProcedure.execute(entity);
+				return super.canUse() && isShieldHonourDurative(entity);
 			}
 
 			@Override
@@ -128,7 +126,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ShieldOfHonourEntity.this.getZ();
 				Entity entity = ShieldOfHonourEntity.this;
 				Level world = ShieldOfHonourEntity.this.level();
-				return super.canContinueToUse() && IsShieldHonourDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isShieldHonourDurative(entity);
 			}
 
 		});
@@ -178,8 +176,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		ShieldHonourTickProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            double ddd = 0;
+            ddd = (Entity) this instanceof ShieldOfHonourEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
+            if (ddd > 0) {
+                if ((Entity) this instanceof ShieldOfHonourEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DURA, (int) (ddd - 1));
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -323,5 +328,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isShieldHonourDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		if (IsAlchemyStunnedProcedure.execute(entity)) {
+			return false;
+		}
+		return (entity instanceof ShieldOfHonourEntity _datEntI ? _datEntI.getEntityData().get(ShieldOfHonourEntity.DATA_DURA) : 0) <= 0;
 	}
 }

@@ -1,6 +1,26 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModPotions;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +29,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -37,14 +56,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
@@ -58,18 +69,14 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.WitchSkillsProcedure;
-import net.apocalypse.careunite.procedures.WitchHealFellowsProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.InitWitchMagicResisProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
-import net.apocalypse.careunite.procedures.ShootRandomPotionProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 import javax.annotation.Nullable;
 
+import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.List;
 
 public class OceanziedWitchEntity extends Monster implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanziedWitchEntity.class, EntityDataSerializers.BOOLEAN);
@@ -252,8 +259,124 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		WitchHealFellowsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		if (source.is(DamageTypes.DROWN))
+        LevelAccessor world = this.level();
+        if (this != null) {
+            if (!((Entity) this instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (EnemyTargets.forSeaborn(entityiterator, this)) {
+                        continue;
+                    }
+                    if (Math.random() < 0.33 && IsSeabornProcedure.execute(entityiterator)) {
+                        double xx = entityiterator.getX();
+                        double yy = entityiterator.getY() + entityiterator.getBbHeight();
+                        double zz = entityiterator.getZ();
+                        if (this != null && entityiterator != null) {
+                            double potion = 0;
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(xx, yy, zz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.witch.throw")), SoundSource.HOSTILE, 1, 1);
+                                } else {
+                                    _level.playLocalSound(xx, yy, zz, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.witch.throw")), SoundSource.HOSTILE, 1, 1, false);
+                                }
+                            }
+                            potion = Mth.nextInt(RandomSource.create(), 0, 4);
+                            if (potion == 0) {
+                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                    _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_HEAL.get(), 1, 2));
+                                if (world instanceof ServerLevel projectileLevel) {
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getPotion(Level level, Entity shooter) {
+                                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), CaerulaArborModPotions.SANITY_CURE.get()));
+                                            entityToSpawn.setOwner(shooter);
+                                            return entityToSpawn;
+                                        }
+                                    }.getPotion(projectileLevel, (Entity) this);
+                                    _entityToSpawn.setPos(xx, yy, zz);
+                                    _entityToSpawn.shoot(0, (-1), 0, 1, 0);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                            } else if (potion == 1) {
+                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                    _entity1.addEffect(new MobEffectInstance(MobEffects.HEAL, 1, 2));
+                                if (world instanceof ServerLevel projectileLevel) {
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getPotion(Level level, Entity shooter) {
+                                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.HEALING));
+                                            entityToSpawn.setOwner(shooter);
+                                            return entityToSpawn;
+                                        }
+                                    }.getPotion(projectileLevel, (Entity) this);
+                                    _entityToSpawn.setPos(xx, yy, zz);
+                                    _entityToSpawn.shoot(0, (-1), 0, 1, 0);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                            } else if (potion == 2) {
+                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                    _entity1.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 2));
+                                if (world instanceof ServerLevel projectileLevel) {
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getPotion(Level level, Entity shooter) {
+                                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                            entityToSpawn.setItem(PotionUtils.setPotion(Items.LINGERING_POTION.getDefaultInstance(), Potions.REGENERATION));
+                                            entityToSpawn.setOwner(shooter);
+                                            return entityToSpawn;
+                                        }
+                                    }.getPotion(projectileLevel, (Entity) this);
+                                    _entityToSpawn.setPos(xx, yy, zz);
+                                    _entityToSpawn.shoot(0, (-1), 0, 1, 0);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                            } else if (potion == 3) {
+                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                    _entity1.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
+                                if (world instanceof ServerLevel projectileLevel) {
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getPotion(Level level, Entity shooter) {
+                                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.FIRE_RESISTANCE));
+                                            entityToSpawn.setOwner(shooter);
+                                            return entityToSpawn;
+                                        }
+                                    }.getPotion(projectileLevel, (Entity) this);
+                                    _entityToSpawn.setPos(xx, yy, zz);
+                                    _entityToSpawn.shoot(0, (-1), 0, 1, 0);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                            } else if (potion == 4) {
+                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                    _entity1.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1));
+                                if (world instanceof ServerLevel projectileLevel) {
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getPotion(Level level, Entity shooter) {
+                                            ThrownPotion entityToSpawn = new ThrownPotion(EntityType.POTION, level);
+                                            entityToSpawn.setItem(PotionUtils.setPotion(Items.SPLASH_POTION.getDefaultInstance(), Potions.STRENGTH));
+                                            entityToSpawn.setOwner(shooter);
+                                            return entityToSpawn;
+                                        }
+                                    }.getPotion(projectileLevel, (Entity) this);
+                                    _entityToSpawn.setPos(xx, yy, zz);
+                                    _entityToSpawn.shoot(0, (-1), 0, 1, 0);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                            }
+                        }
+                        if (entityiterator instanceof LivingEntity _entity)
+                            _entity.removeEffect(MobEffects.POISON);
+                        if (entityiterator instanceof LivingEntity _entity)
+                            _entity.removeEffect(MobEffects.WEAKNESS);
+                        if (entityiterator instanceof LivingEntity _entity)
+                            _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                    }
+                }
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 100, 0, false, false));
+            }
+        }
+        if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
 	}
@@ -261,8 +384,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitWitchMagicResisProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(90);
+        }
+        return retval;
 	}
 
 	@Override
@@ -284,8 +410,65 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		WitchSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double sklp = 0;
+            Entity enemy = null;
+            if (isAlive()) {
+                sklp = (Entity) this instanceof OceanziedWitchEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+                if (sklp <= 0) {
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 9) {
+                        if (this instanceof OceanziedWitchEntity) {
+                            ((OceanziedWitchEntity) this).setAnimation("animation.oceanized_witch.throw");
+                        }
+                        if ((Entity) this instanceof OceanziedWitchEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp, 250);
+                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 0, false, false));
+                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 9, false, false));
+                        CaerulaArborMod.queueServerWork(14, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(19, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(23, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(28, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(29, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(34, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(36, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                        CaerulaArborMod.queueServerWork(41, () -> {
+                            ShootRandomPotionProcedure.execute(this);
+                        });
+                    }
+                } else {
+                    if ((Entity) this instanceof OceanziedWitchEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                }
+                if ((Entity) this instanceof LivingEntity _entity)
+                    _entity.removeEffect(MobEffects.POISON);
+                if (((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? _livEnt.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() : 0) < 4) {
+                    if ((Entity) this instanceof LivingEntity _entity)
+                        _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                }
+                if ((Entity) this instanceof LivingEntity _entity)
+                    _entity.removeEffect(MobEffects.WEAKNESS);
+                RaiderRideRavagerProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

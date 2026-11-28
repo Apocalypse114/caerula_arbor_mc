@@ -1,7 +1,14 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.*;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraftforge.common.IPlantable;
 
@@ -11,11 +18,6 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.BlockGetter;
@@ -29,7 +31,6 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.procedures.PokePlayerProcedure;
 import net.apocalypse.careunite.procedures.DamagedByNethseabrandProcedure;
-import net.apocalypse.careunite.procedures.ConvertByDragonProcedure;
 
 public class SeaTrailSolidBlock extends Block {
 	public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
@@ -84,8 +85,50 @@ public class SeaTrailSolidBlock extends Block {
 		int x = pos.getX();
 		int y = pos.getY();
 		int z = pos.getZ();
-		ConvertByDragonProcedure.execute(world, x, y, z);
-	}
+        BlockState target = Blocks.AIR.defaultBlockState();
+        boolean shouldConvert = false;
+        if (Math.random() < 0.5) {
+            target = (world.getBlockState(BlockPos.containing(x, (double) y + 1, z)));
+            if (target.getBlock() == Blocks.DRAGON_EGG || (ForgeRegistries.BLOCKS.getKey(target.getBlock()).toString()).equals("kaleidoscope_end:suspicious_dragon_egg")) {
+                shouldConvert = true;
+            } else {
+                for (Direction directioniterator : Direction.Plane.HORIZONTAL) {
+                    target = (world.getBlockState(BlockPos.containing((double) x + directioniterator.getStepX(), y, (double) z + directioniterator.getStepZ())));
+                    if (target.getBlock() == Blocks.DRAGON_EGG || (ForgeRegistries.BLOCKS.getKey(target.getBlock()).toString()).equals("kaleidoscope_end:suspicious_dragon_egg")) {
+                        shouldConvert = true;
+                        break;
+                    }
+                    target = (world.getBlockState(BlockPos.containing((double) x + directioniterator.getStepX(), (double) y + 1, (double) z + directioniterator.getStepZ())));
+                    if (target.getBlock() == Blocks.DRAGON_EGG || (ForgeRegistries.BLOCKS.getKey(target.getBlock()).toString()).equals("kaleidoscope_end:suspicious_dragon_egg")) {
+                        shouldConvert = true;
+                        break;
+                    }
+                }
+            }
+            if (shouldConvert) {
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.end_portal_frame.fill")), SoundSource.BLOCKS, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.end_portal_frame.fill")), SoundSource.BLOCKS, 1, 1, false);
+                    }
+                }
+                world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.DRAGON_BRAND.get().defaultBlockState(), 3);
+            } else {
+                target = (world.getBlockState(BlockPos.containing(x, (double) y + 1, z)));
+                if (target.getBlock() == Blocks.SNIFFER_EGG) {
+                    world.destroyBlock(BlockPos.containing(x, (double) y + 1, z), false);
+                    world.destroyBlock(BlockPos.containing(x, y, z), false);
+                    if ((LevelAccessor) world instanceof ServerLevel _level) {
+                        Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_SNIFFER.get().spawn(_level, BlockPos.containing(x, (double) y + 1, z), MobSpawnType.MOB_SUMMONED);
+                        if (entityToSpawn != null) {
+                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                        }
+                    }
+                }
+            }
+        }
+    }
 
 	@Override
 	public boolean onDestroyedByPlayer(BlockState blockstate, Level world, BlockPos pos, Player entity, boolean willHarvest, FluidState fluid) {

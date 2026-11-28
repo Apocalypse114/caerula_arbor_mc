@@ -33,8 +33,8 @@ public abstract class RendererMixin {
         	CARenderUtil.renderLayeredBarrier(liv, pPoseStack, pBuffer);
         }
         Player plr = Minecraft.getInstance().player;
-        if ((plr.isSpectator() || IsAlchemistSuitProcedure.execute(plr, false)) && pEntity instanceof AlchemyCreation ac){
-        	CARenderUtil.renderAlchemy(ac, pPoseStack, pBuffer, pPackedLight);
+        if (plr != null && (plr.isSpectator() || IsAlchemistSuitProcedure.execute(plr, false)) && pEntity instanceof AlchemyCreation ac) {
+            CARenderUtil.renderAlchemy(ac, pPoseStack, pBuffer, pPackedLight);
         }
     }
 }

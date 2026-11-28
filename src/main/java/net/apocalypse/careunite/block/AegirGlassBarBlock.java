@@ -1,6 +1,8 @@
 
 package net.apocalypse.careunite.block;
 
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.minecraft.world.level.block.Blocks;
 import org.checkerframework.checker.units.qual.s;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -18,8 +20,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LevelAccessor;
 
-import net.apocalypse.careunite.procedures.AegirGlassBarStyleProcedure;
 
 public class AegirGlassBarBlock extends Block {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 3);
@@ -86,12 +88,48 @@ public class AegirGlassBarBlock extends Block {
 	@Override
 	public void onPlace(BlockState blockstate, Level world, BlockPos pos, BlockState oldState, boolean moving) {
 		super.onPlace(blockstate, world, pos, oldState, moving);
-		AegirGlassBarStyleProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
+		aegirGlassBarStyle(world, pos.getX(), pos.getY(), pos.getZ());
 	}
 
 	@Override
 	public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
 		super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
-		AegirGlassBarStyleProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
+		aegirGlassBarStyle(world, pos.getX(), pos.getY(), pos.getZ());
+	}
+
+	private static void aegirGlassBarStyle(LevelAccessor world, double x, double y, double z) {
+		boolean upper = false;
+		boolean lower = false;
+		BlockState upperBlock = Blocks.AIR.defaultBlockState();
+		BlockState lowerBlock = Blocks.AIR.defaultBlockState();
+		upperBlock = (world.getBlockState(BlockPos.containing(x, y + 1, z)));
+		lowerBlock = (world.getBlockState(BlockPos.containing(x, y - 1, z)));
+		upper = upperBlock.getBlock() == CaerulaArborModBlocks.AEGIR_GLASS_BAR.get() || upperBlock.getBlock() == CaerulaArborModBlocks.AEGIR_GLASS_ARCH.get();
+		lower = lowerBlock.getBlock() == CaerulaArborModBlocks.AEGIR_GLASS_BAR.get();
+		if (upper && lower) {
+            int _value = 3;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        } else if (upper) {
+            int _value = 1;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        } else if (lower) {
+            int _value = 2;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        } else {
+            int _value = 0;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+        }
 	}
 }

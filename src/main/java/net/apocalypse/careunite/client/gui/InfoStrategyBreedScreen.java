@@ -1,35 +1,29 @@
 package net.apocalypse.careunite.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.util.Mth;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.components.PlainTextButton;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.world.inventory.InfoStrategyBreedMenu;
-import net.apocalypse.careunite.procedures.IfSilenceProcedure;
-import net.apocalypse.careunite.procedures.IfCanSublimeProcedure;
-import net.apocalypse.careunite.procedures.GetStraBreedProcedure;
-import net.apocalypse.careunite.procedures.GetSilenceBreedProcedure;
-import net.apocalypse.careunite.procedures.GetPointBreedProcedure;
-import net.apocalypse.careunite.procedures.GetDescrBreedProcedure;
-import net.apocalypse.careunite.procedures.GetBarBreedProcedure;
-import net.apocalypse.careunite.procedures.EntityPregnantProcedure;
-import net.apocalypse.careunite.procedures.DescSublimationBreedProcedure;
-import net.apocalypse.careunite.procedures.DescSublimationBreed1Procedure;
-import net.apocalypse.careunite.network.InfoStrategyBreedButtonMessage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.entity.PregnantFishEntity;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.network.InfoStrategyBreedButtonMessage;
+import net.apocalypse.careunite.world.inventory.InfoStrategyBreedMenu;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.PlainTextButton;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.HashMap;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 
 public class InfoStrategyBreedScreen extends AbstractContainerScreen<InfoStrategyBreedMenu> {
 	private final static HashMap<String, Object> guistate = InfoStrategyBreedMenu.guistate;
@@ -53,12 +47,18 @@ public class InfoStrategyBreedScreen extends AbstractContainerScreen<InfoStrateg
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
-		if (EntityPregnantProcedure.execute(world) instanceof LivingEntity livingEntity) {
+        if (((Entity) ((LevelAccessor) world instanceof Level _level ? new PregnantFishEntity(CaerulaArborModEntities.PREGNANT_FISH.get(), _level) : null)) instanceof LivingEntity livingEntity) {
 			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + 29, this.topPos + 96, 20, 0f + (float) Math.atan((this.leftPos + 29 - mouseX) / 40.0), (float) Math.atan((this.topPos + 47 - mouseY) / 40.0), livingEntity);
 		}
 		this.renderTooltip(guiGraphics, mouseX, mouseY);
-		if (mouseX > leftPos + 244 && mouseX < leftPos + 253 && mouseY > topPos + 20 && mouseY < topPos + 92)
-			guiGraphics.renderTooltip(font, Component.literal(GetPointBreedProcedure.execute(world)), mouseX, mouseY);
+		if (mouseX > leftPos + 244 && mouseX < leftPos + 253 && mouseY > topPos + 20 && mouseY < topPos + 92) {
+            String result = "§bFinished";
+            if (!(CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4)) {
+                result = Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_breed) + "§b/"
+                        + Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_breed + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
+            }
+            guiGraphics.renderTooltip(font, Component.literal(result), mouseX, mouseY);
+        }
 	}
 
 	@Override
@@ -69,9 +69,18 @@ public class InfoStrategyBreedScreen extends AbstractContainerScreen<InfoStrateg
 
 		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/sidebar.png"), this.leftPos + -3, this.topPos + -3, 0, 0, 262, 174, 262, 174);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/bg_breed.png"), this.leftPos + 0, this.topPos + 0, Mth.clamp((int) GetStraBreedProcedure.execute(world) * 256, 0, 1024), 0, 256, 168, 1280, 168);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/bg_breed.png"), this.leftPos + 0, this.topPos + 0, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_breed) * 256, 0, 1024), 0, 256, 168, 1280, 168);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/barevo.png"), this.leftPos + 244, this.topPos + 20, Mth.clamp((int) GetBarBreedProcedure.execute(world) * 8, 0, 144), 0, 8, 72, 152, 72);
+        double result = 18;
+        double rate = 0;
+        if (!(CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4)) {
+            rate = CaerulaArborModVariables.MapVariables.get(world).evo_point_breed / (Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_breed + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
+            if (rate > 1) {
+                rate = 1;
+            }
+            result = Math.round(18 * rate);
+        }
+        guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/barevo.png"), this.leftPos + 244, this.topPos + 20, Mth.clamp((int) result * 8, 0, 144), 0, 8, 72, 152, 72);
 
 		RenderSystem.disableBlend();
 	}
@@ -91,20 +100,40 @@ public class InfoStrategyBreedScreen extends AbstractContainerScreen<InfoStrateg
 		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_breed.label_to_breed"), 1, 4, -1, false);
 		guiGraphics.drawString(this.font,
 
-				GetDescrBreedProcedure.execute(world), 1, 100, -1, false);
+				(Component.translatable(("item.caerula_arbor_reunite.sample_breed.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_breed))).getString()), 1, 100, -1, false);
 		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_breed.label_proceed"), 1, 172, -1, false);
-		if (IfSilenceProcedure.execute(world))
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0))
 			guiGraphics.drawString(this.font,
 
-					GetSilenceBreedProcedure.execute(world), 1, 116, -3407872, false);
-		if (IfCanSublimeProcedure.execute(world))
+					(Component.translatable(("item.caerula_arbor_reunite.sample_breed.description_" + Math.round(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 5))).getString()), 1, 116, -3407872, false);
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation)) {
+            String result = "";
+            double lvl = 0;
+            lvl = Math.min(CaerulaArborModVariables.MapVariables.get(world).strategy_breed, CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation);
+            if (!(lvl < 1)) {
+                result = Component.translatable(("evolution.caerula_aerbor.sublimation.breed." + (int) lvl)).getString();
+            }
+            guiGraphics.drawString(this.font,
+
+                    result, 1, 132, -26113, false);
+        }
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation)) {
+			String result = "";
+			String desc = "";
+			String key = "";
+			double lvl = 0;
+			lvl = Math.min(CaerulaArborModVariables.MapVariables.get(world).strategy_breed, CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation);
+			if (!(lvl < 1)) {
+				key = "evolution.caerula_aerbor.sublimation.breed." + (int) lvl + "_1";
+				desc = Component.translatable(key).getString();
+				if (!(desc).equals(key)) {
+					result = desc;
+				}
+			}
 			guiGraphics.drawString(this.font,
 
-					DescSublimationBreedProcedure.execute(world), 1, 132, -26113, false);
-		if (IfCanSublimeProcedure.execute(world))
-			guiGraphics.drawString(this.font,
-
-					DescSublimationBreed1Procedure.execute(world), 1, 148, -26113, false);
+					result, 1, 148, -26113, false);
+		}
 	}
 
 	@Override

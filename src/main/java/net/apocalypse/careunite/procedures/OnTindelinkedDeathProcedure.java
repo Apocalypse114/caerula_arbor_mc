@@ -18,7 +18,7 @@ public class OnTindelinkedDeathProcedure {
 		if (entity == null)
 			return false;
 		boolean keepup = false;
-		Entity another = null;
+		LivingEntity another = null;
 		if (entity instanceof TideDeathrepellerEntity entity2) {
 			keepup = true;
 			another = world.getEntitiesOfClass(TideBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
@@ -29,8 +29,7 @@ public class OnTindelinkedDeathProcedure {
 			if (another == null) {
 				keepup = false;
 			} else {
-                LivingEntity _livEnt3 = (LivingEntity) another;
-                if (_livEnt3.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
+                if (another.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
 					keepup = false;
 				}
 			}
@@ -52,7 +51,7 @@ public class OnTindelinkedDeathProcedure {
 			if (another == null) {
 				keepup = false;
 			} else {
-                LivingEntity _livEnt10 = (LivingEntity) another;
+                LivingEntity _livEnt10 = another;
                 if (_livEnt10.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
 					keepup = false;
 				}

@@ -18,7 +18,7 @@ public class WardenDoHurtTargetProcedure {
 		if (entity == null || sourceentity == null)
 			return;
         CaerulaArborMod.queueServerWork(10, () -> {
-			if ((entity != null ? sourceentity.distanceTo(entity) : -1) <= 6) {
+			if (sourceentity.distanceTo(entity) <= 6) {
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.attack_impact")), SoundSource.HOSTILE, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), 1);

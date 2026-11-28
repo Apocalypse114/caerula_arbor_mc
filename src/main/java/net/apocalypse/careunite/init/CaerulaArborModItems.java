@@ -4,6 +4,10 @@
  */
 package net.apocalypse.careunite.init;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
 import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.DeferredRegister;
@@ -14,19 +18,9 @@ import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.api.distmarker.Dist;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.DoubleHighBlockItem;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.item.ItemProperties;
 
-import net.apocalypse.careunite.procedures.GetTridentThrowingProcedure;
-import net.apocalypse.careunite.procedures.GetMusicboxPlayerProcedure;
-import net.apocalypse.careunite.procedures.GetCrossbowStyleProcedure;
-import net.apocalypse.careunite.procedures.GetComplexPullingProcedure;
-import net.apocalypse.careunite.procedures.EchoDeviceDimProcedure;
 import net.apocalypse.careunite.item.WhiteChitinItem;
 import net.apocalypse.careunite.item.WhirlEyeItem;
 import net.apocalypse.careunite.item.WearableCrownItem;
@@ -1195,30 +1189,60 @@ public class CaerulaArborModItems {
 	public static void clientLoad(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
 			ItemProperties.register(MUSIC_BOX_FIXED.get(), new ResourceLocation("caerula_arbor_reunite:music_box_fixed_playing"),
-					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetMusicboxPlayerProcedure.execute(entity, itemStackToRender));
+					(itemStackToRender, clientWorld, entity, itemEntityId) -> {
+                        double result = 0;
+                        if (entity != null) {
+                            if ((Entity) entity instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemStackToRender.getItem())) {
+                                result = 1;
+                            }
+                        }
+                        return (float) result;
+                    });
 			ItemProperties.register(CHITIN_SHIELD.get(), new ResourceLocation("blocking"), ItemProperties.getProperty(Items.SHIELD, new ResourceLocation("blocking")));
 			ItemProperties.register(COMPLEX_CHITIN_SHIELD.get(), new ResourceLocation("blocking"), ItemProperties.getProperty(Items.SHIELD, new ResourceLocation("blocking")));
 			ItemProperties.register(TIDELINKED_SHIELD.get(), new ResourceLocation("blocking"), ItemProperties.getProperty(Items.SHIELD, new ResourceLocation("blocking")));
-			ItemProperties.register(CHITIN_BOW.get(), new ResourceLocation("caerula_arbor_reunite:chitin_bow_pulling"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetComplexPullingProcedure.execute(entity, itemStackToRender));
+			ItemProperties.register(CHITIN_BOW.get(), new ResourceLocation("caerula_arbor_reunite:chitin_bow_pulling"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) getComplexPulling(entity, itemStackToRender));
 			ItemProperties.register(COMPLEX_CHITIN_BOW.get(), new ResourceLocation("caerula_arbor_reunite:complex_chitin_bow_pulling"),
-					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetComplexPullingProcedure.execute(entity, itemStackToRender));
-			ItemProperties.register(TRAILRITE_BOW.get(), new ResourceLocation("caerula_arbor_reunite:trailrite_bow_pulling"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetComplexPullingProcedure.execute(entity, itemStackToRender));
+					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) getComplexPulling(entity, itemStackToRender));
+			ItemProperties.register(TRAILRITE_BOW.get(), new ResourceLocation("caerula_arbor_reunite:trailrite_bow_pulling"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) getComplexPulling(entity, itemStackToRender));
 			ItemProperties.register(TRAILRITE_SHIELD.get(), new ResourceLocation("blocking"), ItemProperties.getProperty(Items.SHIELD, new ResourceLocation("blocking")));
 			ItemProperties.register(CHITIN_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:chitin_crossbow_pulling"),
-					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetComplexPullingProcedure.execute(entity, itemStackToRender));
-			ItemProperties.register(CHITIN_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:chitin_crossbow_style"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetCrossbowStyleProcedure.execute(itemStackToRender));
+					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) getComplexPulling(entity, itemStackToRender));
+			ItemProperties.register(CHITIN_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:chitin_crossbow_style"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) (itemStackToRender.getOrCreateTag().getInt("style")));
 			ItemProperties.register(COMPLEX_CHITIN_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:complex_chitin_crossbow_pull"),
-					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetComplexPullingProcedure.execute(entity, itemStackToRender));
+					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) getComplexPulling(entity, itemStackToRender));
 			ItemProperties.register(COMPLEX_CHITIN_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:complex_chitin_crossbow_style"),
-					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetCrossbowStyleProcedure.execute(itemStackToRender));
+					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) (itemStackToRender.getOrCreateTag().getInt("style")));
 			ItemProperties.register(TRAILRITE_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:trailrite_crossbow_pull"),
-					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetComplexPullingProcedure.execute(entity, itemStackToRender));
-			ItemProperties.register(TRAILRITE_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:trailrite_crossbow_style"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetCrossbowStyleProcedure.execute(itemStackToRender));
-			ItemProperties.register(ECHO_STARTER.get(), new ResourceLocation("caerula_arbor_reunite:echo_starter_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) EchoDeviceDimProcedure.execute(itemStackToRender));
-			ItemProperties.register(ECHO_STARTER_GOLD.get(), new ResourceLocation("caerula_arbor_reunite:echo_starter_gold_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) EchoDeviceDimProcedure.execute(itemStackToRender));
-			ItemProperties.register(ECHO_ENDER.get(), new ResourceLocation("caerula_arbor_reunite:echo_ender_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) EchoDeviceDimProcedure.execute(itemStackToRender));
-			ItemProperties.register(ECHO_ENDER_GOLD.get(), new ResourceLocation("caerula_arbor_reunite:echo_ender_gold_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) EchoDeviceDimProcedure.execute(itemStackToRender));
-			ItemProperties.register(CHITIN_TRIDENT.get(), new ResourceLocation("caerula_arbor_reunite:chitin_trident_throw"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) GetTridentThrowingProcedure.execute(entity, itemStackToRender));
+					(itemStackToRender, clientWorld, entity, itemEntityId) -> (float) getComplexPulling(entity, itemStackToRender));
+			ItemProperties.register(TRAILRITE_CROSSBOW.get(), new ResourceLocation("caerula_arbor_reunite:trailrite_crossbow_style"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) (itemStackToRender.getOrCreateTag().getInt("style")));
+			ItemProperties.register(ECHO_STARTER.get(), new ResourceLocation("caerula_arbor_reunite:echo_starter_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) echoDeviceDim(itemStackToRender));
+			ItemProperties.register(ECHO_STARTER_GOLD.get(), new ResourceLocation("caerula_arbor_reunite:echo_starter_gold_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) echoDeviceDim(itemStackToRender));
+			ItemProperties.register(ECHO_ENDER.get(), new ResourceLocation("caerula_arbor_reunite:echo_ender_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) echoDeviceDim(itemStackToRender));
+			ItemProperties.register(ECHO_ENDER_GOLD.get(), new ResourceLocation("caerula_arbor_reunite:echo_ender_gold_dim"), (itemStackToRender, clientWorld, entity, itemEntityId) -> (float) echoDeviceDim(itemStackToRender));
+			ItemProperties.register(CHITIN_TRIDENT.get(), new ResourceLocation("caerula_arbor_reunite:chitin_trident_throw"), (itemStackToRender, clientWorld, entity, itemEntityId) -> {
+                double result = 0;
+                if (entity != null) {
+                    if (((Entity) entity instanceof LivingEntity _entUseItem0 ? _entUseItem0.getUseItem() : ItemStack.EMPTY) == itemStackToRender) {
+                        result = 1;
+                    }
+                }
+                return (float) result;
+            });
 		});
+	}
+
+	private static double echoDeviceDim(ItemStack itemstack) {
+		if (itemstack.getOrCreateTag().getBoolean("used")) {
+			return 1;
+		}
+		return 0;
+	}
+	private static double getComplexPulling(Entity entity, ItemStack itemstack) {
+		if (entity instanceof LivingEntity living)
+{
+			if (living.getUseItem() == itemstack) return living.getTicksUsingItem();
+		}
+		return 0;
 	}
 }

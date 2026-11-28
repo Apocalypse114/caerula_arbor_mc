@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -8,9 +11,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 
-import net.apocalypse.careunite.procedures.MartusBuffParticleProcedure;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -33,8 +35,24 @@ public class MartusProtectionMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		MartusBuffParticleProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity);
-	}
+        LevelAccessor world = entity.level();
+        if (entity == null)
+            return;
+        if (entity.tickCount % 5 == 0) {
+            double x = entity.getX();
+            double y = entity.getY();
+            double z = entity.getZ();
+            double randint = Mth.nextInt(RandomSource.create(), 0, 39);
+            for (int index0 = 0; index0 < 40; index0++) {
+                double t = randint + index0 * 9;
+                double r = 1.5 + 0.5 * Math.sin(Math.toRadians(index0 * 36));
+                double tx = x + r * Math.sin(Math.toRadians(t));
+                double yz = z + r * Math.cos(Math.toRadians(t));
+                world.addParticle(CaerulaArborModParticleTypes.MARTUS_CHARS.get(), tx, (y + 1), yz, 0, 0.15, 0);
+                world.addParticle(CaerulaArborModParticleTypes.MARTUS_CHARS.get(), tx, (y + 0.8), yz, 0, (-0.08), 0);
+            }
+        }
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

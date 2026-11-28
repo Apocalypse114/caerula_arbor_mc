@@ -1,14 +1,17 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.LivingEntity;
-
-import net.apocalypse.careunite.procedures.ReviveMoreLightsProcedure;
 
 public class RadiantBerriesItem extends Item {
 	public RadiantBerriesItem() {
@@ -26,7 +29,17 @@ public class RadiantBerriesItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		ReviveMoreLightsProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            RevivesPlayerLightsProcedure.execute(entity, 24);
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 3200, 2));
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0));
+            if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ESSENCE_RESISTANCE.get(), 3600, 1));
+            if ((Entity) entity instanceof LivingEntity _entity)
+                _entity.removeEffect(MobEffects.BLINDNESS);
+        }
+        return retval;
 	}
 }

@@ -1,6 +1,18 @@
 
 package net.apocalypse.careunite.entity;
 
+import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.projectile.WitherSkull;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +20,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -57,11 +68,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.WitheriaTickProcedure;
-import net.apocalypse.careunite.procedures.IsWitherDurativeProcedure;
-import net.apocalypse.careunite.procedures.InitWitheriaProcedure;
-import net.apocalypse.careunite.procedures.DropMoistStarProcedure;
-import net.apocalypse.careunite.procedures.WitheriaDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -71,6 +77,11 @@ import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.Difficulty;
+
+import java.util.Comparator;
+import java.util.List;
+import net.minecraft.util.Mth;
+import net.minecraft.tags.TagKey;
 
 public class OceannizedWitheriaEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceannizedWitheriaEntity.class, EntityDataSerializers.BOOLEAN);
@@ -276,15 +287,51 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public boolean doHurtTarget(Entity pEntity){
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 16) return false;
 		lastAttackTick = this.tickCount;
-		WitheriaDoHurtTargetProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (pEntity != null && this != null) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wither_scythe_attack")), SoundSource.NEUTRAL, 8, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wither_scythe_attack")), SoundSource.NEUTRAL, 8, 1, false);
+                }
+            }
+            CaerulaArborMod.queueServerWork(7, () -> {
+                if (isAlive()) {
+                    if ((pEntity != null ? distanceTo(pEntity) : -1) <= 4) {
+                        witheriaSweep(world, this, 0.5, 1);
+                    }
+                }
+            });
+        }
+        return true;
 	}
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitWitheriaProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+                _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
+            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(65);
+            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                _livingEntity2.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(5);
+            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 95, 9, false, false));
+            if (this instanceof OceannizedWitheriaEntity) {
+                ((OceannizedWitheriaEntity) this).setAnimation("animation.oceanzied_witheria.start");
+            }
+            if ((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                _livingEntity6.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                                ? _livingEntity5.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                                : 0) + 10));
+        }
+        return retval;
 	}
 
 	@Override
@@ -333,8 +380,177 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		WitheriaTickProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            boolean shelled = false;
+            double skillp = 0;
+            double duration = 0;
+            double idle = 0;
+            if (isAlive()) {
+                skillp = (Entity) this instanceof OceannizedWitheriaEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+                duration = (Entity) this instanceof OceannizedWitheriaEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                if (duration > 0) {
+                    if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (duration - 1));
+                }
+                if ((getDisplayName().getString()).equals(getType().getDescription().getString())) {
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    idle = (Entity) this instanceof OceannizedWitheriaEntity _datEntI ? _datEntI.getEntityData().get(DATA_idle_time) : 0;
+                    if (enemy == null || !enemy.isAlive()) {
+                        if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_idle_time, (int) (idle + 1));
+                    } else {
+                        if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_idle_time, 0);
+                    }
+                }
+                if (skillp > 0) {
+                    if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (skillp - 1));
+                } else {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 65);
+                        if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp, 400);
+                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 65, 0, false, false));
+                        if (this instanceof OceannizedWitheriaEntity) {
+                            ((OceannizedWitheriaEntity) this).setAnimation("animation.oceanzied_witheria.skill");
+                        }
+                        CaerulaArborMod.queueServerWork(20, () -> {
+                            if (isAlive()) {
+                                if (this == null)
+                                    return;
+                                new Object() {
+                                    void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                        angledWitheriaShoot(world, OceannizedWitheriaEntity.this, getYRot() + 12 * timedloopiterator);
+                                        angledWitheriaShoot(world, OceannizedWitheriaEntity.this, getYRot() + 24 * timedloopiterator);
+                                        angledWitheriaShoot(world, OceannizedWitheriaEntity.this, getYRot() + 36 * timedloopiterator);
+                                        angledWitheriaShoot(world, OceannizedWitheriaEntity.this, getYRot() + 48 * timedloopiterator);
+                                        final int tick2 = ticks;
+                                        CaerulaArborMod.queueServerWork(tick2, () -> {
+                                            if (timedlooptotal > timedloopiterator + 1) {
+                                                timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                            }
+                                        });
+                                    }
+                                }.timedLoop(0, 15, 1);
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(27, () -> {
+                            if (isAlive()) {
+                                purchaseEnemy(this);
+                                witheriaSweep(world, this, -2, 0.75);
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(30, () -> {
+                            if (isAlive()) {
+                                purchaseEnemy(this);
+                                if (this != null) {
+                                    Entity enemy1 = null;
+                                    Entity otherOne = null;
+                                    Entity otherTwo = null;
+                                    if (((Entity) this instanceof OceannizedWitheriaEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0) <= 0) {
+                                        enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                        if (enemy1 != null && enemy1.isAlive()) {
+                                            shootWitheriaTo(world, this, enemy1);
+                                            otherOne = GetNearestEnemyProcedure.execute(world, x, y, z, enemy1, enemy1, this);
+                                            if (otherOne == null || !otherOne.isAlive()) {
+                                                otherOne = enemy1;
+                                            }
+                                            shootWitheriaTo(world, this, otherOne);
+                                            otherTwo = GetNearestEnemyProcedure.execute(world, x, y, z, enemy1, otherOne, this);
+                                            if (otherTwo == null || !otherTwo.isAlive()) {
+                                                otherTwo = enemy1;
+                                            }
+                                            shootWitheriaTo(world, this, otherTwo);
+                                        }
+                                    }
+                                }
+                                witheriaSweep(world, this, -2, 0.75);
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(48, () -> {
+                            if (isAlive()) {
+                                purchaseEnemy(this);
+                                witheriaSweep(world, this, 0, 1.5);
+                            }
+                        });
+                    }
+                }
+                if (tickCount % 10 == 0) {
+                    WitheriaDestoryBlockProcedure.execute(world, x, y, z);
+                }
+                if (tickCount % 20 == 0) {
+                    if ((Entity) this instanceof LivingEntity _entity)
+                        _entity.removeEffect(MobEffects.WITHER);
+                    if ((Entity) this instanceof LivingEntity _entity)
+                        _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator instanceof LivingEntity _livEnt31 && _livEnt31.hasEffect(MobEffects.WITHER) && entityiterator.isAlive()) {
+                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_wither"))), this),
+                                    (float) (((Entity) this instanceof LivingEntity _livingEntity33 && _livingEntity33.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity33.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.75));
+                            if (world instanceof ServerLevel _level)
+                                _level.sendParticles(ParticleTypes.DRIPPING_OBSIDIAN_TEAR, (entityiterator.getX()), (entityiterator.getY() + 1), (entityiterator.getZ()), 16, 1, 1, 1, 0.1);
+                        }
+                    }
+                }
+                if (tickCount % 40 == 0) {
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator instanceof WitherSkull && GetSpeedProcedure.execute(entityiterator) < 0.15) {
+                            if (!entityiterator.level().isClientSide())
+                                entityiterator.discard();
+                        }
+                    }
+                }
+                if (GetSpeedProcedure.execute(this) > ((Entity) this instanceof LivingEntity _livingEntity45 && _livingEntity45.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity45.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)) {
+                    setDeltaMovement(new Vec3(0, 0, 0));
+                }
+                shelled = (Entity) this instanceof OceannizedWitheriaEntity _datEntL47 && _datEntL47.getEntityData().get(DATA_shelled);
+                if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 && !shelled) {
+                    if ((Entity) this instanceof LivingEntity _livingEntity51 && _livingEntity51.getAttributes().hasAttribute(Attributes.ARMOR))
+                        _livingEntity51.getAttribute(Attributes.ARMOR)
+                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity50 && _livingEntity50.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity50.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
+                    if ((Entity) this instanceof LivingEntity _livingEntity53 && _livingEntity53.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                        _livingEntity53.getAttribute(Attributes.ATTACK_DAMAGE)
+                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity52 && _livingEntity52.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity52.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.5));
+                    if ((Entity) this instanceof LivingEntity _livingEntity55 && _livingEntity55.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                        _livingEntity55.getAttribute(BabelAttributes.DEFENSE.get())
+                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity54 && _livingEntity54.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                        ? _livingEntity54.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                        : 0) * 1.5));
+                    if ((Entity) this instanceof OceannizedWitheriaEntity animatable)
+                        animatable.setTexture("oceanized_witheria_anger");
+                    if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_shelled, true);
+                }
+                if (idle > 1800) {
+                    if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, 1800);
+                    if ((Entity) this instanceof OceannizedWitheriaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, 1800);
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 999, 9, false, false));
+                    if (this instanceof OceannizedWitheriaEntity) {
+                        ((OceannizedWitheriaEntity) this).setAnimation("animation.oceanzied_witheria.byebye");
+                    }
+                    CaerulaArborMod.queueServerWork(100, () -> {
+                        if (!level().isClientSide())
+                            discard();
+                    });
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -515,5 +731,72 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void angledWitheriaShoot(LevelAccessor world, Entity entity, double angle) {
+		if (entity == null)
+			return;
+		double dist = 0;
+		dist = Mth.nextDouble(RandomSource.create(), 1.25, 5);
+		ShootWitherSkullProcedure.execute(world, entity, 0.1, Math.cos(Math.toRadians(angle + 90)), Mth.nextDouble(RandomSource.create(), -0.5, 0.5), Math.sin(Math.toRadians(angle + 90)), 5, 0.35,
+				entity.getX() + dist * Math.cos(Math.toRadians(angle)), entity.getY() + Mth.nextDouble(RandomSource.create(), 1.25, 4.25), entity.getZ() + dist * Math.sin(Math.toRadians(angle)));
+	}
+	private static void purchaseEnemy(Entity entity) {
+		if (entity == null)
+			return;
+		Entity enemy = null;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+		if (!(enemy == null) && enemy.isAlive()) {
+			if (entity.distanceTo(enemy) > 4) {
+                Entity _ent = entity;
+                _ent.teleportTo((enemy.getX()), (enemy.getY()), (enemy.getZ()));
+            }
+		}
+	}
+	private static void shootWitheriaTo(LevelAccessor world, Entity from, Entity tgt) {
+		if (from == null || tgt == null)
+			return;
+		double vx = 0;
+		double vy = 0;
+		double vz = 0;
+		vx = tgt.getX() - from.getX();
+		vy = (tgt.getY() + tgt.getBbHeight() * 0.5) - (from.getY() + 1.5);
+		vz = tgt.getZ() - from.getZ();
+		ShootWitherSkullProcedure.execute(world, from, 0.1, vx, vy, vz, 1, Mth.nextDouble(RandomSource.create(), 0.42, 0.56), from.getX(), from.getY() + 1.5, from.getZ());
+	}
+
+	private static void witheriaSweep(LevelAccessor world, Entity obj, double cosine, double rate) {
+		if (obj == null)
+			return;
+        double damage;
+        final Vec3 _center = new Vec3((obj.getX()), (obj.getY()), (obj.getZ()));
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator == obj) {
+                continue;
+            }
+            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                if (!(entityiterator == (obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                    continue;
+                }
+            }
+            if ((entityiterator != null ? obj.distanceTo(entityiterator) : -1) <= 4 && (GetEntityCosineProcedure.execute(obj, entityiterator) >= cosine || entityiterator == (obj instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                damage = (obj instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate;
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 0));
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_wither"))), obj),
+                        (float) damage);
+            }
+        }
+        if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(obj.getX(), obj.getY(), obj.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wither_scythe_pre")), SoundSource.HOSTILE, 12, 1);
+			} else {
+				_level.playLocalSound((obj.getX()), (obj.getY()), (obj.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wither_scythe_pre")), SoundSource.HOSTILE, 12, 1, false);
+			}
+		}
 	}
 }

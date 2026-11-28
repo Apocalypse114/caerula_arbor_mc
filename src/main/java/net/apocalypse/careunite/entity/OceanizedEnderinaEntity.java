@@ -1,86 +1,79 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.control.FlyingMoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.IsEnderinaDurativeProcedure;
-import net.apocalypse.careunite.procedures.InitEnderinaProcedure;
-import net.apocalypse.careunite.procedures.EnderinaSkillsProcedure;
-import net.apocalypse.careunite.procedures.EnderinaReviveingProcedure;
-import net.apocalypse.careunite.procedures.DropEnderinaLootProcedure;
-import net.apocalypse.careunite.procedures.
-CastDragonBreathProcedure;
-import net.apocalypse.careunite.procedures.EnderinareviveProcedure;
-import net.apocalypse.careunite.procedures.CheckDamageSourceProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
-
-import javax.annotation.Nullable;
-
-import java.util.EnumSet;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Difficulty;
-import java.util.Set;
-import java.util.HashSet;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import java.util.UUID;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.FlyingMoveControl;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import javax.annotation.Nullable;
+import java.util.*;
+import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.DragonFireball;
 
 public class OceanizedEnderinaEntity extends Monster implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedEnderinaEntity.class, EntityDataSerializers.BOOLEAN);
@@ -367,11 +360,25 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void die(DamageSource source) {
 		if (!isReviving()) {
 			this.setHealth(this.getMaxHealth() * 0.5f);
-			EnderinaReviveingProcedure.execute(this);
+			enderinaReviveing(this);
 			return;
 		} else {
-			if (!shouldSkipP2() && CheckDamageSourceProcedure.execute(source) && this.getPhase() <= 0){
-				EnderinareviveProcedure.execute(this);
+            boolean result = false;
+            if (source != null) {
+                Entity sEntity = null;
+                sEntity = source.getEntity();
+                if (sEntity != null) {
+                    if ((sEntity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.ENDERINA_SPAWNER.get()) {
+                        result = true;
+                    } else if (!sEntity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                        if (sEntity instanceof TamableAnimal _tamEnt ? !_tamEnt.isTame() : true) {
+                            result = !(sEntity instanceof Player || sEntity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside"))));
+                        }
+                    }
+                }
+            }
+            if (!shouldSkipP2() && result && this.getPhase() <= 0){
+				enderinarevive(this);
 				this.canDie = false;
 				return;
 			} else {
@@ -389,7 +396,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
     	float finalV = reduction >= mhlth * 0.33f ? hlth - mhlth * 0.33f : hlth - reduction;
 		if (finalV <= 0 && !isReviving()){
 			super.setHealth(mhlth * 0.5f);
-			EnderinaReviveingProcedure.execute(this);
+			enderinaReviveing(this);
 			return;
 		}
         super.setHealth(finalV);
@@ -406,8 +413,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		InitEnderinaProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(85);
+            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                _livingEntity1.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(4);
+            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+                _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.0125);
+            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
+                _livingEntity3.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).setBaseValue(75);
+            if (this instanceof OceanizedEnderinaEntity) {
+                ((OceanizedEnderinaEntity) this).setAnimation("animation.oceanized_enderina.start");
+            }
+            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 9, false, false));
+        }
+        return retval;
 	}
 
 	@Override
@@ -450,8 +471,211 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		EnderinaSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double dura = 0;
+            double P = 0;
+            double sklp1 = 0;
+            double rev = 0;
+            double deadTime = 0;
+            deadTime = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0;
+            if (deadTime >= 30) {
+                if ((Entity) this instanceof OceanizedEnderinaEntity animatable)
+                    animatable.setTexture("oceanized_enderina_3");
+            } else if (deadTime >= 20) {
+                if ((Entity) this instanceof OceanizedEnderinaEntity animatable)
+                    animatable.setTexture("oceanized_enderina_2");
+            } else if (deadTime >= 10) {
+                if ((Entity) this instanceof OceanizedEnderinaEntity animatable)
+                    animatable.setTexture("oceanized_enderina_1");
+            }
+            if (isAlive()) {
+                sklp1 = (Entity) this instanceof OceanizedEnderinaEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                dura = (Entity) this instanceof OceanizedEnderinaEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                rev = (Entity) this instanceof OceanizedEnderinaEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_TICK) : 0;
+                if (tickCount % 100 == 0) {
+                    if (DistFromGroundProcedure.execute(world, x, y, z)) {
+                        push(0, (-0.35), 0);
+                    }
+                }
+                P = (Entity) this instanceof OceanizedEnderinaEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
+                if (rev > 0) {
+                    if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, (int) (dura - 1));
+                    setShiftKeyDown(true);
+                    setDeltaMovement(new Vec3(0, 0, 0));
+                    if (tickCount % 10 == 0) {
+                        if (this != null) {
+                            final Vec3 _center = new Vec3(x, y, z);
+                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                            for (Entity entityiterator : _entfound) {
+                                if (entityiterator instanceof MoistEnderCrystalEntity && distanceTo(entityiterator) < 2.5) {
+                                    if (!entityiterator.level().isClientSide())
+                                        entityiterator.discard();
+                                    double amount = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05;
+                                    if((Entity) this instanceof LivingEntity living){
+                                        living.heal((float) amount);
+                                    }
+                                    if (world instanceof ServerLevel _level)
+                                        _level.sendParticles(ParticleTypes.DRAGON_BREATH, (entityiterator.getX()), (entityiterator.getY() + 0.5), (entityiterator.getZ()), 16, 0.5, 0.5, 0.5, 0.1);
+                                }
+                            }
+                        }
+                    }
+                    LivingEntity _livEnt = (LivingEntity) this;
+                    if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
+                        if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, 0);
+                    }
+                    if (Math.random() < 0.033) {
+                        dragonBreathRain(world, x, y, z, this);
+                    }
+                    if (P > 0.5) {
+                        if (Math.random() < 0.033) {
+                            dragonBreathRain(world, x, y, z, this);
+                        }
+                        if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
+                            if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, 0);
+                            if ((Entity) this instanceof OceanizedEnderinaEntity animatable)
+                                animatable.setTexture("oceanized_enderina_noise");
+                        }
+                        if (rev < 100) {
+                            if ((Entity) this instanceof OceanizedEnderinaEntity animatable)
+                                animatable.setTexture("oceanized_enderina_noise");
+                        }
+                    } else {
+                        if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
+                            if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, 0);
+                        }
+                    }
+                } else {
+                    setShiftKeyDown(false);
+                }
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (dura > 0) {
+                    if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                }
+                if (sklp1 > 0) {
+                    if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
+                } else if (dura <= 0) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (this instanceof OceanizedEnderinaEntity) {
+                            ((OceanizedEnderinaEntity) this).setAnimation("animation.oceanized_enderina.chant");
+                        }
+                        if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 370);
+                        if ((Entity) this instanceof OceanizedEnderinaEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_DURATION, 70);
+                        dura = 70;
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_skill")), SoundSource.HOSTILE, (float) 2.5, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_skill")), SoundSource.HOSTILE, (float) 2.5, 1, false);
+                            }
+                        }
+                        for (int index0 = 0; index0 < 8; index0++) {
+                            CaerulaArborMod.queueServerWork(12 + index0 * 5, () -> {
+                                if (isAlive()) {
+                                    CastDragonBreathProcedure.execute(world, getX(), getY() + 3, getZ(), this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, Mth.nextInt(RandomSource.create(), 0, 1));
+                                }
+                            });
+                            if (P > 0.5) {
+                                CaerulaArborMod.queueServerWork(14 + index0 * 5, () -> {
+                                    if (isAlive()) {
+                                        Mob _mobEnt = (Mob) this;
+                                        CastDragonBreathProcedure.execute(world, getX(), getY() + 3, getZ(), this, (Entity) _mobEnt.getTarget(), Mth.nextInt(RandomSource.create(), 0, 1));
+                                    }
+                                });
+                                CaerulaArborMod.queueServerWork(15 + index0 * 5, () -> {
+                                    if (isAlive()) {
+                                        Mob _mobEnt = (Mob) this;
+                                        CastDragonBreathProcedure.execute(world, getX(), getY() + 3, getZ(), this, (Entity) _mobEnt.getTarget(), Mth.nextInt(RandomSource.create(), 0, 1));
+                                    }
+                                });
+                            }
+                        }
+                    }
+                }
+                if (tickCount % 20 == 10) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        WitheriaDestoryBlockProcedure.execute(world, x, y, z);
+                    }
+                }
+                if (tickCount % 400 == 100) {
+                    for (int index1 = 0; index1 < 2; index1++) {
+                        distributeCrystal(world, x, y, z, this);
+                    }
+                }
+                if (tickCount % 20 == 0) {
+                    if ((Entity) this instanceof OceanizedEnderinaEntity enderina)
+{
+                        Set<String> _entfound = enderina.crystals, toDelete = new HashSet<>();
+                        _entfound.forEach(s -> {
+                            MoistEnderCrystalEntity entityiterator = enderina.getCrystal(s);
+                            if (entityiterator != null && entityiterator.isAlive()){
+                                if (entityiterator == null || this == null)
+                                    return;
+                                Entity illusioner = null;
+                                illusioner = this;
+                                if ((illusioner instanceof OceanizedEnderinaEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_TICK) : 0) <= 0) {
+Vec3 ownerPos = illusioner.position();
+Vec3 goal;
+Vec3 v1 = ownerPos.vectorTo(entityiterator.position());
+Vec3 v = new Vec3(v1.x, 0, v1.z);
+if ((Entity) entityiterator instanceof MoistEnderCrystalEntity c){
+c.setOwner(illusioner);
+}
+if (v.lengthSqr() > 144)
+goal = ownerPos.add(v.normalize().scale(10));
+else{
+RandomSource random1 = entityiterator.level().random;
+int yaw = Mth.nextInt(random1, 30, 90);
+double r = Mth.nextDouble(random1, 7, 12);
+goal = ownerPos.add(v.normalize().scale(r).yRot((float) Math.toRadians(yaw)));
+}
+if (goal.distanceToSqr(entityiterator.position()) > 0.25) {
+if ((Entity) entityiterator instanceof Mob mob){
+mob.getNavigation().moveTo(goal.x, goal.y, goal.z, 1);
+}
+}
+if (!((Entity) entityiterator instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.MUTE.get()))) {
+    double amount = (illusioner instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.0075;
+    if(illusioner instanceof LivingEntity living){
+        living.heal((float) amount);
+    }
+}
+                                } else {
+                                    if ((Entity) entityiterator instanceof Mob _entity)
+                                        _entity.getNavigation().moveTo((illusioner.getX()), (illusioner.getY()), (illusioner.getZ()), 0.5);
+                                }
+                            } else {
+                                toDelete.add(s);
+                            }
+                        });
+                        enderina.crystals.removeAll(toDelete);
+                    }
+                }
+                if (rev > 0 && tickCount % 70 == 50) {
+                    distributeCrystal(world, x, y, z, this);
+                }
+                if (GetSpeedProcedure.execute(this) > 0.64) {
+                    setDeltaMovement(new Vec3(0, 0, 0));
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -585,13 +809,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.deathTime = 0;
 			this.dead = false;
 			this.setHealth(1);
-			EnderinareviveProcedure.execute(this);
+			enderinarevive(this);
 		}
 		if (this.deathTime == 40) {
 			this.remove(OceanizedEnderinaEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropEnderinaLootProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-		}
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                if (world instanceof ServerLevel _level) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, (y + 1), z, new ItemStack(CaerulaArborModItems.MOIST_DRAGON_HEART.get()));
+                    entityToSpawn.setPickUpDelay(5);
+                    _level.addFreshEntity(entityToSpawn);
+                }
+                for (int index0 = 0; index0 < 64; index0++) {
+                    if (world instanceof ServerLevel _level)
+                        _level.addFreshEntity(new ExperienceOrb(_level, (x + Mth.nextDouble(RandomSource.create(), -1, 1)), y, (z + Mth.nextDouble(RandomSource.create(), -1, 1)), Mth.nextInt(RandomSource.create(), 48, 96)));
+                }
+            }
+        }
 	}
 
 	public String getSyncedAnimation() {
@@ -643,5 +881,95 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			CastDragonBreathProcedure.execute(this.level(), this.getX(), this.getY()+2.5, this.getZ(), this, target, 1);
 			}
 		);
+	}
+
+	private static void enderinaReviveing(Entity entity) {
+		if (entity == null)
+			return;
+		if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_DURATION, 600);
+		if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_REVIVE_TICK, 600);
+	}
+
+	private static void distributeCrystal(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity instanceof OceanizedEnderinaEntity enderina)
+{
+			double r = 0;
+			double d = 0;
+			double tx = 0;
+			double tz = 0;
+    double result = 0;
+    if (entity instanceof OceanizedEnderinaEntity enderina1)
+{
+    result = enderina1.crystals.size();
+}
+    if (result < 8 && world instanceof ServerLevel _level) {
+				r = Mth.nextDouble(world.getRandom(), 0, 6.283);
+				d = Mth.nextDouble(world.getRandom(), 7, 12);
+				tx = x + d * Math.cos(r);
+				tz = z + d * Math.sin(r);
+				Entity entityToSpawn = CaerulaArborModEntities.MOIST_ENDER_CRYSTAL.get().create(entity.level());
+				entityToSpawn.setPos(tx, y, tz);
+				enderina.putCrystal(entityToSpawn);
+				_level.addFreshEntity(entityToSpawn);
+				_level.sendParticles(ParticleTypes.EXPLOSION, tx, (y + 1), tz, 1, 0, 0, 0, 0.1);				
+			}
+		}
+	}
+	private static void dragonBreathRain(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return;
+		double r = 0;
+		double d = 0;
+		double tx = 0;
+		double tz = 0;
+		r = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+		d = Mth.nextDouble(RandomSource.create(), 3, 8);
+		tx = x + d * Math.cos(r);
+		tz = z + d * Math.sin(r);
+		if (world instanceof ServerLevel projectileLevel) {
+			Projectile _entityToSpawn = new Object() {
+				public Projectile getFireball(Level level, Entity shooter, double ax, double ay, double az) {
+					AbstractHurtingProjectile entityToSpawn = new DragonFireball(EntityType.DRAGON_FIREBALL, level);
+					entityToSpawn.setOwner(shooter);
+					entityToSpawn.xPower = ax;
+					entityToSpawn.yPower = ay;
+					entityToSpawn.zPower = az;
+					return entityToSpawn;
+				}
+			}.getFireball(projectileLevel, entity, 0, (-0.1), 0);
+			_entityToSpawn.setPos(tx, (y + Mth.nextInt(RandomSource.create(), 6, 9)), tz);
+			_entityToSpawn.shoot(0, 1, 0, (float) (-0.5), 0);
+			projectileLevel.addFreshEntity(_entityToSpawn);
+		}
+	}
+	private static void enderinarevive(Entity entity) {
+		if (entity == null)
+			return;
+		if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_REVIVE_TICK, 200);
+		if (entity instanceof OceanizedEnderinaEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(OceanizedEnderinaEntity.DATA_PHASE, 1);
+		if (entity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+			_livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE)
+					.setBaseValue(((entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 2));
+		if (entity instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+			_livingEntity5.getAttribute(Attributes.MAX_HEALTH)
+					.setBaseValue(((entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity4.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 3));
+		if (entity instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+			_livingEntity7.getAttribute(BabelAttributes.DEFENSE.get())
+					.setBaseValue(((entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+							? _livingEntity6.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+							: 0) * 2));
+		if (entity instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+			_livingEntity9.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+					.setBaseValue(((entity instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+							? _livingEntity8.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+							: 0) + 20));
+		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+		if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 	}
 }

@@ -1,7 +1,30 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -33,13 +56,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.CrisisStopProjectProcedure;
-import net.apocalypse.careunite.procedures.CrisisProjectProcedure;
-import net.apocalypse.careunite.procedures.ActivateCrisisProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModBlockEntities;
 
 import javax.annotation.Nullable;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Collections;
 
@@ -137,10 +158,42 @@ public class CrisisTableBlock extends BaseEntityBlock implements EntityBlock {
 	public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
 		super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
 		if (world.getBestNeighborSignal(pos) > 0) {
-			CrisisProjectProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
-		} else {
-			CrisisStopProjectProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
-		}
+            double x = pos.getX();
+            double y = pos.getY();
+            double z = pos.getZ();
+            if ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) == 1) {
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:start")), SoundSource.BLOCKS, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:start")), SoundSource.BLOCKS, 1, 1, false);
+                    }
+                }
+int _value = 2;
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+}
+        } else {
+            double x = pos.getX();
+            double y = pos.getY();
+            double z = pos.getZ();
+            if ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) == 1) {
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:quit")), SoundSource.BLOCKS, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:quit")), SoundSource.BLOCKS, 1, 1, false);
+                    }
+                }
+int _value = 3;
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+}
+        }
 	}
 
 	@Override
@@ -153,7 +206,304 @@ public class CrisisTableBlock extends BaseEntityBlock implements EntityBlock {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = ActivateCrisisProcedure.execute(world, x, y, z, blockstate, entity);
-		return result;
+        InteractionResult result = InteractionResult.PASS;
+        if (entity != null) {
+            if ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) == 0) {
+                {
+                    int _value = 1;
+                    BlockPos _pos = BlockPos.containing(x, y, z);
+                    BlockState _bs = world.getBlockState(_pos);
+                    if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                        world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                }
+                int _value = 1;
+                BlockPos _pos = BlockPos.containing(x, y, z);
+                BlockState _bs = world.getBlockState(_pos);
+                if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                    world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:start")), SoundSource.BLOCKS, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:start")), SoundSource.BLOCKS, 1, 1, false);
+                    }
+                }
+                CaerulaArborMod.queueServerWork(25, () -> {
+                    if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.CRISIS_TABLE.get()
+                            && ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip8
+                            ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip8)
+                            : -1) == 1) {
+                        if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("crisis_table.log_0").getString())), false);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.BLOCKS, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.BLOCKS, 1, 1, false);
+                            }
+                        }
+                    }
+                });
+                CaerulaArborMod.queueServerWork(45, () -> {
+                    if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.CRISIS_TABLE.get()
+                            && ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip16
+                            ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip16)
+                            : -1) == 1) {
+                        if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("crisis_table.log_1").getString())), false);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.BLOCKS, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.BLOCKS, 1, 1, false);
+                            }
+                        }
+                    }
+                });
+                CaerulaArborMod.queueServerWork(55, () -> {
+                    if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.CRISIS_TABLE.get()
+                            && ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip24
+                            ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip24)
+                            : -1) == 1) {
+                        if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("crisis_table.log_2").getString())), false);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.BLOCKS, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.BLOCKS, 1, 1, false);
+                            }
+                        }
+                    }
+                });
+                CaerulaArborMod.queueServerWork(65, () -> {
+                    if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.CRISIS_TABLE.get()
+                            && ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip32
+                            ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip32)
+                            : -1) == 1) {
+                        double creeper = 0;
+                        double gap = 0;
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+Direction dire = Direction.NORTH;
+Direction dire1 = Direction.NORTH;
+double offset0 = 0;
+double offset1 = 0;
+dire = new Object() {
+public Direction getDirection(BlockState _bs1) {
+Property<?> _prop = _bs1.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp)
+return _bs1.getValue(_dp);
+_prop = _bs1.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs1.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+}
+}.getDirection(blockstate);
+dire1 = dire.getCounterClockWise(Direction.Axis.Y);
+offset0 = Mth.nextDouble(RandomSource.create(), -3, 4);
+offset1 = Mth.nextDouble(RandomSource.create(), -5, 6);
+if ((LevelAccessor) world instanceof ServerLevel _level1) {
+Entity entityToSpawn = CaerulaArborModEntities.SLIDER_FISH.get().spawn(_level1, BlockPos.containing((double) x + offset0 * dire.getStepX() + offset1 * dire1.getStepX(), (double) y + 1, (double) z + offset0 * dire.getStepZ() + offset1 * dire1.getStepZ()),
+MobSpawnType.MOB_SUMMONED);
+if (entityToSpawn != null) {
+entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+}
+}
+final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 8, 3);
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+Direction dire = Direction.NORTH;
+Direction dire1 = Direction.NORTH;
+double offset0 = 0;
+double offset1 = 0;
+dire = new Object() {
+public Direction getDirection(BlockState _bs1) {
+Property<?> _prop = _bs1.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp)
+return _bs1.getValue(_dp);
+_prop = _bs1.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs1.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+}
+}.getDirection(blockstate);
+dire1 = dire.getCounterClockWise(Direction.Axis.Y);
+offset0 = Mth.nextDouble(RandomSource.create(), -3, 4);
+offset1 = Mth.nextDouble(RandomSource.create(), -5, 6);
+if ((LevelAccessor) world instanceof ServerLevel _level1) {
+Entity entityToSpawn = CaerulaArborModEntities.SHOOTER_FISH.get().spawn(_level1, BlockPos.containing((double) x + offset0 * dire.getStepX() + offset1 * dire1.getStepX(), (double) y + 1, (double) z + offset0 * dire.getStepZ() + offset1 * dire1.getStepZ()),
+MobSpawnType.MOB_SUMMONED);
+if (entityToSpawn != null) {
+entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+}
+}
+final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 5, 6);
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+Direction dire = Direction.NORTH;
+Direction dire1 = Direction.NORTH;
+double offset0 = 0;
+double offset1 = 0;
+dire = new Object() {
+public Direction getDirection(BlockState _bs1) {
+Property<?> _prop = _bs1.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp)
+return _bs1.getValue(_dp);
+_prop = _bs1.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs1.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+}
+}.getDirection(blockstate);
+dire1 = dire.getCounterClockWise(Direction.Axis.Y);
+offset0 = Mth.nextDouble(RandomSource.create(), -3, 4);
+offset1 = Mth.nextDouble(RandomSource.create(), -5, 6);
+if ((LevelAccessor) world instanceof ServerLevel _level1) {
+Entity entityToSpawn = CaerulaArborModEntities.REAPER_FISH.get().spawn(_level1, BlockPos.containing((double) x + offset0 * dire.getStepX() + offset1 * dire1.getStepX(), (double) y + 1, (double) z + offset0 * dire.getStepZ() + offset1 * dire1.getStepZ()),
+MobSpawnType.MOB_SUMMONED);
+if (entityToSpawn != null) {
+entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+}
+}
+final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 3, 10);
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+Direction dire = Direction.NORTH;
+Direction dire1 = Direction.NORTH;
+double offset0 = 0;
+double offset1 = 0;
+dire = new Object() {
+public Direction getDirection(BlockState _bs1) {
+Property<?> _prop = _bs1.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp)
+return _bs1.getValue(_dp);
+_prop = _bs1.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs1.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+}
+}.getDirection(blockstate);
+dire1 = dire.getCounterClockWise(Direction.Axis.Y);
+offset0 = Mth.nextDouble(RandomSource.create(), -3, 4);
+offset1 = Mth.nextDouble(RandomSource.create(), -5, 6);
+if ((LevelAccessor) world instanceof ServerLevel _level1) {
+Entity entityToSpawn = CaerulaArborModEntities.FIRST_TO_TALK.get().spawn(_level1, BlockPos.containing((double) x + offset0 * dire.getStepX() + offset1 * dire1.getStepX(), (double) y + 1, (double) z + offset0 * dire.getStepZ() + offset1 * dire1.getStepZ()),
+MobSpawnType.MOB_SUMMONED);
+if (entityToSpawn != null) {
+entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+}
+}
+final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 2, 15);
+                        creeper = Mth.nextInt(RandomSource.create(), 2, 6);
+                        gap = Math.round(30 / creeper);
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+Direction dire = Direction.NORTH;
+Direction dire1 = Direction.NORTH;
+double offset0 = 0;
+double offset1 = 0;
+dire = new Object() {
+public Direction getDirection(BlockState _bs1) {
+Property<?> _prop = _bs1.getBlock().getStateDefinition().getProperty("facing");
+if (_prop instanceof DirectionProperty _dp)
+return _bs1.getValue(_dp);
+_prop = _bs1.getBlock().getStateDefinition().getProperty("axis");
+return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs1.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+}
+}.getDirection(blockstate);
+dire1 = dire.getCounterClockWise(Direction.Axis.Y);
+offset0 = Mth.nextDouble(RandomSource.create(), -3, 4);
+offset1 = Mth.nextDouble(RandomSource.create(), -5, 6);
+if ((LevelAccessor) world instanceof ServerLevel _level1) {
+Entity entityToSpawn = CaerulaArborModEntities.CREEPER_FISH.get().spawn(_level1, BlockPos.containing((double) x + offset0 * dire.getStepX() + offset1 * dire1.getStepX(), (double) y + 1, (double) z + offset0 * dire.getStepZ() + offset1 * dire1.getStepZ()),
+MobSpawnType.MOB_SUMMONED);
+if (entityToSpawn != null) {
+entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+}
+}
+final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, (int) creeper, (int) gap);
+                        if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("crisis_table.log_3").getString())), false);
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:alert")), SoundSource.BLOCKS, 3, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:alert")), SoundSource.BLOCKS, 3, 1, false);
+                            }
+                        }
+                    }
+                });
+                CaerulaArborMod.queueServerWork(95, () -> {
+                    if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.CRISIS_TABLE.get()
+                            && ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip40
+                            ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip40)
+                            : -1) == 1) {
+                        if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("crisis_table.log_4").getString())), false);
+                        if ((Entity) entity instanceof ServerPlayer _player) {
+                            Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:operation_deepness"));
+                            AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
+                            if (!_ap.isDone()) {
+                                for (String criteria : _ap.getRemainingCriteria())
+                                    _player.getAdvancements().award(_adv, criteria);
+                            }
+                        }
+                    }
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))
+                                && !entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
+                            if (entityiterator instanceof Mob _entity && (Entity) entity instanceof LivingEntity _ent)
+                                _entity.setTarget(_ent);
+                        }
+                    }
+                });
+                CaerulaArborMod.queueServerWork(105, () -> {
+                    if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.CRISIS_TABLE.get()
+                            && ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip52
+                            ? (world.getBlockState(BlockPos.containing(x, y, z))).getValue(_getip52)
+                            : -1) == 1) {
+                        if ((LevelAccessor) world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:quit")), SoundSource.BLOCKS, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:quit")), SoundSource.BLOCKS, 1, 1, false);
+                            }
+                        }
+                    }
+                });
+                result = InteractionResult.SUCCESS;
+            }
+        }
+        return result;
 	}
 }

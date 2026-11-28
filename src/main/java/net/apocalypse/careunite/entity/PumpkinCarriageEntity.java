@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +17,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -42,7 +50,6 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
-import net.apocalypse.careunite.procedures.CarriageTicksProcedure;
 import net.apocalypse.careunite.core.AlchemyCreation;
 
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -50,7 +57,6 @@ import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.GameRules;
@@ -58,6 +64,9 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
+
+import java.util.Comparator;
+import java.util.List;
 
 public class PumpkinCarriageEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(PumpkinCarriageEntity.class, EntityDataSerializers.BOOLEAN);
@@ -254,7 +263,78 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		if (!this.isStunned()) CarriageTicksProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		if (!this.isStunned()) {
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this != null) {
+                double sprT = 0;
+                Entity enemy = null;
+                if (isAlive()) {
+                    sprT = (Entity) this instanceof PumpkinCarriageEntity _datEntI ? _datEntI.getEntityData().get(DATA_SPRINT_T) : 0;
+                }
+                if (sprT > 0) {
+                    if ((Entity) this instanceof PumpkinCarriageEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SPRINT_T, (int) (sprT - 1));
+                    Mob _mobEnt = (Mob) this;
+                    enemy = _mobEnt.getTarget();
+                    if (sprT == 19) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                    }
+                    if (sprT > 13) {
+                        if (!(enemy == null) && enemy.isAlive()) {
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + enemy.getBbHeight() * 0.5), (enemy.getZ())));
+                        }
+                    } else if (sprT == 13) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                        if (this != null) {
+                            if (this instanceof Mob) {
+                                Mob mob = (Mob) this;
+                                Entity enemy1 = mob.getTarget();
+                                double dx;
+                                double dz;
+                                if (enemy1 != null && enemy1.isAlive()) {
+                                    dx = enemy1.getX() - getX();
+                                    dz = enemy1.getZ() - getZ();
+                                } else {
+                                    dx = mob.getLookAngle().x;
+                                    dz = mob.getLookAngle().z;
+                                }
+                                double r = Math.sqrt(dx * dx + dz * dz);
+                                if (r > 0.001) {
+                                    r /= 2.5;
+                                    dx /= r;
+                                    dz /= r;
+                                    push(dx, 0, dz);
+                                }
+                            }
+                        }
+                        LivingEntity _livingEntity15 = (LivingEntity) this;
+                        carriageRanged(world, x, y, z, this,
+                                _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
+                    } else if (sprT >= 5) {
+                        LivingEntity _livingEntity16 = (LivingEntity) this;
+                        carriageRanged(world, x, y, z, this,
+                                _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
+                    }
+                }
+            }
+        }
 		else this.entityData.set(DATA_SPRINT_T, 0);
 		this.refreshDimensions();
 	}
@@ -388,5 +468,33 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void carriageRanged(LevelAccessor world, double x, double y, double z, Entity entity, double amount, double range) {
+		if (entity == null)
+			return;
+		double damage = 0;
+		double r = 0;
+		r = range;
+		damage = amount;
+		if (entity instanceof Mob mob){
+	
+			DamageSources ss = entity.level().damageSources();
+			final Vec3 _center = new Vec3(x, y, z);
+			List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+			for (Entity entityiterator : _entfound) {
+				if (!(entityiterator instanceof LivingEntity)) {
+					continue;
+				}
+				if (entityiterator == entity) {
+					continue;
+				}
+				if (EnemyTargets.forAlchemy(entityiterator, entity) && entity.distanceTo(entityiterator) <= r) {
+					if (entityiterator.hurt(ss.mobAttack(mob), (float) damage)){
+						entityiterator.push((entity.getLookAngle().x * 0.5), 0.5, (entity.getLookAngle().z * 0.5));
+					}
+				}
+			}
+		}
 	}
 }

@@ -1,6 +1,18 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.procedures.GetSeabornNumProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.TooltipFlag;
@@ -13,7 +25,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.CallTheLastKnightProcedure;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
 
@@ -51,7 +63,28 @@ public class BreathOfTideItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		CallTheLastKnightProcedure.execute(world, x, y, z, entity, itemstack);
-		return retval;
+        if (entity != null) {
+            if (!world.getBiome(BlockPos.containing(x, y, z)).is(TagKey.create(Registries.BIOME, new ResourceLocation("caerula_arbor_reunite:danger_spawn_biome")))) {
+                if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                    _player.displayClientMessage(Component.literal((Component.translatable("spawn.last_knight.fail_1").getString())), true);
+                CaerulaArborMod.queueServerWork(20, () -> {
+                    if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                        _player.displayClientMessage(Component.literal((Component.translatable("spawn.last_knight.fail_2").getString())), true);
+                });
+            } else if (GetSeabornNumProcedure.execute(world, x, y, z) < 6) {
+                if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                    _player.displayClientMessage(Component.literal((Component.translatable("spawn.last_knight.fail_3").getString())), true);
+            } else {
+                if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                    _player.displayClientMessage(Component.literal((Component.translatable("spawn.last_knight").getString())), false);
+                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                    Entity entityToSpawn = CaerulaArborModEntities.THE_LAST_KNIGHT.get().spawn(_level, BlockPos.containing(x + Mth.nextInt(RandomSource.create(), -5, 5), y + 3, z + Mth.nextInt(RandomSource.create(), -5, 5)), MobSpawnType.MOB_SUMMONED);
+                    if (entityToSpawn != null) {
+                    }
+                }
+                itemstack.shrink(1);
+            }
+        }
+        return retval;
 	}
 }

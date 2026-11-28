@@ -1,6 +1,12 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.Rarity;
@@ -12,8 +18,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 
-import net.apocalypse.careunite.procedures.DrinkHotwaterProcedure;
-import net.apocalypse.careunite.procedures.CooldownProcedure;
+import net.minecraftforge.items.ItemHandlerHelper;
 
 public class CannedBoiledWaterItem extends Item {
 	public CannedBoiledWaterItem() {
@@ -48,13 +53,44 @@ public class CannedBoiledWaterItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		DrinkHotwaterProcedure.execute(world, entity, itemstack);
-		return retval;
+        if (entity != null) {
+            itemstack.shrink(1);
+            if ((Entity) entity instanceof Player _player) {
+                ItemStack _setstack = new ItemStack(CaerulaArborModItems.EMPTY_CAN.get()).copy();
+                _setstack.setCount(1);
+                ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+            }
+            new Object() {
+                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                    entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:boil_water")))), 4);
+                    final int tick2 = ticks;
+                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                        if (timedlooptotal > timedloopiterator + 1) {
+                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                        }
+                    });
+                }
+            }.timedLoop(0, 8, 10);
+        }
+        return retval;
 	}
 
 	@Override
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
-		CooldownProcedure.execute(entity, itemstack);
-	}
+        if (entity == null)
+            return;
+        itemstack.setDamageValue(itemstack.getDamageValue() + 1);
+        if (itemstack.getDamageValue() >= 1199) {
+            if (entity instanceof Player _player) {
+                ItemStack _stktoremove = new ItemStack(CaerulaArborModItems.CANNED_BOILED_WATER.get());
+                _player.getInventory().clearOrCountMatchingItems(p -> _stktoremove.getItem() == p.getItem(), 1, _player.inventoryMenu.getCraftSlots());
+            }
+            if (entity instanceof Player _player) {
+                ItemStack _setstack = new ItemStack(CaerulaArborModItems.CANNED_WATER.get()).copy();
+                _setstack.setCount(1);
+                ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
+            }
+        }
+    }
 }

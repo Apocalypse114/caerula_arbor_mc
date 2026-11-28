@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.item;
 
+import io.netty.buffer.Unpooled;
+import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Rarity;
@@ -11,7 +20,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.OpenCaerulaGUIProcedure;
+import net.minecraftforge.network.NetworkHooks;
 
 import java.util.List;
 
@@ -29,7 +38,22 @@ public class CaerulaRecorderItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
 		InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
-		OpenCaerulaGUIProcedure.execute(entity.getX(), entity.getY(), entity.getZ(), entity);
-		return ar;
+        if (entity != null) {
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(entity.getX(), entity.getY(), entity.getZ());
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("CaerulaRecordGUI");
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new CaerulaRecordGUIMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
+            }
+        }
+        return ar;
 	}
 }

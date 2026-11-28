@@ -1,82 +1,67 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.common.ForgeMod;
-
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.Guardian;
-import net.minecraft.world.entity.monster.Drowned;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.SetAxolotlTextureProcedure;
-import net.apocalypse.careunite.procedures.RewardAxolotlHealProcedure;
-import net.apocalypse.careunite.procedures.ReduceAxolotlHealProcedure;
-import net.apocalypse.careunite.procedures.AxolotlTicksProcedure;
-import net.apocalypse.careunite.procedures.AxolotlSpawnProcedure;
-import net.apocalypse.careunite.procedures.AxolotlFakingDeathProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.entity.monster.Drowned;
+import net.minecraft.world.entity.monster.Guardian;
+import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
-import java.util.List;
 import java.util.EnumSet;
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.world.entity.animal.Bucketable;
-import net.minecraft.world.InteractionResult;
+import java.util.List;
 
 public class PromotedAxolotlEntity extends Animal implements RangedAttackMob, GeoEntity, Bucketable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(PromotedAxolotlEntity.class, EntityDataSerializers.BOOLEAN);
@@ -214,7 +199,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = PromotedAxolotlEntity.this.getZ();
 				Entity entity = PromotedAxolotlEntity.this;
 				Level world = PromotedAxolotlEntity.this.level();
-				return super.canUse() && AxolotlFakingDeathProcedure.execute(entity);
+				return super.canUse() && axolotlFakingDeath(entity);
 			}
 
 			@Override
@@ -224,7 +209,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = PromotedAxolotlEntity.this.getZ();
 				Entity entity = PromotedAxolotlEntity.this;
 				Level world = PromotedAxolotlEntity.this.level();
-				return super.canContinueToUse() && AxolotlFakingDeathProcedure.execute(entity);
+				return super.canContinueToUse() && axolotlFakingDeath(entity);
 			}
 		});
 		this.goalSelector.addGoal(4, new RandomSwimmingGoal(this, 1, 40) {
@@ -235,7 +220,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = PromotedAxolotlEntity.this.getZ();
 				Entity entity = PromotedAxolotlEntity.this;
 				Level world = PromotedAxolotlEntity.this.level();
-				return super.canUse() && AxolotlFakingDeathProcedure.execute(entity);
+				return super.canUse() && axolotlFakingDeath(entity);
 			}
 
 			@Override
@@ -245,7 +230,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = PromotedAxolotlEntity.this.getZ();
 				Entity entity = PromotedAxolotlEntity.this;
 				Level world = PromotedAxolotlEntity.this.level();
-				return super.canContinueToUse() && AxolotlFakingDeathProcedure.execute(entity);
+				return super.canContinueToUse() && axolotlFakingDeath(entity);
 			}
 		});
 
@@ -257,7 +242,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = PromotedAxolotlEntity.this.getZ();
 				Entity entity = PromotedAxolotlEntity.this;
 				Level world = PromotedAxolotlEntity.this.level();
-				return super.canUse() && AxolotlSpawnProcedure.execute(world);
+				return super.canUse() && (Math.min(CaerulaArborModVariables.MapVariables.get(world).strategy_grow, CaerulaArborModVariables.MapVariables.get(world).strategy_migration) >= 1);
 			}
 
 			@Override
@@ -267,7 +252,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = PromotedAxolotlEntity.this.getZ();
 				Entity entity = PromotedAxolotlEntity.this;
 				Level world = PromotedAxolotlEntity.this.level();
-				return super.canContinueToUse() && AxolotlSpawnProcedure.execute(world);
+				return super.canContinueToUse() && (Math.min(CaerulaArborModVariables.MapVariables.get(world).strategy_grow, CaerulaArborModVariables.MapVariables.get(world).strategy_migration) >= 1);
 			}
 		});
 		this.goalSelector.addGoal(1, new PromotedAxolotlEntity.RangedAttackGoal(this, 1.25, 40, 16f) {
@@ -314,7 +299,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			LivingEntity livingentity = this.mob.getTarget();
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
-				return AxolotlFakingDeathProcedure.execute(this.mob);
+				return axolotlFakingDeath(this.mob);
 			} else {
 				return false;
 			}
@@ -402,14 +387,38 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			amount *= 1000;
 		if (entityData.get(DATA_FAKE_DEATH_T) > 0) amount *= 0.75f;
 		boolean flag = super.hurt(source, amount);
-		if (flag) ReduceAxolotlHealProcedure.execute(this);
+		if (flag) {
+            if (this != null) {
+                if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_HEAL_PER_S, Math.max(((Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_HEAL_PER_S) : 0) - 1, 1));
+            }
+        }
 		return flag;
 	}
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		if (reason != MobSpawnType.BUCKET) SetAxolotlTextureProcedure.execute(this);
+		if (reason != MobSpawnType.BUCKET) {
+            if (this != null) {
+                double rrr = 0;
+                rrr = Math.random();
+                if (rrr > 0.45) {
+                    if (rrr < 0.9) {
+                        if ((Entity) this instanceof PromotedAxolotlEntity animatable)
+                            animatable.setTexture("axolotl_nethersea");
+                    } else {
+                        if ((Entity) this instanceof PromotedAxolotlEntity animatable)
+                            animatable.setTexture("axolotl_cellular");
+                    }
+                }
+                if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                    _livingEntity3.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                            .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                                    ? _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+                                    : 0) + 45));
+            }
+        }
 		return retval;
 	}
 
@@ -441,7 +450,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
 		super.awardKillScore(entity, score, damageSource);
-		RewardAxolotlHealProcedure.execute(this);
+		rewardAxolotlHeal(this);
 	}
 	
 	public int timeTillNextBlink = 40;
@@ -463,8 +472,79 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		AxolotlTicksProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            double fkdt = 0;
+            double cooldown = 0;
+            double percPerTick = 0;
+            Entity lastEnemy = null;
+            Entity lastEnemyEnemy = null;
+            if (isAlive()) {
+                fkdt = (Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_FAKE_DEATH_T) : 0;
+                cooldown = (Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_FAKE_D_COOLDOWN) : 0;
+                percPerTick = ((Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_HEAL_PER_S) : 0) * 0.05 * 0.01;
+                if (fkdt > 0) {
+                    if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, (int) (fkdt - 1));
+                    percPerTick = percPerTick * 2;
+                    LivingEntity _entity = (LivingEntity) this;
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 9, false, false));
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 10, 9, false, false));
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get(), 10, 0, false, false));
+                    if (fkdt < 170 && fkdt > 20) {
+                        LivingEntity _livEnt = (LivingEntity) this;
+                        if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
+                            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, 20);
+                            fkdt = 20;
+                        }
+                    }
+                    if (fkdt == 20) {
+                        if (this instanceof PromotedAxolotlEntity) {
+                            ((PromotedAxolotlEntity) this).setAnimation("exit_fake_death");
+                        }
+                    }
+                } else {
+                    if (cooldown > 0) {
+                        if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_FAKE_D_COOLDOWN, (int) (cooldown - 1));
+                    } else {
+                        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
+                            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, 300);
+                            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_FAKE_D_COOLDOWN, 300);
+                            if (this instanceof PromotedAxolotlEntity) {
+                                ((PromotedAxolotlEntity) this).setAnimation("to_fake_death");
+                            }
+                        }
+                    }
+                }
+				double amount1 = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * percPerTick;
+				if (this != null) {
+					if ((Entity) this instanceof LivingEntity living1) {
+						living1.heal((float) amount1);
+					}
+				}
+				lastEnemy = ((Entity) this instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
+                if (!(lastEnemy == null)) {
+                    lastEnemyEnemy = (lastEnemy instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
+                    if (!(lastEnemyEnemy == null)) {
+                        if (!(lastEnemyEnemy == this)) {
+							double amount = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * percPerTick * 0.5;
+							if (lastEnemyEnemy != null) {
+								if (lastEnemyEnemy instanceof LivingEntity living) {
+									living.heal((float) amount);
+								}
+							}
+						}
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -490,7 +570,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void usePlayerItem(Player pPlayer, InteractionHand pHand, ItemStack pStack){
 		super.usePlayerItem(pPlayer, pHand, pStack);
-		RewardAxolotlHealProcedure.execute(this);
+		rewardAxolotlHeal(this);
 	}
 
 	@Override
@@ -610,5 +690,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.isDeadOrDying()) return false;
 		if (this.entityData.get(DATA_FAKE_DEATH_T) > 0) return true; 
 		return clientBlinkTime > 0;
+	}
+
+	private static boolean axolotlFakingDeath(Entity entity) {
+		if (entity == null)
+			return false;
+		return (entity instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(PromotedAxolotlEntity.DATA_FAKE_DEATH_T) : 0) <= 0;
+	}
+	private static void rewardAxolotlHeal(Entity sourceentity) {
+		if (sourceentity == null)
+			return;
+		if (sourceentity instanceof PromotedAxolotlEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(PromotedAxolotlEntity.DATA_HEAL_PER_S, Math.min((sourceentity instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(PromotedAxolotlEntity.DATA_HEAL_PER_S) : 0) + 2, 40));
 	}
 }

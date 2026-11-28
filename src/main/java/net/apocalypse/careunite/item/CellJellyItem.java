@@ -1,6 +1,8 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.Rarity;
@@ -9,8 +11,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.EatCellJellyProcedure;
 
 import java.util.List;
 
@@ -31,7 +31,10 @@ public class CellJellyItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatCellJellyProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            RevivesPlayerLightsProcedure.execute(entity, 7);
+            DeductPlayerSanityProcedure.execute(entity, 75);
+        }
+        return retval;
 	}
 }

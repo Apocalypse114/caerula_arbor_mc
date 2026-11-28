@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
@@ -15,9 +16,6 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
 
-import net.apocalypse.careunite.procedures.ReviveHealthIn20sProcedure;
-import net.apocalypse.careunite.procedures.OneHealthleftProcedure;
-import net.apocalypse.careunite.procedures.FuncByHalfscdProcedure;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -40,17 +38,25 @@ public class FakeDeathMobEffect extends MobEffect {
 	@Override
 	public void addAttributeModifiers(LivingEntity entity, AttributeMap attributeMap, int amplifier) {
 		super.addAttributeModifiers(entity, attributeMap, amplifier);
-		OneHealthleftProcedure.execute(entity);
-	}
+        if (entity == null)
+            return;
+        if ((Entity) entity instanceof LivingEntity _entity)
+            _entity.setHealth(1);
+    }
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		ReviveHealthIn20sProcedure.execute(entity, amplifier);
-	}
+        if (entity == null)
+            return;
+        if (entity.isAlive()) {
+            if ((Entity) entity instanceof LivingEntity _entity)
+                _entity.setHealth((float) (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.025 * ((double) amplifier + 1)));
+        }
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {
-		return FuncByHalfscdProcedure.execute(duration);
+		return (duration % 10 == 0);
 	}
 
 	@Override

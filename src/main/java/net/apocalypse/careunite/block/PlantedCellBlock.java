@@ -29,10 +29,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.procedures.PlantGrowUpProcedure;
-import net.apocalypse.careunite.procedures.OnFarmLandProcedure;
-import net.apocalypse.careunite.procedures.CanContinueToGrowProcedure;
 import net.apocalypse.careunite.procedures.BoneBoostPlantProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 
 public class PlantedCellBlock extends Block implements BonemealableBlock {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 2);
@@ -87,7 +86,7 @@ public class PlantedCellBlock extends Block implements BonemealableBlock {
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();
-			return OnFarmLandProcedure.execute(world, x, y, z);
+			return ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.OCEAN_FARMLAND.get());
 		}
 		return super.canSurvive(blockstate, worldIn, pos);
 	}
@@ -114,7 +113,7 @@ public class PlantedCellBlock extends Block implements BonemealableBlock {
 	@Override
 	public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, BlockState blockstate, boolean clientSide) {
 		if (worldIn instanceof LevelAccessor world) {
-			return CanContinueToGrowProcedure.execute(blockstate);
+			return ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) < 2);
 		}
 		return false;
 	}

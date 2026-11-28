@@ -1,6 +1,10 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +12,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -51,13 +54,10 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.TapTapXantisProcedure;
-import net.apocalypse.careunite.procedures.IsXantisTapativeProcedure;
-import net.apocalypse.careunite.procedures.IsByApocataProcedure;
-import net.apocalypse.careunite.procedures.AllAttackXantisProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
+import java.util.Comparator;
 import java.util.List;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.sounds.SoundEvents;
@@ -132,7 +132,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = XantisEntity.this.getZ();
 				Entity entity = XantisEntity.this;
 				Level world = XantisEntity.this.level();
-				return super.canUse() && IsXantisTapativeProcedure.execute(entity);
+				return super.canUse() && isXantisTapative(entity);
 			}
 
 			@Override
@@ -142,7 +142,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = XantisEntity.this.getZ();
 				Entity entity = XantisEntity.this;
 				Level world = XantisEntity.this.level();
-				return super.canContinueToUse() && IsXantisTapativeProcedure.execute(entity);
+				return super.canContinueToUse() && isXantisTapative(entity);
 			}
 		});
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this) {
@@ -153,7 +153,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = XantisEntity.this.getZ();
 				Entity entity = XantisEntity.this;
 				Level world = XantisEntity.this.level();
-				return super.canUse() && IsXantisTapativeProcedure.execute(entity);
+				return super.canUse() && isXantisTapative(entity);
 			}
 
 			@Override
@@ -163,7 +163,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = XantisEntity.this.getZ();
 				Entity entity = XantisEntity.this;
 				Level world = XantisEntity.this.level();
-				return super.canContinueToUse() && IsXantisTapativeProcedure.execute(entity);
+				return super.canContinueToUse() && isXantisTapative(entity);
 			}
 		});
 		this.goalSelector.addGoal(9, new FloatGoal(this));
@@ -191,7 +191,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		if (IsByApocataProcedure.execute(source.getEntity())){
+        boolean result = false;
+        Entity sourceentity = source.getEntity();
+        if (sourceentity != null) {
+            result = (sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.APOCATA_SWORD.get()) : false;
+        }
+        if (result){
             this.setNoNiubi();
             return super.hurt(source,114514);
         }
@@ -240,15 +245,57 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return TapTapXantisProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        double tapTick = 0;
+        boolean isNiubi = false;
+        tapTick = entity instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(DATA_TAP_TICK) : 0;
+        if ((Entity) sourceentity instanceof LivingEntity _entity && _entity.isHolding(CaerulaArborModItems.BANNED_ITEM.get())) {
+            isNiubi = entity instanceof XantisEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_NIUBI);
+            if (isNiubi) {
+                if (entity instanceof XantisEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_NIUBI, false);
+                if ((LevelAccessor) world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.LARGE_SMOKE, x, (y + 0.5), z, 32, 0.5, 0.5, 0.5, 0.1);
+                return InteractionResult.SUCCESS;
+            }
+        }
+        if (tapTick <= 0) {
+            if (entity instanceof XantisEntity) {
+                ((XantisEntity) entity).setAnimation("animation.xantis.tap");
+            }
+            if (entity instanceof XantisEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_TAP_TICK, 9);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		setNoAi(false);
 		super.baseTick();
-		AllAttackXantisProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		AttributeInstance MAX_H = this.getAttribute(Attributes.MAX_HEALTH);
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double tapTick = 0;
+            if (tickCount % 40 == 0) {
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator instanceof XantisEntity) {
+                        continue;
+                    }
+                    if (entityiterator instanceof Mob _entity && (Entity) this instanceof LivingEntity _ent)
+                        _entity.setTarget(_ent);
+                }
+            }
+            tapTick = (Entity) this instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(DATA_TAP_TICK) : 0;
+            if (tapTick > 0) {
+                if ((Entity) this instanceof XantisEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_TAP_TICK, (int) (tapTick - 1));
+            }
+        }
+        AttributeInstance MAX_H = this.getAttribute(Attributes.MAX_HEALTH);
         if (MAX_H != null && MAX_H.getValue() != 10){
         	MAX_H.setBaseValue(10);
         	MAX_H.removeModifiers();
@@ -413,4 +460,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public boolean isNiubi(){return this.entityData.get(DATA_NIUBI);}
 	public void setNoNiubi(){this.entityData.set(DATA_NIUBI, false);}
+
+	private static boolean isXantisTapative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(XantisEntity.DATA_TAP_TICK) : 0) <= 0;
+	}
 }

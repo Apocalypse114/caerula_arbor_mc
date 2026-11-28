@@ -37,13 +37,22 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.SummonMegachestProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModBlockEntities;
 
 import javax.annotation.Nullable;
 
 import java.util.List;
 import java.util.Collections;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class ChestmegaSpawnerBlock extends BaseEntityBlock implements SimpleWaterloggedBlock, EntityBlock {
 	public static final IntegerProperty BLOCKSTATE = IntegerProperty.create("blockstate", 0, 1);
@@ -149,14 +158,14 @@ public class ChestmegaSpawnerBlock extends BaseEntityBlock implements SimpleWate
 	public void neighborChanged(BlockState blockstate, Level world, BlockPos pos, Block neighborBlock, BlockPos fromPos, boolean moving) {
 		super.neighborChanged(blockstate, world, pos, neighborBlock, fromPos, moving);
 		if (world.getBestNeighborSignal(pos) > 0) {
-			SummonMegachestProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
+			summonMegachest(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
 		}
 	}
 
 	@Override
 	public void attack(BlockState blockstate, Level world, BlockPos pos, Player entity) {
 		super.attack(blockstate, world, pos, entity);
-		SummonMegachestProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
+		summonMegachest(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
 	}
 
 	@Override
@@ -169,7 +178,124 @@ public class ChestmegaSpawnerBlock extends BaseEntityBlock implements SimpleWate
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = SummonMegachestProcedure.execute(world, x, y, z, blockstate);
+		InteractionResult result = summonMegachest(world, x, y, z, blockstate);
 		return result;
+	}
+
+	private static InteractionResult summonMegachest(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
+		if ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) == 0) {
+			{
+				int _value = 1;
+				BlockPos _pos = BlockPos.containing(x, y, z);
+				BlockState _bs = world.getBlockState(_pos);
+				if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+					world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+			}
+            int _value = 1;
+            BlockPos _pos = BlockPos.containing(x, y, z);
+            BlockState _bs = world.getBlockState(_pos);
+            if (_bs.getBlock().getStateDefinition().getProperty("animation") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+                world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+            if ((new Object() {
+				public Direction getDirection(BlockState _bs) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+					if (_prop instanceof DirectionProperty _dp)
+						return _bs.getValue(_dp);
+					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+				}
+			}.getDirection(blockstate)) == Direction.NORTH) {
+				CaerulaArborMod.queueServerWork(15, () -> {
+					world.destroyBlock(BlockPos.containing(x, y, z), false);
+					if (world instanceof Level _level) {
+						if (!_level.isClientSide()) {
+							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1);
+						} else {
+							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1, false);
+						}
+					}
+					if (world instanceof ServerLevel _level) {
+						Entity entityToSpawn = CaerulaArborModEntities.MEGA_CHEST.get().spawn(_level, BlockPos.containing(x + 0.5, y, z + 0.5), MobSpawnType.MOB_SUMMONED);
+						if (entityToSpawn != null) {
+							entityToSpawn.setYRot(-180);
+							entityToSpawn.setYBodyRot(-180);
+							entityToSpawn.setYHeadRot(-180);
+						}
+					}
+				});
+			} else if ((new Object() {
+				public Direction getDirection(BlockState _bs) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+					if (_prop instanceof DirectionProperty _dp)
+						return _bs.getValue(_dp);
+					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+				}
+			}.getDirection(blockstate)) == Direction.SOUTH) {
+				CaerulaArborMod.queueServerWork(15, () -> {
+					world.destroyBlock(BlockPos.containing(x, y, z), false);
+					if (world instanceof Level _level) {
+						if (!_level.isClientSide()) {
+							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1);
+						} else {
+							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1, false);
+						}
+					}
+					if (world instanceof ServerLevel _level) {
+						Entity entityToSpawn = CaerulaArborModEntities.MEGA_CHEST.get().spawn(_level, BlockPos.containing(x + 0.5, y, z + 0.5), MobSpawnType.MOB_SUMMONED);
+						if (entityToSpawn != null) {
+						}
+					}
+				});
+			} else if ((new Object() {
+				public Direction getDirection(BlockState _bs) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+					if (_prop instanceof DirectionProperty _dp)
+						return _bs.getValue(_dp);
+					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().toArray()[0] instanceof Direction.Axis ? Direction.fromAxisAndDirection((Direction.Axis) _bs.getValue(_ep), Direction.AxisDirection.POSITIVE) : Direction.NORTH;
+				}
+			}.getDirection(blockstate)) == Direction.WEST) {
+				CaerulaArborMod.queueServerWork(15, () -> {
+					world.destroyBlock(BlockPos.containing(x, y, z), false);
+					if (world instanceof Level _level) {
+						if (!_level.isClientSide()) {
+							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1);
+						} else {
+							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1, false);
+						}
+					}
+					if (world instanceof ServerLevel _level) {
+						Entity entityToSpawn = CaerulaArborModEntities.MEGA_CHEST.get().spawn(_level, BlockPos.containing(x + 0.5, y, z + 0.5), MobSpawnType.MOB_SUMMONED);
+						if (entityToSpawn != null) {
+							entityToSpawn.setYRot(90);
+							entityToSpawn.setYBodyRot(90);
+							entityToSpawn.setYHeadRot(90);
+						}
+					}
+				});
+			} else {
+				CaerulaArborMod.queueServerWork(15, () -> {
+					world.destroyBlock(BlockPos.containing(x, y, z), false);
+					if (world instanceof Level _level) {
+						if (!_level.isClientSide()) {
+							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1);
+						} else {
+							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.ender_chest.close")), SoundSource.BLOCKS, 1, 1, false);
+						}
+					}
+					if (world instanceof ServerLevel _level) {
+						Entity entityToSpawn = CaerulaArborModEntities.MEGA_CHEST.get().spawn(_level, BlockPos.containing(x + 0.5, y, z + 0.5), MobSpawnType.MOB_SUMMONED);
+						if (entityToSpawn != null) {
+							entityToSpawn.setYRot(-90);
+							entityToSpawn.setYBodyRot(-90);
+							entityToSpawn.setYHeadRot(-90);
+						}
+					}
+				});
+			}
+			return InteractionResult.SUCCESS;
+		}
+		return InteractionResult.PASS;
 	}
 }

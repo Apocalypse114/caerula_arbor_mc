@@ -1,6 +1,13 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +15,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -55,10 +61,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.procedures.UnderwaterSeabornSpawnProcedure;
-import net.apocalypse.careunite.procedures.RandDropBodyProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.ContainFishProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
@@ -193,8 +196,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		RandDropBodyProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, source.getEntity());
-	}
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity sourceentity = source.getEntity();
+        if (this == null || sourceentity == null)
+            return;
+        ItemStack mainHandItem = ItemStack.EMPTY;
+        if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+            mainHandItem = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
+            if (mainHandItem.getItem() instanceof AxeItem || mainHandItem.is(ItemTags.create(new ResourceLocation("minecraft:swords"))) || mainHandItem.getItem() instanceof SwordItem
+                    || mainHandItem.is(ItemTags.create(new ResourceLocation("minecraft:axes")))) {
+                if (Math.random() < 0.33) {
+                    if (world instanceof ServerLevel _level) {
+                        ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.COLLECTOR_MEAT.get()));
+                        entityToSpawn.setPickUpDelay(10);
+                        _level.addFreshEntity(entityToSpawn);
+                    }
+                }
+            } else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("forge:tools/knives")))
+                    || (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("forge:tools/knives")))) {
+                if (Math.random() < 0.67) {
+                    if (world instanceof ServerLevel _level) {
+                        ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.COLLECTOR_MEAT.get()));
+                        entityToSpawn.setPickUpDelay(10);
+                        _level.addFreshEntity(entityToSpawn);
+                    }
+                }
+            }
+        }
+    }
 
 	@Override
 	public void addAdditionalSaveData(CompoundTag compound) {

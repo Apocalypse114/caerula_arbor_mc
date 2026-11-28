@@ -1,6 +1,20 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -18,10 +32,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 
-import net.apocalypse.careunite.procedures.GetLightProcedure;
-import net.apocalypse.careunite.procedures.ElectMobsAroundProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.sounds.SoundEvents;
+
+import java.util.Comparator;
+import java.util.List;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class ElectShootEntity extends AbstractArrow implements ItemSupplier {
@@ -68,8 +83,48 @@ public class ElectShootEntity extends AbstractArrow implements ItemSupplier {
 	@Override
 	public void tick() {
 		super.tick();
-		ElectMobsAroundProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this.getOwner(), this);
-		if (this.inGround)
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity entity = this.getOwner();
+        if (entity != null && this != null) {
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);
+            if (tickCount % 2 != 0) {
+                double ddd = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                final Vec3 _center = new Vec3(x, y, z);
+                List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class,
+                                new AABB(_center, _center).inflate(8), e -> {
+                                    if (e.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                        return false;
+                                    }
+                                    if (e == (Entity) this) {
+                                        return false;
+                                    }
+                                    if (e instanceof Player) {
+                                        Player player = (Player) e;
+                                        if (player.isCreative() || player.isSpectator()) return false;
+                                    }
+                                    if (distanceTo(e) > 8) return false;
+                                    return true;
+                                })
+                        .stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                if (!_entfound.isEmpty()) {
+                    int index = Mth.nextInt(world.getRandom(), 0, _entfound.size() - 1);
+                    LivingEntity chosenOne = _entfound.get(index);
+                    if (chosenOne != null)
+                        chosenOne.hurt(new DamageSource(world.registryAccess()
+                                .registryOrThrow(Registries.DAMAGE_TYPE)
+                                .getHolderOrThrow(
+                                        ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))
+                                ),
+                                this, entity
+                        ), (float) ddd);
+                }
+            }
+        }
+        if (this.inGround)
 			this.discard();
 	}
 

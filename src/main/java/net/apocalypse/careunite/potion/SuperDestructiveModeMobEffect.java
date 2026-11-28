@@ -18,8 +18,7 @@ public class SuperDestructiveModeMobEffect extends MobEffect {
 
 	@Override
 	public List<ItemStack> getCurativeItems() {
-		ArrayList<ItemStack> cures = new ArrayList<ItemStack>();
-		return cures;
+        return new ArrayList<ItemStack>();
 	}
 
 	@Override

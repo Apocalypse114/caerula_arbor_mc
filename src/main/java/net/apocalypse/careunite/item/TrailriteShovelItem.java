@@ -11,7 +11,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.Cause128SanityProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
 import net.apocalypse.careunite.core.CaerulaTiers;
@@ -20,6 +19,7 @@ import java.util.List;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
 
 public class TrailriteShovelItem extends ShovelItem {
 	public TrailriteShovelItem() {
@@ -29,7 +29,7 @@ public class TrailriteShovelItem extends ShovelItem {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		Cause128SanityProcedure.execute(entity);
+		DeductPlayerSanityProcedure.execute(entity, 128);
 		return retval;
 	}
 

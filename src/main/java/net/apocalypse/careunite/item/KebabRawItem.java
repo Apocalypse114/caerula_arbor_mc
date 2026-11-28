@@ -1,16 +1,16 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.entity.player.Player;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
 
-import net.apocalypse.careunite.procedures.Cause50SanityProcedure;
 
 public class KebabRawItem extends Item {
 	public KebabRawItem() {
@@ -34,7 +34,7 @@ public class KebabRawItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		Cause50SanityProcedure.execute(entity);
+		DeductPlayerSanityProcedure.execute(entity, 50);
 		if (itemstack.isEmpty()) {
 			return retval;
 		} else {

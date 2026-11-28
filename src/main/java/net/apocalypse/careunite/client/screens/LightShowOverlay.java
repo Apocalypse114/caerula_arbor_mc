@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.client.screens;
 
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -18,7 +19,6 @@ import net.apocalypse.careunite.procedures.LightIsDimProcedure;
 import net.apocalypse.careunite.procedures.LightIsCeasedProcedure;
 import net.apocalypse.careunite.procedures.LightIsBrightProcedure;
 import net.apocalypse.careunite.procedures.IfShowProcedure;
-import net.apocalypse.careunite.procedures.GetLightProcedure;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.GlStateManager;
@@ -102,8 +102,11 @@ public class LightShowOverlay {
 				}
 			}
 
-			String light = GetLightProcedure.execute(entity);
-			if (isNeat) {
+            String light = "";
+            if (entity != null) {
+                light = "" + Math.round((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light);
+            }
+            if (isNeat) {
 				event.getGuiGraphics().drawString(mcFont,
 						light, w / 2 - 1 + lightDx, 7 + lightDy, -13421773, false);
 				event.getGuiGraphics().drawString(Minecraft.getInstance().font,

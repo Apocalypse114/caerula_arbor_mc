@@ -1,5 +1,9 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.util.RandomSource;
@@ -9,6 +13,8 @@ import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+
+import java.util.List;
 
 public class EndspeakerSpawnMobsProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, double elite_chan, double n) {
@@ -29,7 +35,22 @@ public class EndspeakerSpawnMobsProcedure {
 			tz = z + Mth.nextInt(RandomSource.create(), -8, 8);
 			ty = FindValidYForCatProcedure.execute(world, x, y, z, tx, y, tz);
 			if (ty < 999) {
-				sss = SelectGoldenageMobsProcedure.execute(world, tx, ty, tz);
+                Entity result = null;
+                int rand = Mth.nextInt(world.getRandom(), 0, 5);
+                List<EntityType<?>> candidate = List.of(
+                        CaerulaArborModEntities.BASELAYER_ABYSSAL.get(), CaerulaArborModEntities.PREDATOR_ABYSSAL.get(),
+                        CaerulaArborModEntities.GUIDE_ABYSSAL.get(), CaerulaArborModEntities.SPLASHER_ABYSSAL.get(),
+                        CaerulaArborModEntities.UMBRELLA_ABYSSAL.get(), CaerulaArborModEntities.CRACKER_ABYSSAL.get());
+                EntityType<?> selected = candidate.get(rand);
+                if (selected != null && world instanceof ServerLevel _level) {
+                    Entity entityToSpawn = selected.spawn(_level, BlockPos.containing(tx, ty, tz), MobSpawnType.MOB_SUMMONED);
+                    if (entityToSpawn != null) {
+                        _level.sendParticles(ParticleTypes.CLOUD, tx, (ty + 0.75), tz, 64, 0.75, 0.75, 0.75, 0.1);
+                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                        result = entityToSpawn;
+                    }
+                }
+                sss = result;
 				EmrelySyncTeamProcedure.execute(entity, sss);
 				break;
 			}

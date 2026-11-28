@@ -1,51 +1,57 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.DireswineTicksProcedure;
-import net.apocalypse.careunite.procedures.DireswineDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.GetSpeedProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.Comparator;
+import java.util.List;
 
 public class TiderageDireswineEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TiderageDireswineEntity.class, EntityDataSerializers.BOOLEAN);
@@ -145,8 +151,42 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public boolean doHurtTarget(Entity pEntity){
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 15) return false;
 		lastAttackTick = this.tickCount;
-		DireswineDoHurtTargetProcedure.execute(this.level(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        if (pEntity != null && this != null) {
+            CaerulaArborMod.queueServerWork(11, () -> {
+                if (isAlive()) {
+                    if (distanceTo(pEntity) <= 3) {
+                        pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                (float) (((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                        * (1 + 0.5 * ((Entity) this instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0))));
+                        pEntity.push(0, 0.5, 0);
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.attack")), SoundSource.HOSTILE, 1,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound((pEntity.getX()), (pEntity.getY()), (pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.attack")), SoundSource.HOSTILE, 1,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            }
+                        }
+                        if ((pEntity instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0) > 5) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.angry")), SoundSource.HOSTILE, 1,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                                } else {
+                                    _level.playLocalSound((pEntity.getX()), (pEntity.getY()), (pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.angry")), SoundSource.HOSTILE, 1,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                }
+                            }
+                        }
+                    }
+                    if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_RUN_BONUS, 0);
+                }
+            });
+        }
+        return true;
 	}
 
 	@Override
@@ -168,8 +208,65 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		DireswineTicksProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        if (this != null) {
+            double bonus = 0;
+            Entity tgt = null;
+            bonus = (Entity) this instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0;
+            tgt = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (!(tgt == null) && tgt.isAlive() && GetSpeedProcedure.execute(this) > 0.1) {
+                if (bonus < 8 && tickCount % 10 == 5) {
+                    if (!world.isClientSide()
+                            && ((Entity) this instanceof LivingEntity _livEnt6 && _livEnt6.hasEffect(CaerulaArborModMobEffects.DIZZY.get()) || (Entity) this instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.FROZEN.get())
+                            || (Entity) this instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(CaerulaArborModMobEffects.TRAPPED.get()) || (Entity) this instanceof LivingEntity _livEnt9 && _livEnt9.hasEffect(MobEffects.SLOW_FALLING)
+                            || ((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? _livEnt.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() : 0) >= 2)) {
+                        if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_RUN_BONUS, 0);
+                    } else {
+                        if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_RUN_BONUS, (int) (bonus + 1));
+                    }
+                }
+                if (tickCount % 2 == 1) {
+                    if (this != null) {
+                        Entity enemy = null;
+                        double d = 0;
+                        String uuid1 = "";
+                        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                        d = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + 0.15 * bonus);
+                        uuid1 = getStringUUID();
+                        final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2.5 * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (entityiterator == this) {
+                                continue;
+                            }
+                            if (entityiterator == enemy) {
+                                continue;
+                            }
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == this)) {
+                                    continue;
+                                }
+                            }
+                            if (!(entityiterator instanceof LivingEntity)) {
+                                continue;
+                            }
+                            if ((uuid1).equals(entityiterator.getPersistentData().getString("caerula_lastHurtByDireswine"))) {
+                                continue;
+                            }
+                            if (distanceTo(entityiterator) <= 2.5) {
+                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                        (float) d);
+                                entityiterator.push(0, 0.64, 0);
+                                entityiterator.getPersistentData().putString("caerula_lastHurtByDireswine", uuid1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

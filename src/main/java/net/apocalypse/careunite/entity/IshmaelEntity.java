@@ -1,82 +1,73 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.projectile.ThrownPotion;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AreaEffectCloud;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.IshmaelTicksProcedure;
-import net.apocalypse.careunite.procedures.EmployWildIshmaelProcedure;
-import net.apocalypse.careunite.procedures.CanIshmaelActionProcedure;
-import net.apocalypse.careunite.procedures.IshmaelAttackProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrownPotion;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
+import java.util.Comparator;
 import java.util.EnumSet;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.phys.Vec3;
 import java.util.List;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundSource;
 
 public class IshmaelEntity extends TamableAnimal implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IshmaelEntity.class, EntityDataSerializers.BOOLEAN);
@@ -168,7 +159,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IshmaelEntity.this.getZ();
 				Entity entity = IshmaelEntity.this;
 				Level world = IshmaelEntity.this.level();
-				return super.canUse() && CanIshmaelActionProcedure.execute(entity);
+				return super.canUse() && canIshmaelAction(entity);
 			}
 
 			@Override
@@ -178,7 +169,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IshmaelEntity.this.getZ();
 				Entity entity = IshmaelEntity.this;
 				Level world = IshmaelEntity.this.level();
-				return super.canContinueToUse() && CanIshmaelActionProcedure.execute(entity);
+				return super.canContinueToUse() && canIshmaelAction(entity);
 			}
 		});
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1) {
@@ -189,7 +180,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IshmaelEntity.this.getZ();
 				Entity entity = IshmaelEntity.this;
 				Level world = IshmaelEntity.this.level();
-				return super.canUse() && CanIshmaelActionProcedure.execute(entity);
+				return super.canUse() && canIshmaelAction(entity);
 			}
 
 			@Override
@@ -199,7 +190,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IshmaelEntity.this.getZ();
 				Entity entity = IshmaelEntity.this;
 				Level world = IshmaelEntity.this.level();
-				return super.canContinueToUse() && CanIshmaelActionProcedure.execute(entity);
+				return super.canContinueToUse() && canIshmaelAction(entity);
 			}
 		});
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this) {
@@ -210,7 +201,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IshmaelEntity.this.getZ();
 				Entity entity = IshmaelEntity.this;
 				Level world = IshmaelEntity.this.level();
-				return super.canUse() && CanIshmaelActionProcedure.execute(entity);
+				return super.canUse() && canIshmaelAction(entity);
 			}
 
 			@Override
@@ -220,7 +211,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = IshmaelEntity.this.getZ();
 				Entity entity = IshmaelEntity.this;
 				Level world = IshmaelEntity.this.level();
-				return super.canContinueToUse() && CanIshmaelActionProcedure.execute(entity);
+				return super.canContinueToUse() && canIshmaelAction(entity);
 			}
 		});
 		this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -268,7 +259,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			LivingEntity livingentity = this.mob.getTarget();
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
-				return CanIshmaelActionProcedure.execute(this.mob) 
+				return canIshmaelAction(this.mob) 
 					&& !livingentity.hasEffect(CaerulaArborModMobEffects.TRAPPED.get()) && !livingentity.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
 			} else {
 				return false;
@@ -425,7 +416,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return EmployWildIshmaelProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if (EmployWildInquisitionProcedure.execute(world, x, y, z, entity, sourceentity, new ItemStack(CaerulaArborModItems.TREATY_NETHERITE.get()))) {
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	public int timeTillNextBlink = 40;
@@ -443,8 +439,132 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		IshmaelTicksProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double chargeP = 0;
+            double skillP = 0;
+            double duration = 0;
+            double spell = 0;
+            double bt = 0;
+            double blinkt = 0;
+            Entity enemy = null;
+            if (!world.isClientSide()) {
+                if (isAlive()) {
+                    VanguardBuffProcedure.execute(world, x, y, z, this);
+                    chargeP = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGE_P) : 0;
+                    skillP = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                    duration = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                    spell = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGED_SPELL) : 0;
+                    bt = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_BEAM_RENDER_T) : 0;
+                    blinkt = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_BLINK_T) : 0;
+                    if (bt > 0) {
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_BEAM_RENDER_T, (int) (bt - 1));
+                    }
+                    if (blinkt > 0) {
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_BLINK_T, (int) (blinkt - 1));
+                    }
+                    if (duration > 0) {
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_DURATION, (int) (duration - 1));
+                    }
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (skillP > -300) {
+                        if (skillP > 0) {
+                            if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_MAX_CHARGE_P, 60);
+                            if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                        } else {
+                            if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 24) {
+                                if (skillP == 0) {
+                                    if (this != null) {
+                                        double dis = 0;
+                                        final Vec3 _center = new Vec3(x, y, z);
+                                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                        for (Entity entityiterator : _entfound) {
+                                            if (EnemyTargets.forIshmael(entityiterator, this)) {
+                                                dis = distanceTo(entityiterator);
+                                                if (dis <= 24) {
+                                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 100, 1, false, false));
+                                                }
+                                            }
+                                        }
+                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MAGIC_RESIS_BUFF.get(), 300, 4, false, false));
+                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 300, 0, false, false));
+                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 300, 4, false, false));
+                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 9, false, false));
+                                        if (world instanceof Level _level) {
+                                            if (!_level.isClientSide()) {
+                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skill_release")), SoundSource.NEUTRAL, 4, 1);
+                                            } else {
+                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skill_release")), SoundSource.NEUTRAL, 4, 1, false);
+                                            }
+                                        }
+                                    }
+                                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                                        _datEntSetI.getEntityData().set(DATA_SKILL_P, -1);
+                                }
+                            }
+                            if (skillP < 0) {
+                                if (this != null) {
+                                    double range = 0;
+                                    double t = 0;
+                                    range = 12;
+                                    t = (-0.6) * ((Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0) * 0.25;
+                                    for (int index0 = 0; index0 < (int) t; index0++) {
+                                        if (world instanceof ServerLevel _level)
+                                            _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + 12 * Math.sin(Math.toRadians(index0 * 4))), (y + 0.25), (z + range * Math.cos(Math.toRadians(index0 * 4))), 1, 0, 0.1, 0, 0.1);
+                                        if (world instanceof ServerLevel _level)
+                                            _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + 12 * Math.sin(Math.toRadians(index0 * 4 + 180))), (y + 0.25), (z + 12 * Math.cos(Math.toRadians(index0 * 4 + 180))), 1, 0, 0.1, 0,
+                                                    0.1);
+                                    }
+                                }
+                                if ((skillP * (-1)) % 20 == 10) {
+                                    ishmaelAttack(world, x, y, z, this, GetRandomEnemyForIshmaelProcedure.execute(world, this));
+                                }
+                                if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_MAX_CHARGE_P, 20);
+                                if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                            }
+                        }
+                    } else {
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 600);
+                    }
+                    if (chargeP > 0) {
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_CHARGE_P, (int) (chargeP - 1));
+                        if (chargeP == 8 && spell < 3 && duration <= 0) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_charge")), SoundSource.NEUTRAL, (float) 1.5,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_charge")), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                }
+                            }
+                        }
+                    } else if (spell < 3 && duration <= 0) {
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_CHARGED_SPELL, (int) (spell + 1));
+                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_CHARGE_P, (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_MAX_CHARGE_P) : 0);
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -474,7 +594,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.level().playLocalSound(this.getX(), this.getY(), this.getZ(), shootSound, SoundSource.NEUTRAL, 2, p, false);
 		}
 		CaerulaArborMod.queueServerWork(8, () -> {
-			IshmaelAttackProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, target);
+			ishmaelAttack(this.level(), this.getX(), this.getY(), this.getZ(), this, target);
 		});
 	}
 
@@ -611,5 +731,95 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 	public boolean shouldBlink(){
 		return this.entityData.get(DATA_BLINK_T) > 0 || this.inSkill();
+	}
+
+	private static boolean canIshmaelAction(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_DURATION) : 0) <= 0 && (entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_SKILL_P) : 0) >= 0;
+	}
+
+	private static void ishmaelAttack(LevelAccessor world, double x, double y, double z, Entity entity, Entity target) {
+		if (entity == null || target == null)
+			return;
+		double ddd = 0;
+		double t = 0;
+		ddd = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		if (entity instanceof IshmaelEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(IshmaelEntity.DATA_BEAM_RENDER_T, 10);
+		target.invulnerableTime = 0;
+		target.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ishmael_magic"))), entity), (float) ddd);
+		t = entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_CHARGED_SPELL) : 0;
+		if (target instanceof LivingEntity _entity && !_entity.level().isClientSide())
+			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 5, 0, false, false));
+		LinkFlameToProcedure.execute(world, entity.getX() + Mth.nextDouble(RandomSource.create(), -1, 1), entity.getY() + Mth.nextDouble(RandomSource.create(), 1.33, 2.5), entity.getZ() + Mth.nextDouble(RandomSource.create(), -1, 1), target.getX(),
+				target.getY() + target.getBbHeight() * 0.5, target.getZ());
+		giveTrappedBuff(world, x, y, z, entity, target);
+		IreneBurnBrandAroundProcedure.execute(world, target.getX(), target.getY(), target.getZ());
+		for (int index0 = 0; index0 < (int) t; index0++) {
+			target.invulnerableTime = 0;
+			target.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ishmael_magic"))), entity), (float) (ddd * 1.25));
+			target.invulnerableTime = 0;
+			LinkFlameToProcedure.execute(world, entity.getX() + Mth.nextDouble(RandomSource.create(), -1, 1), entity.getY() + Mth.nextDouble(RandomSource.create(), 1.33, 2.5), entity.getZ() + Mth.nextDouble(RandomSource.create(), -1, 1),
+					target.getX(), target.getY() + target.getBbHeight() * 0.5, target.getZ());
+			giveTrappedBuff(world, x, y, z, entity, target);
+		}
+		if (!target.isAlive()) {
+			NearestEnemyForIshmaelProcedure.execute(world, target, entity, ddd, t + 1);
+		}
+		if (entity instanceof IshmaelEntity _datEntSetI)
+			_datEntSetI.getEntityData().set(IshmaelEntity.DATA_CHARGED_SPELL, 0);
+		if ((entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_SKILL_P) : 0) < 0) {
+			if (world instanceof Level _level) {
+				if (!_level.isClientSide()) {
+					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_hit_critical")), SoundSource.NEUTRAL, (float) 2.5,
+							(float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+				} else {
+					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_hit_critical")), SoundSource.NEUTRAL, (float) 2.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+				}
+			}
+		} else if (Math.random() < 0.5) {
+			if (world instanceof Level _level) {
+				if (!_level.isClientSide()) {
+					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_hit")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+				} else {
+					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_hit")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+				}
+			}
+		}
+	}
+
+	private static void giveTrappedBuff(LevelAccessor world, double x, double y, double z, Entity entity, Entity obj) {
+		if (entity == null || obj == null)
+			return;
+		if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.TRAPPED.get()))) {
+			if ((entity instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(IshmaelEntity.DATA_SKILL_P) : 0) < 0) {
+				if (obj instanceof LivingEntity _entity && !_entity.level().isClientSide())
+					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 80, 1, false, false));
+				if (world instanceof Level _level) {
+					if (!_level.isClientSide()) {
+						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_trap")), SoundSource.NEUTRAL, (float) 1.5,
+								(float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+					} else {
+						_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_trap")), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+					}
+				}
+			} else if (Math.random() < 0.5) {
+				if (obj instanceof LivingEntity _entity && !_entity.level().isClientSide())
+					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 80, 0, false, false));
+				if (world instanceof Level _level) {
+					if (!_level.isClientSide()) {
+						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_trap")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+					} else {
+						_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_trap")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+					}
+				}
+			}
+		}
+		if (obj instanceof LivingEntity _entity && !_entity.level().isClientSide())
+			_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MUTE.get(), 80, 0, false, false));
 	}
 }

@@ -1,6 +1,14 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +16,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
@@ -43,8 +50,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.BellTicksProcedure;
-import net.apocalypse.careunite.procedures.BellDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.core.AlchemyCreation;
 import net.minecraft.world.level.block.Block;
@@ -55,6 +60,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.Entity;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import java.util.Comparator;
+import net.apocalypse.careunite.procedures.IsAlchemyStunnedProcedure;
+import net.minecraft.world.effect.MobEffectInstance;
+import java.util.List;
 
 public class ShakingBellEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ShakingBellEntity.class, EntityDataSerializers.BOOLEAN);
@@ -173,8 +184,56 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
-		BellDoHurtTargetProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), pEntity, this);
-		return true;
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (pEntity != null && this != null) {
+            double atkp = 0;
+            if (((Entity) this instanceof ShakingBellEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_DURATION) : 0) <= 0) {
+                if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_ATTACK_DURATION, 17);
+                atkp = (Entity) this instanceof ShakingBellEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_P) : 0;
+                if (world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.bell.resonate")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.bell.resonate")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                    }
+                }
+                if (atkp <= 0) {
+                    if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_ATTACK_P, 3);
+                    CaerulaArborMod.queueServerWork(4, () -> {
+                        if (isAlive()) {
+                            bellRangedRIng(world, getX(), getY(), getZ(), this, 2);
+                        }
+                    });
+                    CaerulaArborMod.queueServerWork(9, () -> {
+                        if (isAlive()) {
+                            bellRangedRIng(world, getX(), getY(), getZ(), this, 2.9);
+                        }
+                    });
+                    CaerulaArborMod.queueServerWork(13, () -> {
+                        if (isAlive()) {
+                            bellRangedRIng(world, getX(), getY(), getZ(), this, 2);
+                        }
+                    });
+                } else {
+                    if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_ATTACK_P, (int) (atkp - 1));
+                    CaerulaArborMod.queueServerWork(10, () -> {
+                        if (isAlive() && pEntity.distanceTo(this) <= 2.5) {
+                            pEntity.invulnerableTime = 0;
+                            LivingEntity _livingEntity25 = (LivingEntity) this;
+                            pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this),
+                                    (float) (_livingEntity25.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity25.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        }
+                    });
+                }
+            }
+        }
+        return true;
 	}
 
 	@Override
@@ -199,8 +258,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		BellTicksProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            double atkp = 0;
+            atkp = (Entity) this instanceof ShakingBellEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_DURATION) : 0;
+            if (atkp > 0) {
+                if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_ATTACK_DURATION, (int) (atkp - 1));
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -313,5 +379,46 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static void bellRangedRIng(LevelAccessor world, double x, double y, double z, Entity entity, double range) {
+		if (entity == null)
+			return;
+		double damage = 0;
+		double r = 0;
+		if (IsAlchemyStunnedProcedure.execute(entity)) {
+			return;
+		}
+		r = range;
+		damage = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+		if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.bell.use")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+			} else {
+				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.bell.use")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+			}
+		}
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (EnemyTargets.forAlchemy(entityiterator, entity) && entity.distanceTo(entityiterator) <= r) {
+                entityiterator.invulnerableTime = 0;
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), entity), (float) damage);
+                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 10, 0, false, false));
+                if (Math.random() < 0.25 && (entityiterator instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get())
+                        ? _livingEntity10.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue()
+                        : 0) == 0) {
+                    if (entityiterator instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
+                        _livingEntity11.getAttribute(CaerulaArborModAttributes.NUMB.get()).setBaseValue(1);
+                }
+            }
+        }
 	}
 }

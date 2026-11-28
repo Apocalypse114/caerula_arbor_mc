@@ -1,57 +1,44 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.world.entity.ai.goal.FollowMobGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.ClimbOnTopOfPowderSnowGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.chat.Component;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.TapTapApocataProcedure;
-import net.apocalypse.careunite.procedures.IsApocataDurativeProcedure;
-import net.apocalypse.careunite.procedures.FropHimselfProcedure;
-import net.apocalypse.careunite.procedures.ApocataPlayDieSoundProcedure;
-import net.apocalypse.careunite.procedures.ApocataDurationDeletionProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class ApocataEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ApocataEntity.class, EntityDataSerializers.BOOLEAN);
@@ -112,7 +99,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ApocataEntity.this.getZ();
 				Entity entity = ApocataEntity.this;
 				Level world = ApocataEntity.this.level();
-				return super.canUse() && IsApocataDurativeProcedure.execute(entity);
+				return super.canUse() && isApocataDurative(entity);
 			}
 
 			@Override
@@ -122,7 +109,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ApocataEntity.this.getZ();
 				Entity entity = ApocataEntity.this;
 				Level world = ApocataEntity.this.level();
-				return super.canContinueToUse() && IsApocataDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isApocataDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(2, new FollowMobGoal(this, 1, (float) 24, (float) 16));
@@ -156,8 +143,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		ApocataPlayDieSoundProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, source.getEntity());
-	}
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        Entity sourceentity = source.getEntity();
+        if (this == null || sourceentity == null)
+            return;
+        String name = "";
+        if (!world.isClientSide()) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_die")), SoundSource.NEUTRAL, 4, (float) 1.5);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_die")), SoundSource.NEUTRAL, 4, (float) 1.5, false);
+                }
+            }
+        }
+        name = sourceentity.getDisplayName().getString();
+        if (name.contains("goodsquid") || name.contains("Goodsquid")) {
+            if (!level().isClientSide())
+                discard();
+            if (world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.TIDE_CHIMERA.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
+        }
+    }
 
 	@Override
 	public void addAdditionalSaveData(CompoundTag compound) {
@@ -185,14 +199,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return TapTapApocataProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if ((entity instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0) > 0) {
+            return InteractionResult.PASS;
+        }
+        if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+            if (entity instanceof ApocataEntity) {
+                ((ApocataEntity) entity).setAnimation("animation.apocata.tap");
+            }
+            if (!world.isClientSide()) {
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_interact")), SoundSource.NEUTRAL, 3, (float) 1.5);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_interact")), SoundSource.NEUTRAL, 3, (float) 1.5, false);
+                    }
+                }
+            }
+            if (entity instanceof ApocataEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_duration, 20);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		ApocataDurationDeletionProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            double dura = 0;
+            dura = (Entity) this instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            if (dura > 0) {
+                if ((Entity) this instanceof ApocataEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -263,8 +307,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 40) {
 			this.remove(ApocataEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			FropHimselfProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-		}
+            LevelAccessor world = this.level();
+            if (world instanceof ServerLevel _level) {
+                ItemEntity entityToSpawn = new ItemEntity(_level, this.getX(), this.getY(), this.getZ(), new ItemStack(CaerulaArborModItems.APOCALYPSE.get()));
+                entityToSpawn.setPickUpDelay(10);
+                entityToSpawn.setUnlimitedLifetime();
+                _level.addFreshEntity(entityToSpawn);
+            }
+        }
 	}
 
 	public String getSyncedAnimation() {
@@ -284,5 +334,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isApocataDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(ApocataEntity.DATA_duration) : 0) <= 0;
 	}
 }

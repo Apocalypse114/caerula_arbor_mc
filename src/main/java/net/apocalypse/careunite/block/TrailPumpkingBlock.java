@@ -1,33 +1,31 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
-
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.Mirror;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.network.chat.Component;
-import net.minecraft.core.Direction;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.SwitchToFumoProcedure;
-import net.apocalypse.careunite.procedures.SummonGolemProcedure;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.Snowball;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
 
@@ -97,11 +95,87 @@ public class TrailPumpkingBlock extends Block {
 	@Override
 	public void onPlace(BlockState blockstate, Level world, BlockPos pos, BlockState oldState, boolean moving) {
 		super.onPlace(blockstate, world, pos, oldState, moving);
-		SummonGolemProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ());
-	}
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
+        boolean hor = false;
+        boolean vec = false;
+        BlockState taregt = Blocks.AIR.defaultBlockState();
+        double direc = 0;
+        taregt = CaerulaArborModBlocks.CHITIN_BLOCK.get().defaultBlockState();
+        if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == taregt.getBlock() && (world.getBlockState(BlockPos.containing(x, y - 2, z))).getBlock() == taregt.getBlock()) {
+            vec = true;
+        }
+        if ((world.getBlockState(BlockPos.containing(x - 1, y - 1, z))).getBlock() == taregt.getBlock() && (world.getBlockState(BlockPos.containing(x + 1, y - 1, z))).getBlock() == taregt.getBlock()) {
+            hor = true;
+            direc = 0;
+        } else if ((world.getBlockState(BlockPos.containing(x, y - 1, z - 1))).getBlock() == taregt.getBlock() && (world.getBlockState(BlockPos.containing(x, y - 1, z + 1))).getBlock() == taregt.getBlock()) {
+            hor = true;
+            direc = 1;
+        }
+        if (hor && vec) {
+            world.destroyBlock(BlockPos.containing(x, y, z), false);
+            world.destroyBlock(BlockPos.containing(x, y - 1, z), false);
+            world.destroyBlock(BlockPos.containing(x, y - 2, z), false);
+            if (direc == 0) {
+                world.destroyBlock(BlockPos.containing(x - 1, y - 1, z), false);
+                world.destroyBlock(BlockPos.containing(x + 1, y - 1, z), false);
+            } else {
+                world.destroyBlock(BlockPos.containing(x, y - 1, z - 1), false);
+                world.destroyBlock(BlockPos.containing(x, y - 1, z + 1), false);
+            }
+            if ((LevelAccessor) world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.CHITIN_GOLEM.get().spawn(_level, BlockPos.containing(x + 0.5, y - 2, z + 0.5), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
+            return;
+        }
+        taregt = CaerulaArborModBlocks.COMPLEX_CHITIN_BLOCK.get().defaultBlockState();
+        if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == taregt.getBlock() && (world.getBlockState(BlockPos.containing(x, y - 2, z))).getBlock() == taregt.getBlock()) {
+            vec = true;
+        }
+        if ((world.getBlockState(BlockPos.containing(x - 1, y - 1, z))).getBlock() == taregt.getBlock() && (world.getBlockState(BlockPos.containing(x + 1, y - 1, z))).getBlock() == taregt.getBlock()) {
+            hor = true;
+            direc = 0;
+        } else if ((world.getBlockState(BlockPos.containing(x, y - 1, z - 1))).getBlock() == taregt.getBlock() && (world.getBlockState(BlockPos.containing(x, y - 1, z + 1))).getBlock() == taregt.getBlock()) {
+            hor = true;
+            direc = 1;
+        }
+        if (hor && vec) {
+            world.destroyBlock(BlockPos.containing(x, y, z), false);
+            world.destroyBlock(BlockPos.containing(x, y - 1, z), false);
+            world.destroyBlock(BlockPos.containing(x, y - 2, z), false);
+            if (direc == 0) {
+                world.destroyBlock(BlockPos.containing(x - 1, y - 1, z), false);
+                world.destroyBlock(BlockPos.containing(x + 1, y - 1, z), false);
+            } else {
+                world.destroyBlock(BlockPos.containing(x, y - 1, z - 1), false);
+                world.destroyBlock(BlockPos.containing(x, y - 1, z + 1), false);
+            }
+            if ((LevelAccessor) world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.COMPLEX_CHITIN_GOLEM.get().spawn(_level, BlockPos.containing(x + 0.5, y - 2, z + 0.5), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                }
+            }
+        }
+    }
 
 	@Override
 	public void onProjectileHit(Level world, BlockState blockstate, BlockHitResult hit, Projectile entity) {
-		SwitchToFumoProcedure.execute(world, hit.getBlockPos().getX(), hit.getBlockPos().getY(), hit.getBlockPos().getZ(), entity);
-	}
+        double x = hit.getBlockPos().getX();
+        double y = hit.getBlockPos().getY();
+        double z = hit.getBlockPos().getZ();
+        if (entity == null)
+            return;
+        if (entity instanceof Snowball) {
+int _value = 1;
+BlockPos _pos = BlockPos.containing(x, y, z);
+BlockState _bs = world.getBlockState(_pos);
+if (_bs.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _integerProp && _integerProp.getPossibleValues().contains(_value))
+world.setBlock(_pos, _bs.setValue(_integerProp, _value), 3);
+}
+    }
 }

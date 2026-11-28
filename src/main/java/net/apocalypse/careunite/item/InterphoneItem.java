@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.utils.SpawnSpace;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.TooltipFlag;
@@ -14,11 +23,20 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.CommandInquisitionsProcedure;
-import net.apocalypse.careunite.procedures.CallInquisitionsProcedure;
-import net.apocalypse.careunite.procedures.CallInquisitionToBlockProcedure;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
+import java.util.Comparator;
 import java.util.List;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.level.GameType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 
 public class InterphoneItem extends Item {
 	public InterphoneItem() {
@@ -37,21 +55,198 @@ public class InterphoneItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level world, Player entity, InteractionHand hand) {
 		InteractionResultHolder<ItemStack> ar = super.use(world, entity, hand);
-		CallInquisitionsProcedure.execute(world, entity.getX(), entity.getY(), entity.getZ(), entity, ar.getObject());
-		return ar;
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
+        ItemStack itemstack = ar.getObject();
+        if (entity != null) {
+            if (!((Entity) entity instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem()))) {
+                if (!entity.isShiftKeyDown()) {
+                    dispatchInquisition(world, entity, itemstack, entity.getLookAngle().x * 2 + x, y, entity.getLookAngle().z * 2 + z);
+                } else {
+                    teleportInquisitions(world, entity, itemstack, entity.getLookAngle().x * 2 + x, y, entity.getLookAngle().z * 2 + z);
+                }
+            }
+        }
+        return ar;
 	}
 
 	@Override
 	public InteractionResult useOn(UseOnContext context) {
 		super.useOn(context);
-		CallInquisitionToBlockProcedure.execute(context.getLevel(), context.getClickedPos().getX(), context.getClickedPos().getY(), context.getClickedPos().getZ(), context.getClickedFace(), context.getPlayer(), context.getItemInHand());
-		return InteractionResult.SUCCESS;
+        LevelAccessor world = context.getLevel();
+        double x = context.getClickedPos().getX();
+        double y = context.getClickedPos().getY();
+        double z = context.getClickedPos().getZ();
+        Direction direction = context.getClickedFace();
+        Entity entity = context.getPlayer();
+        ItemStack itemstack = context.getItemInHand();
+        if (direction != null && entity != null) {
+            if (!(entity instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem()))) {
+                if (!entity.isShiftKeyDown()) {
+                    dispatchInquisition(world, entity, itemstack, x + direction.getStepX() + 0.5, y + direction.getStepY(), z + direction.getStepZ() + 0.5);
+                } else {
+                    teleportInquisitions(world, entity, itemstack, x + direction.getStepX() + 0.5, y + direction.getStepY(), z + direction.getStepZ() + 0.5);
+                }
+            }
+        }
+        return InteractionResult.SUCCESS;
 	}
 
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		CommandInquisitionsProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, sourceentity);
-		return retval;
+        LevelAccessor world = entity.level();
+        if (entity != null && sourceentity != null) {
+            String log = "";
+            double num = 0;
+            if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+                final Vec3 _center = new Vec3(entity.getX(), entity.getY(), entity.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if ((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == null) {
+                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+                            if (entityiterator instanceof Mob _entity && (Entity) entity instanceof LivingEntity _ent)
+                                _entity.setTarget(_ent);
+                            num = num + 1;
+                        }
+                    }
+                }
+                log = Component.translatable("interphone.dispatch.attack").getString();
+                log = log.replace("{num}", "" + Math.round(num));
+                log = log.replace("{enemy}", entity.getDisplayName().getString());
+                if ((Entity) sourceentity instanceof Player _player && !_player.level().isClientSide())
+                    _player.displayClientMessage(Component.literal(log), true);
+            }
+        }
+        return retval;
+	}
+
+	private static void dispatchInquisition(LevelAccessor world, Entity chief, ItemStack itemstack, double tx, double ty, double tz) {
+		if (chief == null)
+			return;
+		double num = 0;
+		double tX = 0;
+		double tZ = 0;
+        double tY = 0;
+		String log = "";
+		String name = "";
+		if (!(chief instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem()))) {
+			tX = tx;
+			tY = ty;
+			tZ = tz;
+			name = chief.getDisplayName().getString();
+            final Vec3 _center = new Vec3(tx, ty, tz);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == chief || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == null)
+                        && entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+                    num = num + 1;
+                    entityiterator.getPersistentData().putString("recentCommander", name);
+                    RemoveTargetProcedure.execute(entityiterator);
+                    if (entityiterator instanceof Mob _entity)
+                        _entity.getNavigation().moveTo((tx + Mth.nextDouble(RandomSource.create(), -2, 2)), tY, (tz + Mth.nextDouble(RandomSource.create(), -2, 2)), 1);
+                }
+            }
+            if (num > 0) {
+				if (!(new Object() {
+					public boolean checkGamemode(Entity _ent) {
+						if (_ent instanceof ServerPlayer _serverPlayer) {
+							return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+						} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+							return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+									&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+						}
+						return false;
+					}
+				}.checkGamemode(chief))) {
+					if (chief instanceof Player _player)
+						_player.getCooldowns().addCooldown(itemstack.getItem(), 40);
+				}
+				log = Component.translatable("interphone.dispatch.single").getString();
+				log = log.replace("{num}", "" + Math.round(num));
+				log = log.replace("{x}", "" + Math.round(Math.pow(10, 2) * tX) / Math.pow(10, 2));
+				log = log.replace("{z}", "" + Math.round(Math.pow(10, 2) * tZ) / Math.pow(10, 2));
+				log = log.replace("{y}", "" + Math.round(Math.pow(10, 2) * tY) / Math.pow(10, 2));
+				if (chief instanceof Player _player && !_player.level().isClientSide())
+					_player.displayClientMessage(Component.literal(log), true);
+				if (chief instanceof LivingEntity _entity)
+					_entity.swing(InteractionHand.MAIN_HAND, true);
+			}
+		}
+	}
+	private static void teleportInquisitions(LevelAccessor world, Entity chief, ItemStack itemstack, double tx, double ty, double tz) {
+		if (chief == null)
+			return;
+		double num = 0;
+		double tX = 0;
+		double tZ = 0;
+        double tY = 0;
+		double dx = 0;
+		double dz = 0;
+		String log = "";
+		String name = "";
+		if (!(chief instanceof Player _plrCldCheck1 && _plrCldCheck1.getCooldowns().isOnCooldown(itemstack.getItem()))) {
+			tX = tx;
+			tY = ty;
+			tZ = tz;
+			name = chief.getDisplayName().getString();
+			if (world instanceof ServerLevel _server) {
+				for (Entity entityiterator : _server.getAllEntities()) {
+					if (entityiterator instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+						continue;
+					}
+					if (!((entityiterator.level().dimension()) == (chief.level().dimension()))) {
+						continue;
+					}
+					if (((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == chief || (entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == null)
+							&& entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+						for (int index0 = 0; index0 < 8; index0++) {
+							dx = Mth.nextDouble(RandomSource.create(), -2, 2);
+							dz = Mth.nextDouble(RandomSource.create(), -2, 2);
+							if (SpawnSpace.hasThreeClearBlocks(world, tx + dx, tY, tz + dz)) {
+								num = num + 1;
+								entityiterator.getPersistentData().putString("recentCommander", name);
+								RemoveTargetProcedure.execute(entityiterator);
+                                entityiterator.teleportTo((tx + dx), tY, (tz + dz));
+                                if (entityiterator instanceof ServerPlayer _serverPlayer)
+                                    _serverPlayer.connection.teleport((tx + dx), tY, (tz + dz), entityiterator.getYRot(), entityiterator.getXRot());
+                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+									_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 300, 0, false, false));
+								break;
+							}
+						}
+						if (num >= 9) {
+							break;
+						}
+					}
+				}
+			}
+			if (num > 0) {
+				if (!(new Object() {
+					public boolean checkGamemode(Entity _ent) {
+						if (_ent instanceof ServerPlayer _serverPlayer) {
+							return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+						} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+							return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+									&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+						}
+						return false;
+					}
+				}.checkGamemode(chief))) {
+					if (chief instanceof Player _player)
+						_player.getCooldowns().addCooldown(itemstack.getItem(), 60);
+				}
+				log = Component.translatable("interphone.dispatch.teleport").getString();
+				log = log.replace("{num}", "" + Math.round(num));
+				log = log.replace("{x}", "" + Math.round(Math.pow(10, 2) * tX) / Math.pow(10, 2));
+				log = log.replace("{z}", "" + Math.round(Math.pow(10, 2) * tZ) / Math.pow(10, 2));
+				log = log.replace("{y}", "" + Math.round(Math.pow(10, 2) * tY) / Math.pow(10, 2));
+				if (chief instanceof Player _player && !_player.level().isClientSide())
+					_player.displayClientMessage(Component.literal(log), true);
+				if (chief instanceof LivingEntity _entity)
+					_entity.swing(InteractionHand.MAIN_HAND, true);
+			}
+		}
 	}
 }

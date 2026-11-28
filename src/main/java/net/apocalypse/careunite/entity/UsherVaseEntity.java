@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +12,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -39,7 +41,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.VaseTicksProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -276,7 +277,50 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		if (!isStunned()) VaseTicksProcedure.execute(this.level(), this);
+		if (!isStunned()) {
+            LevelAccessor world = this.level();
+            if (this != null) {
+                Entity enemy = null;
+                double sklp = 0;
+                if (isAlive()) {
+                    sklp = (Entity) this instanceof UsherVaseEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILLP) : 0;
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    if (sklp > -420) {
+                        if (sklp > 0) {
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+                            if (!world.isClientSide()) {
+                                if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 16) {
+                                    if ((Entity) this instanceof UsherVaseEntity _datEntSetI)
+                                        _datEntSetI.getEntityData().set(DATA_TARGET_ID, enemy.getId());
+                                    if (sklp % 20 == 10) {
+                                        if (!_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 30, 0, false, false));
+                                        if (!_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 5, 4, false, false));
+                                        enemy.invulnerableTime = 0;
+                                        LivingEntity _livingEntity12 = (LivingEntity) this;
+                                        enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this),
+                                                (float) ((_livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                        * 0.5));
+                                    }
+                                } else {
+                                    sklp = 1;
+                                }
+                            }
+                        }
+                        if ((Entity) this instanceof UsherVaseEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
+                    } else {
+                        if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 12) {
+                            if ((Entity) this instanceof UsherVaseEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILLP, 200);
+                        }
+                    }
+                }
+            }
+        }
 		this.refreshDimensions();
 	}
 

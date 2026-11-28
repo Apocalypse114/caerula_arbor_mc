@@ -1,18 +1,17 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.LivingEntity;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.DiamondSwordAttackProcedure;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
 
@@ -48,8 +47,25 @@ public class TrailedDiamondSwordItem extends SwordItem {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		DiamondSwordAttackProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, itemstack);
-		return retval;
+        LevelAccessor world = entity.level();
+        if (entity != null) {
+            double dam = 0;
+            dam = 70 + 14 * itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
+            DeductPlayerSanityProcedure.execute(entity, dam);
+            new Object() {
+                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, entity.getX(), (entity.getY() + entity.getBbHeight() * 0.5), entity.getZ(), 11, 1.2, 1.5, 1.2, 0.1);
+                    final int tick2 = ticks;
+                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                        if (timedlooptotal > timedloopiterator + 1) {
+                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                        }
+                    });
+                }
+            }.timedLoop(0, 5, 1);
+        }
+        return retval;
 	}
 
 	@Override

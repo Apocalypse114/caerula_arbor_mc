@@ -1,7 +1,10 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import org.checkerframework.checker.units.qual.h;
+import net.apocalypse.careunite.entity.SkadiCorruptedEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -15,9 +18,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 
-import net.apocalypse.careunite.procedures.IsCorruptedAroundProcedure;
-import net.apocalypse.careunite.procedures.GetCorruptedFrameProcedure;
-import net.apocalypse.careunite.procedures.GetCorruptedBarProcedure;
+import java.util.Comparator;
 
 @Mod.EventBusSubscriber({Dist.CLIENT})
 public class CorruptedBarOverlay {
@@ -36,11 +37,57 @@ public class CorruptedBarOverlay {
 			y = entity.getY();
 			z = entity.getZ();
 		}
-		if (IsCorruptedAroundProcedure.execute(world, x, y, z)) {
+        boolean result = false;
+        Entity corrupted = null;
+        corrupted = world.getEntitiesOfClass(SkadiCorruptedEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
+            Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+            }
+        }.compareDistOf(x, y, z)).findFirst().orElse(null);
+        if (corrupted != null) {
+            result = (corrupted instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_phase) : 0) < 1.5;
+        }
+        if (result) {
 
-			event.getGuiGraphics().blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/corrupted_bar_inner.png"), 28, h / 2 + -42, Mth.clamp((int) GetCorruptedBarProcedure.execute(world, x, y, z) * 2, 0, 100), 0, 2, 88, 102, 88);
+            double result1 = 0;
+            Entity corrupted1 = null;
+            double convertP = 0;
+            double phase = 0;
+            double progress = 0;
+            corrupted1 = world.getEntitiesOfClass(SkadiCorruptedEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
+                Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                    return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                }
+            }.compareDistOf(x, y, z)).findFirst().orElse(null);
+            if (corrupted1 != null) {
+                convertP = corrupted1 instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_convertP) : 0;
+                phase = corrupted1 instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_phase) : 0;
+                if (phase < 0.5) {
+                    progress = (900 - convertP) / (double) 900;
+                } else if (phase < 1.5) {
+                    progress = (1120 - convertP) / (double) 1120;
+                }
+                result1 = Math.max(0, Math.min(Math.round(50 * progress), 50));
+            }
+            event.getGuiGraphics().blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/corrupted_bar_inner.png"), 28, h / 2 + -42, Mth.clamp((int) result1 * 2, 0, 100), 0, 2, 88, 102, 88);
 
-			event.getGuiGraphics().blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/corrupted_bar.png"), 25, h / 2 + -48, 0, Mth.clamp((int) GetCorruptedFrameProcedure.execute(world, x, y, z) * 99, 0, 99), 8, 99, 8, 198);
+            double result2 = 0;
+            Entity corrupted2 = null;
+            double P = 0;
+            corrupted2 = world.getEntitiesOfClass(SkadiCorruptedEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
+                Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                    return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                }
+            }.compareDistOf(x, y, z)).findFirst().orElse(null);
+            if (corrupted2 != null) {
+                P = corrupted2 instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(SkadiCorruptedEntity.DATA_phase) : 0;
+                if (!(P < 0.5)) {
+                    if (P < 1.5) {
+                        result2 = 1;
+                    }
+                }
+            }
+            event.getGuiGraphics().blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/corrupted_bar.png"), 25, h / 2 + -48, 0, Mth.clamp((int) result2 * 99, 0, 99), 8, 99, 8, 198);
 
 		}
 	}

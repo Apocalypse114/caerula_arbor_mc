@@ -1,65 +1,57 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.AgeableMob;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.IsGladiiaDurativeProcedure;
-import net.apocalypse.careunite.procedures.HunterInitNewProcedure;
-import net.apocalypse.careunite.procedures.GladiiaSkillsProcedure;
-import net.apocalypse.careunite.procedures.AbyssalHunterDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
+import java.util.Comparator;
 import java.util.List;
 
 public class GladiiaEntity extends TamableAnimal implements IMCRSyncable {
@@ -128,7 +120,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = GladiiaEntity.this.getZ();
 				Entity entity = GladiiaEntity.this;
 				Level world = GladiiaEntity.this.level();
-				return super.canUse() && IsGladiiaDurativeProcedure.execute(entity);
+				return super.canUse() && isGladiiaDurative(entity);
 			}
 
 			@Override
@@ -138,7 +130,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = GladiiaEntity.this.getZ();
 				Entity entity = GladiiaEntity.this;
 				Level world = GladiiaEntity.this.level();
-				return super.canContinueToUse() && IsGladiiaDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isGladiiaDurative(entity);
 			}
 
 		});
@@ -154,7 +146,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = GladiiaEntity.this.getZ();
 				Entity entity = GladiiaEntity.this;
 				Level world = GladiiaEntity.this.level();
-				return super.canUse() && IsGladiiaDurativeProcedure.execute(entity);
+				return super.canUse() && isGladiiaDurative(entity);
 			}
 
 			@Override
@@ -164,7 +156,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = GladiiaEntity.this.getZ();
 				Entity entity = GladiiaEntity.this;
 				Level world = GladiiaEntity.this.level();
-				return super.canContinueToUse() && IsGladiiaDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isGladiiaDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this) {
@@ -175,7 +167,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = GladiiaEntity.this.getZ();
 				Entity entity = GladiiaEntity.this;
 				Level world = GladiiaEntity.this.level();
-				return super.canUse() && IsGladiiaDurativeProcedure.execute(entity);
+				return super.canUse() && isGladiiaDurative(entity);
 			}
 
 			@Override
@@ -185,7 +177,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = GladiiaEntity.this.getZ();
 				Entity entity = GladiiaEntity.this;
 				Level world = GladiiaEntity.this.level();
-				return super.canContinueToUse() && IsGladiiaDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isGladiiaDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(8, new FloatGoal(this));
@@ -259,8 +251,187 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		GladiiaSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double sklp1 = 0;
+            double dura = 0;
+            double skillp2 = 0;
+            if (isAlive()) {
+                sklp1 = (Entity) this instanceof GladiiaEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP) : 0;
+                skillp2 = (Entity) this instanceof GladiiaEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP2) : 0;
+                dura = (Entity) this instanceof GladiiaEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (dura > 0) {
+                    if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                }
+                if (sklp1 > 0) {
+                    if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillP, (int) (sklp1 - 1));
+                } else {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 7.5 && dura <= 0) {
+                            if (this instanceof GladiiaEntity) {
+                                ((GladiiaEntity) this).setAnimation("animation.gladiia.pull");
+                            }
+                            if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillP, 160);
+                            if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, 30);
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pre")), SoundSource.NEUTRAL, (float) 2.5, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pre")), SoundSource.NEUTRAL, (float) 2.5, 1, false);
+                                }
+                            }
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 1.6), (enemy.getZ())));
+                            CaerulaArborMod.queueServerWork(10, () -> {
+                                if (isAlive()) {
+                                    Entity ene = (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+                                    if (ene == null || this == null)
+                                        return;
+                                    Entity side = null;
+                                    double damage = 0;
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(ene.getX(), ene.getY(), ene.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pull")), SoundSource.NEUTRAL, 3, 1);
+                                        } else {
+                                            _level.playLocalSound((ene.getX()), (ene.getY()), (ene.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pull")), SoundSource.NEUTRAL, 3, 1, false);
+                                        }
+                                    }
+                                    PullToGladiiaProcedure.execute(ene, this);
+                                    GladiiaLinkPtcToEntityProcedure.execute(world, this, ene);
+                                    damage = (Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                    ene.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this), (float) (damage * 3));
+                                    side = catchNearestEnemy(world, ene.getX(), ene.getY(), ene.getZ(), ene);
+                                    if (!(side == null)) {
+                                        PullToGladiiaProcedure.execute(side, this);
+                                        GladiiaLinkPtcToEntityProcedure.execute(world, this, side);
+                                        side.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this), (float) (damage * 3));
+                                    }
+                                    CaerulaArborMod.queueServerWork(10, () -> {
+                                        if (world instanceof Level _level) {
+                                            if (!_level.isClientSide()) {
+                                                _level.playSound(null, BlockPos.containing(ene.getX(), ene.getY(), ene.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_attack_pre")), SoundSource.NEUTRAL, 3, 1);
+                                            } else {
+                                                _level.playLocalSound((ene.getX()), (ene.getY()), (ene.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_attack_pre")), SoundSource.NEUTRAL, 3, 1, false);
+                                            }
+                                        }
+                                        if (ene instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
+                                        if (catchNearestEnemy(world, ene.getX(), ene.getY(), ene.getZ(), ene) instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
+                                    });
+                                }
+                            });
+                        }
+                    }
+                }
+                if (skillp2 > 0) {
+                    if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillP2, (int) (skillp2 - 1));
+                } else {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 21 && dura <= 0) {
+                            if (this instanceof GladiiaEntity) {
+                                ((GladiiaEntity) this).setAnimation("animation.gladiia.float");
+                            }
+                            if (IsSpecterAroundProcedure.execute(world, x, y, z)) {
+                                if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_skillP2, 400);
+                            } else {
+                                if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_skillP2, 500);
+                            }
+                            if ((Entity) this instanceof GladiiaEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, 120);
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_skill_release")), SoundSource.NEUTRAL, 3, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_skill_release")), SoundSource.NEUTRAL, 3, 1, false);
+                                }
+                            }
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_skill")), SoundSource.NEUTRAL, 2, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_skill")), SoundSource.NEUTRAL, 2, 1, false);
+                                }
+                            }
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 1.6), (enemy.getZ())));
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 120, 4, false, false));
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 120, 9, false, false));
+                            if (enemy instanceof LivingEntity _enemyEnt && !_enemyEnt.level().isClientSide())
+                                _enemyEnt.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 3, false, false));
+                            if (this != null) {
+                                if (world instanceof ServerLevel _level1) {
+                                    Entity entityToSpawn = CaerulaArborModEntities.GLADIIA_WHIRL.get().spawn(_level1, BlockPos.containing(enemy.getX(), enemy.getY(), enemy.getZ()), MobSpawnType.MOB_SUMMONED);
+                                    if (entityToSpawn != null) {
+                                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                        EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                                    }
+                                }
+                            }
+                            CaerulaArborMod.queueServerWork(111, () -> {
+                                if (isAlive()) {
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pre")), SoundSource.NEUTRAL, (float) 2.5, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pre")), SoundSource.NEUTRAL, (float) 2.5, 1, false);
+                                        }
+                                    }
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(114, () -> {
+                                if (isAlive()) {
+                                    Entity ene = (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null;
+                                    if (ene == null || this == null)
+                                        return;
+                                    double damage = 0;
+                                    double d = 0;
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(ene.getX(), ene.getY(), ene.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pull")), SoundSource.NEUTRAL, 3, 1);
+                                        } else {
+                                            _level.playLocalSound((ene.getX()), (ene.getY()), (ene.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_pull_pull")), SoundSource.NEUTRAL, 3, 1, false);
+                                        }
+                                    }
+                                    damage = (Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                    final Vec3 _center = new Vec3((ene.getX()), (ene.getY()), (ene.getZ()));
+                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                    for (Entity entityiterator : _entfound) {
+                                        if (!(entityiterator instanceof LivingEntity)) {
+                                            continue;
+                                        }
+                                        if (EnemyTargets.forIrene(entityiterator, this)) {
+                                            d = ene.distanceTo(entityiterator);
+                                            if (d <= 4) {
+                                                PullToGladiiaProcedure.execute(entityiterator, this);
+                                                GladiiaLinkPtcToEntityProcedure.execute(world, this, entityiterator);
+                                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hunter_attack"))), this),
+                                                        (float) (damage * 1.8));
+                                            }
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }
+                }
+                HealFromGladiiaProcedure.execute(world, x, y, z, this);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -383,5 +554,38 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isGladiiaDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof GladiiaEntity _datEntI ? _datEntI.getEntityData().get(GladiiaEntity.DATA_duration) : 0) <= 0;
+	}
+
+	private static Entity catchNearestEnemy(LevelAccessor world, double x, double y, double z, Entity obj) {
+		if (obj == null)
+			return null;
+		Entity enemy = null;
+		double minDist = 0;
+		double d = 0;
+		minDist = 999;
+		for (Entity entityiterator : world.getEntities(obj, new AABB((x + 4), (y + 4), (z + 4), (x - 4), (y - 4), (z - 4)))) {
+			if (!(entityiterator instanceof LivingEntity)) {
+				continue;
+			}
+			if (EnemyTargets.forIrene(entityiterator, obj)) {
+				d = obj.distanceTo(entityiterator);
+				if (d <= 4) {
+					if (d < minDist) {
+						minDist = d;
+						enemy = entityiterator;
+					}
+				}
+			}
+		}
+		return enemy;
 	}
 }

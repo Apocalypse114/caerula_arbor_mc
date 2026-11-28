@@ -1,6 +1,15 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +18,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -59,10 +67,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.SwitchChislerSittingProcedure;
-import net.apocalypse.careunite.procedures.ChieslerStandUpProcedure;
-import net.apocalypse.careunite.procedures.ChieslerSittingProcedure;
-import net.apocalypse.careunite.procedures.ChieslerNotSittingProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
@@ -133,7 +137,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canUse() && chieslerNotSitting(entity);
 			}
 
 			@Override
@@ -143,7 +147,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canContinueToUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && chieslerNotSitting(entity);
 			}
 		});
 		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this) {
@@ -154,7 +158,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canUse() && chieslerNotSitting(entity);
 			}
 
 			@Override
@@ -164,7 +168,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canContinueToUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && chieslerNotSitting(entity);
 			}
 		});
 		this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1, (float) 4, (float) 16, false) {
@@ -175,7 +179,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canUse() && chieslerNotSitting(entity);
 			}
 
 			@Override
@@ -185,7 +189,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canContinueToUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && chieslerNotSitting(entity);
 			}
 		});
 		this.goalSelector.addGoal(6, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.SHELL_OF_STONECUTTER.get()), false));
@@ -198,7 +202,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canUse() && chieslerNotSitting(entity);
 			}
 
 			@Override
@@ -208,7 +212,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ChieslerPetEntity.this.getZ();
 				Entity entity = ChieslerPetEntity.this;
 				Level world = ChieslerPetEntity.this.level();
-				return super.canContinueToUse() && ChieslerNotSittingProcedure.execute(entity);
+				return super.canContinueToUse() && chieslerNotSitting(entity);
 			}
 		});
 		this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -257,7 +261,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			LivingEntity livingentity = this.mob.getTarget();
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
-				return ChieslerNotSittingProcedure.execute(this.mob);
+				return chieslerNotSitting(this.mob);
 			} else {
 				return false;
 			}
@@ -331,8 +335,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		ChieslerStandUpProcedure.execute(this);
-		if (source.is(DamageTypes.CACTUS))
+        if (this != null) {
+            if ((Entity) this instanceof ChieslerPetEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_SITTING, false);
+        }
+        if (source.is(DamageTypes.CACTUS))
 			return false;
 		if (source.is(DamageTypes.DROWN))
 			return false;
@@ -400,14 +407,64 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return SwitchChislerSittingProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if ((entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+            if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                    && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                if (entity instanceof ChieslerPetEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_SITTING, (!(entity instanceof ChieslerPetEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_SITTING))));
+                return InteractionResult.SUCCESS;
+            } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem().isEdible()) {
+LivingEntity _livEnt = (LivingEntity) entity;
+if (_livEnt.getHealth() < _livEnt.getMaxHealth()) {
+LivingEntity _entity = (LivingEntity) entity;
+_entity.setHealth(_entity.getMaxHealth());
+if ((LevelAccessor) world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1, false);
+                        }
+                    }
+                    if ((LevelAccessor) world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 8, 0.6, 0.6, 0.6, 0.1);
+                    ((Entity) sourceentity instanceof LivingEntity _livEnt2 ? _livEnt2.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                    return InteractionResult.SUCCESS;
+                }
+            }
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		ChieslerSittingProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            Entity owner = null;
+            Entity enemy = null;
+            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if ((Entity) this instanceof ChieslerPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SITTING)) {
+                if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                    if (!_datEntL2.level().isClientSide())
+                        _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+                }
+                setShiftKeyDown(true);
+                RemoveTargetProcedure.execute(this);
+            } else {
+                setShiftKeyDown(false);
+            }
+            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+                RemoveTargetProcedure.execute(this);
+            }
+            if (!(enemy == null) && enemy.isAlive()) {
+                LivingEntity _entity = (LivingEntity) this;
+                if (!_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 10, 9, false, false));
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -536,5 +593,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean chieslerNotSitting(Entity entity) {
+		if (entity == null)
+			return false;
+		return !(entity instanceof ChieslerPetEntity _datEntL0 && _datEntL0.getEntityData().get(ChieslerPetEntity.DATA_SITTING));
 	}
 }

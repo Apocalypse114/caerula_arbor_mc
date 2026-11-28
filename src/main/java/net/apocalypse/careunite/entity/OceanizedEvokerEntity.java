@@ -1,71 +1,67 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.ZombifiedPiglin;
-import net.minecraft.world.entity.monster.Witch;
-import net.minecraft.world.entity.monster.Vindicator;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.monster.Pillager;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraft.world.entity.monster.Evoker;
-import net.minecraft.world.entity.animal.SnowGolem;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.EvokerSkillProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
+import net.apocalypse.careunite.procedures.GetSeabornNumProcedure;
+import net.apocalypse.careunite.procedures.RaiderRideRavagerProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.projectile.EvokerFangs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
 import java.util.EnumSet;
 
 public class OceanizedEvokerEntity extends Monster implements RangedAttackMob, GeoEntity {
@@ -286,8 +282,202 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		EvokerSkillProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double sklp1 = 0;
+            double sklp2 = 0;
+            double dist = 0;
+            if (isAlive()) {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                sklp1 = (Entity) this instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+                sklp2 = (Entity) this instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+                if (sklp1 <= 0) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        dist = Math.round(distanceTo(enemy));
+                        if (dist <= 35) {
+                            if (this instanceof OceanizedEvokerEntity) {
+                                ((OceanizedEvokerEntity) this).setAnimation("animation.oceanized_evoker.spell");
+                            }
+                            if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp1, 100);
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
+                            if (dist > 6) {
+                                new Object() {
+                                    void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                        if (isAlive()) {
+                                            if (OceanizedEvokerEntity.this != null) {
+                                                double dist1 = 0;
+                                                double vx = 0;
+                                                double vy = 0;
+                                                double vz = 0;
+                                                double fy = 0;
+                                                Entity enemy1 = null;
+                                                enemy1 = (Entity) OceanizedEvokerEntity.this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                                if (!(enemy1 == null)) {
+                                                    dist1 = Math.round(distanceTo(enemy1));
+                                                    vx = enemy1.getX() - getX();
+                                                    vy = enemy1.getY() - getY();
+                                                    vz = enemy1.getZ() - getZ();
+                                                    vx = getX() + vx * (((double) (timedloopiterator + 1)) / dist1);
+                                                    vy = getY() + vy * (((double) (timedloopiterator + 1)) / dist1);
+                                                    vz = getZ() + vz * (((double) (timedloopiterator + 1)) / dist1);
+                                                    fy = findGround(world, vx, vy, vz);
+                                                    if (fy <= 114513) {
+                                                        summonFangWithOwner(world, vx, fy, vz, OceanizedEvokerEntity.this);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        final int tick2 = ticks;
+                                        CaerulaArborMod.queueServerWork(tick2, () -> {
+                                            if (timedlooptotal > timedloopiterator + 1) {
+                                                timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                            }
+                                        });
+                                    }
+                                }.timedLoop(0, (int) dist, 1);
+                            } else {
+                                new Object() {
+                                    void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                        if (isAlive()) {
+                                            if (OceanizedEvokerEntity.this != null) {
+                                                double dt = 0;
+                                                double r = 0;
+                                                double fy = 0;
+                                                double tx = 0;
+                                                double tz = 0;
+                                                dt = 360 / ((double) ((timedloopiterator + 1) * 3));
+                                                r = 0.5 * (double) ((timedloopiterator + 1) * 3);
+                                                for (int index0 = 0; index0 < (int) ((double) ((timedloopiterator + 1) * 3)); index0++) {
+                                                    tx = x + r * Math.sin(Math.toRadians(dt * index0));
+                                                    tz = z + r * Math.cos(Math.toRadians(dt * index0));
+                                                    fy = findGround(world, tx, y, tz);
+                                                    if (fy <= 114513) {
+                                                        summonFangWithOwner(world, tx, fy, tz, OceanizedEvokerEntity.this);
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        final int tick2 = ticks;
+                                        CaerulaArborMod.queueServerWork(tick2, () -> {
+                                            if (timedlooptotal > timedloopiterator + 1) {
+                                                timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                            }
+                                        });
+                                    }
+                                }.timedLoop(0, 5, 2);
+                            }
+                        }
+                    }
+                } else {
+                    if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                    if (sklp1 == 20) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_attack")), SoundSource.NEUTRAL, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_attack")), SoundSource.NEUTRAL, 1, 1, false);
+                            }
+                        }
+                    }
+                }
+                if (sklp2 <= 0) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (this instanceof OceanizedEvokerEntity) {
+                            ((OceanizedEvokerEntity) this).setAnimation("animation.oceanized_evoker.spell");
+                        }
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.cast_spell")), SoundSource.NEUTRAL, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.cast_spell")), SoundSource.NEUTRAL, 1, 1, false);
+                            }
+                        }
+                        if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 300);
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
+                        CaerulaArborMod.queueServerWork(10, () -> {
+                            new Object() {
+                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                    if (isAlive()) {
+                                        if (OceanizedEvokerEntity.this != null) {
+                                            double angl = 0;
+                                            double d = 0;
+                                            double tx = 0;
+                                            double tz = 0;
+                                            double rd = 0;
+                                            if (!(GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2)) {
+                                                angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                                                d = Mth.nextDouble(RandomSource.create(), 1, 2);
+                                                tx = x + d * Math.sin(angl);
+                                                tz = z + d * Math.cos(angl);
+                                                rd = Mth.nextDouble(RandomSource.create(), 0, 0.975);
+                                                if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+                                                    rd = Mth.nextDouble(RandomSource.create(), 0, 1);
+                                                }
+                                                if (world instanceof ServerLevel _level) {
+                                                    EntityType<?> type = null;
+                                                    if (rd < 0.5) {
+                                                        type = CaerulaArborModEntities.OCEANIZED_VEX.get();
+                                                    } else if (rd < 0.65) {
+                                                        type = CaerulaArborModEntities.FLY_FISH.get();
+                                                    } else if (rd < 0.725) {
+                                                        type = CaerulaArborModEntities.OCEANIZED_BEE.get();
+                                                    } else if (rd < 0.8) {
+                                                        type = CaerulaArborModEntities.OCEANIZED_SPIDER.get();
+                                                    } else if (rd < 0.95) {
+                                                        type = CaerulaArborModEntities.FLOATER_PROKARYOTE.get();
+                                                    } else if (rd < 0.975) {
+                                                        type = CaerulaArborModEntities.FLEE_FISH.get();
+                                                    } else {
+                                                        type = CaerulaArborModEntities.CAERULA_OFFSPRING.get();
+                                                    }
+                                                    Entity entityToSpawn = type.spawn(_level, BlockPos.containing(tx, y + 1.5, tz), MobSpawnType.MOB_SUMMONED);
+                                                    if (entityToSpawn != null) {
+                                                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                                        EmrelySyncTeamProcedure.execute(OceanizedEvokerEntity.this, entityToSpawn);
+                                                    }
+                                                    _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), tx, (y + 2), tz, 16, 0.5, 0.5, 0.5, 0.15);
+                                                }
+                                            }
+                                        }
+                                    }
+                                    final int tick2 = ticks;
+                                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                                        if (timedlooptotal > timedloopiterator + 1) {
+                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                        }
+                                    });
+                                }
+                            }.timedLoop(0, 4, 5);
+                        });
+                    }
+                } else {
+                    if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                    if (sklp2 == 20) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_summon")), SoundSource.NEUTRAL, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_summon")), SoundSource.NEUTRAL, 1, 1, false);
+                            }
+                        }
+                    }
+                }
+                RaiderRideRavagerProcedure.execute(world, x, y, z, this);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -397,5 +587,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public boolean sitting(){
 		return this.isPassenger();
+	}
+
+	private static double findGround(LevelAccessor world, double xx, double yy, double zz) {
+		BlockState target = Blocks.AIR.defaultBlockState();
+		double findY = 0;
+		findY = 114514;
+		for (int dy = 0; dy <= 3; dy++) {
+			target = (world.getBlockState(BlockPos.containing(xx, yy + dy, zz)));
+			if (target.canBeReplaced() && world.getBlockFloorHeight(BlockPos.containing(xx, yy + dy - 1, zz)) > 0) {
+				findY = yy + dy;
+				break;
+			}
+			target = (world.getBlockState(BlockPos.containing(xx, yy - dy, zz)));
+			if (target.canBeReplaced() && world.getBlockFloorHeight(BlockPos.containing(xx, yy - dy - 1, zz)) > 0) {
+				findY = yy - dy;
+				break;
+			}
+		}
+		return findY;
+	}
+	private static void summonFangWithOwner(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return;
+		if (world instanceof ServerLevel _level) {
+			Entity entityToSpawn = EntityType.EVOKER_FANGS.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+			if (entityToSpawn instanceof EvokerFangs fang && entity instanceof LivingEntity owner) {
+				entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+				fang.setOwner(owner);
+			}
+		}
 	}
 }

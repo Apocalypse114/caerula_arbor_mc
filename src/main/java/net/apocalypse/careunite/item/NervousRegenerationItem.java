@@ -1,16 +1,18 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.entity.LivingEntity;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
 import net.minecraft.network.chat.Component;
-
-import net.apocalypse.careunite.procedures.NeuronalRevivalProcedure;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -31,7 +33,15 @@ public class NervousRegenerationItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		NeuronalRevivalProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            RevivesPlayerSanityProcedure.execute(entity, 1000);
+            if ((Entity) entity instanceof LivingEntity _entity)
+                _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+            if ((Entity) entity instanceof LivingEntity _entity)
+                _entity.removeEffect(MobEffects.BLINDNESS);
+            if ((Entity) entity instanceof LivingEntity _entity)
+                _entity.removeEffect(MobEffects.DARKNESS);
+        }
+        return retval;
 	}
 }

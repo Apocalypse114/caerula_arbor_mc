@@ -7,8 +7,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.LivingEntity;
+import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
 
-import net.apocalypse.careunite.procedures.Revive125SanityProcedure;
 
 public class BoiledEggItem extends Item {
 	public BoiledEggItem() {
@@ -21,7 +21,7 @@ public class BoiledEggItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		Revive125SanityProcedure.execute(entity);
+		RevivesPlayerSanityProcedure.execute(entity, 125);
 		return retval;
 	}
 }

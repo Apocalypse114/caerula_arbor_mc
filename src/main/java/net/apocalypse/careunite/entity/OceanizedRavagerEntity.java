@@ -1,6 +1,10 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +12,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -54,10 +57,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.CollideBlocksAroundProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
-import net.apocalypse.careunite.procedures.OceanizedDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 public class OceanizedRavagerEntity extends Monster implements IMCRSyncable {
@@ -196,8 +195,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		CollideBlocksAroundProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            BlockState target = Blocks.AIR.defaultBlockState();
+            boolean breaked = false;
+            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 22) {
+                RavagerSummonFellowsProcedure.execute(world, x, y, z, this, 3);
+            }
+            if ((Entity) this instanceof Mob _mobEnt1 && _mobEnt1.isAggressive()) {
+                if (ModGriefSettingsProcedure.execute(world)) {
+                    if (Math.random() < 0.05) {
+                        for (int dx = -1; dx <= 1; dx++) {
+                            for (int dy = 1; dy <= 3; dy++) {
+                                for (int dz = -1; dz <= 1; dz++) {
+                                    target = (world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)));
+                                    if (world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0 && target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) > 0 && target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) <= 5) {
+                                        world.destroyBlock(BlockPos.containing(x + dx, y + dy, z + dz), false);
+                                        breaked = true;
+                                    }
+                                }
+                            }
+                        }
+                        if (breaked) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.HOSTILE, 1, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.HOSTILE, 1, 1, false);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
 import net.minecraft.world.item.ItemStack;
@@ -10,8 +11,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.procedures.HealSanityProcedure;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -34,8 +33,10 @@ public class SanityHealMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		HealSanityProcedure.execute(entity, amplifier);
-	}
+        if (entity == null)
+            return;
+        RevivesPlayerSanityProcedure.execute(entity, 100 * ((double) amplifier + 1));
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

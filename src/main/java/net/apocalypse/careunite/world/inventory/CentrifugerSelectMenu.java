@@ -16,7 +16,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.CentriSelectResetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModMenus;
 
 import java.util.function.Supplier;
@@ -72,8 +71,10 @@ public class CentrifugerSelectMenu extends AbstractContainerMenu implements Supp
 	@Override
 	public void removed(Player playerIn) {
 		super.removed(playerIn);
-		CentriSelectResetProcedure.execute(entity);
-	}
+        if (entity == null)
+            return;
+        entity.getPersistentData().putString("centrifugerSelection", "apocata");
+    }
 
 	public Map<Integer, Slot> get() {
 		return customSlots;

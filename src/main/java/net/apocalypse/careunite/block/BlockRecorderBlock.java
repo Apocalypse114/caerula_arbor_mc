@@ -1,6 +1,14 @@
 
 package net.apocalypse.careunite.block;
 
+import io.netty.buffer.Unpooled;
+import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
@@ -24,7 +32,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.procedures.OpenCaerulaFromblockProcedure;
+import net.minecraftforge.network.NetworkHooks;
 
 import java.util.List;
 
@@ -76,7 +84,23 @@ public class BlockRecorderBlock extends Block {
 		double hitY = hit.getLocation().y;
 		double hitZ = hit.getLocation().z;
 		Direction direction = hit.getDirection();
-		InteractionResult result = OpenCaerulaFromblockProcedure.execute(x, y, z, entity);
-		return result;
+        InteractionResult result = InteractionResult.SUCCESS;
+        if (entity == null) {
+            result = InteractionResult.PASS;
+        } else if ((Entity) entity instanceof ServerPlayer _ent) {
+            BlockPos _bpos = BlockPos.containing(x, y, z);
+            NetworkHooks.openScreen(_ent, new MenuProvider() {
+                @Override
+                public Component getDisplayName() {
+                    return Component.literal("CaerulaRecordGUI");
+                }
+
+                @Override
+                public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                    return new CaerulaRecordGUIMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                }
+            }, _bpos);
+        }
+        return result;
 	}
 }

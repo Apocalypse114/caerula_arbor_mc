@@ -1,21 +1,22 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.procedures.MerelyDeductOneSanityProcedure;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class DeductOneSanityMobEffect extends MobEffect {
 	public DeductOneSanityMobEffect() {
@@ -33,8 +34,13 @@ public class DeductOneSanityMobEffect extends MobEffect {
 
 	@Override
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
-		MerelyDeductOneSanityProcedure.execute(entity.level(), entity.getX(), entity.getY(), entity.getZ(), entity, amplifier);
-	}
+        LevelAccessor world = entity.level();
+        if (entity == null)
+            return;
+        DeductPlayerSanityProcedure.execute(entity, (double) amplifier + 1);
+        if (world instanceof ServerLevel _level)
+            _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), entity.getX(), (entity.getY() + 1), entity.getZ(), (int) ((double) amplifier + 1), 0.5, 0.8, 0.5, 0.1);
+    }
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

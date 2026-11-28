@@ -1,42 +1,40 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.PathfinderMob;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import java.util.UUID;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.apocalypse.careunite.procedures.ValerioFireExplodeProcedure;
-import net.apocalypse.careunite.procedures.AllAttackFireProcedure;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
 
 public class UnquenchableFireEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(UnquenchableFireEntity.class, EntityDataSerializers.BOOLEAN);
@@ -179,13 +177,46 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				this.setAnimation("attack");
 			}
 			if (t == 51 && ownerUUID != null){
- 				ValerioFireExplodeProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, sss.getEntity(ownerUUID));
-			}
+                LevelAccessor world = this.level();
+                double x = this.getX();
+                double y = this.getY();
+                double z = this.getZ();
+                Entity sourceentity = sss.getEntity(ownerUUID);
+                if (this != null && sourceentity != null) {
+                    double atk = 0;
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 0.5), z, 1, 0.1, 0.1, 0.1, 0.1);
+                    atk = (sourceentity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.3;
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (EnemyTargets.forAlchemy(entityiterator, sourceentity)) {
+                            entityiterator.invulnerableTime = 0;
+                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_PROJECTILE), this, sourceentity), (float) atk);
+                        }
+                    }
+                }
+            }
 			if (t == 56){
 				if (linkedEntity != null && linkedEntity.isAlive()) this.discard();
 				else{
 					this.setAnimation("merge");
-					if (ownerUUID != null) AllAttackFireProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this, sss.getEntity(ownerUUID));
+					if (ownerUUID != null) {
+                        LevelAccessor world = this.level();
+                        Entity sourceentity = sss.getEntity(ownerUUID);
+                        if (this != null && sourceentity != null) {
+                            final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                            for (Entity entityiterator : _entfound) {
+                                if (((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
+                                    if (entityiterator instanceof Mob _entity) {
+                                        LivingEntity _ent = (LivingEntity) this;
+                                        _entity.setTarget(_ent);
+                                    }
+                                }
+                            }
+                        }
+                    }
 				}
 			}
 		}

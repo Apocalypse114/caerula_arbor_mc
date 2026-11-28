@@ -1,15 +1,14 @@
 
 package net.apocalypse.careunite.client.renderer;
 
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.model.HierarchicalModel;
-
-import net.apocalypse.careunite.entity.TombstoneUndertideSmallEntity;
-import net.apocalypse.careunite.client.model.animations.TombstoneUndertidesAnimation;
 import net.apocalypse.careunite.client.model.TombstoneUndertidesSmallModel;
+import net.apocalypse.careunite.client.model.animations.TombstoneUndertidesAnimation;
+import net.apocalypse.careunite.entity.TombstoneUndertideSmallEntity;
+import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
 
 public class TombstoneUndertideSmallRenderer extends MobRenderer<TombstoneUndertideSmallEntity, TombstoneUndertidesSmallModel<TombstoneUndertideSmallEntity>> {
 	public TombstoneUndertideSmallRenderer(EntityRendererProvider.Context context) {

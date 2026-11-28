@@ -1,6 +1,20 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.ForgeMod;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +22,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -53,16 +66,14 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.SummonSpecterDollProcedure;
-import net.apocalypse.careunite.procedures.SpecterSkillsProcedure;
-import net.apocalypse.careunite.procedures.SpecterInitProcedure;
-import net.apocalypse.careunite.procedures.IsSpecterDurativeProcedure;
-import net.apocalypse.careunite.procedures.AbyssalHunterDoHurtTargetProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
 
+import java.util.Comparator;
 import java.util.List;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.ResourceKey;
 
 public class SpecterEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SpecterEntity.class, EntityDataSerializers.BOOLEAN);
@@ -130,7 +141,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canUse() && isSpecterDurative(entity);
 			}
 
 			@Override
@@ -140,7 +151,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canContinueToUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isSpecterDurative(entity);
 			}
 
 		});
@@ -156,7 +167,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canUse() && isSpecterDurative(entity);
 			}
 
 			@Override
@@ -166,7 +177,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canContinueToUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isSpecterDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(7, new RandomStrollGoal(this, 1) {
@@ -177,7 +188,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canUse() && isSpecterDurative(entity);
 			}
 
 			@Override
@@ -187,7 +198,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canContinueToUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isSpecterDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(8, new RandomLookAroundGoal(this) {
@@ -198,7 +209,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canUse() && isSpecterDurative(entity);
 			}
 
 			@Override
@@ -208,7 +219,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = SpecterEntity.this.getZ();
 				Entity entity = SpecterEntity.this;
 				Level world = SpecterEntity.this.level();
-				return super.canContinueToUse() && IsSpecterDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isSpecterDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(9, new FloatGoal(this));
@@ -250,8 +261,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		SpecterInitProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
-		return retval;
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            if ((LevelAccessor) world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_spect_skill")), SoundSource.NEUTRAL, (float) 2.5, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_spect_skill")), SoundSource.NEUTRAL, (float) 2.5, 1, false);
+                }
+            }
+            if (this instanceof SpecterEntity) {
+                ((SpecterEntity) this).setAnimation("animation.specter.start");
+            }
+            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(ForgeMod.SWIM_SPEED.get()))
+                _livingEntity3.getAttribute(ForgeMod.SWIM_SPEED.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(ForgeMod.SWIM_SPEED.get()) ? _livingEntity2.getAttribute(ForgeMod.SWIM_SPEED.get()).getBaseValue() : 0) * 8));
+            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+                _livingEntity4.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.33);
+        }
+        return retval;
 	}
 
 	@Override
@@ -279,8 +309,128 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		SpecterSkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity enemy = null;
+            double sklp1 = 0;
+            double dura = 0;
+            double skillp2 = 0;
+            if (isAlive()) {
+                sklp1 = (Entity) this instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+                skillp2 = (Entity) this instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+                dura = (Entity) this instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (dura > 0) {
+                    if ((Entity) this instanceof SpecterEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                }
+                if (sklp1 >= 5) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (distanceTo(enemy) <= 4) {
+                            if (this instanceof SpecterEntity) {
+                                ((SpecterEntity) this).setAnimation("animation.specter.skill");
+                            }
+                            if ((Entity) this instanceof SpecterEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp1, 0);
+                            if ((Entity) this instanceof SpecterEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_duration, (int) (dura + 45));
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 0, false, false));
+                            CaerulaArborMod.queueServerWork(8, () -> {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_heavy")), SoundSource.NEUTRAL, 3, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_heavy")), SoundSource.NEUTRAL, 3, 1, false);
+                                    }
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(15, () -> {
+                                if (isAlive()) {
+                                    specterRanged(world, x, y, z, this, 2);
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(25, () -> {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_cut_spect")), SoundSource.NEUTRAL, 3, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:saw_cut_spect")), SoundSource.NEUTRAL, 3, 1, false);
+                                    }
+                                }
+                            });
+                            CaerulaArborMod.queueServerWork(31, () -> {
+                                if (isAlive()) {
+                                    specterRanged(world, x, y, z, this, 1.5);
+                                }
+                            });
+                        }
+                    }
+                }
+                if (skillp2 > 0) {
+                    if (GetHealthPercProcedure.execute(this) <= 0.5 && skillp2 < 600) {
+                        if ((Entity) this instanceof SpecterEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, (int) (skillp2 - 2));
+                    } else {
+                        if ((Entity) this instanceof SpecterEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, (int) (skillp2 - 1));
+                    }
+                } else {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        if (GetHealthPercProcedure.execute(this) <= 0.5) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_skill_on")), SoundSource.NEUTRAL, 3, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_skill_on")), SoundSource.NEUTRAL, 3, 1, false);
+                                }
+                            }
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_skill")), SoundSource.NEUTRAL, 3, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_skill")), SoundSource.NEUTRAL, 3, 1, false);
+                                }
+                            }
+                            if ((Entity) this instanceof SpecterEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp2, 1000);
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IMMORTAL.get(), 400, 0, false, false));
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 400, 5, false, false));
+                        }
+                    }
+                }
+                HealFromGladiiaProcedure.execute(world, x, y, z, this);
+                if (this != null) {
+                    double perc = 0;
+                    if (tickCount % 10 == 0) {
+                        final Vec3 _center = new Vec3(x, y, z);
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (!entityiterator.isAlive()) {
+                                continue;
+                            }
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:hunters")))) {
+                                if (!(entityiterator instanceof LivingEntity _livEnt3 && _livEnt3.hasEffect(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get()))) {
+                                    perc = GetHealthPercProcedure.execute(entityiterator);
+                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get(), 32768, 0, false, false));
+                                    if (entityiterator instanceof LivingEntity _entity)
+                                        _entity.setHealth((float) ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * perc));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -379,8 +529,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void tickDeath() {
 		++this.deathTime;
 		if (this.deathTime >= 20) {
-			SummonSpecterDollProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-			this.remove(SpecterEntity.RemovalReason.KILLED);
+            LevelAccessor world = this.level();
+            if (this != null) {
+                if (world instanceof ServerLevel _level) {
+                    Entity entityToSpawn = CaerulaArborModEntities.SPECTER_DOLL.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
+                    if (entityToSpawn != null) {
+                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                        SyncTeamAndTargetProcedure.execute(this, entityToSpawn);
+                    }
+                }
+            }
+            this.remove(SpecterEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}
 	}
@@ -403,5 +562,50 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isSpecterDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		if (entity.tickCount <= 15) {
+			return false;
+		}
+		return (entity instanceof SpecterEntity _datEntI ? _datEntI.getEntityData().get(SpecterEntity.DATA_duration) : 0) <= 0;
+	}
+
+	private static void specterRanged(LevelAccessor world, double x, double y, double z, Entity entity, double rate) {
+		if (entity == null)
+			return;
+		Entity enemy = null;
+		double damage = 0;
+		double r = 0;
+		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+		r = 4.5;
+		damage = entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+        final Vec3 _center = new Vec3(x, y, z);
+        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(9 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+        for (Entity entityiterator : _entfound) {
+            if (!(entityiterator instanceof LivingEntity)) {
+                continue;
+            }
+            if (!entityiterator.isAlive()) {
+                continue;
+            }
+            if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
+                if (!(entityiterator == enemy)) {
+                    continue;
+                }
+            }
+            if (entityiterator == entity) {
+                continue;
+            }
+            if (entity.distanceTo(entityiterator) <= r && EnemyTargets.forIrene(entityiterator, entity)) {
+                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:saw_cut"))), entity),
+                        (float) (damage * rate));
+            }
+        }
 	}
 }

@@ -1,6 +1,12 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.procedures.RangedSanityAttackProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +14,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -51,7 +56,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.procedures.RareSeabornSpawnProcedure;
-import net.apocalypse.careunite.procedures.IgniteCreeperfishProcedure;
 import net.apocalypse.careunite.procedures.FishDropTombProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -198,7 +202,33 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return IgniteCreeperfishProcedure.execute(world, x, y, z, entity, itemstack);
+        if (entity == null)
+            return InteractionResult.PASS;
+        if (itemstack.getItem() == Items.FLINT_AND_STEEL) {
+            if ((LevelAccessor) world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.primed")), SoundSource.HOSTILE, 2, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.primed")), SoundSource.HOSTILE, 2, 1, false);
+                }
+            }
+            if (entity instanceof CreeperFishEntity) {
+                ((CreeperFishEntity) entity).setAnimation("animation.explosivefish.jump");
+            }
+            new Object() {
+                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                    RangedSanityAttackProcedure.execute(world, x, y, z, entity);
+                    final int tick2 = ticks;
+                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                        if (timedlooptotal > timedloopiterator + 1) {
+                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                        }
+                    });
+                }
+            }.timedLoop(0, 5, 4);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override

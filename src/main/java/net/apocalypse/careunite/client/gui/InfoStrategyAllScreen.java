@@ -1,5 +1,7 @@
 package net.apocalypse.careunite.client.gui;
 
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -13,12 +15,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphics;
 
 import net.apocalypse.careunite.world.inventory.InfoStrategyAllMenu;
-import net.apocalypse.careunite.procedures.IfCanSublimeProcedure;
-import net.apocalypse.careunite.procedures.IfCanSilenceProcedure;
-import net.apocalypse.careunite.procedures.GetStraSilenceProcedure;
-import net.apocalypse.careunite.procedures.GetPointSublimationProcedure;
-import net.apocalypse.careunite.procedures.GetPointSilenceProcedure;
-import net.apocalypse.careunite.procedures.GetEvoSublimationProcedure;
 import net.apocalypse.careunite.network.InfoStrategyAllButtonMessage;
 import net.apocalypse.careunite.CaerulaArborMod;
 
@@ -53,9 +49,15 @@ public class InfoStrategyAllScreen extends AbstractContainerScreen<InfoStrategyA
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 		this.renderTooltip(guiGraphics, mouseX, mouseY);
-		if (IfCanSilenceProcedure.execute(world))
-			if (mouseX > leftPos + 3 && mouseX < leftPos + 27 && mouseY > topPos + -29 && mouseY < topPos + -5)
-				guiGraphics.renderTooltip(font, Component.literal(GetPointSilenceProcedure.execute(world)), mouseX, mouseY);
+		if ((CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4 && CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4 && CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4 && CaerulaArborModVariables.MapVariables.get(world).strategy_migration >= 4 && CaerulaArborModVariables.MapVariables.get(world).silence_enabled))
+			if (mouseX > leftPos + 3 && mouseX < leftPos + 27 && mouseY > topPos + -29 && mouseY < topPos + -5) {
+                String result = "§4^&$%!!";
+                if (!(CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 4)) {
+                    result = Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_silence) + "§c/"
+                            + Math.round(Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_silence + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get() * 8);
+                }
+                guiGraphics.renderTooltip(font, Component.literal(result), mouseX, mouseY);
+            }
 		if (mouseX > leftPos + 105 && mouseX < leftPos + 129 && mouseY > topPos + 33 && mouseY < topPos + 57)
 			guiGraphics.renderTooltip(font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_all.tooltip_breed"), mouseX, mouseY);
 		if (mouseX > leftPos + 34 && mouseX < leftPos + 58 && mouseY > topPos + 33 && mouseY < topPos + 57)
@@ -64,9 +66,15 @@ public class InfoStrategyAllScreen extends AbstractContainerScreen<InfoStrategyA
 			guiGraphics.renderTooltip(font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_all.tooltip_mig"), mouseX, mouseY);
 		if (mouseX > leftPos + 72 && mouseX < leftPos + 96 && mouseY > topPos + 33 && mouseY < topPos + 57)
 			guiGraphics.renderTooltip(font, Component.translatable("gui.caerula_arbor_reunite.info_strategy_all.tooltip_subs"), mouseX, mouseY);
-		if (IfCanSublimeProcedure.execute(world))
-			if (mouseX > leftPos + 36 && mouseX < leftPos + 61 && mouseY > topPos + -30 && mouseY < topPos + -5)
-				guiGraphics.renderTooltip(font, Component.literal(GetPointSublimationProcedure.execute(world)), mouseX, mouseY);
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation))
+			if (mouseX > leftPos + 36 && mouseX < leftPos + 61 && mouseY > topPos + -30 && mouseY < topPos + -5) {
+                String result = "§dFinished";
+                if (!(CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation >= 4)) {
+                    result = Math.round(CaerulaArborModVariables.MapVariables.get(world).evo_point_sublimation) + "§d/"
+                            + Math.round(12 * Math.pow(CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation + 1, 3) * CaerulaConfigsConfiguration.COEFFICIENT.get());
+                }
+                guiGraphics.renderTooltip(font, Component.literal(result), mouseX, mouseY);
+            }
 	}
 
 	@Override
@@ -77,10 +85,10 @@ public class InfoStrategyAllScreen extends AbstractContainerScreen<InfoStrategyA
 
 		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/wetplayer.png"), this.leftPos + 0, this.topPos + 0, 0, 0, 200, 120, 200, 120);
 
-		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/silence.png"), this.leftPos + 0, this.topPos + -34, Mth.clamp((int) GetStraSilenceProcedure.execute(world) * 29, 0, 116), 0, 29, 33, 145, 33);
+		guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/silence.png"), this.leftPos + 0, this.topPos + -34, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_silence) * 29, 0, 116), 0, 29, 33, 145, 33);
 
-		if (IfCanSublimeProcedure.execute(world)) {
-			guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/sublimation.png"), this.leftPos + 35, this.topPos + -33, Mth.clamp((int) GetEvoSublimationProcedure.execute(world) * 28, 0, 112), 0, 28, 32, 140, 32);
+		if ((CaerulaArborModVariables.MapVariables.get(world).if_sublimation)) {
+			guiGraphics.blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/sublimation.png"), this.leftPos + 35, this.topPos + -33, Mth.clamp((int) (CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation) * 28, 0, 112), 0, 28, 32, 140, 32);
 		}
 		RenderSystem.disableBlend();
 	}

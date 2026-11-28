@@ -1,35 +1,33 @@
 
 package net.apocalypse.careunite.block;
 
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.util.RandomSource;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.Direction;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.CanPutTrailProcedure;
-import net.apocalypse.careunite.procedures.AgeAddInitProcedure;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.*;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public class SeaTrailInitBlock extends Block implements SimpleWaterloggedBlock, BonemealableBlock {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -79,7 +77,7 @@ public class SeaTrailInitBlock extends Block implements SimpleWaterloggedBlock, 
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();
-			return CanPutTrailProcedure.execute(world, x, y, z);
+			return ((world.getBlockState(BlockPos.containing(x, y - 1, z)).isFaceSturdy(world, BlockPos.containing(x, y - 1, z), Direction.UP) || (world.getBlockState(BlockPos.containing(x, y - 1, z))).is(BlockTags.create(new ResourceLocation("caerula_arbor_reunite:trail_existable")))) && !((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.SEA_TRAIL_SOLID.get()));
 		}
 		return super.canSurvive(blockstate, worldIn, pos);
 	}
@@ -108,7 +106,7 @@ public class SeaTrailInitBlock extends Block implements SimpleWaterloggedBlock, 
 		int x = pos.getX();
 		int y = pos.getY();
 		int z = pos.getZ();
-		AgeAddInitProcedure.execute(world, x, y, z, blockstate);
+		ageAddInit(world, x, y, z, blockstate);
 	}
 
 	@Override
@@ -123,6 +121,183 @@ public class SeaTrailInitBlock extends Block implements SimpleWaterloggedBlock, 
 
 	@Override
 	public void performBonemeal(ServerLevel world, RandomSource random, BlockPos pos, BlockState blockstate) {
-		AgeAddInitProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
+		ageAddInit(world, pos.getX(), pos.getY(), pos.getZ(), blockstate);
+	}
+
+	private static void ageAddInit(LevelAccessor world, double x, double y, double z, BlockState blockstate) {
+        if (world instanceof Level _level) {
+			if (!_level.isClientSide()) {
+				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_vein.step")), SoundSource.NEUTRAL, 1, 1);
+			} else {
+				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_vein.step")), SoundSource.NEUTRAL, 1, 1, false);
+			}
+		}
+		if (world.getLevelData().isThundering() || (CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 0)) {
+			world.setBlock(BlockPos.containing(x, y, z), ((new Object() {
+				public BlockState with(BlockState _bs, String _property, int _newValue) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
+					return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;
+				}
+			}.with((new Object() {
+				public BlockState with(BlockState _bs, Direction newValue) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+						return _bs.setValue(_dp, newValue);
+					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+				}
+			}.with(CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState(), new Object() {
+				public Direction getValue() {
+					Direction _dir = Direction.NORTH;
+					int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+					if (_num == 1) {
+						_dir = Direction.EAST;
+					} else if (_num == 2) {
+						_dir = Direction.SOUTH;
+					} else if (_num == 3) {
+						_dir = Direction.WEST;
+					}
+					return _dir;
+				}
+			}.getValue())), "longevity", blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip5 ? blockstate.getValue(_getip5) : -1)).getBlock().getStateDefinition()
+					.getProperty("waterlogged") instanceof BooleanProperty _withbp9 ? (new Object() {
+						public BlockState with(BlockState _bs, String _property, int _newValue) {
+							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
+							return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;
+						}
+					}.with((new Object() {
+						public BlockState with(BlockState _bs, Direction newValue) {
+							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+								return _bs.setValue(_dp, newValue);
+							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+						}
+					}.with(CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState(), new Object() {
+						public Direction getValue() {
+							Direction _dir = Direction.NORTH;
+							int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+							if (_num == 1) {
+								_dir = Direction.EAST;
+							} else if (_num == 2) {
+								_dir = Direction.SOUTH;
+							} else if (_num == 3) {
+								_dir = Direction.WEST;
+							}
+							return _dir;
+						}
+					}.getValue())), "longevity", blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip5 ? blockstate.getValue(_getip5) : -1)).setValue(_withbp9,
+							(blockstate.getBlock().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _getbp8 && blockstate.getValue(_getbp8))) : (new Object() {
+								public BlockState with(BlockState _bs, String _property, int _newValue) {
+									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
+									return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;
+								}
+							}.with((new Object() {
+								public BlockState with(BlockState _bs, Direction newValue) {
+									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+									if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+										return _bs.setValue(_dp, newValue);
+									_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+									return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+								}
+							}.with(CaerulaArborModBlocks.SEA_TRAIL_GROWN.get().defaultBlockState(), new Object() {
+								public Direction getValue() {
+									Direction _dir = Direction.NORTH;
+									int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+									if (_num == 1) {
+										_dir = Direction.EAST;
+									} else if (_num == 2) {
+										_dir = Direction.SOUTH;
+									} else if (_num == 3) {
+										_dir = Direction.WEST;
+									}
+									return _dir;
+								}
+							}.getValue())), "longevity", blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip5 ? blockstate.getValue(_getip5) : -1))),
+					3);
+		} else {
+			world.setBlock(BlockPos.containing(x, y, z), ((new Object() {
+				public BlockState with(BlockState _bs, String _property, int _newValue) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
+					return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;
+				}
+			}.with((new Object() {
+				public BlockState with(BlockState _bs, Direction newValue) {
+					Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+					if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+						return _bs.setValue(_dp, newValue);
+					_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+					return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+				}
+			}.with(CaerulaArborModBlocks.SEA_TRAIL_GROWING.get().defaultBlockState(), new Object() {
+				public Direction getValue() {
+					Direction _dir = Direction.NORTH;
+					int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+					if (_num == 1) {
+						_dir = Direction.EAST;
+					} else if (_num == 2) {
+						_dir = Direction.SOUTH;
+					} else if (_num == 3) {
+						_dir = Direction.WEST;
+					}
+					return _dir;
+				}
+			}.getValue())), "longevity", blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip14 ? blockstate.getValue(_getip14) : -1)).getBlock().getStateDefinition()
+					.getProperty("waterlogged") instanceof BooleanProperty _withbp18 ? (new Object() {
+						public BlockState with(BlockState _bs, String _property, int _newValue) {
+							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
+							return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;
+						}
+					}.with((new Object() {
+						public BlockState with(BlockState _bs, Direction newValue) {
+							Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+							if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+								return _bs.setValue(_dp, newValue);
+							_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+							return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+						}
+					}.with(CaerulaArborModBlocks.SEA_TRAIL_GROWING.get().defaultBlockState(), new Object() {
+						public Direction getValue() {
+							Direction _dir = Direction.NORTH;
+							int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+							if (_num == 1) {
+								_dir = Direction.EAST;
+							} else if (_num == 2) {
+								_dir = Direction.SOUTH;
+							} else if (_num == 3) {
+								_dir = Direction.WEST;
+							}
+							return _dir;
+						}
+					}.getValue())), "longevity", blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip14 ? blockstate.getValue(_getip14) : -1)).setValue(_withbp18,
+							(blockstate.getBlock().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _getbp17 && blockstate.getValue(_getbp17))) : (new Object() {
+								public BlockState with(BlockState _bs, String _property, int _newValue) {
+									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty(_property);
+									return _prop instanceof IntegerProperty _ip && _prop.getPossibleValues().contains(_newValue) ? _bs.setValue(_ip, _newValue) : _bs;
+								}
+							}.with((new Object() {
+								public BlockState with(BlockState _bs, Direction newValue) {
+									Property<?> _prop = _bs.getBlock().getStateDefinition().getProperty("facing");
+									if (_prop instanceof DirectionProperty _dp && _dp.getPossibleValues().contains(newValue))
+										return _bs.setValue(_dp, newValue);
+									_prop = _bs.getBlock().getStateDefinition().getProperty("axis");
+									return _prop instanceof EnumProperty _ep && _ep.getPossibleValues().contains(newValue.getAxis()) ? _bs.setValue(_ep, newValue.getAxis()) : _bs;
+								}
+							}.with(CaerulaArborModBlocks.SEA_TRAIL_GROWING.get().defaultBlockState(), new Object() {
+								public Direction getValue() {
+									Direction _dir = Direction.NORTH;
+									int _num = Mth.nextInt(RandomSource.create(), 1, 4);
+									if (_num == 1) {
+										_dir = Direction.EAST;
+									} else if (_num == 2) {
+										_dir = Direction.SOUTH;
+									} else if (_num == 3) {
+										_dir = Direction.WEST;
+									}
+									return _dir;
+								}
+							}.getValue())), "longevity", blockstate.getBlock().getStateDefinition().getProperty("longevity") instanceof IntegerProperty _getip14 ? blockstate.getValue(_getip14) : -1))),
+					3);
+		}
 	}
 }

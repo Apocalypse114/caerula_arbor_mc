@@ -1,6 +1,12 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.entity.RaidSignEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.TooltipFlag;
@@ -12,8 +18,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.KillPlayerProcedure;
-import net.apocalypse.careunite.procedures.EraceRaidSignProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
 import java.util.List;
@@ -41,8 +45,12 @@ public class ApocalypseItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		KillPlayerProcedure.execute(world, entity);
-		if (itemstack.isEmpty()) {
+        if (entity != null) {
+            entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:inv_killer")))), 32);
+            if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                _player.displayClientMessage(Component.literal("NOOOOOO"), false);
+        }
+        if (itemstack.isEmpty()) {
 			return retval;
 		} else {
 			if (entity instanceof Player player && !player.getAbilities().instabuild) {
@@ -56,7 +64,12 @@ public class ApocalypseItem extends Item {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		EraceRaidSignProcedure.execute(entity);
-		return retval;
+        if (entity != null) {
+            if (entity instanceof RaidSignEntity) {
+                if (!entity.level().isClientSide())
+                    entity.discard();
+            }
+        }
+        return retval;
 	}
 }

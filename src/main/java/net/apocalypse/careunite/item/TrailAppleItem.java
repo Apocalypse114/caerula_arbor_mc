@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.item;
 
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.ItemStack;
@@ -8,7 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.entity.LivingEntity;
 
-import net.apocalypse.careunite.procedures.EatTrailappleProcedure;
+import net.minecraft.world.level.LevelAccessor;
 
 public class TrailAppleItem extends Item {
 	public TrailAppleItem() {
@@ -21,7 +24,11 @@ public class TrailAppleItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		EatTrailappleProcedure.execute(world, x, y, z, entity);
-		return retval;
+        if (entity != null) {
+            DeductPlayerSanityProcedure.execute(entity, 75);
+            if ((LevelAccessor) world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, (y + 0.8), z, 48, 0.5, 1, 0.5, 0.1);
+        }
+        return retval;
 	}
 }

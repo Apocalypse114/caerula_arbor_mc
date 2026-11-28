@@ -1,6 +1,22 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.procedures.MarineDropTombProcedure;
+import net.apocalypse.careunite.procedures.ModGriefSettingsProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.Property;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +24,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -31,13 +46,6 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.sounds.SoundEvent;
@@ -49,11 +57,11 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.SummonBonesProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
 import net.apocalypse.careunite.procedures.MarineSeabornSpawnProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+
+import java.util.Map;
 
 public class DepositerProkaryoteEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(DepositerProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
@@ -288,8 +296,79 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(DepositerProkaryoteEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			SummonBonesProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		}
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this == null)
+                return;
+            if (ModGriefSettingsProcedure.execute(world)) {
+                if ((world.getBlockState(BlockPos.containing(x, y, z))).canBeReplaced()) {
+BlockPos _bp = BlockPos.containing(x, y, z);
+BlockState _bs = (CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp4
+? CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState().setValue(_withbp4, ((world.getFluidState(BlockPos.containing(x, y, z)).createLegacyBlock()).getBlock() == Blocks.WATER))
+: CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState());
+BlockState _bso = world.getBlockState(_bp);
+for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+if (_property != null) {
+_bs.getValue(_property);
+try {
+_bs = _bs.setValue(_property, (Comparable) entry.getValue());
+} catch (Exception e) {
+}
+}
+}
+world.setBlock(_bp, _bs, 3);
+world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState()));
+                }
+                for (Direction directioniterator : Direction.values()) {
+                    if (Math.random() < 0.5) {
+                        if ((world.getBlockState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ()))).canBeReplaced()) {
+BlockPos _bp = BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ());
+BlockState _bs = (CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().getStateDefinition().getProperty("waterlogged") instanceof BooleanProperty _withbp29
+? CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState().setValue(_withbp29,
+((world.getFluidState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ())).createLegacyBlock()).getBlock() == Blocks.WATER))
+: CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState());
+BlockState _bso = world.getBlockState(_bp);
+for (Map.Entry<Property<?>, Comparable<?>> entry : _bso.getValues().entrySet()) {
+Property _property = _bs.getBlock().getStateDefinition().getProperty(entry.getKey().getName());
+if (_property != null) {
+_bs.getValue(_property);
+try {
+_bs = _bs.setValue(_property, (Comparable) entry.getValue());
+} catch (Exception e) {
+}
+}
+}
+world.setBlock(_bp, _bs, 3);
+world.levelEvent(2001, BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ()),
+                                    Block.getId(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get().defaultBlockState()));
+                        }
+                    }
+                }
+            } else if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                if ((world.getBlockState(BlockPos.containing(x, y, z))).canBeReplaced()) {
+                    if (world instanceof ServerLevel _level) {
+                        ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()));
+                        entityToSpawn.setPickUpDelay(10);
+                        _level.addFreshEntity(entityToSpawn);
+                    }
+                }
+                for (Direction directioniterator : Direction.values()) {
+                    if (Math.random() < 0.5) {
+                        if ((world.getBlockState(BlockPos.containing(x + directioniterator.getStepX(), y + directioniterator.getStepY(), z + directioniterator.getStepZ()))).canBeReplaced()) {
+                            if (world instanceof ServerLevel _level) {
+                                ItemEntity entityToSpawn = new ItemEntity(_level, (x + directioniterator.getStepX()), (y + directioniterator.getStepY()), (z + directioniterator.getStepZ()), new ItemStack(CaerulaArborModBlocks.WHITE_CHITIN_BLOCK.get()));
+                                entityToSpawn.setPickUpDelay(10);
+                                _level.addFreshEntity(entityToSpawn);
+                            }
+                        }
+                    }
+                }
+            }
+            MarineDropTombProcedure.execute(world, x, y, z, this);
+        }
 	}
 
 	public String getSyncedAnimation() {

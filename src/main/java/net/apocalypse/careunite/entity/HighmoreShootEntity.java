@@ -1,30 +1,33 @@
 
 package net.apocalypse.careunite.entity;
 
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.api.distmarker.Dist;
-
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.projectile.ItemSupplier;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.util.RandomSource;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-
-import net.apocalypse.careunite.procedures.SummonPtcProcedure;
-import net.apocalypse.careunite.procedures.HighmoreMultihitProcedure;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.procedures.BulletParticleProcedure;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class HighmoreShootEntity extends AbstractArrow implements ItemSupplier {
@@ -75,14 +78,87 @@ public class HighmoreShootEntity extends AbstractArrow implements ItemSupplier {
 	@Override
 	public void onHitEntity(EntityHitResult entityHitResult) {
 		super.onHitEntity(entityHitResult);
-		HighmoreMultihitProcedure.execute(this.level(), entityHitResult.getEntity(), this, this.getOwner());
-	}
+        LevelAccessor world = this.level();
+        Entity entity = entityHitResult.getEntity();
+        Entity sourceentity = this.getOwner();
+        if (entity == null || this == null || sourceentity == null)
+            return;
+        entity.invulnerableTime = 0;
+        if (!(sourceentity == entity)) {
+            if ((sourceentity instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(HighmoreEntity.DATA_phase) : 0) == 0) {
+                CaerulaArborMod.queueServerWork(3, () -> {
+                    new Object() {
+                        void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                            entity.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))), sourceentity),
+                                    (float) ((sourceentity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                            * 0.33));
+                            final int tick2 = ticks;
+                            CaerulaArborMod.queueServerWork(tick2, () -> {
+                                if (timedlooptotal > timedloopiterator + 1) {
+                                    timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                }
+                            });
+                        }
+                    }.timedLoop(0, 2, 3);
+                });
+            } else if ((sourceentity instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(HighmoreEntity.DATA_phase) : 0) == 1) {
+                CaerulaArborMod.queueServerWork(3, () -> {
+                    new Object() {
+                        void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+LivingEntity _livingEntity9 = (LivingEntity) sourceentity;
+entity.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))), sourceentity),
+(float) ((_livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+* 0.33));
+                            final int tick2 = ticks;
+                            CaerulaArborMod.queueServerWork(tick2, () -> {
+                                if (timedlooptotal > timedloopiterator + 1) {
+                                    timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                }
+                            });
+                        }
+                    }.timedLoop(0, 4, 3);
+                });
+            } else {
+                CaerulaArborMod.queueServerWork(3, () -> {
+                    new Object() {
+                        void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+LivingEntity _livingEntity14 = (LivingEntity) sourceentity;
+entity.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))), sourceentity),
+(float) ((_livingEntity14.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity14.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+* 0.33));
+                            final int tick2 = ticks;
+                            CaerulaArborMod.queueServerWork(tick2, () -> {
+                                if (timedlooptotal > timedloopiterator + 1) {
+                                    timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                }
+                            });
+                        }
+                    }.timedLoop(0, 6, 3);
+                });
+            }
+            CaerulaArborMod.queueServerWork(10, () -> {
+if (!level().isClientSide())
+discard();
+});
+        }
+    }
 
 	@Override
 	public void tick() {
 		super.tick();
-		SummonPtcProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		if (this.inGround)
+        LevelAccessor world = this.level();
+        if (this != null) {
+            setNoGravity(true);
+            if (tickCount > 160) {
+                if (!level().isClientSide())
+                    discard();
+            }
+            BulletParticleProcedure.execute(world, this.getX(), this.getY(), this.getZ());
+        }
+        if (this.inGround)
 			this.discard();
 	}
 

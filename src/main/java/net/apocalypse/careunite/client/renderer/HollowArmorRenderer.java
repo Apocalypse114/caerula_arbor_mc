@@ -1,20 +1,17 @@
 
 package net.apocalypse.careunite.client.renderer;
 
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-
-import net.apocalypse.careunite.entity.model.HollowArmorModel;
-import net.apocalypse.careunite.entity.layer.HollowArmorLayer;
-import net.apocalypse.careunite.entity.HollowArmorEntity;
-
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.apocalypse.careunite.entity.HollowArmorEntity;
+import net.apocalypse.careunite.entity.layer.HollowArmorLayer;
+import net.apocalypse.careunite.entity.model.HollowArmorModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class HollowArmorRenderer extends GeoEntityRenderer<HollowArmorEntity> {
 	public HollowArmorRenderer(EntityRendererProvider.Context renderManager) {

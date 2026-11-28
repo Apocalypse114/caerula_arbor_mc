@@ -1,7 +1,10 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import org.checkerframework.checker.units.qual.h;
+import net.apocalypse.careunite.entity.HighmoreEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -15,8 +18,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.Minecraft;
 
-import net.apocalypse.careunite.procedures.HighmoreAroundProcedure;
-import net.apocalypse.careunite.procedures.GetHighmoreSkillbraProcedure;
+import java.util.Comparator;
 
 @Mod.EventBusSubscriber({Dist.CLIENT})
 public class HighmoreSkillBarOverlay {
@@ -35,9 +37,24 @@ public class HighmoreSkillBarOverlay {
 			y = entity.getY();
 			z = entity.getZ();
 		}
-		if (HighmoreAroundProcedure.execute(world, x, y, z)) {
+        if (!world.getEntitiesOfClass(HighmoreEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e1 -> true).isEmpty()) {
 
-			event.getGuiGraphics().blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/highmore_skill_bar.png"), 8, h / 2 + -41, Mth.clamp((int) GetHighmoreSkillbraProcedure.execute(world, x, y, z) * 4, 0, 340), 0, 4, 87, 344, 87);
+            Entity ent = null;
+            double ind = 0;
+            ent = world.getEntitiesOfClass(HighmoreEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
+                Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                    return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                }
+            }.compareDistOf(x, y, z)).findFirst().orElse(null);
+            if (!(ent == null)) {
+                ind = Math.round((ent instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(HighmoreEntity.DATA_skillp2) : 0) / 8);
+            }
+            if (ind > 85) {
+                ind = 85;
+            } else if (ind < 0) {
+                ind = 0;
+            }
+            event.getGuiGraphics().blit(new ResourceLocation("caerula_arbor_reunite:textures/screens/highmore_skill_bar.png"), 8, h / 2 + -41, Mth.clamp((int) ind * 4, 0, 340), 0, 4, 87, 344, 87);
 
 		}
 	}

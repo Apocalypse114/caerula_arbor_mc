@@ -1,6 +1,12 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.LevelAccessor;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +14,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -24,14 +29,6 @@ import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.DifficultyInstance;
@@ -46,10 +43,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.IsEndspeakerStartingProcedure;
-import net.apocalypse.careunite.procedures.EndspeakerStartProcedure;
-import net.apocalypse.careunite.procedures.EndspeakerReviveProcedure;
-import net.apocalypse.careunite.procedures.Endspeaker0SkillsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -114,7 +107,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker0Entity.this.getZ();
 				Entity entity = Endspeaker0Entity.this;
 				Level world = Endspeaker0Entity.this.level();
-				return super.canUse() && IsEndspeakerStartingProcedure.execute(entity);
+				return super.canUse() && isEndspeakerStarting(entity);
 			}
 
 			@Override
@@ -124,7 +117,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker0Entity.this.getZ();
 				Entity entity = Endspeaker0Entity.this;
 				Level world = Endspeaker0Entity.this.level();
-				return super.canContinueToUse() && IsEndspeakerStartingProcedure.execute(entity);
+				return super.canContinueToUse() && isEndspeakerStarting(entity);
 			}
 		});
 		this.goalSelector.addGoal(2, new RandomStrollGoal(this, 1) {
@@ -135,7 +128,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker0Entity.this.getZ();
 				Entity entity = Endspeaker0Entity.this;
 				Level world = Endspeaker0Entity.this.level();
-				return super.canUse() && IsEndspeakerStartingProcedure.execute(entity);
+				return super.canUse() && isEndspeakerStarting(entity);
 			}
 
 			@Override
@@ -145,7 +138,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker0Entity.this.getZ();
 				Entity entity = Endspeaker0Entity.this;
 				Level world = Endspeaker0Entity.this.level();
-				return super.canContinueToUse() && IsEndspeakerStartingProcedure.execute(entity);
+				return super.canContinueToUse() && isEndspeakerStarting(entity);
 			}
 		});
 		this.goalSelector.addGoal(3, new RandomLookAroundGoal(this) {
@@ -156,7 +149,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker0Entity.this.getZ();
 				Entity entity = Endspeaker0Entity.this;
 				Level world = Endspeaker0Entity.this.level();
-				return super.canUse() && IsEndspeakerStartingProcedure.execute(entity);
+				return super.canUse() && isEndspeakerStarting(entity);
 			}
 
 			@Override
@@ -166,7 +159,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = Endspeaker0Entity.this.getZ();
 				Entity entity = Endspeaker0Entity.this;
 				Level world = Endspeaker0Entity.this.level();
-				return super.canContinueToUse() && IsEndspeakerStartingProcedure.execute(entity);
+				return super.canContinueToUse() && isEndspeakerStarting(entity);
 			}
 		});
 		this.goalSelector.addGoal(4, new FloatGoal(this));
@@ -222,8 +215,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		EndspeakerStartProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            if (this instanceof Endspeaker0Entity) {
+                ((Endspeaker0Entity) this).setAnimation("animation.endspeaker_0.start");
+            }
+        }
+        return retval;
 	}
 
 	@Override
@@ -248,7 +245,52 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		Endspeaker0SkillsProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		LevelAccessor world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+		if (this != null) {
+			double gap = 0;
+			double evo = 0;
+			if (isAlive()) {
+				evo = (Entity) this instanceof Endspeaker0Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
+				if (evo > 0) {
+					if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
+						_datEntSetL.getEntityData().set(DATA_isEvolving, true);
+					LivingEntity _entity = (LivingEntity) this;
+					_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+					LivingEntity _livEnt5 = (LivingEntity) this;
+					if (!_livEnt5.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+						if (!_entity.level().isClientSide())
+							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+					}
+					if (evo <= 260) {
+						LivingEntity _livEnt7 = (LivingEntity) this;
+						if (!_livEnt7.hasEffect(MobEffects.INVISIBILITY)) {
+							if (!_entity.level().isClientSide())
+								_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
+						}
+					}
+					if (evo == 1) {
+						EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 1);
+						if (!level().isClientSide())
+							discard();
+					}
+					if ((Entity) this instanceof Endspeaker0Entity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+				} else {
+					if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
+						_datEntSetL.getEntityData().set(DATA_isEvolving, false);
+				}
+				gap = 600;
+				if ((Entity) this instanceof Endspeaker0Entity _datEntL12 && _datEntL12.getEntityData().get(DATA_isEvolving)) {
+					gap = 100;
+				}
+				if (tickCount % gap == 33 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
+					EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.05, 3);
+				}
+			}
+		}
 		this.refreshDimensions();
 	}
 
@@ -353,5 +395,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isEndspeakerStarting(Entity entity) {
+		if (entity == null)
+			return false;
+		return entity.tickCount >= 28 && !(entity instanceof Endspeaker0Entity _datEntL1 && _datEntL1.getEntityData().get(Endspeaker0Entity.DATA_isEvolving));
 	}
 }

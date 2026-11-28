@@ -27,7 +27,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.procedures.PlantGrowUpProcedure;
-import net.apocalypse.careunite.procedures.CanContinueToGrowProcedure;
 import net.apocalypse.careunite.procedures.BoneBoostPlantProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 
@@ -95,7 +94,7 @@ public class NetherseaPotatoPlantBlock extends Block implements BonemealableBloc
 	@Override
 	public boolean isValidBonemealTarget(LevelReader worldIn, BlockPos pos, BlockState blockstate, boolean clientSide) {
 		if (worldIn instanceof LevelAccessor world) {
-			return CanContinueToGrowProcedure.execute(blockstate);
+			return ((blockstate.getBlock().getStateDefinition().getProperty("blockstate") instanceof IntegerProperty _getip1 ? blockstate.getValue(_getip1) : -1) < 2);
 		}
 		return false;
 	}

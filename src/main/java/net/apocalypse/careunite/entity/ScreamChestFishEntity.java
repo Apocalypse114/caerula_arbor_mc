@@ -1,60 +1,67 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
+import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnGroupData;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.UnKneeledProcedure;
-import net.apocalypse.careunite.procedures.ScreamInitProcedure;
-import net.apocalypse.careunite.procedures.ScreamChestTickProcedure;
-import net.apocalypse.careunite.procedures.ScreamChestStartProcedure;
-import net.apocalypse.careunite.procedures.GrandMEgaChestAdvProcedure;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.apocalypse.careunite.procedures.UnKneeledProcedure;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
@@ -210,7 +217,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (isScreaming())
 			return super.hurt(source, amount * 0.5f);
 		boolean flag = super.hurt(source, amount);
-		if (flag) ScreamChestStartProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
+		if (flag) screamChestStart(this.level(), this.getX(), this.getY(), this.getZ(), this);
 		return flag;
 	}
 
@@ -228,14 +235,64 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-		GrandMEgaChestAdvProcedure.execute(this.level(), this, source.getEntity());
-	}
+        LevelAccessor world = this.level();
+        Entity sourceentity = source.getEntity();
+        if (this == null || sourceentity == null)
+            return;
+        ItemStack mainHandItem = ItemStack.EMPTY;
+        if (((Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0) > 0) {
+            if (sourceentity instanceof ServerPlayer _player) {
+                Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:i_scream"));
+                AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
+                if (!_ap.isDone()) {
+                    for (String criteria : _ap.getRemainingCriteria())
+                        _player.getAdvancements().award(_adv, criteria);
+                }
+            }
+        }
+        if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+            mainHandItem = (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
+            if (mainHandItem.getItem() instanceof AxeItem || mainHandItem.is(ItemTags.create(new ResourceLocation("minecraft:swords"))) || mainHandItem.getItem() instanceof SwordItem
+                    || mainHandItem.is(ItemTags.create(new ResourceLocation("minecraft:axes")))) {
+                if (Math.random() < 0.33) {
+                    if (world instanceof ServerLevel _level) {
+                        ItemEntity entityToSpawn = new ItemEntity(_level, (getX()), (getY()), (getZ()), new ItemStack(CaerulaArborModBlocks.CHEST_FISH_FOOD.get()));
+                        entityToSpawn.setPickUpDelay(10);
+                        _level.addFreshEntity(entityToSpawn);
+                    }
+                }
+            } else if ((sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("forge:tools/knives")))
+                    || (sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("forge:tools/knives")))) {
+                if (Math.random() < 0.67) {
+                    if (world instanceof ServerLevel _level) {
+                        ItemEntity entityToSpawn = new ItemEntity(_level, (getX()), (getY()), (getZ()), new ItemStack(CaerulaArborModBlocks.CHEST_FISH_FOOD.get()));
+                        entityToSpawn.setPickUpDelay(10);
+                        _level.addFreshEntity(entityToSpawn);
+                    }
+                }
+            }
+        }
+    }
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-		ScreamInitProcedure.execute(this);
-		return retval;
+        if (this != null) {
+            Entity _ent = this;
+            _ent.setYRot((float) (90 * Mth.nextInt(RandomSource.create(), 0, 3)));
+            _ent.setXRot(0);
+            _ent.setYBodyRot(_ent.getYRot());
+            _ent.setYHeadRot(_ent.getYRot());
+            _ent.yRotO = _ent.getYRot();
+            _ent.xRotO = _ent.getXRot();
+            if (_ent instanceof LivingEntity _entity) {
+                _entity.yBodyRotO = _entity.getYRot();
+                _entity.yHeadRotO = _entity.getYRot();
+            }
+            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(25);
+        }
+        return retval;
 	}
 
 	@Override
@@ -267,14 +324,68 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return ScreamChestStartProcedure.execute(world, x, y, z, entity);
+		return screamChestStart(world, x, y, z, entity);
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		ScreamChestTickProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double scream = 0;
+            double d = 0;
+            double angle = 0;
+            double t = 0;
+            if (!((Entity) this instanceof ScreamChestFishEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_release))) {
+                setShiftKeyDown(true);
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 8, false, false));
+            } else {
+                if (isAlive()) {
+                    setShiftKeyDown(false);
+                    scream = (Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0;
+                    if (scream > 0) {
+                        if ((Entity) this instanceof ScreamChestFishEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SCREAM_TICK, (int) (scream - 1));
+                        t = tickCount;
+                        if (scream % 10 == 0) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1, false);
+                                }
+                            }
+                        }
+                        for (int index0 = 0; index0 < 60; index0++) {
+                            angle = Math.toRadians(index0 * 6 + t * 0.6);
+                            d = (t * 0.5) % 5;
+                            if (world instanceof ServerLevel _level)
+                                _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (x + d * Math.sin(angle)), (y + 0.25), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+                        }
+                        for (Entity entityiterator : world.getEntities(this, new AABB((x - 5), (y - 2), (z - 5), (x + 5), (y + 3), (z + 5)))) {
+                            if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
+                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                    if (!(entityiterator == (Entity) _datEntL0.getTarget())) {
+                                        continue;
+                                    }
+                                }
+                                if (!(entityiterator instanceof LivingEntity)) {
+                                    continue;
+                                }
+                                DeductPlayerSanityProcedure.execute(entityiterator, 5);
+                                if (!_datEntL0.level().isClientSide())
+                                    _datEntL0.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -384,5 +495,29 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private boolean isScreaming(){
 		if (!this.entityData.get(DATA_release)) return false;
 		return this.entityData.get(DATA_SCREAM_TICK) > 0;
+	}
+
+	private static InteractionResult screamChestStart(LevelAccessor world, double x, double y, double z, Entity entity) {
+		if (entity == null)
+			return InteractionResult.PASS;
+		if (entity.isShiftKeyDown()) {
+			if (entity instanceof ScreamChestFishEntity) {
+				((ScreamChestFishEntity) entity).setAnimation("animation.scream_chest_fish.open");
+			}
+			if (world instanceof Level _level) {
+				if (!_level.isClientSide()) {
+					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.chest.open")), SoundSource.HOSTILE, 1, 1);
+				} else {
+					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.chest.open")), SoundSource.HOSTILE, 1, 1, false);
+				}
+			}
+			entity.setShiftKeyDown(false);
+			if (entity instanceof ScreamChestFishEntity _datEntSetL)
+				_datEntSetL.getEntityData().set(ScreamChestFishEntity.DATA_release, true);
+			if (entity instanceof LivingEntity _entity)
+				_entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+			return InteractionResult.SUCCESS;
+		}
+		return InteractionResult.PASS;
 	}
 }

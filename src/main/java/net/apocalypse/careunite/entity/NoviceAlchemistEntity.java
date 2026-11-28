@@ -1,6 +1,19 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.AlchemyCreation;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -9,7 +22,6 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.GeoEntity;
-import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -55,16 +67,13 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.ThunderHitNoviceProcedure;
-import net.apocalypse.careunite.procedures.NoviceTickProcedure;
-import net.apocalypse.careunite.procedures.MakeNoviceBlueProcedure;
-import net.apocalypse.careunite.procedures.IsNoviceDurativeProcedure;
-import net.apocalypse.careunite.procedures.InitCnesorMagicProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
 
 import java.util.EnumSet;
+import java.util.List;
+
 import net.minecraft.sounds.SoundEvents;
 
 public class NoviceAlchemistEntity extends Monster implements RangedAttackMob, GeoEntity {
@@ -133,13 +142,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			@Override
 			public boolean canUse() {
 				Entity entity = NoviceAlchemistEntity.this;
-				return super.canUse() && IsNoviceDurativeProcedure.execute(entity);
+				return super.canUse() && isNoviceDurative(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
 				Entity entity = NoviceAlchemistEntity.this;
-				return super.canContinueToUse() && IsNoviceDurativeProcedure.execute(entity);
+				return super.canContinueToUse() && isNoviceDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -148,7 +157,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			@Override
 			public boolean canUse() {
 				Entity entity = NoviceAlchemistEntity.this;
-				return super.canUse() && IsNoviceDurativeProcedure.execute(entity);
+				return super.canUse() && isNoviceDurative(entity);
 			}
 
 			@Override
@@ -269,8 +278,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-		ThunderHitNoviceProcedure.execute(this);
-	}
+        if (this == null)
+            return;
+        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
+        if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetL)
+            _datEntSetL.getEntityData().set(DATA_IS_BLUE, true);
+    }
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
@@ -318,14 +332,112 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return MakeNoviceBlueProcedure.execute(entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.BANNED_ITEM.get()) {
+            if (entity instanceof NoviceAlchemistEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_IS_BLUE, (!(entity instanceof NoviceAlchemistEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_IS_BLUE))));
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		NoviceTickProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double sklp = 0;
+            double dura = 0;
+            if (isAlive()) {
+                sklp = (Entity) this instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                if (sklp > 0) {
+                    if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+                } else {
+                    if (tickCount % 5 == 0) {
+                        boolean result = false;
+                        if (this != null) {
+                            if (!world.isClientSide()) {
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
+                                        new AABB(_center, _center).inflate(48 / 2d), e -> {
+                                            if ((Entity) this instanceof NoviceAlchemistEntity nov && nov.getEntityData().get(DATA_IS_BLUE))
+                                                return e.canInject();
+
+                                            return e.shouldTryAbsorb();
+                                        });
+                                if (!_entfound.isEmpty()) {
+                                    for (Entity entityiterator : _entfound) {
+                                        if (NotSameTeamProcedure.execute(this, entityiterator)) {
+                                            continue;
+                                        }
+                                        result = true;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        if (result) {
+                            if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_P, 400);
+                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 9, false, false));
+                            if (this instanceof NoviceAlchemistEntity) {
+                                ((NoviceAlchemistEntity) this).setAnimation("skill");
+                            }
+                            CaerulaArborMod.queueServerWork(22, () -> {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.NEUTRAL, 1,
+                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    }
+                                }
+                                if (this == null)
+                                    return;
+                                if (world.isClientSide()) return;
+                                if (!isAlive()) return;
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
+                                        new AABB(_center, _center).inflate(48 / 2d), e -> {
+                                            if ((Entity) this instanceof NoviceAlchemistEntity nov && nov.getEntityData().get(DATA_IS_BLUE))
+                                                return e.canInject();
+
+                                            return e.shouldTryAbsorb();
+                                        });
+                                if (_entfound.isEmpty()) return;
+                                for (AlchemyCreation entityiterator : _entfound) {
+                                    if (NotSameTeamProcedure.execute(this, entityiterator)) {
+                                        continue;
+                                    }
+                                    entityiterator.gainBase(1);
+                                    return;
+                                }
+                                if (world instanceof ServerLevel _level) {
+                                    Entity entityToSpawn = CaerulaArborModEntities.ALCHEMY_BASE.get().spawn(_level, blockPosition(), MobSpawnType.MOB_SUMMONED);
+                                    if (entityToSpawn != null) {
+                                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                        EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                                    }
+                                }
+
+                            });
+                        }
+                    }
+                }
+                dura = (Entity) this instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                if (dura > 0) {
+                    if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -430,5 +542,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean isNoviceDurative(Entity entity) {
+		if (entity == null)
+			return false;
+		if (!entity.isAlive()) {
+			return false;
+		}
+		return (entity instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(NoviceAlchemistEntity.DATA_DURATION) : 0) <= 0;
 	}
 }

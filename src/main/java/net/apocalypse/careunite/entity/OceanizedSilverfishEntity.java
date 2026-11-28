@@ -1,59 +1,50 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.monster.Vindicator;
-import net.minecraft.world.entity.monster.Pillager;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.monster.Illusioner;
-import net.minecraft.world.entity.monster.Evoker;
-import net.minecraft.world.entity.animal.IronGolem;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.SilverfishDiveIntoStoneProcedure;
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.CallSilverfishAroundProcedure;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.procedures.ModGriefSettingsProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class OceanizedSilverfishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedSilverfishEntity.class, EntityDataSerializers.BOOLEAN);
@@ -151,8 +142,43 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		CallSilverfishAroundProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());
-		if (source.is(DamageTypes.DROWN))
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        double dx = 0;
+        double dy = 0;
+        double dz = 0;
+        if (!world.isClientSide()) {
+            if (ModGriefSettingsProcedure.execute(world)) {
+                if (Math.random() < 0.5) {
+                    dx = -5;
+                    for (int index0 = 0; index0 < 11; index0++) {
+                        dz = -5;
+                        for (int index1 = 0; index1 < 11; index1++) {
+                            dy = -3;
+                            for (int index2 = 0; index2 < 7; index2++) {
+                                if (Math.random() < 0.64) {
+                                    if ((world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz))).getBlock() == CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get()) {
+                                        world.destroyBlock(BlockPos.containing(x + dx, y + dy, z + dz), false);
+                                        if (world instanceof ServerLevel _level) {
+                                            Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_SILVERFISH.get().spawn(_level, BlockPos.containing(x + dx, y + dy, z + dz), MobSpawnType.MOB_SUMMONED);
+                                            if (entityToSpawn != null) {
+                                                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                            }
+                                        }
+                                    }
+                                }
+                                dy = dy + 1;
+                            }
+                            dz = dz + 1;
+                        }
+                        dx = dx + 1;
+                    }
+                }
+            }
+        }
+        if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
 	}
@@ -179,8 +205,52 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		SilverfishDiveIntoStoneProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            double ddtt = 0;
+            double ding = 0;
+            ddtt = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVE_TICK) : 0;
+            ding = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVING) : 0;
+            if (ddtt <= 0 && ding < 0) {
+                if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get() || (world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
+                    if (this instanceof OceanizedSilverfishEntity) {
+                        ((OceanizedSilverfishEntity) this).setAnimation("animation.oceanized_silverfish.dive");
+                    }
+                    if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DIVING, 17);
+                    if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DIVE_TICK, 200);
+                }
+            } else {
+                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DIVE_TICK, (int) (ddtt - 1));
+            }
+            if (ding == 0) {
+                if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
+                    world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState()));
+                    world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState(), 3);
+                    if (!level().isClientSide())
+                        discard();
+                } else if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
+                    world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState()));
+                    world.setBlock(BlockPos.containing(x, y - 1, z), CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState(), 3);
+                    if (!level().isClientSide())
+                        discard();
+                } else {
+                    if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DIVING, -1);
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
+                }
+            } else if (ding > 0) {
+                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DIVING, (int) (ding - 1));
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

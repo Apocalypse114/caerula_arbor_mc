@@ -8,7 +8,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -60,9 +59,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.procedures.InitCatSanityProcedure;
-import net.apocalypse.careunite.procedures.CatSwitchTypeProcedure;
 import net.apocalypse.careunite.procedures.OceanizedDoHurtTargetProcedure;
-import net.apocalypse.careunite.procedures.CatGetUpProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
@@ -165,8 +162,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		CatGetUpProcedure.execute(this);
-		if (source.is(DamageTypes.FALL))
+        if (this != null) {
+            setShiftKeyDown(false);
+            if ((Entity) this instanceof OceanizedCatEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_stateSneaking, false);
+        }
+        if (source.is(DamageTypes.FALL))
 			return false;
 		if (source.is(DamageTypes.DROWN))
 			return false;
@@ -210,8 +211,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		CatSwitchTypeProcedure.execute(this);
-		this.refreshDimensions();
+        if (this != null) {
+            double time_stamp = 0;
+            boolean sneak = false;
+            if (isAlive() && tickCount % 10 == 0) {
+                time_stamp = (Entity) this instanceof OceanizedCatEntity _datEntI ? _datEntI.getEntityData().get(DATA_action_time) : 0;
+                sneak = (Entity) this instanceof OceanizedCatEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_stateSneaking);
+                if (time_stamp > 0) {
+                    if ((Entity) this instanceof OceanizedCatEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_action_time, (int) (time_stamp - 1));
+                } else if (Math.random() < 0.02) {
+                    if (sneak) {
+                        if ((Entity) this instanceof OceanizedCatEntity _datEntSetL)
+                            _datEntSetL.getEntityData().set(DATA_stateSneaking, false);
+                        if ((Entity) this instanceof OceanizedCatEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_action_time, 10);
+                    } else if (!((Entity) this instanceof Mob _mobEnt7 && _mobEnt7.isAggressive())) {
+                        if ((Entity) this instanceof OceanizedCatEntity _datEntSetL)
+                            _datEntSetL.getEntityData().set(DATA_stateSneaking, true);
+                        if ((Entity) this instanceof OceanizedCatEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_action_time, 10);
+                    }
+                }
+                setShiftKeyDown(sneak);
+            }
+            if ((Entity) this instanceof Mob _mobEnt11 && _mobEnt11.isAggressive()) {
+                setShiftKeyDown(false);
+                if ((Entity) this instanceof OceanizedCatEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_stateSneaking, false);
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override

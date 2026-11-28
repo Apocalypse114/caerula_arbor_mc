@@ -8,7 +8,7 @@ public class RevivesPlayerLightsProcedure {
 	public static void execute(Entity player, double num) {
 		if (player == null)
 			return;
-		double snt = 0;
+		double snt;
 		if (num > 0) {
 			snt = (player.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light + num;
 			if (snt > 100) {

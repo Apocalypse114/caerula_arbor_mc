@@ -1,60 +1,55 @@
 
 package net.apocalypse.careunite.entity;
 
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.common.ForgeMod;
-
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.procedures.OceanizedPlayerProcedure;
-import net.apocalypse.careunite.procedures.MarineSeabornSpawnProcedure;
-import net.apocalypse.careunite.procedures.FeeferSummonProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
+import net.apocalypse.careunite.procedures.GetSeabornAroundProcedure;
+import net.apocalypse.careunite.procedures.MarineDropTombProcedure;
+import net.apocalypse.careunite.procedures.MarineSeabornSpawnProcedure;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class FeederProkaryoteEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(FeederProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
@@ -295,8 +290,85 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void tickDeath() {
 		++this.deathTime;
 		if (this.deathTime >= 20) {
-			FeeferSummonProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-			this.remove(FeederProkaryoteEntity.RemovalReason.KILLED);
+            LevelAccessor world = this.level();
+            double x = this.getX();
+            double y = this.getY();
+            double z = this.getZ();
+            if (this != null) {
+                if (world instanceof ServerLevel _level) {
+                    MarineDropTombProcedure.execute(world, x, y, z, this);
+                    _level.sendParticles(ParticleTypes.CLOUD, x, y, z, 32, 0.5, 0.5, 0.5, 0.1);
+                    if (CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation >= 1 && (Entity) this instanceof FeederProkaryoteEntity _datEntL0
+                            && _datEntL0.getEntityData().get(DATA_SHOULD_CLONE)) {
+                        Entity entityToSpawn = CaerulaArborModEntities.FEEDER_PROKARYOTE.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                        if (entityToSpawn instanceof FeederProkaryoteEntity _datEntSetL) {
+                            EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                            _datEntSetL.getEntityData().set(DATA_SHOULD_CLONE, false);
+                        }
+                    } else {
+                        double rand = world.getRandom().nextDouble();
+                        EntityType<?> type = null;
+                        if (rand < 0.2) {
+                            type = CaerulaArborModEntities.DEPOSITER_PROKARYOTE.get();
+                        } else if (rand < 0.7) {
+                            type = CaerulaArborModEntities.ACCUMULATOR_PROKARYOTE.get();
+                        } else {
+                            type = CaerulaArborModEntities.COLLECTOR_PROKARYOTE.get();
+                        }
+                        {
+                            Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                            if (toSpawn != null) {
+                                EmrelySyncTeamProcedure.execute(this, toSpawn);
+                                toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                            }
+                        }
+                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed >= 4) {
+                            if (world.getRandom().nextDouble() <= 0.33) {
+                                rand = world.getRandom().nextDouble();
+                                if (rand < 0.35) {
+                                    type = CaerulaArborModEntities.APOSTLE_PROKARYOTE.get();
+                                } else if (rand < 0.65) {
+                                    type = CaerulaArborModEntities.CREEPER_FISH.get();
+                                } else if (rand < 0.85) {
+                                    type = CaerulaArborModEntities.PUNCTURE_FISH.get();
+                                } else if (rand < 0.95) {
+                                    type = CaerulaArborModEntities.NUCLEIC_MALEFICENT.get();
+                                } else {
+                                    type = CaerulaArborModEntities.CRACKER_ABYSSAL.get();
+                                }
+                                Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                                if (toSpawn != null) {
+                                    EmrelySyncTeamProcedure.execute(this, toSpawn);
+                                    toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                }
+                            }
+                        }
+                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence >= 4) {
+                            if (world.getRandom().nextDouble() <= 0.001 && GetSeabornAroundProcedure.execute(world, x, y, z, this) >= 8) {
+                                rand = world.getRandom().nextDouble();
+                                if (rand < 0.45) {
+                                    type = CaerulaArborModEntities.ROUTE_SHAPER.get();
+                                } else if (rand < 0.9) {
+                                    type = CaerulaArborModEntities.OCEANIZED_RAVAGER.get();
+                                } else if (rand < 0.97) {
+                                    type = CaerulaArborModEntities.OCEANIZED_BRUTE.get();
+                                } else if (rand < 0.99) {
+                                    type = CaerulaArborModEntities.OCEANIZED_ENDERMAN.get();
+                                } else {
+                                    type = CaerulaArborModEntities.SUPER_BIG_CAT.get();
+                                }
+                                Entity toSpawn = type.spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                                if (toSpawn != null) {
+                                    EmrelySyncTeamProcedure.execute(this, toSpawn);
+                                    toSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            this.remove(FeederProkaryoteEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}
 	}

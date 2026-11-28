@@ -1,15 +1,14 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import org.checkerframework.checker.units.qual.h;
-
+import net.apocalypse.careunite.client.EchoIcons;
+import net.apocalypse.careunite.core.Echo;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.api.distmarker.Dist;
 
-import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.GameRenderer;
@@ -19,7 +18,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.platform.GlStateManager;
 import net.minecraft.client.gui.GuiGraphics;
 
-import net.apocalypse.careunite.procedures.GetEchoProcedure;
 import net.apocalypse.careunite.procedures.IfShowProcedure;
 
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
@@ -27,20 +25,9 @@ import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 @Mod.EventBusSubscriber({Dist.CLIENT})
 public class EchoOnScreenOverlay {
 
-	private static final ResourceLocation EXPLORE = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_explore.png");
-	private static final ResourceLocation FIGHT = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_fight.png");
-	private static final ResourceLocation REMOULD = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_remould.png");
-	private static final ResourceLocation VISSIS = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_vissisitude.png");
-	private static final ResourceLocation FEED = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_feed.png");
-	private static final ResourceLocation CROWD = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_crowd.png");
-	private static final ResourceLocation SPINDLING = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_spindling.png");
-	private static final ResourceLocation ADAPT = new ResourceLocation("caerula_arbor_reunite:textures/screens/echo_adapt.png");
-	private static final ResourceLocation BUTTON = new ResourceLocation("caerula_arbor_reunite:textures/screens/atlas/imagebutton_button_16_48.png");
-	private static final ResourceLocation BUTTON_1 = new ResourceLocation("caerula_arbor_reunite:textures/screens/atlas/imagebutton_button_16_48_linked.png");
-	
+
 	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public static void eventHandler(RenderGuiEvent.Pre event) {
-		//int w = event.getWindow().getGuiScaledWidth();
 		int h = event.getWindow().getGuiScaledHeight();
 		Player entity = Minecraft.getInstance().player;
 		if (!IfShowProcedure.execute(entity)) return;
@@ -52,41 +39,23 @@ public class EchoOnScreenOverlay {
 		RenderSystem.setShaderColor(1, 1, 1, 1);
 		GuiGraphics gui = event.getGuiGraphics();
 
-		int[] renderState = new int[8];
-		int renderingIcon = 0;
-		for(int i=0;i<8;i++){
-			int t = (int) GetEchoProcedure.execute(entity, i);
-			renderState[i] = t;
-			if(t != 0) renderingIcon ++;
+		boolean[] visible = new boolean[Echo.BY_ID.size()];
+		int count = 0;
+		for (int id = 0; id < visible.length; id++) {
+			visible[id] = (int) Echo.BY_ID.get(id).duration(entity) != 0;
+			if (visible[id]) {
+				count++;
+			}
 		}
-		int dy = -1 * getDy(renderingIcon) + CaerulaConfigsConfiguration.Y_OFFSET_ECHO.get().intValue();
+		int dy = -getDy(count) + CaerulaConfigsConfiguration.Y_OFFSET_ECHO.get().intValue();
 		int dx = CaerulaConfigsConfiguration.X_OFFSET_ECHO.get().intValue();
-		
-		if (renderState[0] != 0){
-			blitEcho(gui, EXPLORE, dx, dy, h); dy += 22;
+		for (int id = 0; id < visible.length; id++) {
+			if (visible[id]) {
+				blitEcho(gui, EchoIcons.get(Echo.BY_ID.get(id)), dx, dy, h);
+				dy += 22;
+			}
 		}
-		if (renderState[1] != 0){
-			blitEcho(gui, FIGHT, dx, dy, h); dy += 22;
-		}
-		if (renderState[2] != 0){
-			blitEcho(gui, REMOULD, dx, dy, h); dy += 22;
-		}
-		if (renderState[3] != 0){
-			blitEcho(gui, VISSIS, dx, dy, h); dy += 22;
-		}
-		if (renderState[4] != 0){
-			blitEcho(gui, FEED, dx, dy, h); dy += 22;
-		}
-		if (renderState[5] != 0){
-			blitEcho(gui, CROWD,dx, dy, h); dy += 22;
-		}
-		if (renderState[6] != 0){
-			blitEcho(gui, SPINDLING, dx, dy, h); dy += 22;
-		}
-		if (renderState[7] != 0){
-			blitEcho(gui, ADAPT, dx, dy, h); dy += 22;
-		}
-		
+
 		RenderSystem.depthMask(true);
 		RenderSystem.defaultBlendFunc();
 		RenderSystem.enableDepthTest();

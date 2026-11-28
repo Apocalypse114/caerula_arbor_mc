@@ -1,5 +1,9 @@
 package net.apocalypse.careunite.client.gui;
 
+import net.apocalypse.careunite.core.PlayerEvolution;
+import net.apocalypse.careunite.init.CaerulaArborModGameRules;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
@@ -9,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.components.PlainTextButton;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,17 +22,11 @@ import net.apocalypse.careunite.procedures.LightIsWavingProcedure;
 import net.apocalypse.careunite.procedures.LightIsDimProcedure;
 import net.apocalypse.careunite.procedures.LightIsCeasedProcedure;
 import net.apocalypse.careunite.procedures.LightIsBrightProcedure;
-import net.apocalypse.careunite.procedures.IsDifficultProcedure;
-import net.apocalypse.careunite.procedures.GetPlayerEntityProcedure;
-import net.apocalypse.careunite.procedures.GetOceanizeStateProcedure;
 import net.apocalypse.careunite.procedures.GetOceanizeIndexProcedure;
-import net.apocalypse.careunite.procedures.GetLightFloatProcedure;
-import net.apocalypse.careunite.procedures.GetHealthProcedure;
-import net.apocalypse.careunite.procedures.GetDifficultyProcedure;
-import net.apocalypse.careunite.procedures.CanPlayerEvoProcedure;
 import net.apocalypse.careunite.network.CaerulaRecordGUIButtonMessage;
 import net.apocalypse.careunite.CaerulaArborMod;
 
+import java.text.DecimalFormat;
 import java.util.HashMap;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -59,7 +56,11 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
-		if (GetPlayerEntityProcedure.execute(entity) instanceof LivingEntity livingEntity) {
+        Entity result1 = null;
+        if (entity != null) {
+            result1 = entity;
+        }
+        if (result1 instanceof LivingEntity livingEntity) {
 			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + 86, this.topPos + 67, 30, 0f + (float) Math.atan((this.leftPos + 86 - mouseX) / 40.0), (float) Math.atan((this.topPos + 18 - mouseY) / 40.0), livingEntity);
 		}
 		this.renderTooltip(guiGraphics, mouseX, mouseY);
@@ -67,9 +68,22 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 			guiGraphics.renderTooltip(font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.tooltip_occupy_warn"), mouseX, mouseY);
 //		if (mouseX > leftPos + 4 && mouseX < leftPos + 20 && mouseY > topPos + 91 && mouseY < topPos + 107)
 //			guiGraphics.renderTooltip(font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.tooltip_show_relics"), mouseX, mouseY);
-		if (mouseX > leftPos + 140 && mouseX < leftPos + 165 && mouseY > topPos + 3 && mouseY < topPos + 23)
-			guiGraphics.renderTooltip(font, Component.literal(GetOceanizeStateProcedure.execute(entity)), mouseX, mouseY);
-		if (CanPlayerEvoProcedure.execute(entity))
+		if (mouseX > leftPos + 140 && mouseX < leftPos + 165 && mouseY > topPos + 3 && mouseY < topPos + 23) {
+            String result;
+            if (entity == null) {
+                result = "";
+            } else if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization == 3) {
+                result = Component.translatable("item.caerula_arbor_reunite.language_key.description_13").getString();
+            } else if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization == 2) {
+                result = Component.translatable("item.caerula_arbor_reunite.language_key.description_12").getString();
+            } else if ((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization == 1) {
+                result = Component.translatable("item.caerula_arbor_reunite.language_key.description_11").getString();
+            } else {
+                result = Component.translatable("item.caerula_arbor_reunite.language_key.description_10").getString();
+            }
+            guiGraphics.renderTooltip(font, Component.literal(result), mouseX, mouseY);
+        }
+		if (PlayerEvolution.canEvolve(entity))
 			if (mouseX > leftPos + 36 && mouseX < leftPos + 52 && mouseY > topPos + 91 && mouseY < topPos + 107)
 				guiGraphics.renderTooltip(font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.tooltip_playerevolution"), mouseX, mouseY);
 	}
@@ -121,13 +135,17 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_health"), 44, 71, -1, false);
 		guiGraphics.drawString(this.font,
 
-				GetHealthProcedure.execute(entity), 82, 71, -10092442, false);
+				getHealth(entity), 82, 71, -10092442, false);
 		guiGraphics.drawString(this.font,
 
-				GetHealthProcedure.execute(entity), 81, 71, -1, false);
-		guiGraphics.drawString(this.font,
+				getHealth(entity), 81, 71, -1, false);
+        String result = "";
+        if (entity != null) {
+            result = new DecimalFormat("##.##").format((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light);
+        }
+        guiGraphics.drawString(this.font,
 
-				GetLightFloatProcedure.execute(entity), 100, -13, -1, false);
+                result, 100, -13, -1, false);
 		if (LightIsBrightProcedure.execute(entity))
 			guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_lightsablaze"), 100, -29, -3342337, false);
 		if (LightIsWavingProcedure.execute(entity))
@@ -136,10 +154,10 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 			guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_lightsdim"), 100, -29, -13159, false);
 		if (LightIsCeasedProcedure.execute(entity))
 			guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_lightstranquil"), 100, -29, -26215, false);
-		if (IsDifficultProcedure.execute(world))
-			guiGraphics.drawString(this.font,
+        if ((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES)) > 0)
+            guiGraphics.drawString(this.font,
 
-					GetDifficultyProcedure.execute(world), -4, -13, -10040065, false);
+                    Component.translatable("key.surging_waves").getString() + "·" + Math.round((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES))), -4, -13, -10040065, false);
 		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_cognize_symbol_space"), 108, 147, -986119, false);
 	}
 
@@ -147,14 +165,14 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 	public void init() {
 		super.init();
 		imagebutton_nurture_gene_set = new ImageButton(this.leftPos + 36, this.topPos + 91, 16, 16, 0, 0, 16, new ResourceLocation("caerula_arbor_reunite:textures/screens/atlas/imagebutton_nurture_gene_set.png"), 16, 32, e -> {
-			if (CanPlayerEvoProcedure.execute(entity)) {
+			if (PlayerEvolution.canEvolve(entity)) {
 				CaerulaArborMod.PACKET_HANDLER.sendToServer(new CaerulaRecordGUIButtonMessage(3, x, y, z));
 				CaerulaRecordGUIButtonMessage.handleButtonAction(entity, 3, x, y, z);
 			}
 		}) {
 			@Override
 			public void renderWidget(GuiGraphics guiGraphics, int gx, int gy, float ticks) {
-				this.visible = CanPlayerEvoProcedure.execute(entity);
+				this.visible = PlayerEvolution.canEvolve(entity);
 				super.renderWidget(guiGraphics, gx, gy, ticks);
 			}
 		};
@@ -168,5 +186,12 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 		});
 		guistate.put("button:imagebutton_cognize_space", imagebutton_cognize_space);
 		this.addRenderableWidget(imagebutton_cognize_space);
+	}
+
+	private static String getHealth(Entity entity) {
+		if (entity == null)
+			return "";
+		return (new java.text.DecimalFormat("##.##").format(entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1)) + "/"
+				+ (new java.text.DecimalFormat("##.#").format(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1));
 	}
 }

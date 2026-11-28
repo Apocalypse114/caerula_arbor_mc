@@ -1,6 +1,24 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -8,7 +26,6 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
 import net.apocalypse.careunite.core.IMCRSyncable;
 
 import net.minecraftforge.registries.ForgeRegistries;
@@ -60,17 +77,12 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.ReaperPetFollowableProcedure;
-import net.apocalypse.careunite.procedures.PreaperPetMovableProcedure;
-import net.apocalypse.careunite.procedures.PetGetupProcedure;
-import net.apocalypse.careunite.procedures.PatPetReaperProcedure;
-import net.apocalypse.careunite.procedures.InitAplusMagicProcedure;
-import net.apocalypse.careunite.procedures.GivePetrepaerBufProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
 
+import java.util.Comparator;
 import java.util.List;
 
 public class ReaperPetEntity extends TamableAnimal implements IMCRSyncable {
@@ -129,7 +141,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canUse() && ReaperPetFollowableProcedure.execute(entity);
+				return super.canUse() && reaperPetFollowable(entity);
 			}
 
 			@Override
@@ -139,7 +151,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canContinueToUse() && ReaperPetFollowableProcedure.execute(entity);
+				return super.canContinueToUse() && reaperPetFollowable(entity);
 			}
 		});
 		this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this) {
@@ -150,7 +162,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canUse() && ReaperPetFollowableProcedure.execute(entity);
+				return super.canUse() && reaperPetFollowable(entity);
 			}
 
 			@Override
@@ -160,7 +172,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canContinueToUse() && ReaperPetFollowableProcedure.execute(entity);
+				return super.canContinueToUse() && reaperPetFollowable(entity);
 			}
 		});
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setAlertOthers());
@@ -178,7 +190,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canUse() && ReaperPetFollowableProcedure.execute(entity);
+				return super.canUse() && reaperPetFollowable(entity);
 			}
 
 			@Override
@@ -188,7 +200,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canContinueToUse() && ReaperPetFollowableProcedure.execute(entity);
+				return super.canContinueToUse() && reaperPetFollowable(entity);
 			}
 		});
 		this.goalSelector.addGoal(6, new TemptGoal(this, 0.4, Ingredient.of(CaerulaArborModItems.OCEAN_EYE.get()), false) {
@@ -199,7 +211,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canUse() && PreaperPetMovableProcedure.execute(entity);
+				return super.canUse() && preaperPetMovable(entity);
 			}
 
 			@Override
@@ -209,7 +221,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canContinueToUse() && PreaperPetMovableProcedure.execute(entity);
+				return super.canContinueToUse() && preaperPetMovable(entity);
 			}
 		});
 		this.targetSelector.addGoal(7, new HurtByTargetGoal(this));
@@ -221,7 +233,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canUse() && PreaperPetMovableProcedure.execute(entity);
+				return super.canUse() && preaperPetMovable(entity);
 			}
 
 			@Override
@@ -231,7 +243,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = ReaperPetEntity.this.getZ();
 				Entity entity = ReaperPetEntity.this;
 				Level world = ReaperPetEntity.this.level();
-				return super.canContinueToUse() && PreaperPetMovableProcedure.execute(entity);
+				return super.canContinueToUse() && preaperPetMovable(entity);
 			}
 		});
 		this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -265,8 +277,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-		PetGetupProcedure.execute(this);
-		if (source.is(DamageTypes.DROWN))
+        if (this != null) {
+            if ((Entity) this instanceof ReaperPetEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_state, 0);
+        }
+        if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
 	}
@@ -339,14 +354,138 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-		return PatPetReaperProcedure.execute(world, x, y, z, entity, sourceentity);
+        if (entity == null || sourceentity == null)
+            return InteractionResult.PASS;
+        if ((entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+            if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
+                    && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                if ((LevelAccessor) world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.HEART, x, y, z, 4, 0.8, 0.5, 0.8, 0.3);
+                entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
+Mob _entity = (Mob) entity;
+_entity.getNavigation().stop();
+                if (entity instanceof ReaperPetEntity) {
+                    ((ReaperPetEntity) entity).setAnimation("animation.reaperpet.interact");
+                }
+                return InteractionResult.SUCCESS;
+            } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:fish_food")))) {
+LivingEntity _entity = (LivingEntity) entity;
+_entity.setHealth(_entity.getMaxHealth());
+((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.NEUTRAL, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.NEUTRAL, 1, 1, false);
+                    }
+                }
+                return InteractionResult.SUCCESS;
+            } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("caerula_arbor_reunite:fish_food")))) {
+LivingEntity _entity = (LivingEntity) entity;
+if (!_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 1));
+                ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).shrink(1);
+                if ((LevelAccessor) world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.NEUTRAL, 1, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.NEUTRAL, 1, 1, false);
+                    }
+                }
+                return InteractionResult.SUCCESS;
+            } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.STICK) {
+                if (sourceentity.isShiftKeyDown()) {
+                    if (entity instanceof ReaperPetEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_state, 2);
+                    if ((Entity) sourceentity instanceof Player _player && !_player.level().isClientSide())
+                        _player.displayClientMessage(Component.literal((entity.getDisplayName().getString() + "" + Component.translatable("item.caerula_arbor_reunite.a_second_key.description_2").getString())), true);
+                } else {
+                    if ((entity instanceof ReaperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_state) : 0) == 0) {
+                        if (entity instanceof ReaperPetEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_state, 1);
+                        if ((Entity) sourceentity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((entity.getDisplayName().getString() + "" + Component.translatable("item.caerula_arbor_reunite.a_second_key.description_1").getString())), true);
+                    } else {
+                        if (entity instanceof ReaperPetEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_state, 0);
+                        if ((Entity) sourceentity instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((entity.getDisplayName().getString() + "" + Component.translatable("item.caerula_arbor_reunite.a_second_key.description_0").getString())), true);
+                    }
+                }
+                return InteractionResult.SUCCESS;
+            }
+            return InteractionResult.PASS;
+        }
+        return InteractionResult.PASS;
 	}
 
 	@Override
 	public void baseTick() {
 		super.baseTick();
-		GivePetrepaerBufProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
-		this.refreshDimensions();
+        LevelAccessor world = this.level();
+        double x = this.getX();
+        double y = this.getY();
+        double z = this.getZ();
+        if (this != null) {
+            Entity owner = null;
+            Entity enemy = null;
+            double angle = 0;
+            double atk = 0;
+            if (((Entity) this instanceof ReaperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_state) : 0) == 2) {
+                Mob _entity = (Mob) this;
+                _entity.setTarget(null);
+            }
+            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+                if ((Entity) this instanceof Mob _entity)
+                    _entity.setTarget(null);
+            }
+            if (tickCount % 15 == 0) {
+                if (!(enemy == null) && enemy.isAlive() && isAlive()) {
+                    if (!(owner == null)) {
+                        if (owner instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.BOOST_OF_SILENCE.get(), 20, 0));
+                    }
+                    LivingEntity _livingEntity12 = (LivingEntity) this;
+                    atk = _livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                    for (int index0 = 0; index0 < 120; index0++) {
+                        angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 4 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
+                    }
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (!(entityiterator instanceof LivingEntity)) {
+                            continue;
+                        }
+                        if (entityiterator == this) {
+                            continue;
+                        }
+                        if (IsSameTeamProcedure.execute(this, entityiterator)) {
+                            continue;
+                        }
+                        if (!(entityiterator instanceof Monster)) {
+                            if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == owner || enemy == entityiterator)) {
+                                continue;
+                            }
+                        }
+                        if (distanceTo(entityiterator) <= 4) {
+                            if (owner == entityiterator) {
+                                RevivesPlayerSanityProcedure.execute(owner, atk * 12);
+                                if(owner instanceof LivingEntity living){
+                                    living.heal((float) atk);
+                                }
+                            } else {
+                                DeductPlayerSanityProcedure.execute(entityiterator, atk * 12);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.refreshDimensions();
 	}
 
 	@Override
@@ -465,5 +604,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public AnimatableInstanceCache getAnimatableInstanceCache() {
 		return this.cache;
+	}
+
+	private static boolean preaperPetMovable(Entity entity) {
+		if (entity == null)
+			return false;
+		return (entity instanceof ReaperPetEntity _datEntI ? _datEntI.getEntityData().get(ReaperPetEntity.DATA_state) : 0) != 2;
+	}
+	private static boolean reaperPetFollowable(Entity entity) {
+		if (entity == null)
+			return false;
+		return (entity instanceof ReaperPetEntity _datEntI ? _datEntI.getEntityData().get(ReaperPetEntity.DATA_state) : 0) == 0;
 	}
 }

@@ -12,8 +12,6 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.network.chat.Component;
 
-import net.apocalypse.careunite.procedures.SimulatedHoeProcedure;
-
 import java.util.List;
 import net.minecraftforge.common.ToolAction;
 import net.minecraft.world.level.block.state.BlockState;

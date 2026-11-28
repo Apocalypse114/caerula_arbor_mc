@@ -4,8 +4,6 @@ import net.minecraft.world.entity.Entity;
 
 public class UnKneeledProcedure {
 	public static boolean execute(Entity entity) {
-		if (entity == null)
-			return false;
-		return !entity.isShiftKeyDown();
+		return entity != null && !entity.isShiftKeyDown();
 	}
 }

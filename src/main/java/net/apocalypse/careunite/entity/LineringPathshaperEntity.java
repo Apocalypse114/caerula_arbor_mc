@@ -61,8 +61,6 @@ import net.minecraft.nbt.CompoundTag;
 
 import net.apocalypse.careunite.procedures.IsNotFakeDyingProcedure;
 import net.apocalypse.careunite.procedures.IgniteRouteshaperProcedure;
-import net.apocalypse.careunite.procedures.DropRelicRouteProcedure;
-import net.apocalypse.careunite.procedures.CanAttackAnimalsProcedure;
 import net.apocalypse.careunite.procedures.BoostFracsProcedure;
 import net.apocalypse.careunite.procedures.AssembleFactalsProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -168,7 +166,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = LineringPathshaperEntity.this.getZ();
 				Entity entity = LineringPathshaperEntity.this;
 				Level world = LineringPathshaperEntity.this.level();
-				return super.canUse() && CanAttackAnimalsProcedure.execute();
+                if (!super.canUse()) return false;
+                return false;
 			}
 
 			@Override
@@ -178,7 +177,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = LineringPathshaperEntity.this.getZ();
 				Entity entity = LineringPathshaperEntity.this;
 				Level world = LineringPathshaperEntity.this.level();
-				return super.canContinueToUse() && CanAttackAnimalsProcedure.execute();
+                if (!super.canContinueToUse()) return false;
+                return false;
 			}
 		});
 		this.goalSelector.addGoal(15, new RandomStrollGoal(this, 1));
@@ -367,8 +367,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.deathTime == 20) {
 			this.remove(LineringPathshaperEntity.RemovalReason.KILLED);
 			this.dropExperience();
-			DropRelicRouteProcedure.execute(this.level());
-		}
+
+        }
 	}
 
 	public String getSyncedAnimation() {

@@ -1,24 +1,28 @@
 package net.apocalypse.careunite.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.world.inventory.CentrifugerSelectMenu;
-import net.apocalypse.careunite.procedures.GetDisplayedHunterProcedure;
-import net.apocalypse.careunite.network.CentrifugerSelectButtonMessage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.GladiiaEntity;
+import net.apocalypse.careunite.entity.SkadiEntity;
+import net.apocalypse.careunite.entity.SpecterEntity;
+import net.apocalypse.careunite.entity.UlpiansEntity;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.network.CentrifugerSelectButtonMessage;
+import net.apocalypse.careunite.world.inventory.CentrifugerSelectMenu;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 
 import java.util.HashMap;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 
 public class CentrifugerSelectScreen extends AbstractContainerScreen<CentrifugerSelectMenu> {
 	private final static HashMap<String, Object> guistate = CentrifugerSelectMenu.guistate;
@@ -46,7 +50,25 @@ public class CentrifugerSelectScreen extends AbstractContainerScreen<Centrifuger
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
-		if (GetDisplayedHunterProcedure.execute(world, entity) instanceof LivingEntity livingEntity) {
+        Entity result;
+        if (entity == null) {
+            result = null;
+        } else {
+            String selection = "";
+            selection = entity.getPersistentData().getString("centrifugerSelection");
+            if ((selection).equals("skadi")) {
+                result = (LevelAccessor) world instanceof Level _level ? new SkadiEntity(CaerulaArborModEntities.SKADI.get(), _level) : null;
+            } else if ((selection).equals("ulpians")) {
+                result = (LevelAccessor) world instanceof Level _level ? new UlpiansEntity(CaerulaArborModEntities.ULPIANS.get(), _level) : null;
+            } else if ((selection).equals("gladiia")) {
+                result = (LevelAccessor) world instanceof Level _level ? new GladiiaEntity(CaerulaArborModEntities.GLADIIA.get(), _level) : null;
+            } else if ((selection).equals("specter")) {
+                result = (LevelAccessor) world instanceof Level _level ? new SpecterEntity(CaerulaArborModEntities.SPECTER.get(), _level) : null;
+            } else {
+                result = entity;
+            }
+        }
+        if (result instanceof LivingEntity livingEntity) {
 			InventoryScreen.renderEntityInInventoryFollowsAngle(guiGraphics, this.leftPos + 129, this.topPos + 94, 30, 0f + (float) Math.atan((this.leftPos + 129 - mouseX) / 40.0), (float) Math.atan((this.topPos + 45 - mouseY) / 40.0), livingEntity);
 		}
 		this.renderTooltip(guiGraphics, mouseX, mouseY);

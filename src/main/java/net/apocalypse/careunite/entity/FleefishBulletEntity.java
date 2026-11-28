@@ -1,6 +1,9 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.procedures.GiveLessArmorProcedure;
+import net.minecraft.world.entity.Entity;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;
@@ -21,7 +24,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 
 import net.apocalypse.careunite.procedures.TimedFadeProcedure;
-import net.apocalypse.careunite.procedures.FleeBulletHitProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -71,8 +73,19 @@ public class FleefishBulletEntity extends AbstractArrow implements ItemSupplier 
 	@Override
 	public void onHitEntity(EntityHitResult entityHitResult) {
 		super.onHitEntity(entityHitResult);
-		FleeBulletHitProcedure.execute(entityHitResult.getEntity(), this, this.getOwner());
-	}
+        Entity entity = entityHitResult.getEntity();
+        Entity sourceentity = this.getOwner();
+        if (entity == null || this == null)
+            return;
+        if (!(entity == sourceentity)) {
+            GiveLessArmorProcedure.execute(entity, 3);
+            entity.invulnerableTime = 0;
+        }
+        CaerulaArborMod.queueServerWork(10, () -> {
+            if (!level().isClientSide())
+                discard();
+        });
+    }
 
 	@Override
 	public void tick() {

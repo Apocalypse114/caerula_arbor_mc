@@ -1,26 +1,27 @@
 
 package net.apocalypse.careunite.network;
 
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.world.inventory.InfoStrategyAllMenu;
-import net.apocalypse.careunite.procedures.OpenStraSubsisProcedure;
-import net.apocalypse.careunite.procedures.OpenStraMigraProcedure;
-import net.apocalypse.careunite.procedures.OpenStraGrowProcedure;
-import net.apocalypse.careunite.procedures.OpenStraBreedProcedure;
-import net.apocalypse.careunite.procedures.OpenEvoTreeProcedure;
+import io.netty.buffer.Unpooled;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.world.inventory.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.network.NetworkEvent;
+import net.minecraftforge.network.NetworkHooks;
 
-import java.util.function.Supplier;
 import java.util.HashMap;
+import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class InfoStrategyAllButtonMessage {
@@ -68,24 +69,89 @@ public class InfoStrategyAllButtonMessage {
 			return;
 		if (buttonID == 0) {
 
-			OpenEvoTreeProcedure.execute(x, y, z, entity);
-		}
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(x, y, z);
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("EvoTree");
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new EvoTreeMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
+            }
+        }
 		if (buttonID == 1) {
 
-			OpenStraBreedProcedure.execute(x, y, z, entity);
-		}
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(x, y, z);
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("InfoStrategyBreed");
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new InfoStrategyBreedMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
+            }
+        }
 		if (buttonID == 2) {
 
-			OpenStraGrowProcedure.execute(x, y, z, entity);
-		}
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(x, y, z);
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("InfoStrategyGrow");
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new InfoStrategyGrowMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
+            }
+        }
 		if (buttonID == 3) {
 
-			OpenStraMigraProcedure.execute(x, y, z, entity);
-		}
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(x, y, z);
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("InfoStrategyMigration");
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new InfoStrategyMigrationMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
+            }
+        }
 		if (buttonID == 4) {
 
-			OpenStraSubsisProcedure.execute(x, y, z, entity);
-		}
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(x, y, z);
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("InfoStrategySubsis");
+                    }
+
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new InfoStrategySubsisMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
+            }
+        }
 	}
 
 	@SubscribeEvent

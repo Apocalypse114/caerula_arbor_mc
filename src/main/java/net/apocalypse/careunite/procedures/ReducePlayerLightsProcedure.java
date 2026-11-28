@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
+import net.apocalypse.careunite.core.Echo;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.LevelAccessor;
@@ -12,7 +13,7 @@ public class ReducePlayerLightsProcedure {
 		double ffNum = 0;
 		if (num > 0) {
 			ffNum = num;
-			if (GetEchoExploreProcedure.execute(player) != 0) {
+			if (Echo.EXPLORE.ratio(player) != 0) {
 				if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration >= 3) {
 					ffNum = 3 * ffNum;
 				} else {

@@ -1,8 +1,6 @@
 
 package net.apocalypse.careunite.block;
 
-import org.checkerframework.checker.units.qual.s;
-
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -28,8 +26,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.procedures.HangOrLandProcedure;
 
 import java.util.List;
 
@@ -100,7 +96,7 @@ public class EmergencyLightBlock extends Block implements SimpleWaterloggedBlock
 			int x = pos.getX();
 			int y = pos.getY();
 			int z = pos.getZ();
-			return HangOrLandProcedure.execute();
+            return true;
 		}
 		return super.canSurvive(blockstate, worldIn, pos);
 	}

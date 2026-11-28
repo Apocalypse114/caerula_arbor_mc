@@ -1,6 +1,14 @@
 
 package net.apocalypse.careunite.network;
 
+import io.netty.buffer.Unpooled;
+import net.apocalypse.careunite.world.inventory.EchoShowMenu;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -13,8 +21,8 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.world.inventory.DisoclutionShowMenu;
 import net.apocalypse.careunite.procedures.OpenRedemptionShowProcedure;
-import net.apocalypse.careunite.procedures.OpenEchoShowProcedure;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.minecraftforge.network.NetworkHooks;
 
 import java.util.function.Supplier;
 import java.util.HashMap;
@@ -65,8 +73,23 @@ public class DisoclutionShowButtonMessage {
 			return;
 		if (buttonID == 1) {
 
-			OpenEchoShowProcedure.execute(x, y, z, entity);
-		}
+            if (entity != null) {
+                if ((Entity) entity instanceof ServerPlayer _ent) {
+                    BlockPos _bpos = BlockPos.containing(x, y, z);
+                    NetworkHooks.openScreen(_ent, new MenuProvider() {
+                        @Override
+                        public Component getDisplayName() {
+                            return Component.literal("EchoShow");
+                        }
+
+                        @Override
+                        public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                            return new EchoShowMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                        }
+                    }, _bpos);
+                }
+            }
+        }
 		if (buttonID == 2) {
 
 			OpenRedemptionShowProcedure.execute(x, y, z, entity);

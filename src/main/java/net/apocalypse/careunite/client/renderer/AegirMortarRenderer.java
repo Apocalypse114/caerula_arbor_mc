@@ -1,19 +1,16 @@
 
 package net.apocalypse.careunite.client.renderer;
 
-import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.cache.object.BakedGeoModel;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.MultiBufferSource;
-
-import net.apocalypse.careunite.entity.model.AegirMortarModel;
-import net.apocalypse.careunite.entity.AegirMortarEntity;
-
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.apocalypse.careunite.entity.AegirMortarEntity;
+import net.apocalypse.careunite.entity.model.AegirMortarModel;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import software.bernie.geckolib.cache.object.BakedGeoModel;
+import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class AegirMortarRenderer extends GeoEntityRenderer<AegirMortarEntity> {
 	public AegirMortarRenderer(EntityRendererProvider.Context renderManager) {

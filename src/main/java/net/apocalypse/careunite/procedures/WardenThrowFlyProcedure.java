@@ -17,7 +17,7 @@ public class WardenThrowFlyProcedure {
 		Entity enemy = null;
 		enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
 		if (entity.isAlive() && !(enemy == null)) {
-			if ((enemy != null ? entity.distanceTo(enemy) : -1) <= 4) {
+			if (entity.distanceTo(enemy) <= 4) {
 				enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:warden_attack"))), entity),
 						(float) ((entity instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
 			}
