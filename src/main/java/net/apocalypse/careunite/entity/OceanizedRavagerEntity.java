@@ -199,33 +199,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            BlockState target = Blocks.AIR.defaultBlockState();
-            boolean breaked = false;
-            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 22) {
-                RavagerSummonFellowsProcedure.execute(world, x, y, z, this, 3);
-            }
-            if ((Entity) this instanceof Mob _mobEnt1 && _mobEnt1.isAggressive()) {
-                if (ModGriefSettingsProcedure.execute(world)) {
-                    if (Math.random() < 0.05) {
-                        for (int dx = -1; dx <= 1; dx++) {
-                            for (int dy = 1; dy <= 3; dy++) {
-                                for (int dz = -1; dz <= 1; dz++) {
-                                    target = (world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)));
-                                    if (world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0 && target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) > 0 && target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) <= 5) {
-                                        world.destroyBlock(BlockPos.containing(x + dx, y + dy, z + dz), false);
-                                        breaked = true;
-                                    }
+        BlockState target = Blocks.AIR.defaultBlockState();
+        boolean breaked = false;
+        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 22) {
+            RavagerSummonFellowsProcedure.execute(world, x, y, z, this, 3);
+        }
+        if ((Entity) this instanceof Mob _mobEnt1 && _mobEnt1.isAggressive()) {
+            if (ModGriefSettingsProcedure.execute(world)) {
+                if (Math.random() < 0.05) {
+                    for (int dx = -1; dx <= 1; dx++) {
+                        for (int dy = 1; dy <= 3; dy++) {
+                            for (int dz = -1; dz <= 1; dz++) {
+                                target = (world.getBlockState(BlockPos.containing(x + dx, y + dy, z + dz)));
+                                if (world.getBlockFloorHeight(BlockPos.containing(x + dx, y + dy, z + dz)) > 0 && target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) > 0 && target.getDestroySpeed(world, BlockPos.containing(0, 0, 0)) <= 5) {
+                                    world.destroyBlock(BlockPos.containing(x + dx, y + dy, z + dz), false);
+                                    breaked = true;
                                 }
                             }
                         }
-                        if (breaked) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.HOSTILE, 1, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.HOSTILE, 1, 1, false);
-                                }
+                    }
+                    if (breaked) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.HOSTILE, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.HOSTILE, 1, 1, false);
                             }
                         }
                     }

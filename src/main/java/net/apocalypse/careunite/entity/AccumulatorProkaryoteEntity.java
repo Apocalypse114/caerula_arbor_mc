@@ -165,8 +165,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void die(DamageSource source) {
 		super.die(source);
         LevelAccessor world = this.level();
-        if (this == null)
-            return;
         ItemStack drop = ItemStack.EMPTY;
         String name = "";
         name = getDisplayName().getString();
@@ -208,41 +206,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            if (isAlive() && tickCount % 10 == 0) {
-                if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 && (Entity) this instanceof AccumulatorProkaryoteEntity _datEntL4
-                        && _datEntL4.getEntityData().get(DATA_split)) {
-                    if (this instanceof AccumulatorProkaryoteEntity) {
-                        ((AccumulatorProkaryoteEntity) this).setAnimation("animation.accumulator.split");
-                    }
-                    _datEntL4.setHealth((float) (_datEntL4.getMaxHealth() * 0.5));
-                    if ((Entity) this instanceof AccumulatorProkaryoteEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_split, false);
-                    if (!_datEntL4.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
-                        CaerulaArborMod.queueServerWork(10, () -> {
-                            if (this == null)
-                                return;
-                            if (world instanceof ServerLevel _level){
-                                BlockPos pos = blockPosition();
-                                Entity entityToSpawn;
-                                if (isInWater()) {
-                                    entityToSpawn = CaerulaArborModEntities.ACCUMULATOR_PROKARYOTE.get().spawn(_level,
+        if (isAlive() && tickCount % 10 == 0) {
+            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 && (Entity) this instanceof AccumulatorProkaryoteEntity _datEntL4
+                    && _datEntL4.getEntityData().get(DATA_split)) {
+                if (this instanceof AccumulatorProkaryoteEntity) {
+                    ((AccumulatorProkaryoteEntity) this).setAnimation("animation.accumulator.split");
+                }
+                _datEntL4.setHealth((float) (_datEntL4.getMaxHealth() * 0.5));
+                if ((Entity) this instanceof AccumulatorProkaryoteEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_split, false);
+                if (!_datEntL4.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
+                    CaerulaArborMod.queueServerWork(10, () -> {
+                        if (world instanceof ServerLevel _level){
+                            BlockPos pos = blockPosition();
+                            Entity entityToSpawn;
+                            if (isInWater()) {
+                                entityToSpawn = CaerulaArborModEntities.ACCUMULATOR_PROKARYOTE.get().spawn(_level,
 pos, MobSpawnType.MOB_SUMMONED);
-                                } else {
-                                    entityToSpawn = CaerulaArborModEntities.DIVICELLULAR_GO.get().spawn(_level,
+                            } else {
+                                entityToSpawn = CaerulaArborModEntities.DIVICELLULAR_GO.get().spawn(_level,
 pos, MobSpawnType.MOB_SUMMONED);
-                                }
-                                if (entityToSpawn != null) entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                                if (entityToSpawn instanceof AccumulatorProkaryoteEntity _entity){
-                                    _entity.setHealth((float) (_entity.getMaxHealth() * 0.5));
-                                    _entity.getEntityData().set(DATA_split, false);
-                                    EmrelySyncTeamProcedure.execute(this, entityToSpawn);
-                                }
-                                _level.playSound(null, pos, SoundEvents.PUFFER_FISH_BLOW_OUT, SoundSource.HOSTILE, 2, 1);
                             }
+                            if (entityToSpawn != null) entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                            if (entityToSpawn instanceof AccumulatorProkaryoteEntity _entity){
+                                _entity.setHealth((float) (_entity.getMaxHealth() * 0.5));
+                                _entity.getEntityData().set(DATA_split, false);
+                                EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                            }
+                            _level.playSound(null, pos, SoundEvents.PUFFER_FISH_BLOW_OUT, SoundSource.HOSTILE, 2, 1);
+                        }
 
-                        });
-                    }
+                    });
                 }
             }
         }

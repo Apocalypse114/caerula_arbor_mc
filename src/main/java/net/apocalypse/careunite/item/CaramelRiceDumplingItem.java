@@ -40,7 +40,7 @@ public class CaramelRiceDumplingItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.LESS_ARMOR_IMMUE.get(), 200, 0));
-            RevivesPlayerSanityProcedure.execute(entity, 50);
+            RevivesPlayerSanityProcedure.execute(entity, 2.5);
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 180, 0));
         }

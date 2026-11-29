@@ -258,47 +258,45 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp = 0;
-            double less = 0;
-            if (isAlive()) {
-                sklp = (Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILLP) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (sklp > -300) {
-                    if (sklp > 0) {
-                        LivingEntity _entity = (LivingEntity) this;
-                        if (!_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
-                    }
+        Entity enemy = null;
+        double sklp = 0;
+        double less = 0;
+        if (isAlive()) {
+            sklp = (Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILLP) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (sklp > -300) {
+                if (sklp > 0) {
+                    LivingEntity _entity = (LivingEntity) this;
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+                }
+                if ((Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
+            } else {
+                if (!(enemy == null) && enemy.isAlive()) {
                     if ((Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
-                } else {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if ((Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILLP, 150);
+                        _datEntSetI.getEntityData().set(DATA_SKILLP, 150);
+                }
+            }
+            if (tickCount % 40 == 10) {
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator == this) {
+                        continue;
+                    }
+                    if (IsBatalionSuitProcedure.execute(entityiterator)) {
+                        less = less + 1;
+                    }
+                    if (less >= 6) {
+                        break;
                     }
                 }
-                if (tickCount % 40 == 10) {
-                    final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if (entityiterator == this) {
-                            continue;
-                        }
-                        if (IsBatalionSuitProcedure.execute(entityiterator)) {
-                            less = less + 1;
-                        }
-                        if (less >= 6) {
-                            break;
-                        }
-                    }
-                    if (less > 0) {
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 40, (int) (less * 10 - 1), false, false));
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 40, (int) (less * 2 - 1), false, false));
-                    }
+                if (less > 0) {
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 40, (int) (less * 10 - 1), false, false));
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 40, (int) (less * 2 - 1), false, false));
                 }
             }
         }

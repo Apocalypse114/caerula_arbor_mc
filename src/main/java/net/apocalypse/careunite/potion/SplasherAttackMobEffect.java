@@ -1,8 +1,8 @@
 
 package net.apocalypse.careunite.potion;
 
-import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.entity.FishSplashEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -11,22 +11,21 @@ import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class SplasherAttackMobEffect extends MobEffect {
 	public SplasherAttackMobEffect() {

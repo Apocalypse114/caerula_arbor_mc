@@ -175,14 +175,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(15);
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(80);
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).setBaseValue(50);
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(15);
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(80);
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).setBaseValue(50);
         return retval;
 	}
 

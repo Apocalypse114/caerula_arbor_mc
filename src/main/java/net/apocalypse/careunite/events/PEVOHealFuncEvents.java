@@ -1,9 +1,9 @@
 package net.apocalypse.careunite.events;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.PlayerEvolution;
 import net.apocalypse.careunite.core.PlayerEvolution.Node;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -86,7 +86,7 @@ public class PEVOHealFuncEvents {
 										continue;
 									}
 								}
-								if (IsSeabornProcedure.execute(entityiterator)) {
+								if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN)) {
 									if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == entity)) {
 										continue;
 									}

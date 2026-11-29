@@ -2,31 +2,30 @@
 package net.apocalypse.careunite.network;
 
 import io.netty.buffer.Unpooled;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.procedures.OpenRejectionShowProcedure;
+import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
 import net.apocalypse.careunite.world.inventory.PlayerEvoMenu;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
-//import net.apocalypse.careunite.procedures.OpenRelicshowcseProcedure;
-import net.apocalypse.careunite.procedures.OpenRejectionShowProcedure;
-import net.apocalypse.careunite.CaerulaArborMod;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.level.Level;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.NetworkHooks;
 
-import java.util.function.Supplier;
 import java.util.HashMap;
+import java.util.function.Supplier;
+
+//import net.apocalypse.careunite.procedures.OpenRelicshowcseProcedure;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class CaerulaRecordGUIButtonMessage {
@@ -74,13 +73,11 @@ public class CaerulaRecordGUIButtonMessage {
 			return;
 		if (buttonID == 0) {
 
-            if (entity != null) {
-                boolean _setval = !(entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).show_stats;
-                entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-                    capability.show_stats = _setval;
-                    capability.syncPlayerVariables(entity);
-                });
-            }
+            boolean _setval = !(entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).show_stats;
+            entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
+                capability.show_stats = _setval;
+                capability.syncPlayerVariables(entity);
+            });
         }
 		if (buttonID == 1) {
 
@@ -89,21 +86,19 @@ public class CaerulaRecordGUIButtonMessage {
         }
 		if (buttonID == 3) {
 
-            if (entity != null) {
-                if ((Entity) entity instanceof ServerPlayer _ent) {
-                    BlockPos _bpos = BlockPos.containing(x, y, z);
-                    NetworkHooks.openScreen(_ent, new MenuProvider() {
-                        @Override
-                        public Component getDisplayName() {
-                            return Component.literal("PlayerEvo");
-                        }
+            if ((Entity) entity instanceof ServerPlayer _ent) {
+                BlockPos _bpos = BlockPos.containing(x, y, z);
+                NetworkHooks.openScreen(_ent, new MenuProvider() {
+                    @Override
+                    public Component getDisplayName() {
+                        return Component.literal("PlayerEvo");
+                    }
 
-                        @Override
-                        public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-                            return new PlayerEvoMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
-                        }
-                    }, _bpos);
-                }
+                    @Override
+                    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+                        return new PlayerEvoMenu(id, inventory, new FriendlyByteBuf(Unpooled.buffer()).writeBlockPos(_bpos));
+                    }
+                }, _bpos);
             }
         }
 		if (buttonID == 4) {

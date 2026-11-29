@@ -142,23 +142,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            if ((LevelAccessor) world instanceof Level _level) {
-                if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_ambient")), SoundSource.NEUTRAL, 3, 1);
-                } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_ambient")), SoundSource.NEUTRAL, 3, 1, false);
-                }
+        if ((LevelAccessor) world instanceof Level _level) {
+            if (!_level.isClientSide()) {
+                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_ambient")), SoundSource.NEUTRAL, 3, 1);
+            } else {
+                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_ambient")), SoundSource.NEUTRAL, 3, 1, false);
             }
-            if ((LevelAccessor) world instanceof ServerLevel _level)
-                _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), x, (y + 0.75), z, 64, 0.75, 0.75, 0.75, 0.1);
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(50);
-            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-                _livingEntity3.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.33);
-            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
-                _livingEntity4.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(18);
         }
+        if ((LevelAccessor) world instanceof ServerLevel _level)
+            _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), x, (y + 0.75), z, 64, 0.75, 0.75, 0.75, 0.1);
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(50);
+        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+            _livingEntity3.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.33);
+        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+            _livingEntity4.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(18);
         return retval;
 	}
 
@@ -182,85 +180,79 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double tickCount1 = 0;
-            if (isAlive()) {
-                HealFromGladiiaProcedure.execute(world, x, y, z, this);
-                setDeltaMovement(new Vec3(0, (getDeltaMovement().y()), 0));
-                tickCount1 = tickCount;
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.0005));
-                if (tickCount1 > 20 && tickCount1 < 200) {
-                    if (tickCount1 % 20 == 0) {
-                        if (this != null) {
-                            Entity enemy = null;
-                            double damage = 0;
-                            double r = 0;
-                            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                            r = 6;
-                            damage = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.8;
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (!(entityiterator instanceof LivingEntity)) {
-                                    continue;
-                                }
-                                if (!entityiterator.isAlive()) {
-                                    continue;
-                                }
-                                if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
-                                    if (!(entityiterator == enemy)) {
-                                        continue;
-                                    }
-                                }
-                                if (entityiterator == this) {
-                                    continue;
-                                }
-                                double result = 0;
-                                if (this != null && entityiterator != null) {
-                                    result = Math.abs(getX() - entityiterator.getX()) + Math.abs(getZ() - entityiterator.getZ());
-                                }
-                                if (result <= r && EnemyTargets.forIrene(entityiterator, this)) {
-                                    invulnerableTime = 0;
-                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this), (float) damage);
-                                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
-                                }
+        double tickCount1 = 0;
+        if (isAlive()) {
+            HealFromGladiiaProcedure.execute(world, x, y, z, this);
+            setDeltaMovement(new Vec3(0, (getDeltaMovement().y()), 0));
+            tickCount1 = tickCount;
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.0005));
+            if (tickCount1 > 20 && tickCount1 < 200) {
+                if (tickCount1 % 20 == 0) {
+                    Entity enemy = null;
+                    double damage = 0;
+                    double r = 0;
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    r = 6;
+                    damage = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.8;
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (!(entityiterator instanceof LivingEntity)) {
+                            continue;
+                        }
+                        if (!entityiterator.isAlive()) {
+                            continue;
+                        }
+                        if (entityiterator instanceof Player || (entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.isTame() : false)) {
+                            if (!(entityiterator == enemy)) {
+                                continue;
                             }
                         }
-                    }
-                    double R = 0;
-                    double dx = 0;
-                    double dz = 0;
-                    double tt = 0;
-                    R = (tickCount1 % 20 + 1) * 0.9;
-                    for (int index0 = 0; index0 < (int) (R + 1); index0++) {
-                        dx = index0 * 0.5;
-                        dz = (R - index0) * 0.5;
-                        world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + dx), (y + 0.1), (z + dz), 0, 0.1, 0);
-                        world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x - dx), (y + 0.1), (z + dz), 0, 0.1, 0);
-                        world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + dx), (y + 0.1), (z - dz), 0, 0.1, 0);
-                        world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x - dx), (y + 0.1), (z - dz), 0, 0.1, 0);
-                    }
-                    if (Math.random() < 0.15) {
-                        R = Mth.nextDouble(RandomSource.create(), 1, 8);
-                        tt = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                        world.addParticle(CaerulaArborModParticleTypes.SPECTER_CHARS.get(), (x + R * Math.cos(tt)), (y + 0.2), (z + R * Math.sin(tt)), 0, 0.25, 0);
+                        if (entityiterator == this) {
+                            continue;
+                        }
+                        double result = 0;
+                        if (entityiterator != null) {
+                            result = Math.abs(getX() - entityiterator.getX()) + Math.abs(getZ() - entityiterator.getZ());
+                        }
+                        if (result <= r && EnemyTargets.forIrene(entityiterator, this)) {
+                            invulnerableTime = 0;
+                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this), (float) damage);
+                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
+                        }
                     }
                 }
-                if (tickCount1 >= 220) {
-                    if (this != null) {
-                        if (!level().isClientSide())
-                            discard();
-                        if (world instanceof ServerLevel _level)
-                            _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), x, (y + 0.75), z, 64, 0.75, 0.75, 0.75, 0.1);
-                        if (world instanceof ServerLevel _level) {
-                            Entity entityToSpawn = CaerulaArborModEntities.SPECTER.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-                            if (entityToSpawn != null) {
-                                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                                SyncTeamAndTargetProcedure.execute(this, entityToSpawn);
-                            }
-                        }
+                double R = 0;
+                double dx = 0;
+                double dz = 0;
+                double tt = 0;
+                R = (tickCount1 % 20 + 1) * 0.9;
+                for (int index0 = 0; index0 < (int) (R + 1); index0++) {
+                    dx = index0 * 0.5;
+                    dz = (R - index0) * 0.5;
+                    world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + dx), (y + 0.1), (z + dz), 0, 0.1, 0);
+                    world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x - dx), (y + 0.1), (z + dz), 0, 0.1, 0);
+                    world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + dx), (y + 0.1), (z - dz), 0, 0.1, 0);
+                    world.addParticle(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x - dx), (y + 0.1), (z - dz), 0, 0.1, 0);
+                }
+                if (Math.random() < 0.15) {
+                    R = Mth.nextDouble(RandomSource.create(), 1, 8);
+                    tt = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                    world.addParticle(CaerulaArborModParticleTypes.SPECTER_CHARS.get(), (x + R * Math.cos(tt)), (y + 0.2), (z + R * Math.sin(tt)), 0, 0.25, 0);
+                }
+            }
+            if (tickCount1 >= 220) {
+                if (!level().isClientSide())
+                    discard();
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), x, (y + 0.75), z, 64, 0.75, 0.75, 0.75, 0.1);
+                if (world instanceof ServerLevel _level) {
+                    Entity entityToSpawn = CaerulaArborModEntities.SPECTER.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                    if (entityToSpawn != null) {
+                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                        SyncTeamAndTargetProcedure.execute(this, entityToSpawn);
                     }
                 }
             }

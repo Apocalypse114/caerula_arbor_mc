@@ -163,11 +163,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            setTicksFrozen(0);
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-        }
+        setTicksFrozen(0);
+        if ((Entity) this instanceof LivingEntity _entity)
+            _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
         this.refreshDimensions();
 	}
 

@@ -57,6 +57,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.Team;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -198,7 +199,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (tpCooldown <= 0){
             LevelAccessor world = this.level();
             Entity sourceentity = source.getEntity();
-            if (this != null && sourceentity != null) {
+            if (sourceentity != null) {
                 double sx = 0;
                 double sy = 0;
                 double sz = 0;
@@ -240,32 +241,30 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this != null) {
-                double ratio = 0;
-                double angl = 0;
-                double dist = 0;
-                double validY = 0;
-                double tX = 0;
-                double tZ = 0;
-                if (!world.isClientSide()) {
-                    if (isAlive()) {
-                        ratio = 0.2;
-                        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-                            ratio = 0.45;
-                        }
-                        if (Math.random() < ratio) {
-                            for (int index0 = 0; index0 < 64; index0++) {
-                                angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                                dist = Mth.nextDouble(RandomSource.create(), 3, 6);
-                                tX = x + dist * Math.sin(angl);
-                                tZ = z + dist * Math.cos(angl);
-                                validY = findValidY(world, tX, y, tZ);
-                                if (validY <= 114513) {
-                                    teleportTo(world, this, x, y, z, tX, validY, tZ);
-                                    if ((Entity) this instanceof LivingEntity _entity)
-                                        _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.075));
-                                    break;
-                                }
+            double ratio = 0;
+            double angl = 0;
+            double dist = 0;
+            double validY = 0;
+            double tX = 0;
+            double tZ = 0;
+            if (!world.isClientSide()) {
+                if (isAlive()) {
+                    ratio = 0.2;
+                    if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
+                        ratio = 0.45;
+                    }
+                    if (Math.random() < ratio) {
+                        for (int index0 = 0; index0 < 64; index0++) {
+                            angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                            dist = Mth.nextDouble(RandomSource.create(), 3, 6);
+                            tX = x + dist * Math.sin(angl);
+                            tZ = z + dist * Math.cos(angl);
+                            validY = findValidY(world, tX, y, tZ);
+                            if (validY <= 114513) {
+                                teleportTo(world, this, x, y, z, tX, validY, tZ);
+                                if ((Entity) this instanceof LivingEntity _entity)
+                                    _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.075));
+                                break;
                             }
                         }
                     }
@@ -278,7 +277,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
         LevelAccessor world = this.level();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             CaerulaArborMod.queueServerWork(9, () -> {
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 2.5) {
@@ -310,23 +309,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 double x = this.getX();
                 double y = this.getY();
                 double z = this.getZ();
-                if (this != null) {
-                    double tX = 0;
-                    double tZ = 0;
-                    double validY = 0;
-                    double dist = 0;
-                    double angl = 0;
-                    if (isAlive()) {
-                        for (int index0 = 0; index0 < 64; index0++) {
-                            angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                            dist = Mth.nextDouble(RandomSource.create(), 3, 6);
-                            tX = x + dist * Math.sin(angl);
-                            tZ = z + dist * Math.cos(angl);
-                            validY = findValidY(world, tX, y, tZ);
-                            if (validY <= 114513) {
-                                teleportTo(world, this, x, y, z, tX, validY, tZ);
-                                break;
-                            }
+                double tX = 0;
+                double tZ = 0;
+                double validY = 0;
+                double dist = 0;
+                double angl = 0;
+                if (isAlive()) {
+                    for (int index0 = 0; index0 < 64; index0++) {
+                        angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                        dist = Mth.nextDouble(RandomSource.create(), 3, 6);
+                        tX = x + dist * Math.sin(angl);
+                        tZ = z + dist * Math.cos(angl);
+                        validY = findValidY(world, tX, y, tZ);
+                        if (validY <= 114513) {
+                            teleportTo(world, this, x, y, z, tX, validY, tZ);
+                            break;
                         }
                     }
                 }
@@ -341,8 +338,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void die(DamageSource source) {
 		super.die(source);
         LevelAccessor world = this.level();
-        if (this == null)
-            return;
         if ((Entity) this instanceof OceanizedEndermanEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_HOLDING_CrEEPER)) {
             if (world instanceof ServerLevel _level) {
                 Entity entityToSpawn = CaerulaArborModEntities.CREEPER_FISH.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
@@ -401,51 +396,47 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp = 0;
-            double cool = 0;
-            if ((Entity) this instanceof OceanizedEndermanEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_HOLDING_CrEEPER)) {
-                if ((Entity) this instanceof OceanizedEndermanEntity animatable)
-                    animatable.setTexture("oceanzied_enderman_creeper");
-            } else {
-                if ((Entity) this instanceof OceanizedEndermanEntity animatable)
-                    animatable.setTexture("oceanzied_enderman");
-            }
-            if (isAlive()) {
-                sklp = (Entity) this instanceof OceanizedEndermanEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                cool = (Entity) this instanceof OceanizedEndermanEntity _datEntI ? _datEntI.getEntityData().get(DATA_cooldown) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (!(enemy == null) && enemy.isAlive()) {
-                    if (sklp <= 0) {
-                        if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 300);
-                        if (this instanceof OceanizedEndermanEntity) {
-                            ((OceanizedEndermanEntity) this).setAnimation("animation.oceanzied_enderman.skill");
+        Entity enemy = null;
+        double sklp = 0;
+        double cool = 0;
+        if ((Entity) this instanceof OceanizedEndermanEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_HOLDING_CrEEPER)) {
+            if ((Entity) this instanceof OceanizedEndermanEntity animatable)
+                animatable.setTexture("oceanzied_enderman_creeper");
+        } else {
+            if ((Entity) this instanceof OceanizedEndermanEntity animatable)
+                animatable.setTexture("oceanzied_enderman");
+        }
+        if (isAlive()) {
+            sklp = (Entity) this instanceof OceanizedEndermanEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            cool = (Entity) this instanceof OceanizedEndermanEntity _datEntI ? _datEntI.getEntityData().get(DATA_cooldown) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (!(enemy == null) && enemy.isAlive()) {
+                if (sklp <= 0) {
+                    if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                    if (this instanceof OceanizedEndermanEntity) {
+                        ((OceanizedEndermanEntity) this).setAnimation("animation.oceanzied_enderman.skill");
+                    }
+                    LivingEntity _entity = (LivingEntity) this;
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 0, false, false));
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 9, false, false));
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.enderman.stare")), SoundSource.HOSTILE, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.enderman.stare")), SoundSource.HOSTILE, 1, 1, false);
                         }
-                        LivingEntity _entity = (LivingEntity) this;
-                        if (!_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 0, false, false));
-                        if (!_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 35, 9, false, false));
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.enderman.stare")), SoundSource.HOSTILE, 1, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.enderman.stare")), SoundSource.HOSTILE, 1, 1, false);
-                            }
+                    }
+                    CaerulaArborMod.queueServerWork(13, () -> {
+                        Entity enemy1 = null;
+                        enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                        if (!(enemy1 == null)) {
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy1.getX()), (enemy1.getY()), (enemy1.getZ())));
                         }
-                        CaerulaArborMod.queueServerWork(13, () -> {
-                            if (this == null)
-                                return;
-                            Entity enemy1 = null;
-                            enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                            if (!(enemy1 == null)) {
-                                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy1.getX()), (enemy1.getY()), (enemy1.getZ())));
-                            }
-                            new Object() {
-                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-if (OceanizedEndermanEntity.this != null) {
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 double tgtX = 0;
 double tgtY = 0;
 double tgtZ = 0;
@@ -474,69 +465,75 @@ world.setBlock(BlockPos.containing(tgtX, tgtY, tgtZ), CaerulaArborModBlocks.SEA_
 }
 }
 }
-}
 final int tick2 = ticks;
-                                    CaerulaArborMod.queueServerWork(tick2, () -> {
-                                        if (timedlooptotal > timedloopiterator + 1) {
-                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                        }
-                                    });
-                                }
-                            }.timedLoop(0, 12, 1);
-                        });
-                    } else {
-                        if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
-                    }
-                    if (cool <= 0 && enemy.isAlive()) {
-                        if (distanceTo(enemy) >= 8 && distanceTo(enemy) <= 64) {
-                            LivingEntity _livEnt19 = (LivingEntity) this;
-                            if (!_livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
-                                if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_cooldown, 100);
-                                teleportTo(world, this, x, y, z, enemy.getX(), enemy.getY(), enemy.getZ());
-                                LivingEntity _entity = (LivingEntity) this;
-                                if (!_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 100, 0, false, false));
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
                             }
+                        }.timedLoop(0, 12, 1);
+                    });
+                } else {
+                    if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                }
+                if (cool <= 0 && enemy.isAlive()) {
+                    if (distanceTo(enemy) >= 8 && distanceTo(enemy) <= 64) {
+                        LivingEntity _livEnt19 = (LivingEntity) this;
+                        if (!_livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
+                            if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_cooldown, 100);
+                            teleportTo(world, this, x, y, z, enemy.getX(), enemy.getY(), enemy.getZ());
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 100, 0, false, false));
                         }
-                    } else {
-                        if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_cooldown, (int) (cool - 1));
                     }
                 } else {
-                    CreeperFishEntity ravager = null;
-                    if (isAlive()) {
-                        if (!((Entity) this instanceof OceanizedEndermanEntity _datEntL1) || !_datEntL1.getEntityData().get(DATA_HOLDING_CrEEPER)) {
-                            if (tickCount % 40 == 10 && Math.random() < 0.67) {
-                                ravager = world.getEntitiesOfClass(CreeperFishEntity.class,
-                                                AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> EndermnaPickCreeperProcedure.isUnamed(e) && EndermnaPickCreeperProcedure.checkSameTeam(this, e))
-                                        .stream().sorted(EndermnaPickCreeperProcedure.compareDistOf(x, y, z)).findFirst().orElse(null);
-                                if (!(ravager == null) && ravager.isAlive()) {
-                                    if ((Entity) this instanceof Mob _entity)
-                                        _entity.getNavigation().moveTo((ravager.getX()), (ravager.getY()), (ravager.getZ()), 1);
-                                }
-                            }
-                            if (tickCount % 20 == 10) {
-                                ravager = world.getEntitiesOfClass(CreeperFishEntity.class,
-                                                AABB.ofSize(new Vec3(x, y, z), 5, 5, 5), e -> EndermnaPickCreeperProcedure.isUnamed(e) && EndermnaPickCreeperProcedure.checkSameTeam(this, e))
-                                        .stream().sorted(EndermnaPickCreeperProcedure.compareDistOf(x, y, z)).findFirst().orElse(null);
-                                if (!(ravager == null) && ravager.isAlive()) {
-                                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 9, false, false));
-                                    if (!ravager.level().isClientSide())
-                                        ravager.discard();
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.armor.equip_leather")), SoundSource.HOSTILE, 2, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.armor.equip_leather")), SoundSource.HOSTILE, 2, 1, false);
+                    if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_cooldown, (int) (cool - 1));
+                }
+            } else {
+                CreeperFishEntity ravager = null;
+                if (isAlive()) {
+                    if (!((Entity) this instanceof OceanizedEndermanEntity _datEntL1) || !_datEntL1.getEntityData().get(DATA_HOLDING_CrEEPER)) {
+                        if (tickCount % 40 == 10 && Math.random() < 0.67) {
+                            ravager = world.getEntitiesOfClass(CreeperFishEntity.class,
+                                            AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> e.getDisplayName().getString().equals(e.getType().getDescription().getString()) && checkSameTeam(this, e))
+                                    .stream().sorted(new Object() {
+                                        Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                                            return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                                         }
+                                    }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                            if (!(ravager == null) && ravager.isAlive()) {
+                                if ((Entity) this instanceof Mob _entity)
+                                    _entity.getNavigation().moveTo((ravager.getX()), (ravager.getY()), (ravager.getZ()), 1);
+                            }
+                        }
+                        if (tickCount % 20 == 10) {
+                            ravager = world.getEntitiesOfClass(CreeperFishEntity.class,
+                                            AABB.ofSize(new Vec3(x, y, z), 5, 5, 5), e -> e.getDisplayName().getString().equals(e.getType().getDescription().getString()) && checkSameTeam(this, e))
+                                    .stream().sorted(new Object() {
+                                        Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                                            return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                                        }
+                                    }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                            if (!(ravager == null) && ravager.isAlive()) {
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 9, false, false));
+                                if (!ravager.level().isClientSide())
+                                    ravager.discard();
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.armor.equip_leather")), SoundSource.HOSTILE, 2, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.armor.equip_leather")), SoundSource.HOSTILE, 2, 1, false);
                                     }
-                                    if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetL) {
-                                        _datEntSetL.getEntityData().set(DATA_HOLDING_CrEEPER, true);
-                                        if (ravager.charged()) _datEntSetL.setCreeperCharged();
-                                    }
+                                }
+                                if ((Entity) this instanceof OceanizedEndermanEntity _datEntSetL) {
+                                    _datEntSetL.getEntityData().set(DATA_HOLDING_CrEEPER, true);
+                                    if (ravager.charged()) _datEntSetL.setCreeperCharged();
                                 }
                             }
                         }
@@ -550,6 +547,15 @@ final int tick2 = ticks;
 	@Override
 	public EntityDimensions getDimensions(Pose p_33597_) {
 		return super.getDimensions(p_33597_).scale((float) 1);
+	}
+
+	private static boolean checkSameTeam(Entity a, Entity b) {
+		if (a == null || b == null)
+			return false;
+		Team at = a.getTeam();
+		Team bt = b.getTeam();
+		if (at == null) return bt == null;
+		return at.isAlliedTo(bt);
 	}
 
 	public static void init() {
@@ -636,15 +642,13 @@ final int tick2 = ticks;
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this != null) {
-                if (world instanceof ServerLevel _level)
-                    _level.sendParticles(ParticleTypes.CLOUD, x, (y + 1.8), z, 32, 1, 1, 1, 0.1);
-                if (world instanceof ServerLevel _level) {
-                    Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_ENDERMITE.get().spawn(_level, BlockPos.containing(x, y + 1.8, z), MobSpawnType.MOB_SUMMONED);
-                    if (entityToSpawn != null) {
-                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                        EmrelySyncTeamProcedure.execute(this, entityToSpawn);
-                    }
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.CLOUD, x, (y + 1.8), z, 32, 1, 1, 1, 0.1);
+            if (world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_ENDERMITE.get().spawn(_level, BlockPos.containing(x, y + 1.8, z), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                    EmrelySyncTeamProcedure.execute(this, entityToSpawn);
                 }
             }
             this.remove(OceanizedEndermanEntity.RemovalReason.KILLED);

@@ -6,6 +6,7 @@ import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.*;
 import net.apocalypse.careunite.procedures.CorruptedSpawnMobsProcedure;
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -245,37 +246,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
         LevelAccessor world = this.level();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             CaerulaArborMod.queueServerWork(24, () -> {
                 if (isAlive() && isCorruptedDurative(this)) {
                     if (distanceTo(pEntity) <= 2.25) {
-                        if (this != null) {
-                            double d = 0;
-                            d = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                            final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (!(entityiterator instanceof LivingEntity)) {
+                        double d = 0;
+                        d = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                        final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (!(entityiterator instanceof LivingEntity)) {
+                                continue;
+                            }
+                            if (this == entityiterator) {
+                                continue;
+                            }
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                continue;
+                            }
+                            if (distanceTo(entityiterator) <= 3) {
+                                entityiterator.hurt(
+                                        new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                        (float) d);
+                                if (entityiterator == null)
                                     continue;
-                                }
-                                if (this == entityiterator) {
-                                    continue;
-                                }
-                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                    continue;
-                                }
-                                if (distanceTo(entityiterator) <= 3) {
-                                    entityiterator.hurt(
-                                            new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                            (float) d);
-                                    if (this == null || entityiterator == null)
-                                        continue;
-                                    Vec3 pushVec = position().vectorTo(entityiterator.position());
-                                    if(pushVec.lengthSqr() < 0.0001) pushVec = new Vec3(0,0,1);
-                                    else pushVec = pushVec.normalize();
-                                    pushVec = pushVec.scale(1.25);
-                                    entityiterator.push(pushVec.x, pushVec.y, pushVec.z);
-                                }
+                                Vec3 pushVec = position().vectorTo(entityiterator.position());
+                                if(pushVec.lengthSqr() < 0.0001) pushVec = new Vec3(0,0,1);
+                                else pushVec = pushVec.normalize();
+                                pushVec = pushVec.scale(1.25);
+                                entityiterator.push(pushVec.x, pushVec.y, pushVec.z);
                             }
                         }
                         if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
@@ -325,311 +324,305 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		if (this != null) {
-			double dura = 0;
-			double conv = 0;
-			double deal = 0;
-			double phase = 0;
-			double converT = 0;
-			double gap = 0;
-			double nn = 0;
-			converT = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_convertTick) : 0;
-			if (converT < 999) {
-				if (converT > 0) {
-					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
-						_datEntSetL.getEntityData().set(DATA_mayCorrupt, false);
+		double dura = 0;
+		double conv = 0;
+		double deal = 0;
+		double phase = 0;
+		double converT = 0;
+		double gap = 0;
+		double nn = 0;
+		converT = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_convertTick) : 0;
+		if (converT < 999) {
+			if (converT > 0) {
+				if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
+					_datEntSetL.getEntityData().set(DATA_mayCorrupt, false);
+				if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+					_datEntSetI.getEntityData().set(DATA_convertTick, (int) (converT - 1));
+			} else {
+				for (Entity entityiterator : new ArrayList<>(world.players())) {
+					if ((entityiterator != null ? distanceTo(entityiterator) : -1) < 32) {
+						if (entityiterator instanceof Player _player && !_player.level().isClientSide())
+							_player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.convert").getString())), false);
+					}
+				}
+				if (world instanceof ServerLevel _level) {
+					ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TEAR_ISHARMLA.get()));
+					entityToSpawn.setPickUpDelay(10);
+					entityToSpawn.setUnlimitedLifetime();
+					_level.addFreshEntity(entityToSpawn);
+				}
+				if (world instanceof ServerLevel _level) {
+					ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.INCANDESCENT_ANIMA.get()));
+					entityToSpawn.setPickUpDelay(10);
+					entityToSpawn.setUnlimitedLifetime();
+					_level.addFreshEntity(entityToSpawn);
+				}
+				if (world instanceof ServerLevel _level) {
+					ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.RECORD_UNDERTIDES.get()));
+					entityToSpawn.setPickUpDelay(10);
+					entityToSpawn.setUnlimitedLifetime();
+					_level.addFreshEntity(entityToSpawn);
+				}
+				if (world instanceof Level _level) {
+					if (!_level.isClientSide()) {
+						_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1);
+					} else {
+						_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1, false);
+					}
+				}
+				if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
+					_datEntSetL.getEntityData().set(DATA_mayCorrupt, false);
+				if (!level().isClientSide())
+					discard();
+				summonHurtSkadi(world, x, y, z);
+			}
+		}
+		if (isAlive()) {
+			if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+				_entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0, false, false));
+			conv = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_convertP) : 0;
+			dura = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+			deal = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_deal) : 0;
+			phase = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
+			if (dura > 0) {
+				if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+					_datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+			}
+			if (conv > 0) {
+				if (phase < 1.9) {
 					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-						_datEntSetI.getEntityData().set(DATA_convertTick, (int) (converT - 1));
-				} else {
-					for (Entity entityiterator : new ArrayList<>(world.players())) {
-						if ((entityiterator != null ? distanceTo(entityiterator) : -1) < 32) {
-							if (entityiterator instanceof Player _player && !_player.level().isClientSide())
-								_player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.convert").getString())), false);
+						_datEntSetI.getEntityData().set(DATA_convertP, (int) (conv - 1));
+				}
+			} else if (dura <= 0) {
+				if (phase < 0.5) {
+					if (this instanceof SkadiCorruptedEntity) {
+						((SkadiCorruptedEntity) this).setAnimation("animation.skadi_corrupted.to_phase_2");
+					}
+					if ((Entity) this instanceof SkadiCorruptedEntity animatable)
+						animatable.setTexture("skadi_corrupted_1");
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_convertP, 1120);
+					if ((Entity) this instanceof LivingEntity _entity)
+						_entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_phase, 1);
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_deal, 0);
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_duration, 60);
+					if ((Entity) this instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(Attributes.ARMOR))
+						_livingEntity31.getAttribute(Attributes.ARMOR)
+								.setBaseValue((((Entity) this instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity30.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
+						_datEntSetL.getEntityData().set(DATA_mayCorrupt, true);
+					if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 9, false, false));
+					if (!world.isClientSide()) {
+						if (world instanceof Level _level) {
+							if (!_level.isClientSide()) {
+								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence3")), SoundSource.HOSTILE, 2, 1);
+							} else {
+								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence3")), SoundSource.HOSTILE, 2, 1, false);
+							}
 						}
 					}
-					if (world instanceof ServerLevel _level) {
-						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TEAR_ISHARMLA.get()));
-						entityToSpawn.setPickUpDelay(10);
-						entityToSpawn.setUnlimitedLifetime();
-						_level.addFreshEntity(entityToSpawn);
+				} else if (phase < 1.5) {
+					if (this instanceof SkadiCorruptedEntity) {
+						((SkadiCorruptedEntity) this).setAnimation("animation.skadi_corrupted.to_phase_3");
 					}
-					if (world instanceof ServerLevel _level) {
-						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.INCANDESCENT_ANIMA.get()));
-						entityToSpawn.setPickUpDelay(10);
-						entityToSpawn.setUnlimitedLifetime();
-						_level.addFreshEntity(entityToSpawn);
+					if ((Entity) this instanceof SkadiCorruptedEntity animatable)
+						animatable.setTexture("skadi_corrupted");
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_convertP, 99999);
+					LivingEntity _entity = (LivingEntity) this;
+					_entity.setHealth(_entity.getMaxHealth());
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_phase, 2);
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_deal, 0);
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_duration, 80);
+					LivingEntity _livingEntity45 = (LivingEntity) this;
+					if (_livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())) {
+						_livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+								.setBaseValue((_livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+										? _livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+										: 0) + 50);
 					}
-					if (world instanceof ServerLevel _level) {
-						ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.RECORD_UNDERTIDES.get()));
-						entityToSpawn.setPickUpDelay(10);
-						entityToSpawn.setUnlimitedLifetime();
-						_level.addFreshEntity(entityToSpawn);
-					}
-					if (world instanceof Level _level) {
-						if (!_level.isClientSide()) {
-							_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1);
-						} else {
-							_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1, false);
-						}
+					LivingEntity _livingEntity47 = (LivingEntity) this;
+					if (_livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+						_livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+								(_livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25);
 					}
 					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
-						_datEntSetL.getEntityData().set(DATA_mayCorrupt, false);
-					if (!level().isClientSide())
-						discard();
-					summonHurtSkadi(world, x, y, z);
+						_datEntSetL.getEntityData().set(DATA_mayCorrupt, true);
+					if (!_entity.level().isClientSide())
+						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 9, false, false));
+					if (!world.isClientSide()) {
+						if (world instanceof Level _level) {
+							if (!_level.isClientSide()) {
+								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence4")), SoundSource.HOSTILE, 2, 1);
+							} else {
+								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence4")), SoundSource.HOSTILE, 2, 1, false);
+							}
+						}
+					}
 				}
 			}
-			if (isAlive()) {
-				if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-					_entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0, false, false));
-				conv = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_convertP) : 0;
-				dura = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-				deal = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_deal) : 0;
-				phase = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
-				if (dura > 0) {
-					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-						_datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
-				}
-				if (conv > 0) {
-					if (phase < 1.9) {
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_convertP, (int) (conv - 1));
-					}
-				} else if (dura <= 0) {
-					if (phase < 0.5) {
-						if (this instanceof SkadiCorruptedEntity) {
-							((SkadiCorruptedEntity) this).setAnimation("animation.skadi_corrupted.to_phase_2");
-						}
-						if ((Entity) this instanceof SkadiCorruptedEntity animatable)
-							animatable.setTexture("skadi_corrupted_1");
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_convertP, 1120);
-						if ((Entity) this instanceof LivingEntity _entity)
-							_entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_phase, 1);
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_deal, 0);
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_duration, 60);
-						if ((Entity) this instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(Attributes.ARMOR))
-							_livingEntity31.getAttribute(Attributes.ARMOR)
-									.setBaseValue((((Entity) this instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity30.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
-							_datEntSetL.getEntityData().set(DATA_mayCorrupt, true);
-						if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 9, false, false));
-						if (!world.isClientSide()) {
-							if (world instanceof Level _level) {
-								if (!_level.isClientSide()) {
-									_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence3")), SoundSource.HOSTILE, 2, 1);
-								} else {
-									_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence3")), SoundSource.HOSTILE, 2, 1, false);
-								}
+			if (phase < 0.5) {
+				gap = 300;
+				nn = 3;
+			} else if (phase < 1.5) {
+				gap = 360;
+				nn = 4;
+			} else {
+				gap = 300;
+				nn = 5;
+				if (tickCount % 20 == 5) {
+					Entity corruptedEnemy = ((Mob) this).getTarget();
+						double corruptedAtk = getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+						final Vec3 corruptedCenter = new Vec3(x, y, z);
+						List<Entity> corruptedFound = world.getEntitiesOfClass(Entity.class, new AABB(corruptedCenter, corruptedCenter).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(corruptedCenter))).toList();
+						for (Entity entityiterator : corruptedFound) {
+							if (!(entityiterator instanceof LivingEntity)) {
+								continue;
 							}
-						}
-					} else if (phase < 1.5) {
-						if (this instanceof SkadiCorruptedEntity) {
-							((SkadiCorruptedEntity) this).setAnimation("animation.skadi_corrupted.to_phase_3");
-						}
-						if ((Entity) this instanceof SkadiCorruptedEntity animatable)
-							animatable.setTexture("skadi_corrupted");
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_convertP, 99999);
-						LivingEntity _entity = (LivingEntity) this;
-						_entity.setHealth(_entity.getMaxHealth());
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_phase, 2);
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_deal, 0);
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_duration, 80);
-						LivingEntity _livingEntity45 = (LivingEntity) this;
-						if (_livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())) {
-							_livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-									.setBaseValue((_livingEntity45.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-											? _livingEntity45.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-											: 0) + 50);
-						}
-						LivingEntity _livingEntity47 = (LivingEntity) this;
-						if (_livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
-							_livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-									(_livingEntity47.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity47.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25);
-						}
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
-							_datEntSetL.getEntityData().set(DATA_mayCorrupt, true);
-						if (!_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 9, false, false));
-						if (!world.isClientSide()) {
-							if (world instanceof Level _level) {
-								if (!_level.isClientSide()) {
-									_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence4")), SoundSource.HOSTILE, 2, 1);
-								} else {
-									_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:silence4")), SoundSource.HOSTILE, 2, 1, false);
-								}
-							}
-						}
-					}
-				}
-				if (phase < 0.5) {
-					gap = 300;
-					nn = 3;
-				} else if (phase < 1.5) {
-					gap = 360;
-					nn = 4;
-				} else {
-					gap = 300;
-					nn = 5;
-					if (tickCount % 20 == 5) {
-						Entity corruptedEnemy = ((Mob) this).getTarget();
-							double corruptedAtk = getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-							final Vec3 corruptedCenter = new Vec3(x, y, z);
-							List<Entity> corruptedFound = world.getEntitiesOfClass(Entity.class, new AABB(corruptedCenter, corruptedCenter).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(corruptedCenter))).toList();
-							for (Entity entityiterator : corruptedFound) {
-								if (!(entityiterator instanceof LivingEntity)) {
+							if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+								if (!(entityiterator == corruptedEnemy)) {
 									continue;
 								}
-								if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-									if (!(entityiterator == corruptedEnemy)) {
-										continue;
+							}
+							if (entityiterator == this) {
+								continue;
+							}
+							if (new Object() {
+								public boolean checkGamemode(Entity _ent) {
+									if (_ent instanceof ServerPlayer _serverPlayer) {
+										return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+									} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+										return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+												&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
 									}
+									return false;
 								}
-								if (entityiterator == this) {
-									continue;
-								}
-								if (new Object() {
-									public boolean checkGamemode(Entity _ent) {
-										if (_ent instanceof ServerPlayer _serverPlayer) {
-											return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-										} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-											return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-													&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-										}
-										return false;
-									}
-								}.checkGamemode(entityiterator)) {
-									continue;
-								}
-								if (new Object() {
-									public boolean checkGamemode(Entity _ent) {
-										if (_ent instanceof ServerPlayer _serverPlayer) {
-											return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-										} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-											return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-													&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-										}
-										return false;
-									}
-								}.checkGamemode(entityiterator)) {
-									continue;
-								}
-								if (distanceTo(entityiterator) <= 12) {
-									entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:sanity_break")))),
-											(float) (corruptedAtk * 1.1));
-								}
+							}.checkGamemode(entityiterator)) {
+								continue;
 							}
-							double corruptedDama = getMaxHealth() * 0.01;
-							if (getHealth() > corruptedDama) {
-								setHealth((float) (getHealth() - corruptedDama));
-							} else {
-								hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))), 99999);
+							if (new Object() {
+								public boolean checkGamemode(Entity _ent) {
+									if (_ent instanceof ServerPlayer _serverPlayer) {
+										return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+									} else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+										return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+												&& Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
+									}
+									return false;
+								}
+							}.checkGamemode(entityiterator)) {
+								continue;
 							}
-					}
-					if (this != null) {
-						double ang = 0;
-						double r = 0;
-						double t = 0;
-						t = tickCount % 90;
-						for (int index0 = 0; index0 < 20; index0++) {
-							ang = Math.toRadians(index0 * 6 + t * 4);
-							r = 11.5 + Math.sin(index0 * 12);
-							if (world instanceof ServerLevel _level)
-								_level.sendParticles(CaerulaArborModParticleTypes.CORRUPTED_FISH.get(), (x + r * Math.sin(ang)), (y + 0.15), (z + r * Math.cos(ang)), 1, 0, 0.25, 0, 0.2);
+							if (distanceTo(entityiterator) <= 12) {
+								entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:sanity_break")))),
+										(float) (corruptedAtk * 1.1));
+							}
 						}
-					}
+						double corruptedDama = getMaxHealth() * 0.01;
+						if (getHealth() > corruptedDama) {
+							setHealth((float) (getHealth() - corruptedDama));
+						} else {
+							hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))), 99999);
+						}
 				}
-				if (tickCount % 20 == 10) {
-					double corruptedDdd = getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-					double corruptedHealPerc = phase > 0.5 ? 0.2 : 0.1;
-					Entity corruptedTargetEnemy = ((Mob) this).getTarget();
-					if (phase <= 1) {
+				double ang = 0;
+				double r = 0;
+				double t = 0;
+				t = tickCount % 90;
+				for (int index0 = 0; index0 < 20; index0++) {
+					ang = Math.toRadians(index0 * 6 + t * 4);
+					r = 11.5 + Math.sin(index0 * 12);
+					if (world instanceof ServerLevel _level)
+						_level.sendParticles(CaerulaArborModParticleTypes.CORRUPTED_FISH.get(), (x + r * Math.sin(ang)), (y + 0.15), (z + r * Math.cos(ang)), 1, 0, 0.25, 0, 0.2);
+				}
+			}
+			if (tickCount % 20 == 10) {
+				double corruptedDdd = getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+				double corruptedHealPerc = phase > 0.5 ? 0.2 : 0.1;
+				Entity corruptedTargetEnemy = ((Mob) this).getTarget();
+				if (phase <= 1) {
                         if((Entity) this instanceof LivingEntity living){
                             living.heal((float) (corruptedDdd * corruptedHealPerc * 3));
                         }
                         if (phase > 0.5) {
-							getEntityData().set(DATA_deal, (int) (getEntityData().get(DATA_deal) - corruptedDdd * corruptedHealPerc * 3));
-						}
+						getEntityData().set(DATA_deal, (int) (getEntityData().get(DATA_deal) - corruptedDdd * corruptedHealPerc * 3));
 					}
-					final Vec3 corruptedBonusCenter = new Vec3(x, y, z);
-					List<Entity> corruptedBonusFound = world.getEntitiesOfClass(Entity.class, new AABB(corruptedBonusCenter, corruptedBonusCenter).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(corruptedBonusCenter))).toList();
-					for (Entity bonusTarget : corruptedBonusFound) {
-						boolean corruptedMayBonus = false;
-						boolean corruptedIsSeaborn = false;
-						if ((bonusTarget != null ? distanceTo(bonusTarget) : -1) <= 16) {
-							if (bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-								corruptedMayBonus = true;
-								corruptedIsSeaborn = true;
-							}
-							if (phase <= 1 && bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside")))) {
-								corruptedMayBonus = true;
-								corruptedIsSeaborn = false;
-							}
-							if (bonusTarget == this) {
-								continue;
-							}
-							if (corruptedMayBonus) {
+				}
+				final Vec3 corruptedBonusCenter = new Vec3(x, y, z);
+				List<Entity> corruptedBonusFound = world.getEntitiesOfClass(Entity.class, new AABB(corruptedBonusCenter, corruptedBonusCenter).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(corruptedBonusCenter))).toList();
+				for (Entity bonusTarget : corruptedBonusFound) {
+					boolean corruptedMayBonus = false;
+					boolean corruptedIsSeaborn = false;
+					if ((bonusTarget != null ? distanceTo(bonusTarget) : -1) <= 16) {
+						if (bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+							corruptedMayBonus = true;
+							corruptedIsSeaborn = true;
+						}
+						if (phase <= 1 && bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:is_humanside")))) {
+							corruptedMayBonus = true;
+							corruptedIsSeaborn = false;
+						}
+						if (bonusTarget == this) {
+							continue;
+						}
+						if (corruptedMayBonus) {
                                 if(bonusTarget instanceof LivingEntity living){
                                     living.heal((float) (corruptedDdd * corruptedHealPerc));
                                 }
                                 if (phase == 1 && !bonusTarget.getPersistentData().getBoolean("corruptedBonus1")) {
-									if (bonusTarget instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-										_livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(_livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() + corruptedDdd * 0.4);
-									if (bonusTarget instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-										_livingEntity12.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(_livingEntity12.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue() + corruptedDdd * 0.4);
-									bonusTarget.getPersistentData().putBoolean("corruptedBonus1", true);
-								}
-								if (phase == 2 && !bonusTarget.getPersistentData().getBoolean("corruptedBonus2")) {
-									if (bonusTarget instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-										_livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(_livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() + corruptedDdd);
-									if (bonusTarget instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-										_livingEntity18.getAttribute(Attributes.MAX_HEALTH).setBaseValue(_livingEntity18.getAttribute(Attributes.MAX_HEALTH).getBaseValue() + corruptedDdd);
-									bonusTarget.getPersistentData().putBoolean("corruptedBonus2", true);
-								}
-								if (phase > 0.5 && corruptedIsSeaborn) {
-									if (!bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))
-											&& !bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
-										if (bonusTarget instanceof Mob _entity && corruptedTargetEnemy instanceof LivingEntity _ent)
-											_entity.setTarget(_ent);
-									}
+								if (bonusTarget instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+									_livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(_livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() + corruptedDdd * 0.4);
+								if (bonusTarget instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+									_livingEntity12.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(_livingEntity12.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue() + corruptedDdd * 0.4);
+								bonusTarget.getPersistentData().putBoolean("corruptedBonus1", true);
+							}
+							if (phase == 2 && !bonusTarget.getPersistentData().getBoolean("corruptedBonus2")) {
+								if (bonusTarget instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+									_livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(_livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() + corruptedDdd);
+								if (bonusTarget instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+									_livingEntity18.getAttribute(Attributes.MAX_HEALTH).setBaseValue(_livingEntity18.getAttribute(Attributes.MAX_HEALTH).getBaseValue() + corruptedDdd);
+								bonusTarget.getPersistentData().putBoolean("corruptedBonus2", true);
+							}
+							if (phase > 0.5 && corruptedIsSeaborn) {
+								if (!IsSeabornBossProcedure.execute(bonusTarget)
+										&& !bonusTarget.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
+									if (bonusTarget instanceof Mob _entity && corruptedTargetEnemy instanceof LivingEntity _ent)
+										_entity.setTarget(_ent);
 								}
 							}
 						}
 					}
 				}
-				if (tickCount % gap == 99) {
-					assert Boolean.TRUE; //#dbg:SkadiCorruptedSkills:corruptedSpawnCheck
-					CorruptedSpawnMobsProcedure.execute(world, x, y, z, this, nn);
-				}
-				if (this != null) {
-					double phase1 = 0;
-					double ang = 0;
-					double r = 0;
-					ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-					phase1 = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
-					for (int index0 = 0; index0 < (int) (phase1 + 1); index0++) {
-						r = Mth.nextDouble(RandomSource.create(), 2, 3.5);
-						if (world instanceof ServerLevel _level)
-							_level.sendParticles(CaerulaArborModParticleTypes.CORRUPTED_FISH.get(), (x + r * Math.sin(ang)), (y + 0.25), (z + r * Math.cos(ang)), 1, 0, 0, 0, 0.2);
-					}
-				}
-				if (!(phase > 1.5)) {
-					if (deal >= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.75) {
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
-							_datEntSetL.getEntityData().set(DATA_mayCorrupt, false);
-					} else {
-						if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
-							_datEntSetL.getEntityData().set(DATA_mayCorrupt, true);
-					}
+			}
+			if (tickCount % gap == 99) {
+				assert Boolean.TRUE; //#dbg:SkadiCorruptedSkills:corruptedSpawnCheck
+				CorruptedSpawnMobsProcedure.execute(world, x, y, z, this, nn);
+			}
+			double phase1 = 0;
+			double ang = 0;
+			double r = 0;
+			ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+			phase1 = (Entity) this instanceof SkadiCorruptedEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
+			for (int index0 = 0; index0 < (int) (phase1 + 1); index0++) {
+				r = Mth.nextDouble(RandomSource.create(), 2, 3.5);
+				if (world instanceof ServerLevel _level)
+					_level.sendParticles(CaerulaArborModParticleTypes.CORRUPTED_FISH.get(), (x + r * Math.sin(ang)), (y + 0.25), (z + r * Math.cos(ang)), 1, 0, 0, 0, 0.2);
+			}
+			if (!(phase > 1.5)) {
+				if (deal >= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.75) {
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
+						_datEntSetL.getEntityData().set(DATA_mayCorrupt, false);
+				} else {
+					if ((Entity) this instanceof SkadiCorruptedEntity _datEntSetL)
+						_datEntSetL.getEntityData().set(DATA_mayCorrupt, true);
 				}
 			}
 		}
@@ -764,64 +757,62 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this != null) {
-                if ((Entity) this instanceof SkadiCorruptedEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_mayCorrupt)) {
-                    if (!world.isClientSide()) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_corrupt")), SoundSource.HOSTILE, 2, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_corrupt")), SoundSource.HOSTILE, 2, 1, false);
-                            }
+            if ((Entity) this instanceof SkadiCorruptedEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_mayCorrupt)) {
+                if (!world.isClientSide()) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_corrupt")), SoundSource.HOSTILE, 2, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_corrupt")), SoundSource.HOSTILE, 2, 1, false);
                         }
                     }
-                    for (Entity entityiterator : new ArrayList<>(world.players())) {
-                        if ((entityiterator != null ? distanceTo(entityiterator) : -1) < 32) {
-                            if (entityiterator instanceof Player _player && !_player.level().isClientSide())
-                                _player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.corrupted").getString())), false);
-                        }
+                }
+                for (Entity entityiterator : new ArrayList<>(world.players())) {
+                    if ((entityiterator != null ? distanceTo(entityiterator) : -1) < 32) {
+                        if (entityiterator instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.corrupted").getString())), false);
                     }
-                    if (world instanceof ServerLevel _level) {
-                        Entity entityToSpawn = CaerulaArborModEntities.ISHARMLA.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-                        if (entityToSpawn != null) {
-                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                        }
-                    }
-                } else {
-                    if (!world.isClientSide()) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1, false);
-                            }
-                        }
-                    }
-                    for (Entity entityiterator : new ArrayList<>(world.players())) {
-                        if ((entityiterator != null ? distanceTo(entityiterator) : -1) < 32) {
-                            if (entityiterator instanceof Player _player && !_player.level().isClientSide())
-                                _player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.convert").getString())), false);
-                        }
-                    }
-                    if (world instanceof ServerLevel _level) {
-                        ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.INCANDESCENT_ANIMA.get()));
-                        entityToSpawn.setPickUpDelay(10);
-                        entityToSpawn.setUnlimitedLifetime();
-                        _level.addFreshEntity(entityToSpawn);
-                    }
-                    summonHurtSkadi(world, x, y, z);
                 }
                 if (world instanceof ServerLevel _level) {
-                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TEAR_ISHARMLA.get()));
-                    entityToSpawn.setPickUpDelay(10);
-                    _level.addFreshEntity(entityToSpawn);
+                    Entity entityToSpawn = CaerulaArborModEntities.ISHARMLA.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                    if (entityToSpawn != null) {
+                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                    }
+                }
+            } else {
+                if (!world.isClientSide()) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:corrupted_convert")), SoundSource.HOSTILE, 2, 1, false);
+                        }
+                    }
+                }
+                for (Entity entityiterator : new ArrayList<>(world.players())) {
+                    if ((entityiterator != null ? distanceTo(entityiterator) : -1) < 32) {
+                        if (entityiterator instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("entity.caerula_arbor_reunite.skadi_corrupted.convert").getString())), false);
+                    }
                 }
                 if (world instanceof ServerLevel _level) {
-                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.RECORD_UNDERTIDES.get()));
+                    ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.INCANDESCENT_ANIMA.get()));
                     entityToSpawn.setPickUpDelay(10);
                     entityToSpawn.setUnlimitedLifetime();
                     _level.addFreshEntity(entityToSpawn);
                 }
+                summonHurtSkadi(world, x, y, z);
+            }
+            if (world instanceof ServerLevel _level) {
+                ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.TEAR_ISHARMLA.get()));
+                entityToSpawn.setPickUpDelay(10);
+                _level.addFreshEntity(entityToSpawn);
+            }
+            if (world instanceof ServerLevel _level) {
+                ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.RECORD_UNDERTIDES.get()));
+                entityToSpawn.setPickUpDelay(10);
+                entityToSpawn.setUnlimitedLifetime();
+                _level.addFreshEntity(entityToSpawn);
             }
             this.remove(SkadiCorruptedEntity.RemovalReason.KILLED);
 			this.dropExperience();

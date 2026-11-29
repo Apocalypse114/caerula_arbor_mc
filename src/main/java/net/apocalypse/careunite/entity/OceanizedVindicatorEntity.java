@@ -161,13 +161,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-                _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                                ? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                                : 0) + 6));
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+            _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                            ? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                            : 0) + 6));
         return retval;
 	}
 
@@ -188,15 +186,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            if ((getDisplayName().getString()).equals("Johnny")) {
-                if (!((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.ANGER_OF_TIDE.get()))) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ANGER_OF_TIDE.get(), 20, 0, false, false));
-                }
+        if ((getDisplayName().getString()).equals("Johnny")) {
+            if (!((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.ANGER_OF_TIDE.get()))) {
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ANGER_OF_TIDE.get(), 20, 0, false, false));
             }
-            SeabornRidePolarProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
         }
+        SeabornRidePolarProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
         this.refreshDimensions();
 	}
 

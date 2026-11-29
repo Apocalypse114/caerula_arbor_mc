@@ -165,20 +165,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            if (this instanceof QunyouWantedIsharmlaEntity) {
-                ((QunyouWantedIsharmlaEntity) this).setAnimation("animation.isharmla.to_monster");
-            }
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity1.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(1656);
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(90);
-            if ((LevelAccessor) world instanceof Level _level) {
-                if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 2, 1);
-                } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 2, 1, false);
-                }
+        if (this instanceof QunyouWantedIsharmlaEntity) {
+            ((QunyouWantedIsharmlaEntity) this).setAnimation("animation.isharmla.to_monster");
+        }
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity1.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(1656);
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(90);
+        if ((LevelAccessor) world instanceof Level _level) {
+            if (!_level.isClientSide()) {
+                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 2, 1);
+            } else {
+                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 2, 1, false);
             }
         }
         return retval;

@@ -372,8 +372,9 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> WATER_LOGGED_PEARL = REGISTRY.register("water_logged_pearl", WaterLoggedPearlItem::new);
 	public static final RegistryObject<Item> QUINTUS_SPAWNEGG = REGISTRY.register("quintus_spawnegg", QuintusSpawneggItem::new);
 	public static final RegistryObject<Item> PATH_SHAPER_SPAWNEGG = REGISTRY.register("path_shaper_spawnegg", PathShaperSpawneggItem::new);
-	public static final RegistryObject<Item> TIDE_BISHOP_SPAWNEGG = REGISTRY.register("tide_bishop_spawnegg", TideBishopSpawneggItem::new);
-	public static final RegistryObject<Item> DEATHREPELLER_SPAWNEGG = REGISTRY.register("deathrepeller_spawnegg", DeathrepellerSpawneggItem::new);
+	public static final RegistryObject<Item> TIDELINKED_BISHOP_SPAWNEGG = REGISTRY.register("tidelinked_bishop_spawnegg", TidelinkedBishopSpawneggItem::new);
+	public static final RegistryObject<Item> TIDELINKED_IMMORTAL_SPAWNEGG = REGISTRY.register("tidelinked_immortal_spawnegg", TidelinkedImmortalSpawneggItem::new);
+	public static final RegistryObject<Item> TIDELINKED_ARCHON_SPAWNEGG = REGISTRY.register("tidelinked_archon_spawnegg", TidelinkedArchonSpawneggItem::new);
 	public static final RegistryObject<Item> HIGHMORE_SPAWNEGG = REGISTRY.register("highmore_spawnegg", HighmoreSpawneggItem::new);
 	public static final RegistryObject<Item> IZUMIK_SPAWNEGG = REGISTRY.register("izumik_spawnegg", IzumikSpawneggItem::new);
 	public static final RegistryObject<Item> COLOURFULL_JELLY = REGISTRY.register("colourfull_jelly", ColourfullJellyItem::new);

@@ -265,75 +265,71 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double sklp = 0;
-            Entity enemy = null;
-            if (isAlive()) {
-                sklp = (Entity) this instanceof OceanizedPillagerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                if (sklp <= 0) {
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        LivingEntity _liveEnt = (LivingEntity) this;
-                        if (_liveEnt.hasLineOfSight(enemy) && distanceTo(enemy) <= 12) {
-                            if (this instanceof OceanizedPillagerEntity) {
-                                ((OceanizedPillagerEntity) this).setAnimation("animation.oceanized_pillager.pour");
-                            }
-                            if ((Entity) this instanceof OceanizedPillagerEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, 300);
-                            new Object() {
-                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                    if (OceanizedPillagerEntity.this != null) {
-                                        Entity enemy1 = null;
-                                        enemy1 = (Entity) OceanizedPillagerEntity.this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                                        if (!(enemy1 == null)) {
-                                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy1.getX()), (enemy1.getY() + enemy1.getBbHeight()), (enemy1.getZ())));
-                                        }
-                                        if (isAlive()) {
-                                            if (world instanceof Level _level) {
-                                                if (!_level.isClientSide()) {
-                                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.crossbow.shoot")), SoundSource.HOSTILE, 1, 1);
-                                                } else {
-                                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.crossbow.shoot")), SoundSource.HOSTILE, 1, 1, false);
-                                                }
-                                            }
-                                            Entity _shootFrom = OceanizedPillagerEntity.this;
-                                            Level projectileLevel = _shootFrom.level();
-                                            if (!projectileLevel.isClientSide()) {
-                                                Projectile _entityToSpawn = new Object() {
-                                                    public Projectile getArrow(Level level, Entity shooter, float damage, int knockback, byte piercing) {
-                                                        AbstractArrow entityToSpawn = new ShotOceanArrowEntity(CaerulaArborModEntities.SHOT_OCEAN_ARROW.get(), level);
-                                                        entityToSpawn.setOwner(shooter);
-                                                        entityToSpawn.setBaseDamage(damage);
-                                                        entityToSpawn.setKnockback(knockback);
-                                                        entityToSpawn.setSilent(true);
-                                                        entityToSpawn.setPierceLevel(piercing);
-                                                        entityToSpawn.setCritArrow(true);
-                                                        return entityToSpawn;
-                                                    }
-                                                }.getArrow(projectileLevel, (Entity) OceanizedPillagerEntity.this,
-                                                        (float) ((Entity) OceanizedPillagerEntity.this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0), 0, (byte) 1);
-                                                _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-                                                _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 2, 5);
-                                                projectileLevel.addFreshEntity(_entityToSpawn);
-                                            }
+        double sklp = 0;
+        Entity enemy = null;
+        if (isAlive()) {
+            sklp = (Entity) this instanceof OceanizedPillagerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            if (sklp <= 0) {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(enemy == null) && enemy.isAlive()) {
+                    LivingEntity _liveEnt = (LivingEntity) this;
+                    if (_liveEnt.hasLineOfSight(enemy) && distanceTo(enemy) <= 12) {
+                        if (this instanceof OceanizedPillagerEntity) {
+                            ((OceanizedPillagerEntity) this).setAnimation("animation.oceanized_pillager.pour");
+                        }
+                        if ((Entity) this instanceof OceanizedPillagerEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                Entity enemy1 = null;
+                                enemy1 = (Entity) OceanizedPillagerEntity.this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                if (!(enemy1 == null)) {
+                                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy1.getX()), (enemy1.getY() + enemy1.getBbHeight()), (enemy1.getZ())));
+                                }
+                                if (isAlive()) {
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.crossbow.shoot")), SoundSource.HOSTILE, 1, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.crossbow.shoot")), SoundSource.HOSTILE, 1, 1, false);
                                         }
                                     }
-                                    final int tick2 = ticks;
-                                    CaerulaArborMod.queueServerWork(tick2, () -> {
-                                        if (timedlooptotal > timedloopiterator + 1) {
-                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                        }
-                                    });
+                                    Entity _shootFrom = OceanizedPillagerEntity.this;
+                                    Level projectileLevel = _shootFrom.level();
+                                    if (!projectileLevel.isClientSide()) {
+                                        Projectile _entityToSpawn = new Object() {
+                                            public Projectile getArrow(Level level, Entity shooter, float damage, int knockback, byte piercing) {
+                                                AbstractArrow entityToSpawn = new ShotOceanArrowEntity(CaerulaArborModEntities.SHOT_OCEAN_ARROW.get(), level);
+                                                entityToSpawn.setOwner(shooter);
+                                                entityToSpawn.setBaseDamage(damage);
+                                                entityToSpawn.setKnockback(knockback);
+                                                entityToSpawn.setSilent(true);
+                                                entityToSpawn.setPierceLevel(piercing);
+                                                entityToSpawn.setCritArrow(true);
+                                                return entityToSpawn;
+                                            }
+                                        }.getArrow(projectileLevel, (Entity) OceanizedPillagerEntity.this,
+                                                (float) ((Entity) OceanizedPillagerEntity.this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0), 0, (byte) 1);
+                                        _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                                        _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 2, 5);
+                                        projectileLevel.addFreshEntity(_entityToSpawn);
+                                    }
                                 }
-                            }.timedLoop(0, 10, 4);
-                        }
+                                final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 10, 4);
                     }
-                } else {
-                    if ((Entity) this instanceof OceanizedPillagerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
                 }
-                RaiderRideRavagerProcedure.execute(world, x, y, z, this);
+            } else {
+                if ((Entity) this instanceof OceanizedPillagerEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
             }
+            RaiderRideRavagerProcedure.execute(world, x, y, z, this);
         }
         this.refreshDimensions();
 	}

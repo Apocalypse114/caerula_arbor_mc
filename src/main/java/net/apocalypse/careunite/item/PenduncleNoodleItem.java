@@ -1,13 +1,13 @@
 
 package net.apocalypse.careunite.item;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.entity.LivingEntity;
 import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.Level;
 
 
 public class PenduncleNoodleItem extends Item {
@@ -21,7 +21,7 @@ public class PenduncleNoodleItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		RevivesPlayerSanityProcedure.execute(entity, 15);
+		RevivesPlayerSanityProcedure.execute(entity, 0.75);
 		return retval;
 	}
 }

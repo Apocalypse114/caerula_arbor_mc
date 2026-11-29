@@ -24,7 +24,7 @@ public class FriedEggItem extends Item {
 		double y = entity.getY();
 		double z = entity.getZ();
         if (entity != null) {
-            RevivesPlayerSanityProcedure.execute(entity, 45);
+            RevivesPlayerSanityProcedure.execute(entity, 2.25);
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1));
         }

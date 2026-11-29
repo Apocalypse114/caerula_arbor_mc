@@ -36,8 +36,8 @@ public class CaramelBreadItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 200, 23, false, false));
-            RevivesPlayerSanityProcedure.execute(entity, 15);
-            RevivesPlayerSanityProcedure.execute(entity, 15);
+            RevivesPlayerSanityProcedure.execute(entity, 0.75);
+            RevivesPlayerSanityProcedure.execute(entity, 0.75);
         }
         return retval;
 	}

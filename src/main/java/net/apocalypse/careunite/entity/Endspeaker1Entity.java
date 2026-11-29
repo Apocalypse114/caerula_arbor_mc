@@ -309,49 +309,47 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		if (this != null) {
-			double gap = 0;
-			double evo = 0;
-			if (isAlive()) {
-				if (tickCount >= 75) {
-					evo = (Entity) this instanceof Endspeaker1Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
-					if (evo > 0) {
-						if ((Entity) this instanceof Endspeaker1Entity _datEntSetL)
-							_datEntSetL.getEntityData().set(DATA_isEvolving, true);
-						LivingEntity _entity = (LivingEntity) this;
-						_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
-						LivingEntity _livEnt6 = (LivingEntity) this;
-						if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+		double gap = 0;
+		double evo = 0;
+		if (isAlive()) {
+			if (tickCount >= 75) {
+				evo = (Entity) this instanceof Endspeaker1Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
+				if (evo > 0) {
+					if ((Entity) this instanceof Endspeaker1Entity _datEntSetL)
+						_datEntSetL.getEntityData().set(DATA_isEvolving, true);
+					LivingEntity _entity = (LivingEntity) this;
+					_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+					LivingEntity _livEnt6 = (LivingEntity) this;
+					if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+						if (!_entity.level().isClientSide())
+							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+					}
+					if (evo <= 260) {
+						LivingEntity _livEnt8 = (LivingEntity) this;
+						if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
 							if (!_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+								_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
 						}
-						if (evo <= 260) {
-							LivingEntity _livEnt8 = (LivingEntity) this;
-							if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
-								if (!_entity.level().isClientSide())
-									_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
-							}
-						}
-						if (evo == 1) {
-							EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 2);
-							if (!level().isClientSide())
-								discard();
-						}
-						if ((Entity) this instanceof Endspeaker1Entity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
-					} else {
-						if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
-							_datEntSetL.getEntityData().set(Endspeaker0Entity.DATA_isEvolving, false);
 					}
-					gap = 600;
-					if ((Entity) this instanceof Endspeaker1Entity _datEntL13 && _datEntL13.getEntityData().get(DATA_isEvolving)) {
-						gap = 100;
+					if (evo == 1) {
+						EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 2);
+						if (!level().isClientSide())
+							discard();
 					}
-					if (tickCount % gap == 50 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
-						EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.085, 4);
-					}
-					EndspeakerTickFuncProcedure.execute(world, this);
+					if ((Entity) this instanceof Endspeaker1Entity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+				} else {
+					if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
+						_datEntSetL.getEntityData().set(Endspeaker0Entity.DATA_isEvolving, false);
 				}
+				gap = 600;
+				if ((Entity) this instanceof Endspeaker1Entity _datEntL13 && _datEntL13.getEntityData().get(DATA_isEvolving)) {
+					gap = 100;
+				}
+				if (tickCount % gap == 50 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
+					EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.085, 4);
+				}
+				EndspeakerTickFuncProcedure.execute(world, this);
 			}
 		}
 		this.refreshDimensions();

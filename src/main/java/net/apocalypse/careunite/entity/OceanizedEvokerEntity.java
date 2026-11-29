@@ -286,168 +286,48 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp1 = 0;
-            double sklp2 = 0;
-            double dist = 0;
-            if (isAlive()) {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                sklp1 = (Entity) this instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-                sklp2 = (Entity) this instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-                if (sklp1 <= 0) {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        dist = Math.round(distanceTo(enemy));
-                        if (dist <= 35) {
-                            if (this instanceof OceanizedEvokerEntity) {
-                                ((OceanizedEvokerEntity) this).setAnimation("animation.oceanized_evoker.spell");
-                            }
-                            if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp1, 100);
-                            LivingEntity _entity = (LivingEntity) this;
-                            if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
-                            if (dist > 6) {
-                                new Object() {
-                                    void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                        if (isAlive()) {
-                                            if (OceanizedEvokerEntity.this != null) {
-                                                double dist1 = 0;
-                                                double vx = 0;
-                                                double vy = 0;
-                                                double vz = 0;
-                                                double fy = 0;
-                                                Entity enemy1 = null;
-                                                enemy1 = (Entity) OceanizedEvokerEntity.this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                                                if (!(enemy1 == null)) {
-                                                    dist1 = Math.round(distanceTo(enemy1));
-                                                    vx = enemy1.getX() - getX();
-                                                    vy = enemy1.getY() - getY();
-                                                    vz = enemy1.getZ() - getZ();
-                                                    vx = getX() + vx * (((double) (timedloopiterator + 1)) / dist1);
-                                                    vy = getY() + vy * (((double) (timedloopiterator + 1)) / dist1);
-                                                    vz = getZ() + vz * (((double) (timedloopiterator + 1)) / dist1);
-                                                    fy = findGround(world, vx, vy, vz);
-                                                    if (fy <= 114513) {
-                                                        summonFangWithOwner(world, vx, fy, vz, OceanizedEvokerEntity.this);
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        final int tick2 = ticks;
-                                        CaerulaArborMod.queueServerWork(tick2, () -> {
-                                            if (timedlooptotal > timedloopiterator + 1) {
-                                                timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                            }
-                                        });
-                                    }
-                                }.timedLoop(0, (int) dist, 1);
-                            } else {
-                                new Object() {
-                                    void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                        if (isAlive()) {
-                                            if (OceanizedEvokerEntity.this != null) {
-                                                double dt = 0;
-                                                double r = 0;
-                                                double fy = 0;
-                                                double tx = 0;
-                                                double tz = 0;
-                                                dt = 360 / ((double) ((timedloopiterator + 1) * 3));
-                                                r = 0.5 * (double) ((timedloopiterator + 1) * 3);
-                                                for (int index0 = 0; index0 < (int) ((double) ((timedloopiterator + 1) * 3)); index0++) {
-                                                    tx = x + r * Math.sin(Math.toRadians(dt * index0));
-                                                    tz = z + r * Math.cos(Math.toRadians(dt * index0));
-                                                    fy = findGround(world, tx, y, tz);
-                                                    if (fy <= 114513) {
-                                                        summonFangWithOwner(world, tx, fy, tz, OceanizedEvokerEntity.this);
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        final int tick2 = ticks;
-                                        CaerulaArborMod.queueServerWork(tick2, () -> {
-                                            if (timedlooptotal > timedloopiterator + 1) {
-                                                timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                            }
-                                        });
-                                    }
-                                }.timedLoop(0, 5, 2);
-                            }
-                        }
-                    }
-                } else {
-                    if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
-                    if (sklp1 == 20) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_attack")), SoundSource.NEUTRAL, 1, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_attack")), SoundSource.NEUTRAL, 1, 1, false);
-                            }
-                        }
-                    }
-                }
-                if (sklp2 <= 0) {
-                    if (!(enemy == null) && enemy.isAlive()) {
+        Entity enemy = null;
+        double sklp1 = 0;
+        double sklp2 = 0;
+        double dist = 0;
+        if (isAlive()) {
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = (Entity) this instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+            sklp2 = (Entity) this instanceof OceanizedEvokerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+            if (sklp1 <= 0) {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    dist = Math.round(distanceTo(enemy));
+                    if (dist <= 35) {
                         if (this instanceof OceanizedEvokerEntity) {
                             ((OceanizedEvokerEntity) this).setAnimation("animation.oceanized_evoker.spell");
                         }
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.cast_spell")), SoundSource.NEUTRAL, 1, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.cast_spell")), SoundSource.NEUTRAL, 1, 1, false);
-                            }
-                        }
                         if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp2, 300);
+                            _datEntSetI.getEntityData().set(DATA_skillp1, 100);
                         LivingEntity _entity = (LivingEntity) this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
-                        CaerulaArborMod.queueServerWork(10, () -> {
+                        if (dist > 6) {
                             new Object() {
                                 void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                                     if (isAlive()) {
-                                        if (OceanizedEvokerEntity.this != null) {
-                                            double angl = 0;
-                                            double d = 0;
-                                            double tx = 0;
-                                            double tz = 0;
-                                            double rd = 0;
-                                            if (!(GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2)) {
-                                                angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                                                d = Mth.nextDouble(RandomSource.create(), 1, 2);
-                                                tx = x + d * Math.sin(angl);
-                                                tz = z + d * Math.cos(angl);
-                                                rd = Mth.nextDouble(RandomSource.create(), 0, 0.975);
-                                                if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
-                                                    rd = Mth.nextDouble(RandomSource.create(), 0, 1);
-                                                }
-                                                if (world instanceof ServerLevel _level) {
-                                                    EntityType<?> type = null;
-                                                    if (rd < 0.5) {
-                                                        type = CaerulaArborModEntities.OCEANIZED_VEX.get();
-                                                    } else if (rd < 0.65) {
-                                                        type = CaerulaArborModEntities.FLY_FISH.get();
-                                                    } else if (rd < 0.725) {
-                                                        type = CaerulaArborModEntities.OCEANIZED_BEE.get();
-                                                    } else if (rd < 0.8) {
-                                                        type = CaerulaArborModEntities.OCEANIZED_SPIDER.get();
-                                                    } else if (rd < 0.95) {
-                                                        type = CaerulaArborModEntities.FLOATER_PROKARYOTE.get();
-                                                    } else if (rd < 0.975) {
-                                                        type = CaerulaArborModEntities.FLEE_FISH.get();
-                                                    } else {
-                                                        type = CaerulaArborModEntities.CAERULA_OFFSPRING.get();
-                                                    }
-                                                    Entity entityToSpawn = type.spawn(_level, BlockPos.containing(tx, y + 1.5, tz), MobSpawnType.MOB_SUMMONED);
-                                                    if (entityToSpawn != null) {
-                                                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                                                        EmrelySyncTeamProcedure.execute(OceanizedEvokerEntity.this, entityToSpawn);
-                                                    }
-                                                    _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), tx, (y + 2), tz, 16, 0.5, 0.5, 0.5, 0.15);
-                                                }
+                                        double dist1 = 0;
+                                        double vx = 0;
+                                        double vy = 0;
+                                        double vz = 0;
+                                        double fy = 0;
+                                        Entity enemy1 = null;
+                                        enemy1 = (Entity) OceanizedEvokerEntity.this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                        if (!(enemy1 == null)) {
+                                            dist1 = Math.round(distanceTo(enemy1));
+                                            vx = enemy1.getX() - getX();
+                                            vy = enemy1.getY() - getY();
+                                            vz = enemy1.getZ() - getZ();
+                                            vx = getX() + vx * (((double) (timedloopiterator + 1)) / dist1);
+                                            vy = getY() + vy * (((double) (timedloopiterator + 1)) / dist1);
+                                            vz = getZ() + vz * (((double) (timedloopiterator + 1)) / dist1);
+                                            fy = findGround(world, vx, vy, vz);
+                                            if (fy <= 114513) {
+                                                summonFangWithOwner(world, vx, fy, vz, OceanizedEvokerEntity.this);
                                             }
                                         }
                                     }
@@ -458,24 +338,136 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                         }
                                     });
                                 }
-                            }.timedLoop(0, 4, 5);
-                        });
-                    }
-                } else {
-                    if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
-                    if (sklp2 == 20) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_summon")), SoundSource.NEUTRAL, 1, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_summon")), SoundSource.NEUTRAL, 1, 1, false);
-                            }
+                            }.timedLoop(0, (int) dist, 1);
+                        } else {
+                            new Object() {
+                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                    if (isAlive()) {
+                                        double dt = 0;
+                                        double r = 0;
+                                        double fy = 0;
+                                        double tx = 0;
+                                        double tz = 0;
+                                        dt = 360 / ((double) ((timedloopiterator + 1) * 3));
+                                        r = 0.5 * (double) ((timedloopiterator + 1) * 3);
+                                        for (int index0 = 0; index0 < (int) ((double) ((timedloopiterator + 1) * 3)); index0++) {
+                                            tx = x + r * Math.sin(Math.toRadians(dt * index0));
+                                            tz = z + r * Math.cos(Math.toRadians(dt * index0));
+                                            fy = findGround(world, tx, y, tz);
+                                            if (fy <= 114513) {
+                                                summonFangWithOwner(world, tx, fy, tz, OceanizedEvokerEntity.this);
+                                            }
+                                        }
+                                    }
+                                    final int tick2 = ticks;
+                                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                                        if (timedlooptotal > timedloopiterator + 1) {
+                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                        }
+                                    });
+                                }
+                            }.timedLoop(0, 5, 2);
                         }
                     }
                 }
-                RaiderRideRavagerProcedure.execute(world, x, y, z, this);
+            } else {
+                if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                if (sklp1 == 20) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_attack")), SoundSource.NEUTRAL, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_attack")), SoundSource.NEUTRAL, 1, 1, false);
+                        }
+                    }
+                }
             }
+            if (sklp2 <= 0) {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if (this instanceof OceanizedEvokerEntity) {
+                        ((OceanizedEvokerEntity) this).setAnimation("animation.oceanized_evoker.spell");
+                    }
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.cast_spell")), SoundSource.NEUTRAL, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.cast_spell")), SoundSource.NEUTRAL, 1, 1, false);
+                        }
+                    }
+                    if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp2, 300);
+                    LivingEntity _entity = (LivingEntity) this;
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 9, false, false));
+                    CaerulaArborMod.queueServerWork(10, () -> {
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                if (isAlive()) {
+                                    double angl = 0;
+                                    double d = 0;
+                                    double tx = 0;
+                                    double tz = 0;
+                                    double rd = 0;
+                                    if (!(GetSeabornNumProcedure.execute(world, x, y, z) >= Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2)) {
+                                        angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                                        d = Mth.nextDouble(RandomSource.create(), 1, 2);
+                                        tx = x + d * Math.sin(angl);
+                                        tz = z + d * Math.cos(angl);
+                                        rd = Mth.nextDouble(RandomSource.create(), 0, 0.975);
+                                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+                                            rd = Mth.nextDouble(RandomSource.create(), 0, 1);
+                                        }
+                                        if (world instanceof ServerLevel _level) {
+                                            EntityType<?> type = null;
+                                            if (rd < 0.5) {
+                                                type = CaerulaArborModEntities.OCEANIZED_VEX.get();
+                                            } else if (rd < 0.65) {
+                                                type = CaerulaArborModEntities.FLY_FISH.get();
+                                            } else if (rd < 0.725) {
+                                                type = CaerulaArborModEntities.OCEANIZED_BEE.get();
+                                            } else if (rd < 0.8) {
+                                                type = CaerulaArborModEntities.OCEANIZED_SPIDER.get();
+                                            } else if (rd < 0.95) {
+                                                type = CaerulaArborModEntities.FLOATER_PROKARYOTE.get();
+                                            } else if (rd < 0.975) {
+                                                type = CaerulaArborModEntities.FLEE_FISH.get();
+                                            } else {
+                                                type = CaerulaArborModEntities.CAERULA_OFFSPRING.get();
+                                            }
+                                            Entity entityToSpawn = type.spawn(_level, BlockPos.containing(tx, y + 1.5, tz), MobSpawnType.MOB_SUMMONED);
+                                            if (entityToSpawn != null) {
+                                                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                                EmrelySyncTeamProcedure.execute(OceanizedEvokerEntity.this, entityToSpawn);
+                                            }
+                                            _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), tx, (y + 2), tz, 16, 0.5, 0.5, 0.5, 0.15);
+                                        }
+                                    }
+                                }
+                                final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 4, 5);
+                    });
+                }
+            } else {
+                if ((Entity) this instanceof OceanizedEvokerEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                if (sklp2 == 20) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_summon")), SoundSource.NEUTRAL, 1, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.evoker.prepare_summon")), SoundSource.NEUTRAL, 1, 1, false);
+                        }
+                    }
+                }
+            }
+            RaiderRideRavagerProcedure.execute(world, x, y, z, this);
         }
         this.refreshDimensions();
 	}

@@ -153,7 +153,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             CaerulaArborMod.queueServerWork(8, () -> {
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 4.5) {

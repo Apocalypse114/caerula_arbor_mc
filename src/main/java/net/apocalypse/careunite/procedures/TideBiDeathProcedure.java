@@ -4,8 +4,8 @@ import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.entity.TellerShotEntity;
-import net.apocalypse.careunite.entity.TideBishopEntity;
-import net.apocalypse.careunite.entity.TideDeathrepellerEntity;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
+import net.apocalypse.careunite.entity.tidelinked.AbstractTidelinkedEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
@@ -42,16 +42,16 @@ public class TideBiDeathProcedure {
 		Entity nearest = null;
 		if (entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
 			keepup = true;
-			if (entity instanceof TideDeathrepellerEntity) {
-				nearest = world.getEntitiesOfClass(TideBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
+			if (entity instanceof AbstractTidelinkedEntity) {
+				nearest = world.getEntitiesOfClass(TidelinkedBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 					Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 						return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 					}
 				}.compareDistOf(x, y, z)).findFirst().orElse(null);
 			}
-			if (entity instanceof TideBishopEntity) {
+			if (entity instanceof TidelinkedBishopEntity) {
 				keepup = true;
-				nearest = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
+				nearest = world.getEntitiesOfClass(AbstractTidelinkedEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 					Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 						return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 					}
@@ -73,18 +73,17 @@ public class TideBiDeathProcedure {
                 entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:immortal_punishment")))), 1000);
             }
 		} else {
-			if (entity instanceof TideDeathrepellerEntity livingEntity13) {
+			if (entity instanceof AbstractTidelinkedEntity livingEntity13) {
                 if (entity != null) {
                     Entity enemy = null;
                     double num = 0;
                     double sklp = 0;
                     double dura = 0;
                     if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
-                        sklp = entity instanceof TideDeathrepellerEntity _datEntI ? _datEntI.getEntityData().get(TideDeathrepellerEntity.DATA_skillp) : 0;
-                        dura = entity instanceof TideDeathrepellerEntity _datEntI ? _datEntI.getEntityData().get(TideDeathrepellerEntity.DATA_duration) : 0;
+                        sklp = livingEntity13.getSkillp();
+                        dura = livingEntity13.getDuration();
                         if (dura > 0) {
-                            if (entity instanceof TideDeathrepellerEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(TideDeathrepellerEntity.DATA_duration, (int) (dura - 1));
+                            livingEntity13.setDuration((int) (dura - 1));
                         }
                         if (sklp <= 0) {
                             num = 0;
@@ -99,14 +98,14 @@ public class TideBiDeathProcedure {
                                 enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
                                 if (!(enemy == null) && entity.distanceTo(enemy) <= 4) {
                                     entity.lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                                    if (entity instanceof TideDeathrepellerEntity) {
-                                        ((TideDeathrepellerEntity) entity).setAnimation("empty");
+                                    if (entity instanceof AbstractTidelinkedEntity) {
+                                        ((AbstractTidelinkedEntity) entity).setAnimation("empty");
                                     }
                                     LivingEntity _entity = (LivingEntity) entity;
                                     if (!_entity.level().isClientSide())
                                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
-                                    if (entity instanceof TideDeathrepellerEntity) {
-                                        ((TideDeathrepellerEntity) entity).setAnimation("animation.deathrepeller.combo");
+                                    if (entity instanceof AbstractTidelinkedEntity) {
+                                        livingEntity13.setAnimation(livingEntity13.anim("combo"));
                                     }
                                     CaerulaArborMod.queueServerWork(17, () -> {
                                         if (entity.isAlive()) {
@@ -128,23 +127,19 @@ public class TideBiDeathProcedure {
                                             repellerChop(world, x, y, z, entity, 3.5);
                                         }
                                     });
-                                    if (entity instanceof TideDeathrepellerEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(TideDeathrepellerEntity.DATA_duration, 53);
-                                    if (entity instanceof TideDeathrepellerEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(TideDeathrepellerEntity.DATA_skillp, 300);
+                                    livingEntity13.setDuration(53);
+                                    livingEntity13.setSkillp(300);
                                 }
                             }
                         } else {
-                            if (entity instanceof TideDeathrepellerEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(TideDeathrepellerEntity.DATA_skillp, (int) (sklp - 1));
+                            livingEntity13.setSkillp((int) (sklp - 1));
                             if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 3) {
-                                if (entity instanceof TideDeathrepellerEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(TideDeathrepellerEntity.DATA_skillp, (int) (sklp - 2));
+                                livingEntity13.setSkillp((int) (sklp - 2));
                             }
                         }
                     }
                 }
-                nearest = world.getEntitiesOfClass(TideBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
+                nearest = world.getEntitiesOfClass(TidelinkedBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 					Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 						return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 					}
@@ -163,15 +158,15 @@ public class TideBiDeathProcedure {
                     }
                 }
 			}
-			if (entity instanceof TideBishopEntity livingEntity20) {
+			if (entity instanceof TidelinkedBishopEntity livingEntity20) {
 				if (entity != null) {
 					double sklp = 0;
 					if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
-						sklp = entity instanceof TideBishopEntity _datEntI ? _datEntI.getEntityData().get(TideBishopEntity.DATA_skillp) : 0;
+						sklp = entity instanceof TidelinkedBishopEntity _datEntI ? _datEntI.getEntityData().get(TidelinkedBishopEntity.DATA_skillp) : 0;
 						if (sklp <= 0) {
 							if (!((entity instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null)) {
-								if (entity instanceof TideBishopEntity) {
-									((TideBishopEntity) entity).setAnimation("animation.tidebishop.cast");
+								if (entity instanceof TidelinkedBishopEntity) {
+									((TidelinkedBishopEntity) entity).setAnimation("animation.tidelinked_bishop.cast");
 								}
 								LivingEntity _entity = (LivingEntity) entity;
 								if (!_entity.level().isClientSide())
@@ -206,7 +201,7 @@ public class TideBiDeathProcedure {
 										if (world instanceof ServerLevel _level)
 											_level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, (y + 1.5), z, 64, 1.5, 1.5, 1.5, 0.2);
 									}
-									rep = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e1 -> true).stream().sorted(new Object() {
+									rep = world.getEntitiesOfClass(AbstractTidelinkedEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e1 -> true).stream().sorted(new Object() {
 										Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 											return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 										}
@@ -221,16 +216,16 @@ public class TideBiDeathProcedure {
 										}
 									}
 								});
-								if (entity instanceof TideBishopEntity _datEntSetI)
-									_datEntSetI.getEntityData().set(TideBishopEntity.DATA_skillp, 200);
+								if (entity instanceof TidelinkedBishopEntity _datEntSetI)
+									_datEntSetI.getEntityData().set(TidelinkedBishopEntity.DATA_skillp, 200);
 							}
 						} else {
-							if (entity instanceof TideBishopEntity _datEntSetI)
-								_datEntSetI.getEntityData().set(TideBishopEntity.DATA_skillp, (int) (sklp - 1));
+							if (entity instanceof TidelinkedBishopEntity _datEntSetI)
+								_datEntSetI.getEntityData().set(TidelinkedBishopEntity.DATA_skillp, (int) (sklp - 1));
 						}
 					}
 				}
-				nearest = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
+				nearest = world.getEntitiesOfClass(AbstractTidelinkedEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 					Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 						return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 					}

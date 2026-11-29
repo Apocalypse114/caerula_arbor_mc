@@ -4,10 +4,10 @@ package net.apocalypse.careunite.entity;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.AssembleFactalsProcedure;
 import net.apocalypse.careunite.procedures.BoostFracsProcedure;
 import net.apocalypse.careunite.procedures.IgniteRouteshaperProcedure;
-import net.apocalypse.careunite.procedures.IsNotFakeDyingProcedure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -125,8 +125,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = RouteShaperEntity.this.getZ();
 				Entity entity = RouteShaperEntity.this;
 				Level world = RouteShaperEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 			@Override
 			public boolean canContinueToUse() {
@@ -135,8 +135,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = RouteShaperEntity.this.getZ();
 				Entity entity = RouteShaperEntity.this;
 				Level world = RouteShaperEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 		});
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));

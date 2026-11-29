@@ -65,7 +65,7 @@ public class ThrowablePotionEntity extends AbstractArrow implements ItemSupplier
 	public void tick() {
 		super.tick();
         Entity entity = this.getOwner();
-        if (entity != null && this != null) {
+        if (entity != null) {
             ShootRandomPotionProcedure.execute(entity);
             if (!level().isClientSide())
                 discard();

@@ -1,4 +1,3 @@
-
 package net.apocalypse.careunite.item;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -19,37 +18,37 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.List;
 
 public class AegirLancetItem extends SwordItem {
-	public AegirLancetItem() {
-		super(new Tier() {
-			public int getUses() {
-				return 1299;
-			}
+    public AegirLancetItem() {
+        super(new Tier() {
+            public int getUses() {
+                return 1299;
+            }
 
-			public float getSpeed() {
-				return 7f;
-			}
+            public float getSpeed() {
+                return 7f;
+            }
 
-			public float getAttackDamageBonus() {
-				return 5f;
-			}
+            public float getAttackDamageBonus() {
+                return 5f;
+            }
 
-			public int getLevel() {
-				return 2;
-			}
+            public int getLevel() {
+                return 2;
+            }
 
-			public int getEnchantmentValue() {
-				return 9;
-			}
+            public int getEnchantmentValue() {
+                return 9;
+            }
 
-			public Ingredient getRepairIngredient() {
-				return Ingredient.of();
-			}
-		}, 3, -3f, new Item.Properties().fireResistant());
-	}
+            public Ingredient getRepairIngredient() {
+                return Ingredient.of();
+            }
+        }, 3, -3f, new Item.Properties().fireResistant());
+    }
 
-	@Override
-	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
-		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
+    @Override
+    public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
+        boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
         LevelAccessor world = entity.level();
         double x = entity.getX();
         double y = entity.getY();
@@ -70,39 +69,39 @@ public class AegirLancetItem extends SwordItem {
             }
         }
         return retval;
-	}
+    }
 
-	@Override
-	public boolean hasCraftingRemainingItem(ItemStack stack) {
-		return true;
-	}
+    @Override
+    public boolean hasCraftingRemainingItem(ItemStack stack) {
+        return true;
+    }
 
-	@Override
-	public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
-		ItemStack retval = new ItemStack(this);
-		retval.setDamageValue(itemstack.getDamageValue() + 1);
-		if (retval.getDamageValue() >= retval.getMaxDamage()) {
-			return ItemStack.EMPTY;
-		}
-		return retval;
-	}
+    @Override
+    public ItemStack getCraftingRemainingItem(ItemStack itemstack) {
+        ItemStack retval = new ItemStack(this);
+        retval.setDamageValue(itemstack.getDamageValue() + 1);
+        if (retval.getDamageValue() >= retval.getMaxDamage()) {
+            return ItemStack.EMPTY;
+        }
+        return retval;
+    }
 
-	@Override
-	public boolean isRepairable(ItemStack itemstack) {
-		return false;
-	}
+    @Override
+    public boolean isRepairable(ItemStack itemstack) {
+        return false;
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, level, list, flag);
-		list.add(Component.translatable("item.caerula_arbor_reunite.aegir_lancet.description_0"));
-		list.add(Component.translatable("item.caerula_arbor_reunite.aegir_lancet.description_1"));
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, level, list, flag);
+        list.add(Component.translatable("item.caerula_arbor_reunite.aegir_lancet.description_0"));
+        list.add(Component.translatable("item.caerula_arbor_reunite.aegir_lancet.description_1"));
+    }
 
-	@Override
-	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
-		super.inventoryTick(itemstack, world, entity, slot, selected);
-		if (selected) {
+    @Override
+    public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
+        super.inventoryTick(itemstack, world, entity, slot, selected);
+        if (selected) {
             if (entity == null)
                 return;
             if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.ADD_REACH.get()))) {
@@ -110,5 +109,5 @@ public class AegirLancetItem extends SwordItem {
                     _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_REACH.get(), 20, 3, false, false));
             }
         }
-	}
+    }
 }

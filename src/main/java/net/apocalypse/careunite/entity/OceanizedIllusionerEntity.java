@@ -310,33 +310,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity illusion = null;
-            if (!isPassenger()) {
-                if (Math.random() < 0.75) {
-                    illusion = world.getEntitiesOfClass(OceanIllusionEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
-                        Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-                            return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
-                        }
-                    }.compareDistOf(x, y, z)).findFirst().orElse(null);
-                    if (illusion != null) {
-                        if (illusion.isAlive()) {
-                            teleportTo((illusion.getX()), (illusion.getY()), (illusion.getZ()));
-                            if ((Entity) this instanceof ServerPlayer _serverPlayer)
-                                _serverPlayer.connection.teleport((illusion.getX()), (illusion.getY()), (illusion.getZ()), getYRot(), getXRot());
-                            Entity _ent = illusion;
-                            _ent.teleportTo(x, y, z);
-                            if (!world.isClientSide()) {
-                                if (world instanceof Level _level) {
-                                    if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1);
-                                    } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1, false);
-                                    }
+        Entity illusion = null;
+        if (!isPassenger()) {
+            if (Math.random() < 0.75) {
+                illusion = world.getEntitiesOfClass(OceanIllusionEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
+                    Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                        return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                    }
+                }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                if (illusion != null) {
+                    if (illusion.isAlive()) {
+                        teleportTo((illusion.getX()), (illusion.getY()), (illusion.getZ()));
+                        if ((Entity) this instanceof ServerPlayer _serverPlayer)
+                            _serverPlayer.connection.teleport((illusion.getX()), (illusion.getY()), (illusion.getZ()), getYRot(), getXRot());
+                        Entity _ent = illusion;
+                        _ent.teleportTo(x, y, z);
+                        if (!world.isClientSide()) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
-                            flag = true;
                         }
+                        flag = true;
                     }
                 }
             }
@@ -352,19 +350,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((LevelAccessor) world instanceof ServerLevel _level) {
-                Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_RAVAGER.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
-                if (entityToSpawn != null) {
-                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                    LivingEntity living = (LivingEntity) entityToSpawn;
-                    AttributeInstance instance = living.getAttribute(Attributes.MAX_HEALTH);
-                    if (instance != null) {
-                        instance.setBaseValue(instance.getBaseValue() * 1.5);
-                    }
-                    living.setHealth(living.getMaxHealth());
-                    startRiding(entityToSpawn);
+        if ((LevelAccessor) world instanceof ServerLevel _level) {
+            Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_RAVAGER.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
+            if (entityToSpawn != null) {
+                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                LivingEntity living = (LivingEntity) entityToSpawn;
+                AttributeInstance instance = living.getAttribute(Attributes.MAX_HEALTH);
+                if (instance != null) {
+                    instance.setBaseValue(instance.getBaseValue() * 1.5);
                 }
+                living.setHealth(living.getMaxHealth());
+                startRiding(entityToSpawn);
             }
         }
         return retval;

@@ -202,7 +202,7 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (entity == null || this == null)
+        if (entity == null)
             return;
         double ablty = 0;
         ablty = (Entity) this instanceof OceanizedPiglinEntity _datEntI ? _datEntI.getEntityData().get(DATA_ability) : 0;

@@ -200,13 +200,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            String name = "";
-            name = getDisplayName().getString();
-            if ((name).equals("安妮塔") || (name).equals("Anneta")) {
-                if ((Entity) this instanceof SliderFishEntity animatable)
-                    animatable.setTexture("slider_with_box");
-            }
+        String name = "";
+        name = getDisplayName().getString();
+        if ((name).equals("安妮塔") || (name).equals("Anneta")) {
+            if ((Entity) this instanceof SliderFishEntity animatable)
+                animatable.setTexture("slider_with_box");
         }
         this.refreshDimensions();
 	}

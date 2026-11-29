@@ -2,8 +2,8 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.TideDeathrepellerEntity;
-import net.apocalypse.careunite.entity.model.TideDeathrepellerModel;
+import net.apocalypse.careunite.entity.model.TidelinkedImmortalModel;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedImmortalEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -11,19 +11,19 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-public class TideDeathrepellerRenderer extends GeoEntityRenderer<TideDeathrepellerEntity> {
-    public TideDeathrepellerRenderer(EntityRendererProvider.Context renderManager) {
-        super(renderManager, new TideDeathrepellerModel());
+public class TidelinkedImmortalRenderer extends GeoEntityRenderer<TidelinkedImmortalEntity> {
+    public TidelinkedImmortalRenderer(EntityRendererProvider.Context renderManager) {
+        super(renderManager, new TidelinkedImmortalModel());
         this.shadowRadius = 0.8f;
     }
 
     @Override
-    public RenderType getRenderType(TideDeathrepellerEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
+    public RenderType getRenderType(TidelinkedImmortalEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
         return RenderType.entityTranslucent(getTextureLocation(animatable));
     }
 
     @Override
-    public void preRender(PoseStack poseStack, TideDeathrepellerEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red,
+    public void preRender(PoseStack poseStack, TidelinkedImmortalEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red,
                           float green, float blue, float alpha) {
         float scale = 1.2f;
         this.scaleHeight = scale;
@@ -32,7 +32,7 @@ public class TideDeathrepellerRenderer extends GeoEntityRenderer<TideDeathrepell
     }
 
     @Override
-    protected float getDeathMaxRotation(TideDeathrepellerEntity entityLivingBaseIn) {
+    protected float getDeathMaxRotation(TidelinkedImmortalEntity entityLivingBaseIn) {
         return 0.0F;
     }
 }

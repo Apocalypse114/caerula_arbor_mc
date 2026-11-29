@@ -202,22 +202,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            Entity passanger = null;
-            double yRot = 0;
-            if (tickCount % 5 == 0) {
-                passanger = getFirstPassenger();
-                if (passanger != null) {
-                    yRot = (-1) * passanger.getXRot();
-                    if (GetSpeedProcedure.execute(this) > 0) {
-                        if (yRot > 15 || yRot < -15) {
-                            setDeltaMovement(new Vec3((getDeltaMovement().x()),
-                                    (((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
-                                            * Math.sin(Math.toRadians(yRot))),
-                                    (getDeltaMovement().z())));
-                        } else {
-                            setDeltaMovement(new Vec3((getDeltaMovement().x()), 0, (getDeltaMovement().z())));
-                        }
+        Entity passanger = null;
+        double yRot = 0;
+        if (tickCount % 5 == 0) {
+            passanger = getFirstPassenger();
+            if (passanger != null) {
+                yRot = (-1) * passanger.getXRot();
+                if (GetSpeedProcedure.execute(this) > 0) {
+                    if (yRot > 15 || yRot < -15) {
+                        setDeltaMovement(new Vec3((getDeltaMovement().x()),
+                                (((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
+                                        * Math.sin(Math.toRadians(yRot))),
+                                (getDeltaMovement().z())));
+                    } else {
+                        setDeltaMovement(new Vec3((getDeltaMovement().x()), 0, (getDeltaMovement().z())));
                     }
                 }
             }

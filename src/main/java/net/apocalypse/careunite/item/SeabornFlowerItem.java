@@ -39,7 +39,7 @@ public class SeabornFlowerItem extends Item {
 			return;
 		if (entity.tickCount % 5 == 0) {
 			if (GetOceanizeIndexProcedure.execute(entity) >= 2.5) {
-				RevivesPlayerSanityProcedure.execute(entity, 1);
+				RevivesPlayerSanityProcedure.execute(entity, 0.05);
 			} else {
 				DeductPlayerSanityProcedure.execute(entity, 0.05);
 			}

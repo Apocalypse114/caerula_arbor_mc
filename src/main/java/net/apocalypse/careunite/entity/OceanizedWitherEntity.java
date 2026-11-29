@@ -357,32 +357,30 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-                _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                ? _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                                : 0) + 65));
-            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity4.getAttribute(BabelAttributes.DEFENSE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                ? _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                : 0) + 5));
-            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 100, 9, false, false));
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.setHealth(1);
-            setDeltaMovement(new Vec3(0, (-0.75), 0));
-            if ((Entity) this instanceof OceanizedWitherEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_duration, 100);
-            if ((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-                _livingEntity10.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                                ? _livingEntity9.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                                : 0) + 10));
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+            _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                            ? _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+                            : 0) + 65));
+        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity4.getAttribute(BabelAttributes.DEFENSE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                            ? _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                            : 0) + 5));
+        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 100, 9, false, false));
+        if ((Entity) this instanceof LivingEntity _entity)
+            _entity.setHealth(1);
+        setDeltaMovement(new Vec3(0, (-0.75), 0));
+        if ((Entity) this instanceof OceanizedWitherEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_duration, 100);
+        if ((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+            _livingEntity10.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                            ? _livingEntity9.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                            : 0) + 10));
         return retval;
 	}
 
@@ -570,10 +568,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         new Object() {
                             void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                                 double angle = getYRot() + 30 * timedloopiterator;
-                                if (OceanizedWitherEntity.this != null) {
-                                    ShootWitherSkullProcedure.execute(world, OceanizedWitherEntity.this, 0.1, Math.cos(Math.toRadians(angle)), Mth.nextDouble(RandomSource.create(), -0.25, 0.25), Math.sin(Math.toRadians(angle)), 5, 0.35, getX(),
-                                            getY() + Mth.nextDouble(RandomSource.create(), 0.25, 3), getZ());
-                                }
+                                ShootWitherSkullProcedure.execute(world, OceanizedWitherEntity.this, 0.1, Math.cos(Math.toRadians(angle)), Mth.nextDouble(RandomSource.create(), -0.25, 0.25), Math.sin(Math.toRadians(angle)), 5, 0.35, getX(),
+                                        getY() + Mth.nextDouble(RandomSource.create(), 0.25, 3), getZ());
                                 final int tick2 = ticks;
                                 CaerulaArborMod.queueServerWork(tick2, () -> {
                                     if (timedlooptotal > timedloopiterator + 1) {

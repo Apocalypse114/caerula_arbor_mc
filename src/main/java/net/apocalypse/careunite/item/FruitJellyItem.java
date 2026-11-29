@@ -33,7 +33,7 @@ public class FruitJellyItem extends Item {
 		double z = entity.getZ();
         if (entity != null) {
             RevivesPlayerLightsProcedure.execute(entity, 16);
-            RevivesPlayerSanityProcedure.execute(entity, 150);
+            RevivesPlayerSanityProcedure.execute(entity, 7.5);
         }
         return retval;
 	}

@@ -202,9 +202,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if (this != null) {
-            stopRiding();
-        }
+        stopRiding();
         if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
@@ -232,8 +230,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
 		super.awardKillScore(entity, score, damageSource);
-        if (this == null)
-            return;
         double bonus = 0;
         bonus = (Entity) this instanceof NautilusHeadhunterEntity _datEntI ? _datEntI.getEntityData().get(DATA_BONUS) : 0;
         if (bonus < 10) {
@@ -252,57 +248,55 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double dryTick = 0;
-            boolean isMounting = false;
-            Entity enemy = null;
-            Entity vehicle = null;
-            if (isAlive()) {
-                dryTick = (Entity) this instanceof NautilusHeadhunterEntity _datEntI ? _datEntI.getEntityData().get(DATA_DRY_TICK) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                isMounting = isPassenger();
-                if (isInWaterRainOrBubble() || isMounting) {
-                    if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DRY_TICK, 0);
-                } else {
-                    if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DRY_TICK, (int) (dryTick + 1));
+        double dryTick = 0;
+        boolean isMounting = false;
+        Entity enemy = null;
+        Entity vehicle = null;
+        if (isAlive()) {
+            dryTick = (Entity) this instanceof NautilusHeadhunterEntity _datEntI ? _datEntI.getEntityData().get(DATA_DRY_TICK) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            isMounting = isPassenger();
+            if (isInWaterRainOrBubble() || isMounting) {
+                if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DRY_TICK, 0);
+            } else {
+                if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DRY_TICK, (int) (dryTick + 1));
+            }
+            if (tickCount % 20 == 5) {
+                if (dryTick > 300) {
+                    LivingEntity _livEnt = (LivingEntity) this;
+                    hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)), (float) (_livEnt.getMaxHealth() * 0.05));
                 }
-                if (tickCount % 20 == 5) {
-                    if (dryTick > 300) {
-                        LivingEntity _livEnt = (LivingEntity) this;
-                        hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)), (float) (_livEnt.getMaxHealth() * 0.05));
+                if (isMounting) {
+                    vehicle = getVehicle();
+                    if (!(vehicle == null) && vehicle.isAlive()) {
+                        if (!world.isClientSide()) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.HOSTILE, 1, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.HOSTILE, 1, 1, false);
+                                }
+                            }
+                        }
+                        vehicle.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.IN_WALL), this),
+                                (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        DeductPlayerSanityProcedure.execute(vehicle, 2.5);
                     }
-                    if (isMounting) {
-                        vehicle = getVehicle();
-                        if (!(vehicle == null) && vehicle.isAlive()) {
+                } else {
+                    if (!(enemy == null) && enemy.isAlive() && !(enemy instanceof Player)) {
+                        if (distanceTo(enemy) <= 2 && !enemy.isVehicle()) {
                             if (!world.isClientSide()) {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.HOSTILE, 1, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.strider.saddle")), SoundSource.HOSTILE, 1, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.HOSTILE, 1, 1, false);
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.strider.saddle")), SoundSource.HOSTILE, 1, 1, false);
                                     }
                                 }
                             }
-                            vehicle.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.IN_WALL), this),
-                                    (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                            DeductPlayerSanityProcedure.execute(vehicle, 2.5);
-                        }
-                    } else {
-                        if (!(enemy == null) && enemy.isAlive() && !(enemy instanceof Player)) {
-                            if (distanceTo(enemy) <= 2 && !enemy.isVehicle()) {
-                                if (!world.isClientSide()) {
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.strider.saddle")), SoundSource.HOSTILE, 1, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.strider.saddle")), SoundSource.HOSTILE, 1, 1, false);
-                                        }
-                                    }
-                                }
-                                startRiding(enemy);
-                            }
+                            startRiding(enemy);
                         }
                     }
                 }

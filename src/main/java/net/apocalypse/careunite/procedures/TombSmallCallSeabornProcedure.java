@@ -28,7 +28,7 @@ public class TombSmallCallSeabornProcedure {
                     if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:tombstone")))) {
                         continue;
                     }
-                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                    if (IsSeabornBossProcedure.execute(entityiterator)) {
                         continue;
                     }
                     if (entityiterator.getPersistentData().getBoolean("caerulaTombEatenSmall")) {
@@ -48,7 +48,7 @@ public class TombSmallCallSeabornProcedure {
                         if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:tombstone")))) {
                             continue;
                         }
-                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                        if (IsSeabornBossProcedure.execute(entityiterator)) {
                             continue;
                         }
                         if (entityiterator.getPersistentData().getBoolean("caerulaTombEatenSmall")) {

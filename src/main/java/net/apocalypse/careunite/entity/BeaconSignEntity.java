@@ -152,7 +152,7 @@ public class BeaconSignEntity extends Entity implements OwnableEntity{
         if (t == 85){
             LevelAccessor world = this.level();
             Entity entity = getOwner();
-            if (entity != null && this != null) {
+            if (entity != null) {
                 double atk = 0;
                 double bshd = 0;
                 atk = entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;

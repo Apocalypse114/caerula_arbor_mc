@@ -171,12 +171,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_dx, Mth.nextInt(RandomSource.create(), -50, 50));
-            if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_dz, Mth.nextInt(RandomSource.create(), -50, 50));
-        }
+        if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_dx, Mth.nextInt(RandomSource.create(), -50, 50));
+        if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_dz, Mth.nextInt(RandomSource.create(), -50, 50));
         return retval;
 	}
 
@@ -203,31 +201,29 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            Entity obj = null;
-            double ToHurt = 0;
-            double amplifi = 0;
-            if ((Entity) this instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) {
-                obj = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (!(obj == null)) {
-                    if (distanceTo(obj) <= 4) {
-                        teleportTo((obj.getX() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dx) : 0) * 0.01), (obj.getY()),
-                                (obj.getZ() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dz) : 0) * 0.01));
-                    }
+        Entity obj = null;
+        double ToHurt = 0;
+        double amplifi = 0;
+        if ((Entity) this instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) {
+            obj = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (!(obj == null)) {
+                if (distanceTo(obj) <= 4) {
+                    teleportTo((obj.getX() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dx) : 0) * 0.01), (obj.getY()),
+                            (obj.getZ() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dz) : 0) * 0.01));
                 }
             }
-            if (tickCount % 20 == 0) {
-                amplifi = 1;
-                if (tickCount >= 320) {
-                    amplifi = 10;
-                }
-                ToHurt = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.125 * amplifi;
-                if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > ToHurt) {
-                    if ((Entity) this instanceof LivingEntity _entity)
-                        _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) - ToHurt));
-                } else {
-                    hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))), 99999);
-                }
+        }
+        if (tickCount % 20 == 0) {
+            amplifi = 1;
+            if (tickCount >= 320) {
+                amplifi = 10;
+            }
+            ToHurt = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.125 * amplifi;
+            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > ToHurt) {
+                if ((Entity) this instanceof LivingEntity _entity)
+                    _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) - ToHurt));
+            } else {
+                hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))), 99999);
             }
         }
         this.refreshDimensions();

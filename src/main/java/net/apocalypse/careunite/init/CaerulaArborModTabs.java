@@ -335,8 +335,9 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.PATH_SHAPER_SPAWNEGG.get());
 				tabData.accept(CaerulaArborModItems.ROUTE_FRACTAL_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.LINGERING_FRACTAL_SPAWN_EGG.get());
-				tabData.accept(CaerulaArborModItems.TIDE_BISHOP_SPAWNEGG.get());
-				tabData.accept(CaerulaArborModItems.DEATHREPELLER_SPAWNEGG.get());
+				tabData.accept(CaerulaArborModItems.TIDELINKED_BISHOP_SPAWNEGG.get());
+				tabData.accept(CaerulaArborModItems.TIDELINKED_IMMORTAL_SPAWNEGG.get());
+				tabData.accept(CaerulaArborModItems.TIDELINKED_ARCHON_SPAWNEGG.get());
 				tabData.accept(CaerulaArborModItems.QUINTUS_SPAWNEGG.get());
 				tabData.accept(CaerulaArborModItems.SONS_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.ENDSPEAKER_SPAWNEGG.get());

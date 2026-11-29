@@ -61,7 +61,7 @@ public class ColourfulAppleJuiceItem extends Item {
             }
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.SATURATION, 1, 2));
-            RevivesPlayerSanityProcedure.execute(entity, 80);
+            RevivesPlayerSanityProcedure.execute(entity, 4);
             RevivesPlayerLightsProcedure.execute(entity, 12);
         }
         return retval;

@@ -1,20 +1,16 @@
 package net.apocalypse.careunite.core;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.NoviceAlchemistEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.IsAlchemyProcedure;
 import net.apocalypse.careunite.procedures.IsSameTeamProcedure;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
 import net.apocalypse.careunite.procedures.NotSameTeamProcedure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 
@@ -43,7 +39,7 @@ public final class EnemyTargets {
 			if (NotSameTeamProcedure.execute(actor, candidate)) {
 				enemy = true;
 			} else if (!IsSameTeamProcedure.execute(actor, candidate)) {
-				enemy = !IsSeabornProcedure.execute(candidate) || isEngagedWith(actor, candidate);
+                enemy = !(candidate != null && candidate.getType().is(BabelEntityTypeTags.SEABORN)) || isEngagedWith(actor, candidate);
 			}
 		}
 		return enemy;

@@ -4,6 +4,7 @@ package net.apocalypse.careunite.entity;
 import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.LevelAccessor;
@@ -24,6 +25,7 @@ import net.minecraftforge.network.NetworkHooks;
 
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.scores.Team;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.monster.piglin.Piglin;
@@ -44,6 +46,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.ResourceLocation;
@@ -54,7 +57,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.LingeringRebornProcedure;
 import net.apocalypse.careunite.procedures.FractalSummonProcedure;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
@@ -68,6 +70,7 @@ public class LingeringFractalEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(LingeringFractalEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(LingeringFractalEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<String> DATA_owner = SynchedEntityData.defineId(LingeringFractalEntity.class, EntityDataSerializers.STRING);
+	private static final ResourceKey<DamageType> key = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage"));
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
 	private boolean lastloop;
@@ -197,18 +200,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
         if (tickCount > 1200 && tickCount % 20 == 7) {
             if (world.getEntitiesOfClass(LineringPathshaperEntity.class,
-                    AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> LingeringRebornProcedure.checkSameTeam(this, e)).isEmpty()) {
+                    AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> checkSameTeam(this, e)).isEmpty()) {
                 final Vec3 _center = new Vec3(x, y, z);
                 List<LingeringFractalEntity> _entfound = world.getEntitiesOfClass(
                                 LingeringFractalEntity.class,
                                 new AABB(_center, _center).inflate(32),
-                                e -> LingeringRebornProcedure.checkSameTeam(this, e))
+                                e -> checkSameTeam(this, e))
                         .stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                 if (!_entfound.isEmpty()) {
                     for (LingeringFractalEntity entityiterator : _entfound) {
                         entityiterator.hurt(
                                 new DamageSource(world.registryAccess()
-                                        .registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(LingeringRebornProcedure.key)),
+                                        .registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(key)),
                                 1145141919);
                     }
                     if (world instanceof ServerLevel _level) {
@@ -227,6 +230,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public EntityDimensions getDimensions(Pose p_33597_) {
 		return super.getDimensions(p_33597_).scale((float) 1);
+	}
+
+	private static boolean checkSameTeam(Entity a, Entity b) {
+		if (a == null || b == null)
+			return false;
+		Team at = a.getTeam();
+		Team bt = b.getTeam();
+		if (at == null) return bt == null;
+		return at.isAlliedTo(bt);
 	}
 
 	public static void init() {

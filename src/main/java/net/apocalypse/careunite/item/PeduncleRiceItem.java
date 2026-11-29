@@ -3,20 +3,16 @@ package net.apocalypse.careunite.item;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
 
 import java.util.List;
 
@@ -41,7 +37,7 @@ public class PeduncleRiceItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 500, 15, false, false));
-            RevivesPlayerSanityProcedure.execute(entity, Mth.nextInt(RandomSource.create(), 48, 64));
+            RevivesPlayerSanityProcedure.execute(entity, Mth.nextInt(RandomSource.create(), 48, 64) / 20.0);
         }
         if (itemstack.isEmpty()) {
 			return retval;

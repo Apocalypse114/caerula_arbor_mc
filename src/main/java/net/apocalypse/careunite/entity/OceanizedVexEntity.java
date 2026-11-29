@@ -190,7 +190,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void die(DamageSource source) {
 		super.die(source);
         Entity sourceentity = source.getEntity();
-        if (this == null || sourceentity == null)
+        if (sourceentity == null)
             return;
         setDeltaMovement(new Vec3(0, 0, 0));
         if ((Entity) this instanceof OceanizedVexEntity _datEntSetS)
@@ -200,10 +200,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof OceanizedVexEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_leftSurvivalTick, 600 + Mth.nextInt(RandomSource.create(), 0, 1800));
-        }
+        if ((Entity) this instanceof OceanizedVexEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_leftSurvivalTick, 600 + Mth.nextInt(RandomSource.create(), 0, 1800));
         return retval;
 	}
 
@@ -230,51 +228,49 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp1 = 0;
-            String uuid1 = "";
-            if (isAlive()) {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                sklp1 = (Entity) this instanceof OceanizedVexEntity _datEntI ? _datEntI.getEntityData().get(DATA_leftSurvivalTick) : 0;
-                if (sklp1 <= 0) {
-                    hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.STARVE)), (float) Math.max(0.075 * ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1), 1));
-                } else {
-                    if ((Entity) this instanceof OceanizedVexEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_leftSurvivalTick, (int) (sklp1 - 1));
-                }
-                if ((Entity) this instanceof Mob _mobEnt7 && _mobEnt7.isAggressive()) {
-                    if ((Entity) this instanceof OceanizedVexEntity animatable)
-                        animatable.setTexture("oceanized_vex_charging");
-                } else {
-                    if ((Entity) this instanceof OceanizedVexEntity animatable)
-                        animatable.setTexture("oceanized_vex");
-                }
+        Entity enemy = null;
+        double sklp1 = 0;
+        String uuid1 = "";
+        if (isAlive()) {
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = (Entity) this instanceof OceanizedVexEntity _datEntI ? _datEntI.getEntityData().get(DATA_leftSurvivalTick) : 0;
+            if (sklp1 <= 0) {
+                hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.STARVE)), (float) Math.max(0.075 * ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1), 1));
             } else {
-                uuid1 = (Entity) this instanceof OceanizedVexEntity _datEntS ? _datEntS.getEntityData().get(DATA_SAYER) : "";
-                enemy = new Object() {
-                    Entity entityFromStringUUID(String uuid2, Level world) {
-                        Entity _uuidentity = null;
-                        if (world instanceof ServerLevel _server) {
-                            try {
-                                _uuidentity = _server.getEntity(UUID.fromString(uuid2));
-                            } catch (Exception e) {
-                            }
-                        }
-                        return _uuidentity;
-                    }
-                }.entityFromStringUUID(uuid1, (Level) world);
-                if (!(enemy == null) && enemy.isAlive()) {
-                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                    VexChargeToSlayerProcedure.execute(this, enemy);
-                }
+                if ((Entity) this instanceof OceanizedVexEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_leftSurvivalTick, (int) (sklp1 - 1));
             }
-            if (tickCount % 40 == 15) {
-                if (getY() <= -64) {
-                    push(0, 0.64, 0);
-                } else if (DistFromGroundProcedure.execute(world, this.getX(), this.getY(), this.getZ())) {
-                    push(0, (-0.64), 0);
+            if ((Entity) this instanceof Mob _mobEnt7 && _mobEnt7.isAggressive()) {
+                if ((Entity) this instanceof OceanizedVexEntity animatable)
+                    animatable.setTexture("oceanized_vex_charging");
+            } else {
+                if ((Entity) this instanceof OceanizedVexEntity animatable)
+                    animatable.setTexture("oceanized_vex");
+            }
+        } else {
+            uuid1 = (Entity) this instanceof OceanizedVexEntity _datEntS ? _datEntS.getEntityData().get(DATA_SAYER) : "";
+            enemy = new Object() {
+                Entity entityFromStringUUID(String uuid2, Level world) {
+                    Entity _uuidentity = null;
+                    if (world instanceof ServerLevel _server) {
+                        try {
+                            _uuidentity = _server.getEntity(UUID.fromString(uuid2));
+                        } catch (Exception e) {
+                        }
+                    }
+                    return _uuidentity;
                 }
+            }.entityFromStringUUID(uuid1, (Level) world);
+            if (!(enemy == null) && enemy.isAlive()) {
+                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                VexChargeToSlayerProcedure.execute(this, enemy);
+            }
+        }
+        if (tickCount % 40 == 15) {
+            if (getY() <= -64) {
+                push(0, 0.64, 0);
+            } else if (DistFromGroundProcedure.execute(world, this.getX(), this.getY(), this.getZ())) {
+                push(0, (-0.64), 0);
             }
         }
         this.refreshDimensions();
@@ -406,8 +402,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this == null)
-                return;
             double sanity = 0;
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 0.4), z, 4, 1, 1, 1, 0.1);

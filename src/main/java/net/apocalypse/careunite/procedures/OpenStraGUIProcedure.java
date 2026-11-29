@@ -20,9 +20,9 @@ public class OpenStraGUIProcedure {
 	public static InteractionResult execute(double x, double y, double z, Entity entity) {
 		if (entity == null)
 			return InteractionResult.PASS;
-		if ((entity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.DICTATIONLESS_CHAPTER.get()) : false) {
+		if (entity instanceof LivingEntity _entity && _entity.isHolding(CaerulaArborModItems.DICTATIONLESS_CHAPTER.get())) {
 			return InteractionResult.PASS;
-		} else if ((entity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.DICTATION_CHAPTER.get()) : false) {
+		} else if (entity instanceof LivingEntity _entity && _entity.isHolding(CaerulaArborModItems.DICTATION_CHAPTER.get())) {
 			return InteractionResult.PASS;
 		}
 		if (entity instanceof ServerPlayer _ent) {

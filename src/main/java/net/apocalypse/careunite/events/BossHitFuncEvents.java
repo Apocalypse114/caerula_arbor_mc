@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -36,7 +37,7 @@ public class BossHitFuncEvents {
         if (damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:never_trigger_boss_protection")))) {
 			return;
 		}
-		if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+		if (IsSeabornBossProcedure.execute(entity)) {
 			if (entity.tickCount - (entity instanceof LivingEntity _livEnt ? _livEnt.getLastHurtByMobTimestamp() : 0) < 5) {
 				if (Math.random() < 0.33) {
 					if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

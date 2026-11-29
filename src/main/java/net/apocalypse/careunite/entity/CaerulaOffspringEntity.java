@@ -170,7 +170,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         Entity sourceentity = source.getEntity();
-        if (this != null && sourceentity != null) {
+        if (sourceentity != null) {
             if (!isRemoved()) {
                 if (isAlive()) {
                     boolean success = false;
@@ -222,50 +222,48 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            boolean success = false;
-            if (tickCount % 5 == 0) {
-                final Vec3 _center = new Vec3(x, y, z);
-                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                for (Entity entityiterator : _entfound) {
-                    if (entityiterator == this) {
+        boolean success = false;
+        if (tickCount % 5 == 0) {
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator == this) {
+                    continue;
+                }
+                if (!(entityiterator instanceof Mob)) {
+                    if (!(entityiterator instanceof Player)) {
                         continue;
-                    }
-                    if (!(entityiterator instanceof Mob)) {
-                        if (!(entityiterator instanceof Player)) {
-                            continue;
-                        } else {
-                            if (new Object() {
-                                public boolean checkGamemode(Entity _ent) {
-                                    if (_ent instanceof ServerPlayer _serverPlayer) {
-                                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-                                    }
-                                    return false;
+                    } else {
+                        if (new Object() {
+                            public boolean checkGamemode(Entity _ent) {
+                                if (_ent instanceof ServerPlayer _serverPlayer) {
+                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
                                 }
-                            }.checkGamemode(entityiterator)) {
-                                continue;
+                                return false;
                             }
+                        }.checkGamemode(entityiterator)) {
+                            continue;
                         }
                     }
-                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                        continue;
+                }
+                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                    continue;
+                }
+                if (distanceTo(entityiterator) <= 2) {
+                    if (!world.isClientSide()) {
+                        if (world instanceof ServerLevel serverLevel) {
+                            success = EntitySpawnHelper.spawnCaerulaEntityFromTag(this, serverLevel, x, y, z);
+                        }
                     }
-                    if (distanceTo(entityiterator) <= 2) {
-                        if (!world.isClientSide()) {
-                            if (world instanceof ServerLevel serverLevel) {
-                                success = EntitySpawnHelper.spawnCaerulaEntityFromTag(this, serverLevel, x, y, z);
-                            }
-                        }
-                        if (success) {
-                            if (world instanceof ServerLevel _level)
-                                _level.sendParticles(ParticleTypes.CLOUD, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.1);
-                            if (!level().isClientSide())
-                                discard();
-                            break;
-                        }
+                    if (success) {
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.CLOUD, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.1);
+                        if (!level().isClientSide())
+                            discard();
+                        break;
                     }
                 }
             }

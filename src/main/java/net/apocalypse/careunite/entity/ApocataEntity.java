@@ -148,7 +148,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         Entity sourceentity = source.getEntity();
-        if (this == null || sourceentity == null)
+        if (sourceentity == null)
             return;
         String name = "";
         if (!world.isClientSide()) {
@@ -228,13 +228,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            double dura = 0;
-            dura = (Entity) this instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-            if (dura > 0) {
-                if ((Entity) this instanceof ApocataEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
-            }
+        double dura = 0;
+        dura = (Entity) this instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+        if (dura > 0) {
+            if ((Entity) this instanceof ApocataEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
         }
         this.refreshDimensions();
 	}

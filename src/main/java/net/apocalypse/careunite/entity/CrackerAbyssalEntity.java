@@ -207,7 +207,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         Entity sourceentity = source.getEntity();
-        if (this != null && sourceentity != null) {
+        if (sourceentity != null) {
             double num = 0;
             if (isAlive()) {
                 if (!((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
@@ -292,17 +292,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.SEA_TRAIL_STOP.get() || (world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWN.get()) {
-                if (((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.INVISIBILITY) ? _livEnt.getEffect(MobEffects.INVISIBILITY).getDuration() : 0) <= 5) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20, 0));
-                }
-                if (world instanceof ServerLevel _level)
-                    _level.sendParticles(ParticleTypes.SMOKE, x, (y + 1), z, 4, 0.4, 2, 0.4, 0.01);
+        if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.SEA_TRAIL_STOP.get() || (world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.SEA_TRAIL_GROWN.get()) {
+            if (((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.INVISIBILITY) ? _livEnt.getEffect(MobEffects.INVISIBILITY).getDuration() : 0) <= 5) {
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20, 0));
             }
-            SeabornRidePolarProcedure.execute(world, x, y, z, this);
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.SMOKE, x, (y + 1), z, 4, 0.4, 2, 0.4, 0.01);
         }
+        SeabornRidePolarProcedure.execute(world, x, y, z, this);
         this.refreshDimensions();
 	}
 

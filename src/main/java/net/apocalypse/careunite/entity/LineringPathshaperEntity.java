@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.core.animation.RawAnimation;
@@ -59,7 +60,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.nbt.CompoundTag;
 
-import net.apocalypse.careunite.procedures.IsNotFakeDyingProcedure;
 import net.apocalypse.careunite.procedures.IgniteRouteshaperProcedure;
 import net.apocalypse.careunite.procedures.BoostFracsProcedure;
 import net.apocalypse.careunite.procedures.AssembleFactalsProcedure;
@@ -133,8 +133,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = LineringPathshaperEntity.this.getZ();
 				Entity entity = LineringPathshaperEntity.this;
 				Level world = LineringPathshaperEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 			@Override
 			public boolean canContinueToUse() {
@@ -143,8 +143,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = LineringPathshaperEntity.this.getZ();
 				Entity entity = LineringPathshaperEntity.this;
 				Level world = LineringPathshaperEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 		});
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));

@@ -261,10 +261,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if (this != null) {
-            if ((Entity) this instanceof ReaperPetEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_state, 0);
-        }
+        if ((Entity) this instanceof ReaperPetEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_state, 0);
         if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
@@ -410,60 +408,58 @@ if (!_entity.level().isClientSide())
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity owner = null;
-            Entity enemy = null;
-            double angle = 0;
-            double atk = 0;
-            if (((Entity) this instanceof ReaperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_state) : 0) == 2) {
-                Mob _entity = (Mob) this;
+        Entity owner = null;
+        Entity enemy = null;
+        double angle = 0;
+        double atk = 0;
+        if (((Entity) this instanceof ReaperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_state) : 0) == 2) {
+            Mob _entity = (Mob) this;
+            _entity.setTarget(null);
+        }
+        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+            if ((Entity) this instanceof Mob _entity)
                 _entity.setTarget(null);
-            }
-            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
-                if ((Entity) this instanceof Mob _entity)
-                    _entity.setTarget(null);
-            }
-            if (tickCount % 15 == 0) {
-                if (!(enemy == null) && enemy.isAlive() && isAlive()) {
-                    if (!(owner == null)) {
-                        if (owner instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.BOOST_OF_SILENCE.get(), 20, 0));
+        }
+        if (tickCount % 15 == 0) {
+            if (!(enemy == null) && enemy.isAlive() && isAlive()) {
+                if (!(owner == null)) {
+                    if (owner instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.BOOST_OF_SILENCE.get(), 20, 0));
+                }
+                LivingEntity _livingEntity12 = (LivingEntity) this;
+                atk = _livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                for (int index0 = 0; index0 < 120; index0++) {
+                    angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 4 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
+                }
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (!(entityiterator instanceof LivingEntity)) {
+                        continue;
                     }
-                    LivingEntity _livingEntity12 = (LivingEntity) this;
-                    atk = _livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                    for (int index0 = 0; index0 < 120; index0++) {
-                        angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                        if (world instanceof ServerLevel _level)
-                            _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 4 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
+                    if (entityiterator == this) {
+                        continue;
                     }
-                    final Vec3 _center = new Vec3(x, y, z);
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if (!(entityiterator instanceof LivingEntity)) {
+                    if (IsSameTeamProcedure.execute(this, entityiterator)) {
+                        continue;
+                    }
+                    if (!(entityiterator instanceof Monster)) {
+                        if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == owner || enemy == entityiterator)) {
                             continue;
                         }
-                        if (entityiterator == this) {
-                            continue;
-                        }
-                        if (IsSameTeamProcedure.execute(this, entityiterator)) {
-                            continue;
-                        }
-                        if (!(entityiterator instanceof Monster)) {
-                            if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == owner || enemy == entityiterator)) {
-                                continue;
+                    }
+                    if (distanceTo(entityiterator) <= 4) {
+                        if (owner == entityiterator) {
+                            RevivesPlayerSanityProcedure.execute(owner, atk * 0.6);
+                            if(owner instanceof LivingEntity living){
+                                living.heal((float) atk);
                             }
-                        }
-                        if (distanceTo(entityiterator) <= 4) {
-                            if (owner == entityiterator) {
-                                RevivesPlayerSanityProcedure.execute(owner, atk * 12);
-                                if(owner instanceof LivingEntity living){
-                                    living.heal((float) atk);
-                                }
-                            } else {
-                                DeductPlayerSanityProcedure.execute(entityiterator, atk * 0.6);
-                            }
+                        } else {
+                            DeductPlayerSanityProcedure.execute(entityiterator, atk * 0.6);
                         }
                     }
                 }

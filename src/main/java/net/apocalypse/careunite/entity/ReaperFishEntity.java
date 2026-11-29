@@ -221,15 +221,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(40);
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-                _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                                ? _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                                : 0) + 6));
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(40);
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+            _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                            ? _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                            : 0) + 6));
         return retval;
 	}
 
@@ -259,57 +257,55 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double angle;
-            double cTick;
-            boolean isCharging;
-            if (!(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && tickCount % 20 == 0) {
-                if ((Entity) this instanceof Mob _mobEnt3 && _mobEnt3.isAggressive() && isAlive()) {
-                    for (int index0 = 0; index0 < 120; index0++) {
-                        angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                        if (world instanceof ServerLevel _level)
-                            _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 5 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
-                    }
-                    final Vec3 _center = new Vec3(x, y, z);
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) < 5) {
-                            if (!(entityiterator == this)) {
-                                DeductPlayerSanityProcedure.execute(entityiterator,
-                                        (_mobEnt3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _mobEnt3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.6);
-                            }
+        double angle;
+        double cTick;
+        boolean isCharging;
+        if (!(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && tickCount % 20 == 0) {
+            if ((Entity) this instanceof Mob _mobEnt3 && _mobEnt3.isAggressive() && isAlive()) {
+                for (int index0 = 0; index0 < 120; index0++) {
+                    angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + 5 * Math.sin(angle)), y, (z + 4 * Math.cos(angle)), 8, 0.1, 0.1, 0.1, 0.2);
+                }
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) < 5) {
+                        if (!(entityiterator == this)) {
+                            DeductPlayerSanityProcedure.execute(entityiterator,
+                                    (_mobEnt3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _mobEnt3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.6);
                         }
                     }
-                    hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)),
-                            (float) ((_mobEnt3.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _mobEnt3.getAttribute(Attributes.MAX_HEALTH).getValue() : 0) * 0.01));
                 }
+                hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)),
+                        (float) ((_mobEnt3.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _mobEnt3.getAttribute(Attributes.MAX_HEALTH).getValue() : 0) * 0.01));
             }
-            isCharging = (Entity) this instanceof ReaperFishEntity _datEntL14 && _datEntL14.getEntityData().get(DATA_IS_CHARGING);
-            cTick = (Entity) this instanceof ReaperFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGE_TICK) : 0;
-            if (cTick > 0) {
+        }
+        isCharging = (Entity) this instanceof ReaperFishEntity _datEntL14 && _datEntL14.getEntityData().get(DATA_IS_CHARGING);
+        cTick = (Entity) this instanceof ReaperFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGE_TICK) : 0;
+        if (cTick > 0) {
+            if ((Entity) this instanceof ReaperFishEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_CHARGE_TICK, (int) (cTick - 1));
+        }
+        if ((Entity) this instanceof Mob _mobEnt17 && _mobEnt17.isAggressive()) {
+            if (!isCharging && cTick <= 0) {
                 if ((Entity) this instanceof ReaperFishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_CHARGE_TICK, (int) (cTick - 1));
-            }
-            if ((Entity) this instanceof Mob _mobEnt17 && _mobEnt17.isAggressive()) {
-                if (!isCharging && cTick <= 0) {
-                    if ((Entity) this instanceof ReaperFishEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_CHARGE_TICK, 200);
-                    if ((Entity) this instanceof ReaperFishEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_IS_CHARGING, true);
-                    if (!world.isClientSide()) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:reaper_angry")), SoundSource.HOSTILE, (float) 1.5, 1);
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:reaper_angry")), SoundSource.HOSTILE, (float) 1.5, 1, false);
-                            }
+                    _datEntSetI.getEntityData().set(DATA_CHARGE_TICK, 200);
+                if ((Entity) this instanceof ReaperFishEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_IS_CHARGING, true);
+                if (!world.isClientSide()) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:reaper_angry")), SoundSource.HOSTILE, (float) 1.5, 1);
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:reaper_angry")), SoundSource.HOSTILE, (float) 1.5, 1, false);
                         }
                     }
                 }
-            } else {
-                if ((Entity) this instanceof ReaperFishEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_IS_CHARGING, false);
             }
+        } else {
+            if ((Entity) this instanceof ReaperFishEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_IS_CHARGING, false);
         }
         this.refreshDimensions();
 	}

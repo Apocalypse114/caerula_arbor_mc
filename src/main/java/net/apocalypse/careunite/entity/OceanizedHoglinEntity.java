@@ -164,7 +164,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 14) return false;
 		lastAttackTick = this.tickCount;
         LevelAccessor world = this.level();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             CaerulaArborMod.queueServerWork(9, () -> {
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 3) {
@@ -214,18 +214,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-                _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(8);
-            if (Math.random() <= 0.15) {
-                if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                    _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE)
-                            .setBaseValue((1.25 * ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)));
-                if ((Entity) this instanceof OceanizedHoglinEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_isNetherite, true);
-                if ((Entity) this instanceof OceanizedHoglinEntity animatable)
-                    animatable.setTexture("oceanized_hoglin_netherite");
-            }
+        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+            _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(8);
+        if (Math.random() <= 0.15) {
+            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE)
+                        .setBaseValue((1.25 * ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)));
+            if ((Entity) this instanceof OceanizedHoglinEntity _datEntSetL)
+                _datEntSetL.getEntityData().set(DATA_isNetherite, true);
+            if ((Entity) this instanceof OceanizedHoglinEntity animatable)
+                animatable.setTexture("oceanized_hoglin_netherite");
         }
         return retval;
 	}
@@ -249,30 +247,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            Entity passenger = null;
-            double myH = 0;
-            double myMaxH = 0;
-            double hisH = 0;
-            double hisMaxH = 0;
-            double perc = 0;
-            if (isVehicle() && isAlive()) {
-                passenger = getControllingPassenger();
-                if (!(passenger == null) && passenger.isAlive()) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 2, false, false));
-                    myH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
-                    hisH = passenger instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
-                    myMaxH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
-                    hisMaxH = passenger instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
-                    if (hisMaxH <= myMaxH && hisH > 0) {
-                        perc = (myH + hisH) / (myMaxH + hisMaxH);
-                        if (hisMaxH * perc > hisH) {
-                            if ((Entity) this instanceof LivingEntity _entity)
-                                _entity.setHealth((float) (myMaxH * perc));
-                            if (passenger instanceof LivingEntity _entity)
-                                _entity.setHealth((float) (hisMaxH * perc));
-                        }
+        Entity passenger = null;
+        double myH = 0;
+        double myMaxH = 0;
+        double hisH = 0;
+        double hisMaxH = 0;
+        double perc = 0;
+        if (isVehicle() && isAlive()) {
+            passenger = getControllingPassenger();
+            if (!(passenger == null) && passenger.isAlive()) {
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 2, false, false));
+                myH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
+                hisH = passenger instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
+                myMaxH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+                hisMaxH = passenger instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+                if (hisMaxH <= myMaxH && hisH > 0) {
+                    perc = (myH + hisH) / (myMaxH + hisMaxH);
+                    if (hisMaxH * perc > hisH) {
+                        if ((Entity) this instanceof LivingEntity _entity)
+                            _entity.setHealth((float) (myMaxH * perc));
+                        if (passenger instanceof LivingEntity _entity)
+                            _entity.setHealth((float) (hisMaxH * perc));
                     }
                 }
             }

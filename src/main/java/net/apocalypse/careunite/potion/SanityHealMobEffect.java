@@ -2,18 +2,17 @@
 package net.apocalypse.careunite.potion;
 
 import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
-import net.minecraft.client.gui.GuiGraphics;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class SanityHealMobEffect extends MobEffect {
 	public SanityHealMobEffect() {
@@ -35,7 +34,7 @@ public class SanityHealMobEffect extends MobEffect {
 	public void applyEffectTick(LivingEntity entity, int amplifier) {
         if (entity == null)
             return;
-        RevivesPlayerSanityProcedure.execute(entity, 100 * ((double) amplifier + 1));
+        RevivesPlayerSanityProcedure.execute(entity, 5 * ((double) amplifier + 1));
     }
 
 	@Override

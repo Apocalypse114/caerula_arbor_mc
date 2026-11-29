@@ -273,7 +273,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 double x = this.getX();
                 double y = this.getY();
                 double z = this.getZ();
-                if (pEntity == null || this == null)
+                if (pEntity == null)
                     return;
                 double damage = 0;
                 damage = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
@@ -353,71 +353,67 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp = 0;
-            double atk = 0;
-            double dura = 0;
-            double base = 0;
-            if (!world.isClientSide()) {
-                base = GetBaseHeldProcedure.execute(this, false, 0);
-                if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+        Entity enemy = null;
+        double sklp = 0;
+        double atk = 0;
+        double dura = 0;
+        double base = 0;
+        if (!world.isClientSide()) {
+            base = GetBaseHeldProcedure.execute(this, false, 0);
+            if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+        }
+        if (isAlive()) {
+            if (base > 0) {
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 5, (int) (base - 1), false, false));
             }
-            if (isAlive()) {
-                if (base > 0) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 5, (int) (base - 1), false, false));
-                }
-                dura = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-                if (dura > 0) {
-                    if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
-                }
-                sklp = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (sklp > -400) {
-                    if (sklp > 0) {
-                        if (sklp % 5 == 2) {
-                            LivingEntity _livingEntity8 = (LivingEntity) this;
-                            atk = _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                            if (this != null) {
-                                double damage = 0;
-                                double r = 0;
-                                r = 6;
-                                damage = 0.4 * atk;
-                                final Vec3 _center = new Vec3(x, y, z);
-                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                for (Entity entityiterator : _entfound) {
-                                    if (!(entityiterator instanceof LivingEntity)) {
-                                        continue;
-                                    }
-                                    if (entityiterator == this) {
-                                        continue;
-                                    }
-                                    if (EnemyTargets.forAlchemy(entityiterator, this) && distanceTo(entityiterator) <= r) {
-                                        invulnerableTime = 0;
-                                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this), (float) damage);
-                                    }
-                                }
+            dura = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            if (dura > 0) {
+                if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+            }
+            sklp = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (sklp > -400) {
+                if (sklp > 0) {
+                    if (sklp % 5 == 2) {
+                        LivingEntity _livingEntity8 = (LivingEntity) this;
+                        atk = _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                        double damage = 0;
+                        double r = 0;
+                        r = 6;
+                        damage = 0.4 * atk;
+                        final Vec3 _center = new Vec3(x, y, z);
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * r) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (!(entityiterator instanceof LivingEntity)) {
+                                continue;
                             }
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1,
-                                            (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
-                                }
+                            if (entityiterator == this) {
+                                continue;
+                            }
+                            if (EnemyTargets.forAlchemy(entityiterator, this) && distanceTo(entityiterator) <= r) {
+                                invulnerableTime = 0;
+                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this), (float) damage);
+                            }
+                        }
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                             }
                         }
                     }
+                }
+                if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+            } else {
+                if (!(enemy == null) && enemy.isAlive() && base > 4 && distanceTo(enemy) <= 5.5) {
                     if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
-                } else {
-                    if (!(enemy == null) && enemy.isAlive() && base > 4 && distanceTo(enemy) <= 5.5) {
-                        if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
-                    }
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
                 }
             }
         }

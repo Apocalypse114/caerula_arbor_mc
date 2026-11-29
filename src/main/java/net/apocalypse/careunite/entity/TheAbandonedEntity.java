@@ -196,69 +196,67 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double sklp = 0;
-            Entity enemy = null;
-            sklp = (Entity) this instanceof TheAbandonedEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-            if (sklp > 0) {
+        double sklp = 0;
+        Entity enemy = null;
+        sklp = (Entity) this instanceof TheAbandonedEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+        if (sklp > 0) {
+            if ((Entity) this instanceof TheAbandonedEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+        } else {
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 7) {
                 if ((Entity) this instanceof TheAbandonedEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
-            } else {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 7) {
-                    if ((Entity) this instanceof TheAbandonedEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, 100);
-                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + enemy.getBbHeight()), (enemy.getZ())));
-                    if (this instanceof TheAbandonedEntity) {
-                        ((TheAbandonedEntity) this).setAnimation("animation.the_abandoned.shoot");
-                    }
-                    CaerulaArborMod.queueServerWork(23, () -> {
-                        if (isAlive()) {
-                            new Object() {
-                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.shoot")), SoundSource.HOSTILE, 1, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.shoot")), SoundSource.HOSTILE, 1, 1, false);
-                                        }
-                                    }
-                                    Entity _shootFrom = TheAbandonedEntity.this;
-                                    Level projectileLevel = _shootFrom.level();
-                                    if (!projectileLevel.isClientSide()) {
-                                        LivingEntity _livingEntity15 = (LivingEntity) TheAbandonedEntity.this;
-                                        Projectile _entityToSpawn = new Object() {
-                                            public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
-                                                AbstractArrow entityToSpawn = new AbandonedShootEntity(CaerulaArborModEntities.ABANDONED_SHOOT.get(), level);
-                                                entityToSpawn.setOwner(shooter);
-                                                entityToSpawn.setBaseDamage(damage);
-                                                entityToSpawn.setKnockback(knockback);
-                                                entityToSpawn.setSilent(true);
-                                                return entityToSpawn;
-                                            }
-                                        }.getArrow(projectileLevel, (Entity) TheAbandonedEntity.this,
-                                                (float) ((_livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
-                                                        ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
-                                                        : 0) * 0.85),
-                                                0);
-                                        _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
-                                        _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, (float) 1.25, 2);
-                                        projectileLevel.addFreshEntity(_entityToSpawn);
-                                    }
-                                    final int tick2 = ticks;
-                                    CaerulaArborMod.queueServerWork(tick2, () -> {
-                                        if (timedlooptotal > timedloopiterator + 1) {
-                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                        }
-                                    });
-                                }
-                            }.timedLoop(0, 3, 1);
-                        }
-                    });
+                    _datEntSetI.getEntityData().set(DATA_skillp, 100);
+                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + enemy.getBbHeight()), (enemy.getZ())));
+                if (this instanceof TheAbandonedEntity) {
+                    ((TheAbandonedEntity) this).setAnimation("animation.the_abandoned.shoot");
                 }
+                CaerulaArborMod.queueServerWork(23, () -> {
+                    if (isAlive()) {
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.shoot")), SoundSource.HOSTILE, 1, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.shoot")), SoundSource.HOSTILE, 1, 1, false);
+                                    }
+                                }
+                                Entity _shootFrom = TheAbandonedEntity.this;
+                                Level projectileLevel = _shootFrom.level();
+                                if (!projectileLevel.isClientSide()) {
+                                    LivingEntity _livingEntity15 = (LivingEntity) TheAbandonedEntity.this;
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
+                                            AbstractArrow entityToSpawn = new AbandonedShootEntity(CaerulaArborModEntities.ABANDONED_SHOOT.get(), level);
+                                            entityToSpawn.setOwner(shooter);
+                                            entityToSpawn.setBaseDamage(damage);
+                                            entityToSpawn.setKnockback(knockback);
+                                            entityToSpawn.setSilent(true);
+                                            return entityToSpawn;
+                                        }
+                                    }.getArrow(projectileLevel, (Entity) TheAbandonedEntity.this,
+                                            (float) ((_livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
+                                                    ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue()
+                                                    : 0) * 0.85),
+                                            0);
+                                    _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
+                                    _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, (float) 1.25, 2);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                                final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 3, 1);
+                    }
+                });
             }
-            SeabornRidePolarProcedure.execute(world, x, y, z, this);
         }
+        SeabornRidePolarProcedure.execute(world, x, y, z, this);
         this.refreshDimensions();
 	}
 

@@ -36,7 +36,7 @@ public class CaramelBiscuitItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 640, 13, false, false));
-            RevivesPlayerSanityProcedure.execute(entity, 25);
+            RevivesPlayerSanityProcedure.execute(entity, 1.25);
         }
         return retval;
 	}

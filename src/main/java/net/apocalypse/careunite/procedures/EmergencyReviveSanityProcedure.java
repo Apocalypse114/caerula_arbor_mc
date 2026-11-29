@@ -32,9 +32,9 @@ public class EmergencyReviveSanityProcedure {
                     continue;
                 }
                 if (entityiterator instanceof Player) {
-                    RevivesPlayerSanityProcedure.execute(entityiterator, 20);
+                    RevivesPlayerSanityProcedure.execute(entityiterator, 1);
                 } else {
-                    RevivesPlayerSanityProcedure.execute(entityiterator, 10);
+                    RevivesPlayerSanityProcedure.execute(entityiterator, 0.5);
                 }
             }
             for (int index0 = 0; index0 < 120; index0++) {

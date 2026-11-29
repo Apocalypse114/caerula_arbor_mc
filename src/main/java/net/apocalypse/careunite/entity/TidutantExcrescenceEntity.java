@@ -167,17 +167,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            if (isAlive()) {
-                if ((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
-                    if ((Entity) this instanceof TidutantExcrescenceEntity _datEntSetI) {
-                        _datEntSetI.getEntityData().set(DATA_mute_time,
-                                _datEntSetI.hasEffect(CaerulaArborModMobEffects.MUTE.get()) ? _datEntSetI.getEffect(CaerulaArborModMobEffects.MUTE.get()).getDuration() : 0);
-                    }
-                } else if (((Entity) this instanceof TidutantExcrescenceEntity _datEntI ? _datEntI.getEntityData().get(DATA_mute_time) : 0) == 1) {
-                    if ((Entity) this instanceof TidutantExcrescenceEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_mute_time, 0);
+        if (isAlive()) {
+            if ((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
+                if ((Entity) this instanceof TidutantExcrescenceEntity _datEntSetI) {
+                    _datEntSetI.getEntityData().set(DATA_mute_time,
+                            _datEntSetI.hasEffect(CaerulaArborModMobEffects.MUTE.get()) ? _datEntSetI.getEffect(CaerulaArborModMobEffects.MUTE.get()).getDuration() : 0);
                 }
+            } else if (((Entity) this instanceof TidutantExcrescenceEntity _datEntI ? _datEntI.getEntityData().get(DATA_mute_time) : 0) == 1) {
+                if ((Entity) this instanceof TidutantExcrescenceEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_mute_time, 0);
             }
         }
         this.refreshDimensions();
@@ -242,8 +240,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this == null)
-                return;
             if (ModGriefSettingsProcedure.execute(world)) {
                 if (((Entity) this instanceof TidutantExcrescenceEntity _datEntI ? _datEntI.getEntityData().get(DATA_mute_time) : 0) <= 0) {
                     if (CaerulaArborModBlocks.SEA_TRAIL_INIT.get().defaultBlockState().canSurvive(world, BlockPos.containing(x, y, z)) && !(world.getBlockFloorHeight(BlockPos.containing(x, y, z)) > 0)) {

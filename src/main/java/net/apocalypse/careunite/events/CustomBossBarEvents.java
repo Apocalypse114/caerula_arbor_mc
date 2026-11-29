@@ -34,6 +34,7 @@ public class CustomBossBarEvents {
     public static final ResourceLocation QUINTUS = new ResourceLocation("caerula_arbor_reunite:textures/screens/quintus_bossbar.png");
     public static final ResourceLocation T_BISHOP = new ResourceLocation("caerula_arbor_reunite:textures/screens/tidelinked_bishop_bossbar.png");
     public static final ResourceLocation T_IMMORTAL = new ResourceLocation("caerula_arbor_reunite:textures/screens/tidelinked_immortal_bossbar.png");
+    public static final ResourceLocation T_ARCHON = new ResourceLocation("caerula_arbor_reunite:textures/screens/tidelinked_archon_bossbar.png");
     public static final ResourceLocation HIGHMORE = new ResourceLocation("caerula_arbor_reunite:textures/screens/highmore_bossbar.png");
     public static final ResourceLocation IZUMIK = new ResourceLocation("caerula_arbor_reunite:textures/screens/izumik_bossbar.png");
     public static final ResourceLocation MARTUS = new ResourceLocation("caerula_arbor_reunite:textures/screens/martus_bossbar.png");
@@ -66,6 +67,7 @@ public class CustomBossBarEvents {
     public static final BossBarRenderContext CONTEXT_QUINTUS = BossBarRenderContext.of(QUINTUS).frame(182,14).bar(180,4,1,6).offset(-11, 2);
     public static final BossBarRenderContext CONTEXT_TIDELINKED_BISHOP = BossBarRenderContext.of(T_BISHOP).frame(182,12).bar(180,4,1,4).offset(-3, -8).color(0xDCE4CE);
     public static final BossBarRenderContext CONTEXT_TIDELINKED_IMMORTAL = BossBarRenderContext.of(T_IMMORTAL).frame(182,16).bar(180,5,1,6).offset(-6, -9).color(0xC7DCE0);
+    public static final BossBarRenderContext CONTEXT_TIDELINKED_ARCHON = BossBarRenderContext.of(T_ARCHON).frame(182,16).bar(180,5,1,6).offset(-6, -9).color(0xDDD607);
     public static final BossBarRenderContext CONTEXT_HIGHMORE = BossBarRenderContext.of(HIGHMORE).frame(182,19).bar(180,3,1,5).offset(-9, 4).color(0xFEBC9C);
     public static final BossBarRenderContext CONTEXT_IZUMIK = BossBarRenderContext.of(IZUMIK).frame(188,26).bar(180,3,4,11).offset(-12, 5).color(0xF1F1F9);
     public static final BossBarRenderContext CONTEXT_MARTUS = BossBarRenderContext.of(MARTUS).frame(186,22).bar(180,3,1,13).offset(-12, -8);
@@ -150,8 +152,9 @@ public class CustomBossBarEvents {
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.route_shaper", CONTEXT_PATHSHAPER));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.lingering_pathshaper", CONTEXT_LINGERING));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.bishop_fish", CONTEXT_QUINTUS));
-        INDEX.add(Pair.of("entity.caerula_arbor_reunite.tide_bishop", CONTEXT_TIDELINKED_BISHOP));
-        INDEX.add(Pair.of("entity.caerula_arbor_reunite.tide_deathrepeller", CONTEXT_TIDELINKED_IMMORTAL));
+        INDEX.add(Pair.of("entity.caerula_arbor_reunite.tidelinked_bishop", CONTEXT_TIDELINKED_BISHOP));
+        INDEX.add(Pair.of("entity.caerula_arbor_reunite.tidelinked_immortal", CONTEXT_TIDELINKED_IMMORTAL));
+        INDEX.add(Pair.of("entity.caerula_arbor_reunite.tidelinked_archon", CONTEXT_TIDELINKED_ARCHON));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.highmore",CONTEXT_HIGHMORE));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.the_last_knight",CONTEXT_TIDE_HUNT));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.martus",CONTEXT_MARTUS));

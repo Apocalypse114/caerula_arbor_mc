@@ -188,19 +188,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-                _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                                ? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                                : 0) + 8));
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-                _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.05);
-            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity3.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(50);
-            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity4.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(12);
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+            _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                            ? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                            : 0) + 8));
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+            _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.05);
+        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity3.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(50);
+        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity4.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(12);
         return retval;
 	}
 
@@ -307,152 +305,144 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp1 = 0;
-            double dura = 0;
-            if (this != null) {
-                double perc = 0;
-                perc = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-                if (perc < 0.25) {
-                    if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
-                        animatable.setTexture("complex_chitin_golem_3");
-                } else if (perc < 0.5) {
-                    if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
-                        animatable.setTexture("complex_chitin_golem_2");
-                } else if (perc < 0.75) {
-                    if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
-                        animatable.setTexture("complex_chitin_golem_1");
-                } else {
-                    if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
-                        animatable.setTexture("complex_chitin_golem");
+        Entity enemy = null;
+        double sklp1 = 0;
+        double dura = 0;
+        double perc = 0;
+        perc = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+        if (perc < 0.25) {
+            if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
+                animatable.setTexture("complex_chitin_golem_3");
+        } else if (perc < 0.5) {
+            if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
+                animatable.setTexture("complex_chitin_golem_2");
+        } else if (perc < 0.75) {
+            if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
+                animatable.setTexture("complex_chitin_golem_1");
+        } else {
+            if ((Entity) this instanceof ComplexChitinGolemEntity animatable)
+                animatable.setTexture("complex_chitin_golem");
+        }
+        if (isAlive()) {
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+            boolean root = false;
+            double rx = 0;
+            double rz = 0;
+            double dist = 0;
+            double dist1 = 0;
+            root = (Entity) this instanceof ComplexChitinGolemEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_rooted);
+            if (!root) {
+                if (!(getDisplayName().getString()).equals(getType().getDescription().getString())) {
+                    if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI1)
+                        _datEntSetI1.getEntityData().set(DATA_rootX, (int) Math.round(x));
+                    if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI1)
+                        _datEntSetI1.getEntityData().set(DATA_rootZ, (int) Math.round(z));
+                    if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_rooted, true);
+                    CaerulaArborMod.LOGGER.info(("Complex Chitin Golem " + getDisplayName().getString() + "has recognize x:" + Math.round(x) + " z:" + Math.round(z) + " as base"));
                 }
-            }
-            if (isAlive()) {
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
-                if (this != null) {
-                    boolean root = false;
-                    double rx = 0;
-                    double rz = 0;
-                    double dist = 0;
-                    double dist1 = 0;
-                    root = (Entity) this instanceof ComplexChitinGolemEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_rooted);
-                    if (!root) {
-                        if (!(getDisplayName().getString()).equals(getType().getDescription().getString())) {
-                            if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI1)
-                                _datEntSetI1.getEntityData().set(DATA_rootX, (int) Math.round(x));
-                            if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI1)
-                                _datEntSetI1.getEntityData().set(DATA_rootZ, (int) Math.round(z));
-                            if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetL)
-                                _datEntSetL.getEntityData().set(DATA_rooted, true);
-                            CaerulaArborMod.LOGGER.info(("Complex Chitin Golem " + getDisplayName().getString() + "has recognize x:" + Math.round(x) + " z:" + Math.round(z) + " as base"));
-                        }
-                    } else {
-                        if (Math.random() < 0.01) {
-                            Mob _mobEnt8 = (Mob) this;
-                            if (!_mobEnt8.isAggressive()) {
-                                rx = x - ((Entity) this instanceof ComplexChitinGolemEntity _datEntI1 ? _datEntI1.getEntityData().get(DATA_rootX) : 0);
-                                rz = z - ((Entity) this instanceof ComplexChitinGolemEntity _datEntI1 ? _datEntI1.getEntityData().get(DATA_rootZ) : 0);
-                                dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
-                                if (dist >= 24) {
-                                    dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
-                                    Mob _entity1 = (Mob) this;
-                                    _entity1.getNavigation().moveTo(x - rx * dist1 / dist, y, z - rz * dist1 / dist, 1);
-                                }
-                            }
+            } else {
+                if (Math.random() < 0.01) {
+                    Mob _mobEnt8 = (Mob) this;
+                    if (!_mobEnt8.isAggressive()) {
+                        rx = x - ((Entity) this instanceof ComplexChitinGolemEntity _datEntI1 ? _datEntI1.getEntityData().get(DATA_rootX) : 0);
+                        rz = z - ((Entity) this instanceof ComplexChitinGolemEntity _datEntI1 ? _datEntI1.getEntityData().get(DATA_rootZ) : 0);
+                        dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
+                        if (dist >= 24) {
+                            dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
+                            Mob _entity1 = (Mob) this;
+                            _entity1.getNavigation().moveTo(x - rx * dist1 / dist, y, z - rz * dist1 / dist, 1);
                         }
                     }
                 }
-                sklp1 = (Entity) this instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                dura = (Entity) this instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (dura > 0) {
-                    if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
-                }
-                if (sklp1 > 0) {
-                    if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
-                } else {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if (distanceTo(enemy) <= 5 && dura < 1) {
-                            if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_duration, 110);
-                            if (this instanceof ComplexChitinGolemEntity) {
-                                ((ComplexChitinGolemEntity) this).setAnimation("animation.complex_chitin_golem.spin");
+            }
+            sklp1 = (Entity) this instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            dura = (Entity) this instanceof ComplexChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (dura > 0) {
+                if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+            }
+            if (sklp1 > 0) {
+                if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
+            } else {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if (distanceTo(enemy) <= 5 && dura < 1) {
+                        if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 110);
+                        if (this instanceof ComplexChitinGolemEntity) {
+                            ((ComplexChitinGolemEntity) this).setAnimation("animation.complex_chitin_golem.spin");
+                        }
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 9, false, false));
+                        if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp, 400);
+                        CaerulaArborMod.queueServerWork(6, () -> {
+                            if (isAlive()) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.extend")), SoundSource.NEUTRAL, 2, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.extend")), SoundSource.NEUTRAL, 2, 1, false);
+                                    }
+                                }
                             }
-                            LivingEntity _entity = (LivingEntity) this;
-                            if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 110, 9, false, false));
-                            if ((Entity) this instanceof ComplexChitinGolemEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, 400);
-                            CaerulaArborMod.queueServerWork(6, () -> {
-                                if (isAlive()) {
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.extend")), SoundSource.NEUTRAL, 2, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.extend")), SoundSource.NEUTRAL, 2, 1, false);
-                                        }
+                        });
+                        CaerulaArborMod.queueServerWork(13, () -> {
+                            if (isAlive()) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1, false);
                                     }
                                 }
-                            });
-                            CaerulaArborMod.queueServerWork(13, () -> {
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(20, () -> {
+                            if (isAlive()) {
+                                if (!_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 0, false, false));
+                            }
+                        });
+                        for (int index0 = 0; index0 < 16; index0++) {
+                            CaerulaArborMod.queueServerWork(index0 * 3 + 26, () -> {
                                 if (isAlive()) {
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1, false);
-                                        }
-                                    }
-                                }
-                            });
-                            CaerulaArborMod.queueServerWork(20, () -> {
-                                if (isAlive()) {
-                                    if (!_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 0, false, false));
-                                }
-                            });
-                            for (int index0 = 0; index0 < 16; index0++) {
-                                CaerulaArborMod.queueServerWork(index0 * 3 + 26, () -> {
-                                    if (isAlive()) {
-                                        if (this == null)
-                                            return;
-                                        double damage = 0;
-                                        final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));
-                                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                        for (Entity entityiterator : _entfound) {
-                                            if (!(entityiterator instanceof Monster)) {
-                                                if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
-                                                    continue;
-                                                }
-                                            }
-                                            if (entityiterator == this) {
+                                    double damage = 0;
+                                    final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));
+                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                    for (Entity entityiterator : _entfound) {
+                                        if (!(entityiterator instanceof Monster)) {
+                                            if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
                                                 continue;
                                             }
-                                            if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
-                                                damage = ((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.75;
-                                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:golem_attack"))), this),
-                                                        (float) damage);
-                                            }
                                         }
-                                    }
-                                });
-                            }
-                            CaerulaArborMod.queueServerWork(90, () -> {
-                                if (isAlive()) {
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1, false);
+                                        if (entityiterator == this) {
+                                            continue;
+                                        }
+                                        if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
+                                            damage = ((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.75;
+                                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:golem_attack"))), this),
+                                                    (float) damage);
                                         }
                                     }
                                 }
                             });
                         }
+                        CaerulaArborMod.queueServerWork(90, () -> {
+                            if (isAlive()) {
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.piston.contract")), SoundSource.NEUTRAL, 2, 1, false);
+                                    }
+                                }
+                            }
+                        });
                     }
                 }
             }

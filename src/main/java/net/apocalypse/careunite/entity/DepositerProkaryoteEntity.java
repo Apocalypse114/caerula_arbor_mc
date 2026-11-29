@@ -300,8 +300,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this == null)
-                return;
             if (ModGriefSettingsProcedure.execute(world)) {
                 if ((world.getBlockState(BlockPos.containing(x, y, z))).canBeReplaced()) {
 BlockPos _bp = BlockPos.containing(x, y, z);

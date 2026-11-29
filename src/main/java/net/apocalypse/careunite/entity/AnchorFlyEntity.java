@@ -93,7 +93,7 @@ public class AnchorFlyEntity extends AbstractArrow implements ItemSupplier {
         double z = this.getZ();
         Entity entity = entityHitResult.getEntity();
         Entity sourceentity = this.getOwner();
-        if (entity == null || this == null || sourceentity == null)
+        if (entity == null || sourceentity == null)
             return;
         double perc = 0;
         if (!(entity == sourceentity)) {
@@ -157,7 +157,7 @@ if (sourceentity instanceof LivingEntity _entity)
         double y = blockHitResult.getBlockPos().getY();
         double z = blockHitResult.getBlockPos().getZ();
         Entity entity = this.getOwner();
-        if (entity == null || this == null)
+        if (entity == null)
             return;
         double perc = 0;
         perc = (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
@@ -212,7 +212,7 @@ if (sourceentity instanceof LivingEntity _entity)
         double y = this.getY();
         double z = this.getZ();
         Entity entity = this.getOwner();
-        if (entity != null && this != null) {
+        if (entity != null) {
             double perc = 0;
             if (tickCount >= 160) {
                 perc = (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);

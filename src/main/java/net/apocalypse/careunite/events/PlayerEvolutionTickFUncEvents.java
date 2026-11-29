@@ -38,7 +38,7 @@ public class PlayerEvolutionTickFUncEvents {
                 }
 			}
 			if (Nexus.REG_SANITY.isSelected(entity)) {
-				RevivesPlayerSanityProcedure.execute(entity, 1);
+				RevivesPlayerSanityProcedure.execute(entity, 0.05);
 			}
 			if (tickCount % 10 == 0) {
 				if (Nexus.REG_LIGHTS.isSelected(entity)) {

@@ -51,49 +51,43 @@ public class ArmorEnchantFuncEvents {
 		chest = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.CHEST) : ItemStack.EMPTY).copy();
 		legg = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.LEGS) : ItemStack.EMPTY).copy();
 		boot = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.FEET) : ItemStack.EMPTY).copy();
-		if (entity.tickCount % 10 == 0) {
-        }
-		if (entity.tickCount % 40 == 10) {
+        if (entity.tickCount % 40 == 10) {
 			if (IsInquisitionSuitProcedure.execute(entity) > 1.5) {
 				vanguardPlayerBuff(world, x, y, z, entity, 6);
 			} else if (IsInquisitionSuitProcedure.execute(entity) > 0.5) {
 				vanguardPlayerBuff(world, x, y, z, entity, 10);
 			} else {
                 boolean result = false;
-                if (entity != null) {
-                    ItemStack chest1 = ItemStack.EMPTY;
-                    ItemStack legg1 = ItemStack.EMPTY;
-                    ItemStack boot1 = ItemStack.EMPTY;
-                    ItemStack helm1 = ItemStack.EMPTY;
-                    helm1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.HEAD) : ItemStack.EMPTY).copy();
-                    chest1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.CHEST) : ItemStack.EMPTY).copy();
-                    legg1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.LEGS) : ItemStack.EMPTY).copy();
-                    boot1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.FEET) : ItemStack.EMPTY).copy();
-                    result = helm1.getItem() == CaerulaArborModItems.BATALION_ARMOR_HELMET.get() && chest1.getItem() == CaerulaArborModItems.BATALION_ARMOR_CHESTPLATE.get() && legg1.getItem() == CaerulaArborModItems.BATALION_ARMOR_LEGGINGS.get()
-                            && boot1.getItem() == CaerulaArborModItems.BATALION_ARMOR_BOOTS.get();
-                }
+                ItemStack chest1 = ItemStack.EMPTY;
+                ItemStack legg1 = ItemStack.EMPTY;
+                ItemStack boot1 = ItemStack.EMPTY;
+                ItemStack helm1 = ItemStack.EMPTY;
+                helm1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.HEAD) : ItemStack.EMPTY).copy();
+                chest1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.CHEST) : ItemStack.EMPTY).copy();
+                legg1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.LEGS) : ItemStack.EMPTY).copy();
+                boot1 = (entity instanceof LivingEntity _entGetArmor ? _entGetArmor.getItemBySlot(EquipmentSlot.FEET) : ItemStack.EMPTY).copy();
+                result = helm1.getItem() == CaerulaArborModItems.BATALION_ARMOR_HELMET.get() && chest1.getItem() == CaerulaArborModItems.BATALION_ARMOR_CHESTPLATE.get() && legg1.getItem() == CaerulaArborModItems.BATALION_ARMOR_LEGGINGS.get()
+                        && boot1.getItem() == CaerulaArborModItems.BATALION_ARMOR_BOOTS.get();
                 if (result) {
-                    if (entity != null) {
-                        double less = 0;
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator == entity) {
-                                continue;
-                            }
-                            if (IsBatalionSuitProcedure.execute(entityiterator)) {
-                                less = less + 1;
-                            }
-                            if (less >= 6) {
-                                break;
-                            }
+                    double less = 0;
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator == entity) {
+                            continue;
                         }
-                        if (less > 0) {
-                            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 40, (int) (less * 8 - 1), false, false));
-                            if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MOVE_FASTER.get(), 40, (int) (less - 1), false, false));
+                        if (IsBatalionSuitProcedure.execute(entityiterator)) {
+                            less = less + 1;
                         }
+                        if (less >= 6) {
+                            break;
+                        }
+                    }
+                    if (less > 0) {
+                        if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 40, (int) (less * 8 - 1), false, false));
+                        if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MOVE_FASTER.get(), 40, (int) (less - 1), false, false));
                     }
                 }
             }

@@ -35,7 +35,7 @@ public class PotatoNoodleItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REVIVE_ONE_LIGHTS.get(), 300, 1));
-            RevivesPlayerSanityProcedure.execute(entity, 50);
+            RevivesPlayerSanityProcedure.execute(entity, 2.5);
         }
         if (itemstack.isEmpty()) {
 			return retval;

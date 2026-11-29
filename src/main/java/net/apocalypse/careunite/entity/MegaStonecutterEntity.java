@@ -281,12 +281,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(44.4);
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(88);
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(44.4);
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(88);
         return retval;
 	}
 
@@ -316,45 +314,43 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void tick(){
 		super.tick();
 		if (!this.level().isClientSide()) {
-            if (this != null) {
-                double sklp = 0;
-                double cooldown = 0;
-                Entity enemy = null;
-                sklp = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_TICk) : 0;
-                cooldown = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (sklp >= 1) {
-                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_TICk, (int) (sklp - 1));
-                    Mob _mobEnt = (Mob) this;
-                    enemy = _mobEnt.getTarget();
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, distanceTo(enemy) <= 24);
-                        if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 20, 9, false, false));
-                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                    } else {
-                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
-                    }
+            double sklp = 0;
+            double cooldown = 0;
+            Entity enemy = null;
+            sklp = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_TICk) : 0;
+            cooldown = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (sklp >= 1) {
+                if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_TICk, (int) (sklp - 1));
+                Mob _mobEnt = (Mob) this;
+                enemy = _mobEnt.getTarget();
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, distanceTo(enemy) <= 24);
+                    if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 20, 9, false, false));
+                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                 } else {
-                    if (cooldown >= 1) {
+                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
+                }
+            } else {
+                if (cooldown >= 1) {
+                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (cooldown - 1));
+                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
+                } else {
+                    if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 20) {
+                        LivingEntity _entity = (LivingEntity) this;
+                        _entity.removeAllEffects();
                         if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (cooldown - 1));
-                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
-                    } else {
-                        if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 20) {
-                            LivingEntity _entity = (LivingEntity) this;
-                            _entity.removeAllEffects();
-                            if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, 300);
-                            if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_TICk, 820);
-                            if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SUPER_DESTRUCTIVE_MODE.get(), 820, 0, false, false));
-                        }
+                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, 300);
+                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_TICk, 820);
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SUPER_DESTRUCTIVE_MODE.get(), 820, 0, false, false));
                     }
                 }
             }

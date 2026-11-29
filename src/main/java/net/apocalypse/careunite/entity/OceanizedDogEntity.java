@@ -214,10 +214,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if (this != null) {
-            if ((Entity) this instanceof OceanizedDogEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_sitting, false);
-        }
+        if ((Entity) this instanceof OceanizedDogEntity _datEntSetL)
+            _datEntSetL.getEntityData().set(DATA_sitting, false);
         if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
@@ -317,25 +315,23 @@ if ((LevelAccessor) world instanceof Level _level) {
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            Entity owner = null;
-            Entity enemy = null;
-            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-            if ((Entity) this instanceof OceanizedDogEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_sitting)) {
-                setShiftKeyDown(true);
-                if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                    if (!_datEntL2.level().isClientSide())
-                        _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
-                }
-                _datEntL2.setTarget(null);
-            } else {
-                setShiftKeyDown(false);
+        Entity owner = null;
+        Entity enemy = null;
+        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if ((Entity) this instanceof OceanizedDogEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_sitting)) {
+            setShiftKeyDown(true);
+            if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                if (!_datEntL2.level().isClientSide())
+                    _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
             }
-            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
-                if ((Entity) this instanceof Mob _entity)
-                    _entity.setTarget(null);
-            }
+            _datEntL2.setTarget(null);
+        } else {
+            setShiftKeyDown(false);
+        }
+        if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+            if ((Entity) this instanceof Mob _entity)
+                _entity.setTarget(null);
         }
         this.refreshDimensions();
 	}

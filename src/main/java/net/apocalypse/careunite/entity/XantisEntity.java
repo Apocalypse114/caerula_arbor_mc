@@ -276,24 +276,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		setNoAi(false);
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double tapTick = 0;
-            if (tickCount % 40 == 0) {
-                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
-                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                for (Entity entityiterator : _entfound) {
-                    if (entityiterator instanceof XantisEntity) {
-                        continue;
-                    }
-                    if (entityiterator instanceof Mob _entity && (Entity) this instanceof LivingEntity _ent)
-                        _entity.setTarget(_ent);
+        double tapTick = 0;
+        if (tickCount % 40 == 0) {
+            final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator instanceof XantisEntity) {
+                    continue;
                 }
+                if (entityiterator instanceof Mob _entity && (Entity) this instanceof LivingEntity _ent)
+                    _entity.setTarget(_ent);
             }
-            tapTick = (Entity) this instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(DATA_TAP_TICK) : 0;
-            if (tapTick > 0) {
-                if ((Entity) this instanceof XantisEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_TAP_TICK, (int) (tapTick - 1));
-            }
+        }
+        tapTick = (Entity) this instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(DATA_TAP_TICK) : 0;
+        if (tapTick > 0) {
+            if ((Entity) this instanceof XantisEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_TAP_TICK, (int) (tapTick - 1));
         }
         AttributeInstance MAX_H = this.getAttribute(Attributes.MAX_HEALTH);
         if (MAX_H != null && MAX_H.getValue() != 10){

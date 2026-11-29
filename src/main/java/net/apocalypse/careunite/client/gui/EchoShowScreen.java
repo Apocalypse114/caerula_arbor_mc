@@ -1,25 +1,22 @@
 package net.apocalypse.careunite.client.gui;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.client.EchoIcons;
 import net.apocalypse.careunite.core.Echo;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.util.Mth;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.world.inventory.EchoShowMenu;
-
 import net.apocalypse.careunite.network.EchoShowButtonMessage;
-import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.world.inventory.EchoShowMenu;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
-
-import com.mojang.blaze3d.systems.RenderSystem;
 
 public class EchoShowScreen extends AbstractContainerScreen<EchoShowMenu> {
 	private final static HashMap<String, Object> guistate = EchoShowMenu.guistate;

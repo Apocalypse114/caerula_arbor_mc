@@ -160,7 +160,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         Entity sourceentity = source.getEntity();
-        if (this != null && sourceentity != null) {
+        if (sourceentity != null) {
             double num = 0;
             if (isAlive()) {
                 if (!((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
@@ -219,14 +219,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-                _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.05);
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-                _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(10);
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(33);
-        }
+        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+            _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.05);
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+            _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(10);
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(33);
         return retval;
 	}
 
@@ -339,53 +337,49 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.baseTick();
         double x = this.getX();
         double z = this.getZ();
-        if (this != null) {
-            boolean root = false;
-            double rx = 0;
-            double rz = 0;
-            double dist = 0;
-            double dist1 = 0;
-            if (this != null) {
-                double perc = 0;
-                perc = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-                if (perc < 0.25) {
-                    if ((Entity) this instanceof ChitinGolemEntity animatable)
-                        animatable.setTexture("chitin_golem_3");
-                } else if (perc < 0.5) {
-                    if ((Entity) this instanceof ChitinGolemEntity animatable)
-                        animatable.setTexture("chitin_golem_2");
-                } else if (perc < 0.75) {
-                    if ((Entity) this instanceof ChitinGolemEntity animatable)
-                        animatable.setTexture("chitin_golem_1");
-                } else {
-                    if ((Entity) this instanceof ChitinGolemEntity animatable)
-                        animatable.setTexture("chitin_golem_0");
+        boolean root = false;
+        double rx = 0;
+        double rz = 0;
+        double dist = 0;
+        double dist1 = 0;
+        double perc = 0;
+        perc = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+        if (perc < 0.25) {
+            if ((Entity) this instanceof ChitinGolemEntity animatable)
+                animatable.setTexture("chitin_golem_3");
+        } else if (perc < 0.5) {
+            if ((Entity) this instanceof ChitinGolemEntity animatable)
+                animatable.setTexture("chitin_golem_2");
+        } else if (perc < 0.75) {
+            if ((Entity) this instanceof ChitinGolemEntity animatable)
+                animatable.setTexture("chitin_golem_1");
+        } else {
+            if ((Entity) this instanceof ChitinGolemEntity animatable)
+                animatable.setTexture("chitin_golem_0");
+        }
+        if (isAlive()) {
+            root = (Entity) this instanceof ChitinGolemEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_rooted);
+            if (!root) {
+                if (!(getDisplayName().getString()).equals(getType().getDescription().getString())) {
+                    if ((Entity) this instanceof ChitinGolemEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_rootX, (int) Math.round(x));
+                    if ((Entity) this instanceof ChitinGolemEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_rootZ, (int) Math.round(z));
+                    if ((Entity) this instanceof ChitinGolemEntity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_rooted, true);
+                    CaerulaArborMod.LOGGER.info(("Chitin Golem " + getDisplayName().getString() + "has recognize x:" + Math.round(x) + " z:" + Math.round(z) + " as base"));
                 }
-            }
-            if (isAlive()) {
-                root = (Entity) this instanceof ChitinGolemEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_rooted);
-                if (!root) {
-                    if (!(getDisplayName().getString()).equals(getType().getDescription().getString())) {
-                        if ((Entity) this instanceof ChitinGolemEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_rootX, (int) Math.round(x));
-                        if ((Entity) this instanceof ChitinGolemEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_rootZ, (int) Math.round(z));
-                        if ((Entity) this instanceof ChitinGolemEntity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_rooted, true);
-                        CaerulaArborMod.LOGGER.info(("Chitin Golem " + getDisplayName().getString() + "has recognize x:" + Math.round(x) + " z:" + Math.round(z) + " as base"));
-                    }
-                } else {
-                    if (Math.random() < 0.01) {
-                        Mob _mobEnt9 = (Mob) this;
-                        if (!_mobEnt9.isAggressive()) {
-                            rx = x - ((Entity) this instanceof ChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_rootX) : 0);
-                            rz = z - ((Entity) this instanceof ChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_rootZ) : 0);
-                            dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
-                            if (dist >= 24) {
-                                dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
-                                Mob _entity = (Mob) this;
-                                _entity.getNavigation().moveTo(x - rx * dist1 / dist, this.getY(), z - rz * dist1 / dist, 1);
-                            }
+            } else {
+                if (Math.random() < 0.01) {
+                    Mob _mobEnt9 = (Mob) this;
+                    if (!_mobEnt9.isAggressive()) {
+                        rx = x - ((Entity) this instanceof ChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_rootX) : 0);
+                        rz = z - ((Entity) this instanceof ChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_rootZ) : 0);
+                        dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
+                        if (dist >= 24) {
+                            dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
+                            Mob _entity = (Mob) this;
+                            _entity.getNavigation().moveTo(x - rx * dist1 / dist, this.getY(), z - rz * dist1 / dist, 1);
                         }
                     }
                 }

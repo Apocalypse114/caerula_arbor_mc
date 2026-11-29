@@ -348,198 +348,192 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double eye = 0;
-            double damage = 0;
-            double lockT = 0;
-            double sklp = 0;
-            double dura = 0;
-            if (isAlive()) {
-                lockT = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_LOCK_TICK) : 0;
-                dura = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (dura > 0) {
-                    if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
-                }
-                if (lockT > 0) {
-                    if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_LOCK_TICK, (int) (lockT - 1));
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                        if (lockT == 39) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, (float) 2.2,
-                                            (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, (float) 2.2, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
-                                }
+        Entity enemy = null;
+        double eye = 0;
+        double damage = 0;
+        double lockT = 0;
+        double sklp = 0;
+        double dura = 0;
+        if (isAlive()) {
+            lockT = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_LOCK_TICK) : 0;
+            dura = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (dura > 0) {
+                if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+            }
+            if (lockT > 0) {
+                if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_LOCK_TICK, (int) (lockT - 1));
+                if (!(enemy == null) && enemy.isAlive()) {
+                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                    if (lockT == 39) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, (float) 2.2,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, (float) 2.2, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
                             }
                         }
-                        eye = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXTRA_EYE) : 0;
-                        LivingEntity _livingEntity15 = (LivingEntity) this;
-                        damage = _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                        if (lockT == 10) {
+                    }
+                    eye = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXTRA_EYE) : 0;
+                    LivingEntity _livingEntity15 = (LivingEntity) this;
+                    damage = _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                    if (lockT == 10) {
+                        if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
+                        enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
+                                (float) (damage * 0.3));
+                        enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                (float) (damage * 0.7));
+                        if (enemy instanceof LivingEntity _livEnt21 && _livEnt21.hasEffect(MobEffects.DIG_SLOWDOWN)) {
+                            enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real"))), this),
+                                    (float) (damage * 0.25));
+                        }
+                        if (eye >= 4 && enemy instanceof Player) {
+                            if (enemy instanceof Player _player) {
+                                _player.getCooldowns().addCooldown(_player.getMainHandItem().getItem(), 300);
+                            }
+                            if (enemy instanceof Player _player) {
+                                _player.getCooldowns().addCooldown(_player.getOffhandItem().getItem(), 300);
+                            }
+                            ShieldBreakProcedure.execute(world, x, y, z, enemy, 300);
+                        }
+                    }
+                    for (int index0 = 0; index0 < (int) eye; index0++) {
+                        if (lockT == 9 - index0) {
                             if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
                                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
                             enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
-                                    (float) (damage * 0.3));
-                            enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                    (float) (damage * 0.7));
-                            if (enemy instanceof LivingEntity _livEnt21 && _livEnt21.hasEffect(MobEffects.DIG_SLOWDOWN)) {
+                                    (float) (damage * 0.15));
+                            enemy.hurt(
+                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                    (float) (damage * 0.35));
+                            if (enemy instanceof LivingEntity _livEnt34 && _livEnt34.hasEffect(MobEffects.DIG_SLOWDOWN)) {
                                 enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real"))), this),
-                                        (float) (damage * 0.25));
-                            }
-                            if (eye >= 4 && enemy instanceof Player) {
-                                if (enemy instanceof Player _player) {
-                                    _player.getCooldowns().addCooldown(_player.getMainHandItem().getItem(), 300);
-                                }
-                                if (enemy instanceof Player _player) {
-                                    _player.getCooldowns().addCooldown(_player.getOffhandItem().getItem(), 300);
-                                }
-                                ShieldBreakProcedure.execute(world, x, y, z, enemy, 300);
-                            }
-                        }
-                        for (int index0 = 0; index0 < (int) eye; index0++) {
-                            if (lockT == 9 - index0) {
-                                if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
-                                enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
-                                        (float) (damage * 0.15));
-                                enemy.hurt(
-                                        new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                        (float) (damage * 0.35));
-                                if (enemy instanceof LivingEntity _livEnt34 && _livEnt34.hasEffect(MobEffects.DIG_SLOWDOWN)) {
-                                    enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real"))), this),
-                                            (float) (damage * 0.125));
-                                }
+                                        (float) (damage * 0.125));
                             }
                         }
                     }
                 }
-                sklp = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                if (sklp > 0) {
-                    if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
-                } else if (!(enemy == null) && enemy.isAlive()) {
-                    if ((lockT > 20 || lockT <= 0) && distanceTo(enemy) <= 20) {
-                        if (this instanceof PromotedElderGuardianEntity) {
-                            ((PromotedElderGuardianEntity) this).setAnimation("skill");
-                        }
-                        if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_LOCK_TICK, 0);
-                        if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 23);
-                        if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 723);
-                        CaerulaArborMod.queueServerWork(16, () -> {
-                            if (this == null)
-                                return;
-                            Entity enemy1 = null;
-                            new Object() {
-                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                    ThirsterRimedParticleProcedure.execute(world, x, y, z, timedloopiterator * 4);
-                                    final int tick2 = ticks;
-                                    CaerulaArborMod.queueServerWork(tick2, () -> {
-                                        if (timedlooptotal > timedloopiterator + 1) {
-                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                        }
-                                    });
-                                }
-                            }.timedLoop(0, 5, 1);
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.elder_guardian.curse")), SoundSource.HOSTILE, (float) 2.5, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.elder_guardian.curse")), SoundSource.HOSTILE, (float) 2.5, 1, false);
-                                }
-                            }
-                            enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                            double count = 0;
-                            final Vec3 _center1 = new Vec3(x, y, z);
-                            List<Entity> _entfound1 = world.getEntitiesOfClass(Entity.class, new AABB(_center1, _center1).inflate(32 / 2d), e1 -> true).stream().sorted(Comparator.comparingDouble(_entcnd1 -> _entcnd1.distanceToSqr(_center1))).toList();
-                            for (Entity entityiterator1 : _entfound1) {
-                                if (entityiterator1 instanceof PromotedGuardianEntity) {
-                                    count = count + 1;
-                                }
-                            }
-                            if (count < 15) {
-                                if (this != null) {
-                                    double r = 0;
-                                    double d = 0;
-                                    double tx = 0;
-                                    double tz = 0;
-                                    double ty = 0;
-                                    for (int index0 = 0; index0 < 3; index0++) {
-                                        r = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                                        d = Mth.nextDouble(RandomSource.create(), 1.5, 3);
-                                        tx = x + d * Math.cos(r);
-                                        tz = z + d * Math.sin(r);
-                                        if (world instanceof ServerLevel _level) {
-                                            Entity entityToSpawn = CaerulaArborModEntities.PROMOTED_GUARDIAN.get().spawn(_level, BlockPos.containing(tx, y, tz), MobSpawnType.MOB_SUMMONED);
-                                            if (entityToSpawn != null) {
-                                                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                                                EmrelySyncTeamProcedure.execute(this, entityToSpawn);
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (entityiterator instanceof ElderGuardian) {
-                                    continue;
-                                }
-                                if (entityiterator instanceof PromotedElderGuardianEntity) {
-                                    continue;
-                                }
-                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                    if (!(entityiterator == enemy1)) {
-                                        continue;
-                                    }
-                                }
-                                if (!(entityiterator instanceof LivingEntity)) {
-                                    continue;
-                                }
-                                if (entityiterator instanceof Player) {
-                                    if (new Object() {
-                                        public boolean checkGamemode(Entity _ent) {
-                                            if (_ent instanceof ServerPlayer _serverPlayer) {
-                                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-                                            }
-                                            return false;
-                                        }
-                                    }.checkGamemode(entityiterator) || new Object() {
-                                        public boolean checkGamemode(Entity _ent) {
-                                            if (_ent instanceof ServerPlayer _serverPlayer) {
-                                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-                                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-                                            }
-                                            return false;
-                                        }
-                                    }.checkGamemode(entityiterator)) {
-                                        continue;
-                                    }
-                                }
-                                if (distanceTo(entityiterator) < 20) {
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 2, false, false));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get(), 500, 1, false, false));
-                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 400, 0, false, false));
-                                }
-                            }
-                        });
+            }
+            sklp = (Entity) this instanceof PromotedElderGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+            if (sklp > 0) {
+                if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+            } else if (!(enemy == null) && enemy.isAlive()) {
+                if ((lockT > 20 || lockT <= 0) && distanceTo(enemy) <= 20) {
+                    if (this instanceof PromotedElderGuardianEntity) {
+                        ((PromotedElderGuardianEntity) this).setAnimation("skill");
                     }
+                    if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_LOCK_TICK, 0);
+                    if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, 23);
+                    if ((Entity) this instanceof PromotedElderGuardianEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, 723);
+                    CaerulaArborMod.queueServerWork(16, () -> {
+                        Entity enemy1 = null;
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                ThirsterRimedParticleProcedure.execute(world, x, y, z, timedloopiterator * 4);
+                                final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 5, 1);
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.elder_guardian.curse")), SoundSource.HOSTILE, (float) 2.5, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.elder_guardian.curse")), SoundSource.HOSTILE, (float) 2.5, 1, false);
+                            }
+                        }
+                        enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                        double count = 0;
+                        final Vec3 _center1 = new Vec3(x, y, z);
+                        List<Entity> _entfound1 = world.getEntitiesOfClass(Entity.class, new AABB(_center1, _center1).inflate(32 / 2d), e1 -> true).stream().sorted(Comparator.comparingDouble(_entcnd1 -> _entcnd1.distanceToSqr(_center1))).toList();
+                        for (Entity entityiterator1 : _entfound1) {
+                            if (entityiterator1 instanceof PromotedGuardianEntity) {
+                                count = count + 1;
+                            }
+                        }
+                        if (count < 15) {
+                            double r = 0;
+                            double d = 0;
+                            double tx = 0;
+                            double tz = 0;
+                            double ty = 0;
+                            for (int index0 = 0; index0 < 3; index0++) {
+                                r = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                                d = Mth.nextDouble(RandomSource.create(), 1.5, 3);
+                                tx = x + d * Math.cos(r);
+                                tz = z + d * Math.sin(r);
+                                if (world instanceof ServerLevel _level) {
+                                    Entity entityToSpawn = CaerulaArborModEntities.PROMOTED_GUARDIAN.get().spawn(_level, BlockPos.containing(tx, y, tz), MobSpawnType.MOB_SUMMONED);
+                                    if (entityToSpawn != null) {
+                                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                        EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                                    }
+                                }
+                            }
+                        }
+                        final Vec3 _center = new Vec3(x, y, z);
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (entityiterator instanceof ElderGuardian) {
+                                continue;
+                            }
+                            if (entityiterator instanceof PromotedElderGuardianEntity) {
+                                continue;
+                            }
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                if (!(entityiterator == enemy1)) {
+                                    continue;
+                                }
+                            }
+                            if (!(entityiterator instanceof LivingEntity)) {
+                                continue;
+                            }
+                            if (entityiterator instanceof Player) {
+                                if (new Object() {
+                                    public boolean checkGamemode(Entity _ent) {
+                                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                                        }
+                                        return false;
+                                    }
+                                }.checkGamemode(entityiterator) || new Object() {
+                                    public boolean checkGamemode(Entity _ent) {
+                                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+                                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
+                                        }
+                                        return false;
+                                    }
+                                }.checkGamemode(entityiterator)) {
+                                    continue;
+                                }
+                            }
+                            if (distanceTo(entityiterator) < 20) {
+                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 2, false, false));
+                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get(), 500, 1, false, false));
+                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 400, 0, false, false));
+                            }
+                        }
+                    });
                 }
             }
         }

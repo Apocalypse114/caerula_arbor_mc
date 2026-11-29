@@ -1,11 +1,10 @@
 package net.apocalypse.careunite.events;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.init.CaerulaArborModEntityTypeTags;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EntityType;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -43,7 +42,7 @@ public class DefensiveModeFuncEvents {
             if (result) {
 				return;
 			}
-			if (IsSeabornProcedure.execute(entity)) {
+            if (entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN)) {
 				return;
 			}
 			for (Entity entityiterator : world.getEntities(entity, new AABB((x + 32), (y + 12), (z + 32), (x - 32), (y - 9), (z - 32)))) {
@@ -53,7 +52,7 @@ public class DefensiveModeFuncEvents {
 				if (!(entityiterator instanceof Monster)) {
 					continue;
 				}
-				if (IsSeabornProcedure.execute(entityiterator)) {
+                if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN)) {
 					if (entityiterator.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
 						continue;
 					}

@@ -23,7 +23,7 @@ public class GetSeabornAroundProcedure {
                 continue;
             }
             if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                if (!(entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))
+                if (!(IsSeabornBossProcedure.execute(entityiterator)
                         || entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet"))))) {
                     count = count + 1;
                 }

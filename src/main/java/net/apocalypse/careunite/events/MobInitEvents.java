@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -26,7 +27,7 @@ public class MobInitEvents {
 		if ((entity instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get())
 				? _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).getBaseValue()
 				: 0) == 1) {
-			if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+			if (IsSeabornBossProcedure.execute(entity)) {
 				if (entity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
 					_livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.16);
 			}

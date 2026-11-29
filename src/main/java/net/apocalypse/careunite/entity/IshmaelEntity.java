@@ -443,124 +443,118 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double chargeP = 0;
-            double skillP = 0;
-            double duration = 0;
-            double spell = 0;
-            double bt = 0;
-            double blinkt = 0;
-            Entity enemy = null;
-            if (!world.isClientSide()) {
-                if (isAlive()) {
-                    VanguardBuffProcedure.execute(world, x, y, z, this);
-                    chargeP = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGE_P) : 0;
-                    skillP = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                    duration = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-                    spell = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGED_SPELL) : 0;
-                    bt = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_BEAM_RENDER_T) : 0;
-                    blinkt = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_BLINK_T) : 0;
-                    if (bt > 0) {
+        double chargeP = 0;
+        double skillP = 0;
+        double duration = 0;
+        double spell = 0;
+        double bt = 0;
+        double blinkt = 0;
+        Entity enemy = null;
+        if (!world.isClientSide()) {
+            if (isAlive()) {
+                VanguardBuffProcedure.execute(world, x, y, z, this);
+                chargeP = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGE_P) : 0;
+                skillP = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                duration = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+                spell = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGED_SPELL) : 0;
+                bt = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_BEAM_RENDER_T) : 0;
+                blinkt = (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_BLINK_T) : 0;
+                if (bt > 0) {
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_BEAM_RENDER_T, (int) (bt - 1));
+                }
+                if (blinkt > 0) {
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_BLINK_T, (int) (blinkt - 1));
+                }
+                if (duration > 0) {
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (duration - 1));
+                }
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (skillP > -300) {
+                    if (skillP > 0) {
                         if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_BEAM_RENDER_T, (int) (bt - 1));
-                    }
-                    if (blinkt > 0) {
+                            _datEntSetI.getEntityData().set(DATA_MAX_CHARGE_P, 60);
                         if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_BLINK_T, (int) (blinkt - 1));
-                    }
-                    if (duration > 0) {
-                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, (int) (duration - 1));
-                    }
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (skillP > -300) {
-                        if (skillP > 0) {
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                    } else {
+                        if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 24) {
+                            if (skillP == 0) {
+                                double dis = 0;
+                                final Vec3 _center = new Vec3(x, y, z);
+                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                for (Entity entityiterator : _entfound) {
+                                    if (EnemyTargets.forIshmael(entityiterator, this)) {
+                                        dis = distanceTo(entityiterator);
+                                        if (dis <= 24) {
+                                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 100, 1, false, false));
+                                        }
+                                    }
+                                }
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MAGIC_RESIS_BUFF.get(), 300, 4, false, false));
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 300, 0, false, false));
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 300, 4, false, false));
+                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 9, false, false));
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skill_release")), SoundSource.NEUTRAL, 4, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skill_release")), SoundSource.NEUTRAL, 4, 1, false);
+                                    }
+                                }
+                                if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_SKILL_P, -1);
+                            }
+                        }
+                        if (skillP < 0) {
+                            double range = 0;
+                            double t = 0;
+                            range = 12;
+                            t = (-0.6) * ((Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0) * 0.25;
+                            for (int index0 = 0; index0 < (int) t; index0++) {
+                                if (world instanceof ServerLevel _level)
+                                    _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + 12 * Math.sin(Math.toRadians(index0 * 4))), (y + 0.25), (z + range * Math.cos(Math.toRadians(index0 * 4))), 1, 0, 0.1, 0, 0.1);
+                                if (world instanceof ServerLevel _level)
+                                    _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + 12 * Math.sin(Math.toRadians(index0 * 4 + 180))), (y + 0.25), (z + 12 * Math.cos(Math.toRadians(index0 * 4 + 180))), 1, 0, 0.1, 0,
+                                            0.1);
+                            }
+                            if ((skillP * (-1)) % 20 == 10) {
+                                ishmaelAttack(world, x, y, z, this, GetRandomEnemyForIshmaelProcedure.execute(world, this));
+                            }
                             if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_MAX_CHARGE_P, 60);
+                                _datEntSetI.getEntityData().set(DATA_MAX_CHARGE_P, 20);
                             if ((Entity) this instanceof IshmaelEntity _datEntSetI)
                                 _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
-                        } else {
-                            if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 24) {
-                                if (skillP == 0) {
-                                    if (this != null) {
-                                        double dis = 0;
-                                        final Vec3 _center = new Vec3(x, y, z);
-                                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                        for (Entity entityiterator : _entfound) {
-                                            if (EnemyTargets.forIshmael(entityiterator, this)) {
-                                                dis = distanceTo(entityiterator);
-                                                if (dis <= 24) {
-                                                    if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.TRAPPED.get(), 100, 1, false, false));
-                                                }
-                                            }
-                                        }
-                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.MAGIC_RESIS_BUFF.get(), 300, 4, false, false));
-                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 300, 0, false, false));
-                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 300, 4, false, false));
-                                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 9, false, false));
-                                        if (world instanceof Level _level) {
-                                            if (!_level.isClientSide()) {
-                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skill_release")), SoundSource.NEUTRAL, 4, 1);
-                                            } else {
-                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:skill_release")), SoundSource.NEUTRAL, 4, 1, false);
-                                            }
-                                        }
-                                    }
-                                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_SKILL_P, -1);
-                                }
-                            }
-                            if (skillP < 0) {
-                                if (this != null) {
-                                    double range = 0;
-                                    double t = 0;
-                                    range = 12;
-                                    t = (-0.6) * ((Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0) * 0.25;
-                                    for (int index0 = 0; index0 < (int) t; index0++) {
-                                        if (world instanceof ServerLevel _level)
-                                            _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + 12 * Math.sin(Math.toRadians(index0 * 4))), (y + 0.25), (z + range * Math.cos(Math.toRadians(index0 * 4))), 1, 0, 0.1, 0, 0.1);
-                                        if (world instanceof ServerLevel _level)
-                                            _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + 12 * Math.sin(Math.toRadians(index0 * 4 + 180))), (y + 0.25), (z + 12 * Math.cos(Math.toRadians(index0 * 4 + 180))), 1, 0, 0.1, 0,
-                                                    0.1);
-                                    }
-                                }
-                                if ((skillP * (-1)) % 20 == 10) {
-                                    ishmaelAttack(world, x, y, z, this, GetRandomEnemyForIshmaelProcedure.execute(world, this));
-                                }
-                                if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_MAX_CHARGE_P, 20);
-                                if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                        }
+                    }
+                } else {
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, 600);
+                }
+                if (chargeP > 0) {
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_CHARGE_P, (int) (chargeP - 1));
+                    if (chargeP == 8 && spell < 3 && duration <= 0) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_charge")), SoundSource.NEUTRAL, (float) 1.5,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_charge")), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
-                    } else {
-                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 600);
                     }
-                    if (chargeP > 0) {
-                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_CHARGE_P, (int) (chargeP - 1));
-                        if (chargeP == 8 && spell < 3 && duration <= 0) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_charge")), SoundSource.NEUTRAL, (float) 1.5,
-                                            (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:indigo_charge")), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
-                                }
-                            }
-                        }
-                    } else if (spell < 3 && duration <= 0) {
-                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_CHARGED_SPELL, (int) (spell + 1));
-                        if ((Entity) this instanceof IshmaelEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_CHARGE_P, (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_MAX_CHARGE_P) : 0);
-                    }
+                } else if (spell < 3 && duration <= 0) {
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_CHARGED_SPELL, (int) (spell + 1));
+                    if ((Entity) this instanceof IshmaelEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_CHARGE_P, (Entity) this instanceof IshmaelEntity _datEntI ? _datEntI.getEntityData().get(DATA_MAX_CHARGE_P) : 0);
                 }
             }
         }

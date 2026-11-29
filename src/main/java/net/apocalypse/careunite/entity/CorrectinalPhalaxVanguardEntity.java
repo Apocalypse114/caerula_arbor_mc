@@ -171,39 +171,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double sklp1 = 0;
-            Entity enemy = null;
-            if (isAlive()) {
-                sklp1 = (Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                if (sklp1 > 0) {
-                    if ((Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
-                } else {
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (!(enemy == null)) {
-                        if (distanceTo(enemy) <= 5 && enemy.isAlive()) {
-                            if ((Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, 300);
-                            if (this instanceof CorrectinalPhalaxVanguardEntity) {
-                                ((CorrectinalPhalaxVanguardEntity) this).setAnimation("animation.correctional_phalanx _vanguard.swing");
-                            }
-                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                            CaerulaArborMod.queueServerWork(11, () -> {
-                                if (isAlive()) {
-                                    vanguardSwing(world, x, y, z, this, 1.8);
-                                }
-                            });
-                            CaerulaArborMod.queueServerWork(21, () -> {
-                                if (isAlive()) {
-                                    vanguardSwing(world, x, y, z, this, 2.1);
-                                }
-                            });
+        double sklp1 = 0;
+        Entity enemy = null;
+        if (isAlive()) {
+            sklp1 = (Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            if (sklp1 > 0) {
+                if ((Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
+            } else {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(enemy == null)) {
+                    if (distanceTo(enemy) <= 5 && enemy.isAlive()) {
+                        if ((Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                        if (this instanceof CorrectinalPhalaxVanguardEntity) {
+                            ((CorrectinalPhalaxVanguardEntity) this).setAnimation("animation.correctional_phalanx _vanguard.swing");
                         }
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                        CaerulaArborMod.queueServerWork(11, () -> {
+                            if (isAlive()) {
+                                vanguardSwing(world, x, y, z, this, 1.8);
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(21, () -> {
+                            if (isAlive()) {
+                                vanguardSwing(world, x, y, z, this, 2.1);
+                            }
+                        });
                     }
                 }
-                VanguardBuffProcedure.execute(world, x, y, z, this);
             }
+            VanguardBuffProcedure.execute(world, x, y, z, this);
         }
         this.refreshDimensions();
 	}

@@ -36,8 +36,6 @@ public class SummonFractalProcedure {
             }
         }
         if (num < 18) {
-            if (entity == null)
-                return;
             double dx = 0;
             double dz = 0;
             dx = Mth.nextDouble(RandomSource.create(), -0.5, 0.5);

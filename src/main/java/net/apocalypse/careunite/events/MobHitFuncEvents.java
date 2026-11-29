@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.events;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.SpecialEvolution;
 import net.apocalypse.careunite.core.WorldEvolution;
@@ -72,42 +73,44 @@ public class MobHitFuncEvents {
 					}
 				}
 			}
-			if (IsSeabornProcedure.execute(entity) && !IsSeabornProcedure.execute(sourceentity) && !entity.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
-                boolean result = false;
-                if (entity != null) {
-                    result = entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:skip_migration")));
-                }
-                if (!result) {
-                    if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration > 0
-                            && (sourceentity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization < 3) {
-                        if (!(new Object() {
-                            public boolean checkGamemode(Entity _ent) {
-                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+			if (entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN)) {
+                if (!(sourceentity != null && sourceentity.getType().is(BabelEntityTypeTags.SEABORN)) && !entity.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
+                    boolean result = false;
+                    if (entity != null) {
+                        result = entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:skip_migration")));
+                    }
+                    if (!result) {
+                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration > 0
+                                && (sourceentity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization < 3) {
+                            if (!(new Object() {
+                                public boolean checkGamemode(Entity _ent) {
+                                    if (_ent instanceof ServerPlayer _serverPlayer) {
+                                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                                    } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                                    }
+                                    return false;
                                 }
-                                return false;
-                            }
-                        }.checkGamemode(sourceentity)) && !damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:bypasses_migration")))) {
-                            for (Entity entityiterator : world.getEntities(entity,
-                                    new AABB((x - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 16)), (y - 16), (z - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 16)),
-                                            (x + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24), (y + 16), (z + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)))) {
-                                if (IsSeabornProcedure.execute(entityiterator) && !entityiterator.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
-                                    if (entityiterator == sourceentity) {
-                                        continue;
+                            }.checkGamemode(sourceentity)) && !damagesource.is(TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:bypasses_migration")))) {
+                                for (Entity entityiterator : world.getEntities(entity,
+                                        new AABB((x - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 16)), (y - 16), (z - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 16)),
+                                                (x + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24), (y + 16), (z + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)))) {
+                                    if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN) && !entityiterator.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
+                                        if (entityiterator == sourceentity) {
+                                            continue;
+                                        }
+                                        if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).isAlive()) {
+                                            continue;
+                                        }
+                                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:ignore_migration")))) {
+                                            continue;
+                                        }
+                                        if (entityiterator instanceof Mob _entity)
+                                            _entity.getNavigation().moveTo(x, y, z, 1);
+                                        if (entityiterator instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
+                                            _entity.setTarget(_ent);
                                     }
-                                    if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && (entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).isAlive()) {
-                                        continue;
-                                    }
-                                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:ignore_migration")))) {
-                                        continue;
-                                    }
-                                    if (entityiterator instanceof Mob _entity)
-                                        _entity.getNavigation().moveTo(x, y, z, 1);
-                                    if (entityiterator instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
-                                        _entity.setTarget(_ent);
                                 }
                             }
                         }
@@ -115,23 +118,25 @@ public class MobHitFuncEvents {
                 }
             }
 			if (entity instanceof Player && (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization >= 3) {
-				if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration > 0 && !IsSeabornProcedure.execute(sourceentity)) {
-					for (Entity entityiterator : world.getEntities(entity,
-							new AABB((x - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)), (y - 16), (z - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)),
-									(x + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24), (y + 16), (z + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)))) {
-						if (IsSeabornProcedure.execute(entityiterator) && !entityiterator.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
-							if (entityiterator == sourceentity) {
-								continue;
-							}
-							if (entityiterator instanceof Mob _entity)
-								_entity.getNavigation().moveTo(x, y, z, 0.8);
-							if (entityiterator instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
-								_entity.setTarget(_ent);
-						}
-					}
-				}
+				if (CaerulaArborModVariables.MapVariables.get(world).strategy_migration > 0) {
+                    if (!(sourceentity != null && sourceentity.getType().is(BabelEntityTypeTags.SEABORN))) {
+                        for (Entity entityiterator : world.getEntities(entity,
+                                new AABB((x - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)), (y - 16), (z - (8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)),
+                                        (x + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24), (y + 16), (z + 8 + CaerulaArborModVariables.MapVariables.get(world).strategy_migration * 24)))) {
+                            if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN) && !entityiterator.getType().is(CaerulaArborModEntityTypeTags.OCEAN_PET)) {
+                                if (entityiterator == sourceentity) {
+                                    continue;
+                                }
+                                if (entityiterator instanceof Mob _entity)
+                                    _entity.getNavigation().moveTo(x, y, z, 0.8);
+                                if (entityiterator instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
+                                    _entity.setTarget(_ent);
+                            }
+                        }
+                    }
+                }
 			}
-			if (IsSeabornProcedure.execute(sourceentity)) {
+            if (sourceentity != null && sourceentity.getType().is(BabelEntityTypeTags.SEABORN)) {
 				if (world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.NATURAL_EVOLUTION)) {
 					if (!world.isClientSide()) {
 						CaerulaArborModVariables.MapVariables.get(world).evo_point_grow = CaerulaArborModVariables.MapVariables.get(world).evo_point_grow + amount * 0.025;
@@ -143,7 +148,7 @@ public class MobHitFuncEvents {
 				}
 			}
 			if (!world.isClientSide()) {
-				if (IsSeabornProcedure.execute(entity)) {
+                if (entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN)) {
 					if (sourceentity instanceof ServerPlayer _player) {
 						Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:encounter_from_the_ocean"));
 						AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
@@ -160,7 +165,7 @@ public class MobHitFuncEvents {
 						SpecialEvolution.SILENCE.addPoints(world, Math.min(amount, entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.025);
 						SpecialEvolution.SUBLIMATION.addPoints(world, SpecialEvolution.pointsAtHeight(entity, Math.min(amount, entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.025));
 					}
-					if (IsSeabornProcedure.execute(sourceentity)) {
+                    if (sourceentity != null && sourceentity.getType().is(BabelEntityTypeTags.SEABORN)) {
 						if (!EnemyTargets.forSeaborn(entity, sourceentity)) {
 							if (event.isCancelable()) {
 								event.setCanceled(true);

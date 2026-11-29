@@ -3,12 +3,10 @@ package net.apocalypse.careunite.block;
 
 import net.apocalypse.careunite.init.CaerulaArborModBlockEntities;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -146,7 +144,7 @@ public class AbandonedSulptureBlock extends BaseEntityBlock implements SimpleWat
                 if (!(entityiterator instanceof LivingEntity)) {
                     continue;
                 }
-                if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                if (!IsSeabornBossProcedure.execute(entityiterator)) {
                     continue;
                 }
                 if (new Vec3(((double) x + 0.5), ((double) y + 1), ((double) z + 0.5)).distanceTo(new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()))) < 24) {

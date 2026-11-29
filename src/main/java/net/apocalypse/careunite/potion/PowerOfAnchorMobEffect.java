@@ -1,29 +1,27 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
 import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class PowerOfAnchorMobEffect extends MobEffect {
 	public PowerOfAnchorMobEffect() {
@@ -43,7 +41,7 @@ public class PowerOfAnchorMobEffect extends MobEffect {
             return;
         if (entity instanceof Player) {
             RevivesPlayerLightsProcedure.execute(entity, 0.125);
-            RevivesPlayerSanityProcedure.execute(entity, 10);
+            RevivesPlayerSanityProcedure.execute(entity, 0.5);
         } else if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"))) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:sea_divines")))
                 && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

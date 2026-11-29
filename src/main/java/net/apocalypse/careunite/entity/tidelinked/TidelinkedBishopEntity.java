@@ -1,7 +1,8 @@
-
-package net.apocalypse.careunite.entity;
+package net.apocalypse.careunite.entity.tidelinked;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.RunFishEntity;
+import net.apocalypse.careunite.entity.TellerShotEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
 import net.apocalypse.careunite.procedures.FakingMobProcedure;
@@ -61,25 +62,31 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.EnumSet;
 
-public class TideBishopEntity extends Monster implements RangedAttackMob, GeoEntity {
-	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TideBishopEntity.class, EntityDataSerializers.BOOLEAN);
-	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(TideBishopEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(TideBishopEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(TideBishopEntity.class, EntityDataSerializers.INT);
+public class TidelinkedBishopEntity extends Monster implements RangedAttackMob, GeoEntity {
+	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TidelinkedBishopEntity.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(TidelinkedBishopEntity.class, EntityDataSerializers.STRING);
+	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(TidelinkedBishopEntity.class, EntityDataSerializers.STRING);
+	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(TidelinkedBishopEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
 	private boolean lastloop;
 	private long lastSwing;
+	private final boolean variant;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.NOTCHED_6);
 
-	public TideBishopEntity(PlayMessages.SpawnEntity packet, Level world) {
-		this(CaerulaArborModEntities.TIDE_BISHOP.get(), world);
+	public TidelinkedBishopEntity(PlayMessages.SpawnEntity packet, Level world) {
+		this(CaerulaArborModEntities.TIDELINKED_BISHOP.get(), world);
 	}
 
-	public TideBishopEntity(EntityType<TideBishopEntity> type, Level world) {
+	public TidelinkedBishopEntity(EntityType<TidelinkedBishopEntity> type, Level world) {
+		this(type, world, false);
+	}
+
+	public TidelinkedBishopEntity(EntityType<TidelinkedBishopEntity> type, Level world, boolean variant) {
 		super(type, world);
+		this.variant = variant;
 		xpReward = 32;
 		setNoAi(false);
 		setMaxUpStep(0.6f);
@@ -90,7 +97,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.defineSynchedData();
 		this.entityData.define(SHOOT, false);
 		this.entityData.define(ANIMATION, "undefined");
-		this.entityData.define(TEXTURE, "tidebishoptexture");
+		this.entityData.define(TEXTURE, "tidelinked_bishop");
 		this.entityData.define(DATA_skillp, 160);
 	}
 
@@ -125,7 +132,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.goalSelector.addGoal(14, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(15, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(16, new FloatGoal(this));
-		this.goalSelector.addGoal(1, new TideBishopEntity.RangedAttackGoal(this, 1.25, 60, 9f) {
+		this.goalSelector.addGoal(1, new TidelinkedBishopEntity.RangedAttackGoal(this, 1.25, 60, 9f) {
 			@Override
 			public boolean canContinueToUse() {
 				return this.canUse();
@@ -183,7 +190,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.target = null;
 			this.seeTime = 0;
 			this.attackTime = -1;
-			((TideBishopEntity) rangedAttackMob).entityData.set(SHOOT, false);
+			((TidelinkedBishopEntity) rangedAttackMob).entityData.set(SHOOT, false);
 		}
 
 		public boolean requiresUpdateEveryTick() {
@@ -206,10 +213,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
 			if (--this.attackTime == 0) {
 				if (!flag) {
-					((TideBishopEntity) rangedAttackMob).entityData.set(SHOOT, false);
+					((TidelinkedBishopEntity) rangedAttackMob).entityData.set(SHOOT, false);
 					return;
 				}
-				((TideBishopEntity) rangedAttackMob).entityData.set(SHOOT, true);
+				((TidelinkedBishopEntity) rangedAttackMob).entityData.set(SHOOT, true);
 				float f = (float) Math.sqrt(d0) / this.attackRadius;
 				float f1 = Mth.clamp(f, 0.1F, 1.0F);
 				this.rangedAttackMob.performRangedAttack(this.target, f1);
@@ -217,7 +224,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			} else if (this.attackTime < 0) {
 				this.attackTime = Mth.floor(Mth.lerp(Math.sqrt(d0) / (double) this.attackRadius, this.attackIntervalMin, this.attackIntervalMax));
 			} else
-				((TideBishopEntity) rangedAttackMob).entityData.set(SHOOT, false);
+				((TidelinkedBishopEntity) rangedAttackMob).entityData.set(SHOOT, false);
 		}
 	}
 
@@ -247,19 +254,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity call = null;
-            call = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
-                Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-                    return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
-                }
-            }.compareDistOf(x, y, z)).findFirst().orElse(null);
-            if (!(call == null)) {
-                Mob _mobEnt2 = (Mob) call;
-                if (!_mobEnt2.isAggressive() && distanceTo(call) > 8) {
-                    Mob _entity = (Mob) call;
-                    _entity.getNavigation().moveTo(x, y, z, 1);
-                }
+        Mob _mobEnt2 = null;
+        _mobEnt2 = world.getEntitiesOfClass(AbstractTidelinkedEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
+            Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+            }
+        }.compareDistOf(x, y, z)).findFirst().orElse(null);
+        if (!(_mobEnt2 == null)) {
+            if (!_mobEnt2.isAggressive() && distanceTo(_mobEnt2) > 8) {
+                _mobEnt2.getNavigation().moveTo(x, y, z, 1);
             }
         }
         if (source.is(DamageTypes.DROWN))
@@ -276,18 +279,26 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((LevelAccessor) world instanceof ServerLevel _level) {
-                Entity entityToSpawn = CaerulaArborModEntities.TIDE_DEATHREPELLER.get().spawn(
-                        _level, BlockPos.containing(
-                                this.getX() + Mth.nextDouble(world.getRandom(), -3, 3),
-                                this.getY(),
-                                this.getZ() + Mth.nextDouble(world.getRandom(), -3, 3)),
-                        MobSpawnType.MOB_SUMMONED);
-                if (entityToSpawn != null) {
-                    entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                    EmrelySyncTeamProcedure.execute(this, entityToSpawn);
-                }
+        if ((LevelAccessor) world instanceof ServerLevel _level) {
+            EntityType<? extends AbstractTidelinkedEntity> attachedType;
+            if (this.variant) {
+                attachedType = CaerulaArborModEntities.TIDELINKED_IMMORTAL.get();
+            } else if (reason == MobSpawnType.SPAWN_EGG) {
+                attachedType = CaerulaArborModEntities.TIDELINKED_ARCHON.get();
+            } else {
+                attachedType = _level.getRandom().nextBoolean()
+                        ? CaerulaArborModEntities.TIDELINKED_ARCHON.get()
+                        : CaerulaArborModEntities.TIDELINKED_IMMORTAL.get();
+            }
+            Entity entityToSpawn = attachedType.spawn(
+                    _level, BlockPos.containing(
+                            this.getX() + Mth.nextDouble(world.getRandom(), -3, 3),
+                            this.getY(),
+                            this.getZ() + Mth.nextDouble(world.getRandom(), -3, 3)),
+                    MobSpawnType.MOB_SUMMONED);
+            if (entityToSpawn != null) {
+                entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                EmrelySyncTeamProcedure.execute(this, entityToSpawn);
             }
         }
         return retval;
@@ -369,21 +380,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	private PlayState movementPredicate(AnimationState event) {
 		if (this.isDeadOrDying()) {
-			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.tidebishop.die"));
+			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.tidelinked_bishop.die"));
 		}
 		if (this.isShiftKeyDown()) {
-			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidebishop.die_loop"));
+			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidelinked_bishop.die_loop"));
 		}
 		if (this.animationprocedure.equals("empty")) {
 			
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.1F && event.getLimbSwingAmount() < 0.1F))
 					&& !this.isSprinting()) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidebishop.move"));
+				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidelinked_bishop.move"));
 			}
 			if (this.isSprinting()) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidebishop.die_move"));
+				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidelinked_bishop.die_move"));
 			}
-			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidebishop.idle"));
+			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidelinked_bishop.idle"));
 		}
 		return PlayState.STOP;
 	}
@@ -401,7 +412,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		}
 		if ((this.swinging || this.entityData.get(SHOOT)) && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
 			event.getController().forceAnimationReset();
-			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.tidebishop.attack"));
+			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.tidelinked_bishop.attack"));
 		}
 		return PlayState.CONTINUE;
 	}
@@ -429,7 +440,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void tickDeath() {
 		++this.deathTime;
 		if (this.deathTime == 20) {
-			this.remove(TideBishopEntity.RemovalReason.KILLED);
+			this.remove(TidelinkedBishopEntity.RemovalReason.KILLED);
 			this.dropExperience();
         }
 	}

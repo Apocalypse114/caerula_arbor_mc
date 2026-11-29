@@ -1,49 +1,49 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.IMCRSyncable;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.procedures.*;
+import net.apocalypse.careunite.procedures.EndspeakerReviveProcedure;
+import net.apocalypse.careunite.procedures.EndspeakerSpawnMobsProcedure;
+import net.apocalypse.careunite.procedures.EndspeakerToPhase2Procedure;
+import net.apocalypse.careunite.procedures.GetSeabornNumProcedure;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.level.LevelAccessor;
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.PanicGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.DifficultyInstance;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
@@ -215,10 +215,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if (this instanceof Endspeaker0Entity) {
-                ((Endspeaker0Entity) this).setAnimation("animation.endspeaker_0.start");
-            }
+        if (this instanceof Endspeaker0Entity) {
+            ((Endspeaker0Entity) this).setAnimation("animation.endspeaker_0.start");
         }
         return retval;
 	}
@@ -249,46 +247,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		if (this != null) {
-			double gap = 0;
-			double evo = 0;
-			if (isAlive()) {
-				evo = (Entity) this instanceof Endspeaker0Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
-				if (evo > 0) {
-					if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
-						_datEntSetL.getEntityData().set(DATA_isEvolving, true);
-					LivingEntity _entity = (LivingEntity) this;
-					_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
-					LivingEntity _livEnt5 = (LivingEntity) this;
-					if (!_livEnt5.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+		double gap = 0;
+		double evo = 0;
+		if (isAlive()) {
+			evo = (Entity) this instanceof Endspeaker0Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
+			if (evo > 0) {
+				if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
+					_datEntSetL.getEntityData().set(DATA_isEvolving, true);
+				LivingEntity _entity = (LivingEntity) this;
+				_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+				LivingEntity _livEnt5 = (LivingEntity) this;
+				if (!_livEnt5.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+					if (!_entity.level().isClientSide())
+						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+				}
+				if (evo <= 260) {
+					LivingEntity _livEnt7 = (LivingEntity) this;
+					if (!_livEnt7.hasEffect(MobEffects.INVISIBILITY)) {
 						if (!_entity.level().isClientSide())
-							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+							_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
 					}
-					if (evo <= 260) {
-						LivingEntity _livEnt7 = (LivingEntity) this;
-						if (!_livEnt7.hasEffect(MobEffects.INVISIBILITY)) {
-							if (!_entity.level().isClientSide())
-								_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
-						}
-					}
-					if (evo == 1) {
-						EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 1);
-						if (!level().isClientSide())
-							discard();
-					}
-					if ((Entity) this instanceof Endspeaker0Entity _datEntSetI)
-						_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
-				} else {
-					if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
-						_datEntSetL.getEntityData().set(DATA_isEvolving, false);
 				}
-				gap = 600;
-				if ((Entity) this instanceof Endspeaker0Entity _datEntL12 && _datEntL12.getEntityData().get(DATA_isEvolving)) {
-					gap = 100;
+				if (evo == 1) {
+					EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 1);
+					if (!level().isClientSide())
+						discard();
 				}
-				if (tickCount % gap == 33 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
-					EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.05, 3);
-				}
+				if ((Entity) this instanceof Endspeaker0Entity _datEntSetI)
+					_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+			} else {
+				if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
+					_datEntSetL.getEntityData().set(DATA_isEvolving, false);
+			}
+			gap = 600;
+			if ((Entity) this instanceof Endspeaker0Entity _datEntL12 && _datEntL12.getEntityData().get(DATA_isEvolving)) {
+				gap = 100;
+			}
+			if (tickCount % gap == 33 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
+				EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.05, 3);
 			}
 		}
 		this.refreshDimensions();

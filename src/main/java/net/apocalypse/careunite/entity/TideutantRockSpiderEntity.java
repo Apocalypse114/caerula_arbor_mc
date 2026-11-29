@@ -272,51 +272,49 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double dura = 0;
-            if (isAlive()) {
-                dura = (Entity) this instanceof TideutantRockSpiderEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-                if (dura > 0) {
-                    if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+        double dura = 0;
+        if (isAlive()) {
+            dura = (Entity) this instanceof TideutantRockSpiderEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            if (dura > 0) {
+                if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+            }
+            double count = 0;
+            final Vec3 _center = new Vec3(x, y, z);
+            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+            for (Entity entityiterator : _entfound) {
+                if (entityiterator instanceof TidutantExcrescenceEntity) {
+                    count = count + 1;
                 }
-                double count = 0;
-                final Vec3 _center = new Vec3(x, y, z);
-                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                for (Entity entityiterator : _entfound) {
-                    if (entityiterator instanceof TidutantExcrescenceEntity) {
-                        count = count + 1;
+            }
+            if (!(count > 32)) {
+                if (tickCount % 120 == 75
+                        && GetSeabornNumProcedure.execute(world, x, y, z) < Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
+                    if (this instanceof TideutantRockSpiderEntity) {
+                        ((TideutantRockSpiderEntity) this).setAnimation("animation.tidutant_rock_spider.skill");
                     }
-                }
-                if (!(count > 32)) {
-                    if (tickCount % 120 == 75
-                            && GetSeabornNumProcedure.execute(world, x, y, z) < Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
-                        if (this instanceof TideutantRockSpiderEntity) {
-                            ((TideutantRockSpiderEntity) this).setAnimation("animation.tidutant_rock_spider.skill");
-                        }
-                        if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 20);
-                        CaerulaArborMod.queueServerWork(11, () -> {
-                            if (isAlive()) {
-                                if (world instanceof Level _level) {
-                                    if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1);
-                                    } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1, false);
-                                    }
-                                }
-                                if (world instanceof ServerLevel _level) {
-                                    Entity entityToSpawn = CaerulaArborModEntities.TIDUTANT_EXCRESCENCE.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
-                                    if (entityToSpawn != null) {
-                                        entityToSpawn.setYRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
-                                        entityToSpawn.setYBodyRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
-                                        entityToSpawn.setYHeadRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
-                                        entityToSpawn.setDeltaMovement((Mth.nextDouble(RandomSource.create(), -0.2, 0.2)), 0, (Mth.nextDouble(RandomSource.create(), -0.2, 0.2)));
-                                    }
+                    if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, 20);
+                    CaerulaArborMod.queueServerWork(11, () -> {
+                        if (isAlive()) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
-                        });
-                    }
+                            if (world instanceof ServerLevel _level) {
+                                Entity entityToSpawn = CaerulaArborModEntities.TIDUTANT_EXCRESCENCE.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+                                if (entityToSpawn != null) {
+                                    entityToSpawn.setYRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                                    entityToSpawn.setYBodyRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                                    entityToSpawn.setYHeadRot((float) Mth.nextDouble(RandomSource.create(), 0, 360));
+                                    entityToSpawn.setDeltaMovement((Mth.nextDouble(RandomSource.create(), -0.2, 0.2)), 0, (Mth.nextDouble(RandomSource.create(), -0.2, 0.2)));
+                                }
+                            }
+                        }
+                    });
                 }
             }
         }

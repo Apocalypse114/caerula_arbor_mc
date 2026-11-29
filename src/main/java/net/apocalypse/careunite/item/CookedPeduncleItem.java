@@ -21,7 +21,7 @@ public class CookedPeduncleItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		RevivesPlayerSanityProcedure.execute(entity, 15);
+		RevivesPlayerSanityProcedure.execute(entity, 0.75);
 		return retval;
 	}
 }

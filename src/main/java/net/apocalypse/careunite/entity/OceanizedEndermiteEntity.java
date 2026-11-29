@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
@@ -167,54 +168,50 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double landingX = 0;
-            double landingY = 0;
-            double landingZ = 0;
-            Entity target = null;
-            landingX = (Math.random() - 0.5) * 1.5;
-            landingY = (Math.random() - 0.5) * 0.5;
-            landingZ = (Math.random() - 0.5) * 1.5;
-            world.addParticle(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + landingX), (y + 0.175 + landingY), (z + landingZ), ((-0.1) * landingX), ((-0.1) * landingY), ((-0.1) * landingZ));
-            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 15) {
-                Entity result = null;
-                if (this != null) {
-                    Entity tgt_ent = null;
-                    double max_h = 0;
-                    max_h = Double.POSITIVE_INFINITY;
-                    for (Entity entityiterator : world.getEntities(this, new AABB((x + 32), (y + 24), (z + 32), (x - 32), (y - 24), (z - 32)))) {
-                        if (!(entityiterator instanceof Monster livEnt)) {
-                            continue;
-                        }
-                        if (entityiterator instanceof OceanizedEndermiteEntity) {
-                            continue;
-                        }
-                        if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                            continue;
-                        }
-                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
-                            continue;
-                        }
-                        if (livEnt.getMaxHealth() < max_h) {
-                            max_h = livEnt.getMaxHealth();
-                            tgt_ent = entityiterator;
-                        }
-                    }
-                    result = tgt_ent;
+        double landingX = 0;
+        double landingY = 0;
+        double landingZ = 0;
+        Entity target = null;
+        landingX = (Math.random() - 0.5) * 1.5;
+        landingY = (Math.random() - 0.5) * 0.5;
+        landingZ = (Math.random() - 0.5) * 1.5;
+        world.addParticle(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + landingX), (y + 0.175 + landingY), (z + landingZ), ((-0.1) * landingX), ((-0.1) * landingY), ((-0.1) * landingZ));
+        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 15) {
+            Entity result = null;
+            Entity tgt_ent = null;
+            double max_h = 0;
+            max_h = Double.POSITIVE_INFINITY;
+            for (Entity entityiterator : world.getEntities(this, new AABB((x + 32), (y + 24), (z + 32), (x - 32), (y - 24), (z - 32)))) {
+                if (!(entityiterator instanceof Monster livEnt)) {
+                    continue;
                 }
-                target = result;
-                if (!(target == null)) {
-                    Entity _ent = target;
-                    _ent.teleportTo(x, y, z);
-                    if (_ent instanceof ServerPlayer _serverPlayer)
-                        _serverPlayer.connection.teleport(x, y, z, _ent.getYRot(), _ent.getXRot());
-                    target.setDeltaMovement(new Vec3(0, 0, 0));
-                    if (world instanceof Level _level) {
-                        if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.chorus_fruit.teleport")), SoundSource.HOSTILE, 2, 1);
-                        } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.chorus_fruit.teleport")), SoundSource.HOSTILE, 2, 1, false);
-                        }
+                if (entityiterator instanceof OceanizedEndermiteEntity) {
+                    continue;
+                }
+                if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                    continue;
+                }
+                if (IsSeabornBossProcedure.execute(entityiterator)) {
+                    continue;
+                }
+                if (livEnt.getMaxHealth() < max_h) {
+                    max_h = livEnt.getMaxHealth();
+                    tgt_ent = entityiterator;
+                }
+            }
+            result = tgt_ent;
+            target = result;
+            if (!(target == null)) {
+                Entity _ent = target;
+                _ent.teleportTo(x, y, z);
+                if (_ent instanceof ServerPlayer _serverPlayer)
+                    _serverPlayer.connection.teleport(x, y, z, _ent.getYRot(), _ent.getXRot());
+                target.setDeltaMovement(new Vec3(0, 0, 0));
+                if (world instanceof Level _level) {
+                    if (!_level.isClientSide()) {
+                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.chorus_fruit.teleport")), SoundSource.HOSTILE, 2, 1);
+                    } else {
+                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.chorus_fruit.teleport")), SoundSource.HOSTILE, 2, 1, false);
                     }
                 }
             }

@@ -209,46 +209,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double ddtt = 0;
-            double ding = 0;
-            ddtt = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVE_TICK) : 0;
-            ding = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVING) : 0;
-            if (ddtt <= 0 && ding < 0) {
-                if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get() || (world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
-                    if (this instanceof OceanizedSilverfishEntity) {
-                        ((OceanizedSilverfishEntity) this).setAnimation("animation.oceanized_silverfish.dive");
-                    }
-                    if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DIVING, 17);
-                    if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DIVE_TICK, 200);
+        double ddtt = 0;
+        double ding = 0;
+        ddtt = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVE_TICK) : 0;
+        ding = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVING) : 0;
+        if (ddtt <= 0 && ding < 0) {
+            if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get() || (world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
+                if (this instanceof OceanizedSilverfishEntity) {
+                    ((OceanizedSilverfishEntity) this).setAnimation("animation.oceanized_silverfish.dive");
                 }
+                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DIVING, 17);
+                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DIVE_TICK, 200);
+            }
+        } else {
+            if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_DIVE_TICK, (int) (ddtt - 1));
+        }
+        if (ding == 0) {
+            if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
+                world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState()));
+                world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState(), 3);
+                if (!level().isClientSide())
+                    discard();
+            } else if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
+                world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState()));
+                world.setBlock(BlockPos.containing(x, y - 1, z), CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState(), 3);
+                if (!level().isClientSide())
+                    discard();
             } else {
                 if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DIVE_TICK, (int) (ddtt - 1));
+                    _datEntSetI.getEntityData().set(DATA_DIVING, -1);
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
             }
-            if (ding == 0) {
-                if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
-                    world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState()));
-                    world.setBlock(BlockPos.containing(x, y, z), CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState(), 3);
-                    if (!level().isClientSide())
-                        discard();
-                } else if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
-                    world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState()));
-                    world.setBlock(BlockPos.containing(x, y - 1, z), CaerulaArborModBlocks.NETHERSEA_BUGGED_STONE.get().defaultBlockState(), 3);
-                    if (!level().isClientSide())
-                        discard();
-                } else {
-                    if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DIVING, -1);
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
-                }
-            } else if (ding > 0) {
-                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DIVING, (int) (ding - 1));
-            }
+        } else if (ding > 0) {
+            if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_DIVING, (int) (ding - 1));
         }
         this.refreshDimensions();
 	}

@@ -129,57 +129,55 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double ttt = 0;
-            Entity _ent = this;
-            _ent.setYRot(0);
-            _ent.setXRot(0);
-            _ent.setYBodyRot(_ent.getYRot());
-            _ent.setYHeadRot(_ent.getYRot());
-            _ent.yRotO = _ent.getYRot();
-            _ent.xRotO = _ent.getXRot();
-            if (_ent instanceof LivingEntity _entity) {
-                _entity.yBodyRotO = _entity.getYRot();
-                _entity.yHeadRotO = _entity.getYRot();
-            }
-            clearFire();
-            ttt = (Entity) this instanceof RunvolutionWaveEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXIST_TICK) : 0;
-            if ((Entity) this instanceof RunvolutionWaveEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_EXIST_TICK, (int) (ttt + 1));
-            if (ttt == 35) {
-                if (world instanceof Level _level) {
-                    if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 1.15);
-                    } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 1.15, false);
-                    }
+        double ttt = 0;
+        Entity _ent = this;
+        _ent.setYRot(0);
+        _ent.setXRot(0);
+        _ent.setYBodyRot(_ent.getYRot());
+        _ent.setYHeadRot(_ent.getYRot());
+        _ent.yRotO = _ent.getYRot();
+        _ent.xRotO = _ent.getXRot();
+        if (_ent instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
+        }
+        clearFire();
+        ttt = (Entity) this instanceof RunvolutionWaveEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXIST_TICK) : 0;
+        if ((Entity) this instanceof RunvolutionWaveEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_EXIST_TICK, (int) (ttt + 1));
+        if (ttt == 35) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 1.15);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 1.15, false);
                 }
-                runvolutionMatrixAttack(world, x, y, z, this, 16, 10, 2);
             }
-            if (ttt == 45) {
-                if (world instanceof Level _level) {
-                    if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, 1);
-                    } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, 1, false);
-                    }
+            runvolutionMatrixAttack(world, x, y, z, this, 16, 10, 2);
+        }
+        if (ttt == 45) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, 1);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, 1, false);
                 }
-                runvolutionMatrixAttack(world, x, y, z, this, 10, 4, 3);
             }
-            if (ttt == 55) {
-                if (world instanceof Level _level) {
-                    if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 0.85);
-                    } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 0.85, false);
-                    }
+            runvolutionMatrixAttack(world, x, y, z, this, 10, 4, 3);
+        }
+        if (ttt == 55) {
+            if (world instanceof Level _level) {
+                if (!_level.isClientSide()) {
+                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 0.85);
+                } else {
+                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 0.85, false);
                 }
-                runvolutionMatrixAttack(world, x, y, z, this, 4, 0, 4);
             }
-            if (ttt >= 70) {
-                if (!level().isClientSide())
-                    discard();
-            }
+            runvolutionMatrixAttack(world, x, y, z, this, 4, 0, 4);
+        }
+        if (ttt >= 70) {
+            if (!level().isClientSide())
+                discard();
         }
         this.setRemainingFireTicks(0);
 		this.refreshDimensions();

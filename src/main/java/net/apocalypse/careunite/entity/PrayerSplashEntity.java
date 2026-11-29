@@ -76,9 +76,7 @@ public class PrayerSplashEntity extends AbstractArrow implements ItemSupplier {
 	public void tick() {
 		super.tick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            world.addParticle(ParticleTypes.DOLPHIN, this.getX(), this.getY(), this.getZ(), ((-0.05) * getDeltaMovement().x()), ((-0.05) * getDeltaMovement().y()), ((-0.05) * getDeltaMovement().z()));
-        }
+        world.addParticle(ParticleTypes.DOLPHIN, this.getX(), this.getY(), this.getZ(), ((-0.05) * getDeltaMovement().x()), ((-0.05) * getDeltaMovement().y()), ((-0.05) * getDeltaMovement().z()));
         if (this.inGround)
 			this.discard();
 	}

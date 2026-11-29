@@ -1,6 +1,8 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.entity.*;
+import net.apocalypse.careunite.entity.tidelinked.AbstractTidelinkedEntity;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -22,14 +24,14 @@ public class GetGoalAfterChangeProcedure {
 		Entity enemy = null;
 		enemy = curGoal;
 		other = curGoal;
-		if (enemy instanceof TideDeathrepellerEntity livEnt1 && livEnt1.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
-			other = world.getEntitiesOfClass(TideBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
+		if (enemy instanceof AbstractTidelinkedEntity livEnt1 && livEnt1.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
+			other = world.getEntitiesOfClass(TidelinkedBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 					return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 				}
 			}.compareDistOf(x, y, z)).findFirst().orElse(null);
-		} else if (enemy instanceof TideBishopEntity livEnt4 && livEnt4.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
-			other = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
+		} else if (enemy instanceof TidelinkedBishopEntity livEnt4 && livEnt4.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
+			other = world.getEntitiesOfClass(AbstractTidelinkedEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 					return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 				}

@@ -168,46 +168,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            double variant = 0;
-            double rrr = 0;
-            double curVar = 0;
-            curVar = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
-            if (curVar == 0) {
-                rrr = Math.random();
-                if (rrr < 0.35) {
-                    variant = 0;
-                } else if (rrr < 0.7) {
-                    variant = 2;
-                } else if (rrr < 0.82) {
-                    variant = 1;
-                } else if (rrr < 0.94) {
-                    variant = 4;
-                } else {
-                    variant = 3;
-                }
-                if (variant != 0) {
-                    if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_variant, (int) variant);
-                    if (variant != 2) {
-                        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                            _livingEntity3.getAttribute(Attributes.MAX_HEALTH)
-                                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.25));
-                        if ((Entity) this instanceof LivingEntity _entity)
-                            _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-                    }
-                    if (variant == 3) {
-                        if ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                            _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-                                    (((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25));
-                    }
-                }
+        double variant = 0;
+        double rrr = 0;
+        double curVar = 0;
+        curVar = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
+        if (curVar == 0) {
+            rrr = Math.random();
+            if (rrr < 0.35) {
+                variant = 0;
+            } else if (rrr < 0.7) {
+                variant = 2;
+            } else if (rrr < 0.82) {
+                variant = 1;
+            } else if (rrr < 0.94) {
+                variant = 4;
             } else {
-                variant = curVar;
+                variant = 3;
             }
-            if ((Entity) this instanceof OceanizeRabbitEntity animatable)
-                animatable.setTexture(("oceanized_rabbit_" + (int) variant));
+            if (variant != 0) {
+                if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_variant, (int) variant);
+                if (variant != 2) {
+                    if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                        _livingEntity3.getAttribute(Attributes.MAX_HEALTH)
+                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.25));
+                    if ((Entity) this instanceof LivingEntity _entity)
+                        _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+                }
+                if (variant == 3) {
+                    if ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
+                        _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                (((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity6.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.25));
+                }
+            }
+        } else {
+            variant = curVar;
         }
+        if ((Entity) this instanceof OceanizeRabbitEntity animatable)
+            animatable.setTexture(("oceanized_rabbit_" + (int) variant));
         return retval;
 	}
 
@@ -283,40 +281,38 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
 		LevelAccessor world = this.level();
-		if (this != null) {
-			Entity enemy = null;
-			double sklp1 = 0;
-			double curVar = 0;
-			curVar = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
-			if (curVar < 4.5) {
-				if ((Entity) this instanceof OceanizeRabbitEntity animatable)
-					animatable.setTexture(("oceanized_rabbit_" + (int) curVar));
-			} else {
-				if ((Entity) this instanceof OceanizeRabbitEntity animatable)
-					animatable.setTexture("oceanized_rabbit_bloody");
-				if (isAlive()) {
-					sklp1 = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_swallowP) : 0;
-					enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-					if (sklp1 > 0) {
-						if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
-							_datEntSetI.getEntityData().set(DATA_swallowP, (int) (sklp1 - 1));
-					} else {
-						if (!(enemy == null) && enemy.isAlive()) {
-							if (distanceTo(enemy) <= 5) {
-								if (this instanceof OceanizeRabbitEntity) {
-									((OceanizeRabbitEntity) this).setAnimation("animation.oceanized_rabbit.swallow");
-								}
-								if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
-									_datEntSetI.getEntityData().set(DATA_swallowP, 200);
-								if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-									_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15, 9, false, false));
-								CaerulaArborMod.queueServerWork(8, () -> {
-									if (isAlive() && !(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).isAlive()) {
-										((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.OUTSIDE_BORDER), this),
-												(float) (((Entity) this instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity19.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 7.99));
-									}
-								});
+		Entity enemy = null;
+		double sklp1 = 0;
+		double curVar = 0;
+		curVar = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_variant) : 0;
+		if (curVar < 4.5) {
+			if ((Entity) this instanceof OceanizeRabbitEntity animatable)
+				animatable.setTexture(("oceanized_rabbit_" + (int) curVar));
+		} else {
+			if ((Entity) this instanceof OceanizeRabbitEntity animatable)
+				animatable.setTexture("oceanized_rabbit_bloody");
+			if (isAlive()) {
+				sklp1 = (Entity) this instanceof OceanizeRabbitEntity _datEntI ? _datEntI.getEntityData().get(DATA_swallowP) : 0;
+				enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+				if (sklp1 > 0) {
+					if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
+						_datEntSetI.getEntityData().set(DATA_swallowP, (int) (sklp1 - 1));
+				} else {
+					if (!(enemy == null) && enemy.isAlive()) {
+						if (distanceTo(enemy) <= 5) {
+							if (this instanceof OceanizeRabbitEntity) {
+								((OceanizeRabbitEntity) this).setAnimation("animation.oceanized_rabbit.swallow");
 							}
+							if ((Entity) this instanceof OceanizeRabbitEntity _datEntSetI)
+								_datEntSetI.getEntityData().set(DATA_swallowP, 200);
+							if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+								_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 15, 9, false, false));
+							CaerulaArborMod.queueServerWork(8, () -> {
+								if (isAlive() && !(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).isAlive()) {
+									((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.OUTSIDE_BORDER), this),
+											(float) (((Entity) this instanceof LivingEntity _livingEntity19 && _livingEntity19.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity19.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 7.99));
+								}
+							});
 						}
 					}
 				}
@@ -400,8 +396,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.remove(OceanizeRabbitEntity.RemovalReason.KILLED);
 			this.dropExperience();
             LevelAccessor world = this.level();
-            if (this == null)
-                return;
             double vvv = 0;
             ItemStack coral = ItemStack.EMPTY;
             if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {

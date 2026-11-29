@@ -254,20 +254,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double milk = 0;
-            if (!((Entity) this instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.MUTE.get())) && (Entity) this instanceof OceanizedCowEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_skill)
-                    && ModGriefSettingsProcedure.execute(world)) {
-                if (!_datEntL1.hasEffect(CaerulaArborModMobEffects.COW_BUFF.get())) {
-                    if (!_datEntL1.level().isClientSide())
-                        _datEntL1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COW_BUFF.get(), 20, 0, false, false));
-                }
+        double milk = 0;
+        if (!((Entity) this instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.MUTE.get())) && (Entity) this instanceof OceanizedCowEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_skill)
+                && ModGriefSettingsProcedure.execute(world)) {
+            if (!_datEntL1.hasEffect(CaerulaArborModMobEffects.COW_BUFF.get())) {
+                if (!_datEntL1.level().isClientSide())
+                    _datEntL1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COW_BUFF.get(), 20, 0, false, false));
             }
-            milk = (Entity) this instanceof OceanizedCowEntity _datEntI ? _datEntI.getEntityData().get(DATA_milk_cooldown) : 0;
-            if (milk > 0) {
-                if ((Entity) this instanceof OceanizedCowEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_milk_cooldown, (int) (milk - 1));
-            }
+        }
+        milk = (Entity) this instanceof OceanizedCowEntity _datEntI ? _datEntI.getEntityData().get(DATA_milk_cooldown) : 0;
+        if (milk > 0) {
+            if ((Entity) this instanceof OceanizedCowEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_milk_cooldown, (int) (milk - 1));
         }
         this.refreshDimensions();
 	}

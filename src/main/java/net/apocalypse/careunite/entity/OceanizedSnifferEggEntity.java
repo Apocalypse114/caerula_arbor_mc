@@ -15,6 +15,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -40,7 +41,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.Comparator;
-import net.minecraft.server.level.ServerLevel;
 
 public class OceanizedSnifferEggEntity extends PathfinderMob {
 	public static final EntityDataAccessor<Integer> DATA_HATCH_TIME = SynchedEntityData.defineId(OceanizedSnifferEggEntity.class, EntityDataSerializers.INT);
@@ -128,8 +128,6 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this == null)
-            return;
         Entity animal = null;
         animal = summonRandonAnimal(world, x, y, z);
         if (animal instanceof LivingEntity _entity)
@@ -146,15 +144,13 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            if ((Entity) this instanceof OceanizedSnifferEggEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_HATCH_TIME, Mth.nextInt(RandomSource.create(), 100, 240));
-            if ((LevelAccessor) world instanceof Level _level) {
-                if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.plop")), SoundSource.HOSTILE, 2, 1);
-                } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.plop")), SoundSource.HOSTILE, 2, 1, false);
-                }
+        if ((Entity) this instanceof OceanizedSnifferEggEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_HATCH_TIME, Mth.nextInt(RandomSource.create(), 100, 240));
+        if ((LevelAccessor) world instanceof Level _level) {
+            if (!_level.isClientSide()) {
+                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.plop")), SoundSource.HOSTILE, 2, 1);
+            } else {
+                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.plop")), SoundSource.HOSTILE, 2, 1, false);
             }
         }
         return retval;
@@ -188,8 +184,6 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this == null)
-            return;
         double h = 0;
         Entity animal = null;
         Entity sniffer = null;

@@ -1,5 +1,7 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.Echo;
 import net.apocalypse.careunite.core.EchoRewards;
 import net.apocalypse.careunite.core.PlayerEvolution;
@@ -61,7 +63,7 @@ public class KillFuncEvents {
 		Entity sourceent;
 		if (event != null && !event.isCanceled()) {
 			sourceent = damagesource.getEntity();
-			if (IsSeabornProcedure.execute(entity)) {
+            if (entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN)) {
                 boolean result = false;
                 if (entity != null) {
                     double finalBreed = 0;
@@ -165,7 +167,7 @@ public class KillFuncEvents {
                 return;
             }
             if (sourceent instanceof Player && PlayerEvolution.canEvolve(sourceent)) {
-                if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                if (IsSeabornBossProcedure.execute(entity)) {
                     name = "caerula_arbor_reunite:gameplay/gene_sample_drop_boss";
                 } else if (entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanelite")))) {
                     name = "caerula_arbor_reunite:gameplay/gene_sample_drop_elite";

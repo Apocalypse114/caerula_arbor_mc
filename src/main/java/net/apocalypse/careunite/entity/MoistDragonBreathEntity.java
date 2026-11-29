@@ -164,71 +164,69 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            String uuid2 = "";
-            String uuid1 = "";
-            Entity enemy = null;
-            if (tickCount >= 1200) {
-                if (!level().isClientSide())
-                    discard();
-            }
-            if (isAlive()) {
-                clearFire();
-                setAirSupply(20);
-                uuid2 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_TARGET) : "";
-                uuid1 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_OWNER) : "";
-                enemy = new Object() {
-                    Entity entityFromStringUUID(String uuid3, Level world) {
-                        Entity _uuidentity = null;
-                        if (world instanceof ServerLevel _server) {
-                            try {
-                                _uuidentity = _server.getEntity(UUID.fromString(uuid3));
-                            } catch (Exception e) {
-                            }
-                        }
-                        return _uuidentity;
-                    }
-                }.entityFromStringUUID(uuid2, (Level) world);
-                new Object() {
-                    Entity entityFromStringUUID(String uuid3, Level world) {
-                        Entity _uuidentity = null;
-                        if (world instanceof ServerLevel _server) {
-                            try {
-                                _uuidentity = _server.getEntity(UUID.fromString(uuid3));
-                            } catch (Exception e) {
-                            }
-                        }
-                        return _uuidentity;
-                    }
-                }.entityFromStringUUID(uuid1, (Level) world);
-                if (world instanceof ServerLevel _level)
-                    _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), x, (y + 0.25), z, 3, 0.1, 0.1, 0.1, 0.1);
-                if (!(enemy == null) && enemy.isAlive()) {
-                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 0.5), (enemy.getZ())));
-                    if (tickCount > 20) {
-                        if (distanceTo(enemy) > 0.5) {
-                            if (this != null && enemy != null) {
-                                Vec3 offset = position()
-                                        .vectorTo(enemy.position().add(0, 0.25, 0));
-                                if (offset.lengthSqr() <= 0.05) {
-                                    setDeltaMovement(Vec3.ZERO);
-                                } else {
-                                    offset = offset.normalize().scale(0.4);
-                                    setDeltaMovement(offset);
-                                }
-                            }
-                        } else {
-                            dragonBreathExplode(world, x, y, z, this);
+        String uuid2 = "";
+        String uuid1 = "";
+        Entity enemy = null;
+        if (tickCount >= 1200) {
+            if (!level().isClientSide())
+                discard();
+        }
+        if (isAlive()) {
+            clearFire();
+            setAirSupply(20);
+            uuid2 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_TARGET) : "";
+            uuid1 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_OWNER) : "";
+            enemy = new Object() {
+                Entity entityFromStringUUID(String uuid3, Level world) {
+                    Entity _uuidentity = null;
+                    if (world instanceof ServerLevel _server) {
+                        try {
+                            _uuidentity = _server.getEntity(UUID.fromString(uuid3));
+                        } catch (Exception e) {
                         }
                     }
-                } else {
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if ((Entity) this instanceof MoistDragonBreathEntity _datEntSetS)
-                            _datEntSetS.getEntityData().set(DATA_TARGET, (enemy.getStringUUID()));
+                    return _uuidentity;
+                }
+            }.entityFromStringUUID(uuid2, (Level) world);
+            new Object() {
+                Entity entityFromStringUUID(String uuid3, Level world) {
+                    Entity _uuidentity = null;
+                    if (world instanceof ServerLevel _server) {
+                        try {
+                            _uuidentity = _server.getEntity(UUID.fromString(uuid3));
+                        } catch (Exception e) {
+                        }
+                    }
+                    return _uuidentity;
+                }
+            }.entityFromStringUUID(uuid1, (Level) world);
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), x, (y + 0.25), z, 3, 0.1, 0.1, 0.1, 0.1);
+            if (!(enemy == null) && enemy.isAlive()) {
+                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + 0.5), (enemy.getZ())));
+                if (tickCount > 20) {
+                    if (distanceTo(enemy) > 0.5) {
+                        if (enemy != null) {
+                            Vec3 offset = position()
+                                    .vectorTo(enemy.position().add(0, 0.25, 0));
+                            if (offset.lengthSqr() <= 0.05) {
+                                setDeltaMovement(Vec3.ZERO);
+                            } else {
+                                offset = offset.normalize().scale(0.4);
+                                setDeltaMovement(offset);
+                            }
+                        }
                     } else {
                         dragonBreathExplode(world, x, y, z, this);
                     }
+                }
+            } else {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if ((Entity) this instanceof MoistDragonBreathEntity _datEntSetS)
+                        _datEntSetS.getEntityData().set(DATA_TARGET, (enemy.getStringUUID()));
+                } else {
+                    dragonBreathExplode(world, x, y, z, this);
                 }
             }
         }

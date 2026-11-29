@@ -247,20 +247,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void die(DamageSource source) {
 		super.die(source);
-        if (this == null)
-            return;
         push(0, (-0.64), 0);
     }
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_GROW_TIME, 10000 - Mth.nextInt(RandomSource.create(), 0, 6000));
-            if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, 1200 + Mth.nextInt(RandomSource.create(), -100, 100));
-        }
+        if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_GROW_TIME, 10000 - Mth.nextInt(RandomSource.create(), 0, 6000));
+        if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+            _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, 1200 + Mth.nextInt(RandomSource.create(), -100, 100));
         return retval;
 	}
 
@@ -302,8 +298,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
-            return InteractionResult.PASS;
         if (new Object() {
             public boolean checkGamemode(Entity _ent) {
                 if (_ent instanceof ServerPlayer _serverPlayer) {
@@ -332,76 +326,49 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double lay = 0;
-            double grow = 0;
-            boolean is_child = false;
-            is_child = (Entity) this instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_IS_CHILD);
-            if (is_child) {
-                if ((Entity) this instanceof OceanizedChickenEntity animatable)
-                    animatable.setTexture("oceanized_chicken_child");
-                grow = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_GROW_TIME) : 0;
-                if (grow > 0) {
-                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_GROW_TIME, (int) (grow - 1));
-                } else {
-                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_IS_CHILD, false);
-                }
+        double lay = 0;
+        double grow = 0;
+        boolean is_child = false;
+        is_child = (Entity) this instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_IS_CHILD);
+        if (is_child) {
+            if ((Entity) this instanceof OceanizedChickenEntity animatable)
+                animatable.setTexture("oceanized_chicken_child");
+            grow = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_GROW_TIME) : 0;
+            if (grow > 0) {
+                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_GROW_TIME, (int) (grow - 1));
             } else {
-                if ((Entity) this instanceof OceanizedChickenEntity animatable)
-                    animatable.setTexture("oceanized_chicken_adult");
-                lay = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_LAY_COOLDOWN) : 0;
-                if (lay > 0) {
-                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, (int) (lay - 1));
-                } else {
-                    if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, Mth.nextInt(RandomSource.create(), 2400, 4800));
-                    if (this instanceof OceanizedChickenEntity) {
-                        ((OceanizedChickenEntity) this).setAnimation("animation.oceanized_chicken.lay");
-                    }
-                    CaerulaArborMod.queueServerWork(5, () -> {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1);
-                            } else {
-                                _level.playLocalSound((getX()), (getY()), (getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1, false);
-                            }
-                        }
-                        if (world instanceof ServerLevel _level) {
-                            ItemStack result;
-                            if (this == null) {
-                                result = ItemStack.EMPTY;
-                            } else {
-                                ItemStack egg = ItemStack.EMPTY;
-                                double rrr = 0;
-                                double ooo = 0;
-                                double c = 0;
-                                egg = new ItemStack(CaerulaArborModItems.NETHERSEA_CHICKEN_EGG.get()).copy();
-                                rrr = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_EGG_RATE) : 0;
-                                ooo = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_EGG_OFFSET) : 0;
-                                c = Mth.nextInt(RandomSource.create(), 1, 16);
-                                if (c > 9) {
-                                    if (c <= 12) {
-                                        rrr = rrr + 0.05;
-                                    } else if (c <= 15) {
-                                        ooo = ooo + 1;
-                                    } else {
-                                        rrr = rrr + 0.05;
-                                        ooo = ooo + 1;
-                                    }
-                                }
-                                egg.getOrCreateTag().putDouble("rate", rrr);
-                                egg.getOrCreateTag().putDouble("offset", ooo);
-                                result = egg;
-                            }
-                            ItemEntity entityToSpawn = new ItemEntity(_level, (getX()), (getY()), (getZ()), result);
-                            entityToSpawn.setPickUpDelay(10);
-                            _level.addFreshEntity(entityToSpawn);
-                        }
-                    });
+                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_IS_CHILD, false);
+            }
+        } else {
+            if ((Entity) this instanceof OceanizedChickenEntity animatable)
+                animatable.setTexture("oceanized_chicken_adult");
+            lay = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_LAY_COOLDOWN) : 0;
+            if (lay > 0) {
+                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, (int) (lay - 1));
+            } else {
+                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, Mth.nextInt(RandomSource.create(), 2400, 4800));
+                if (this instanceof OceanizedChickenEntity) {
+                    ((OceanizedChickenEntity) this).setAnimation("animation.oceanized_chicken.lay");
                 }
+                CaerulaArborMod.queueServerWork(5, () -> {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1);
+                        } else {
+                            _level.playLocalSound((getX()), (getY()), (getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1, false);
+                        }
+                    }
+                    if (world instanceof ServerLevel _level) {
+                        ItemStack result = null;
+                        ItemEntity entityToSpawn = new ItemEntity(_level, (getX()), (getY()), (getZ()), result);
+                        entityToSpawn.setPickUpDelay(10);
+                        _level.addFreshEntity(entityToSpawn);
+                    }
+                });
             }
         }
         this.refreshDimensions();

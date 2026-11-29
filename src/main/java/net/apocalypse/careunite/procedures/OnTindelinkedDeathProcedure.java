@@ -8,8 +8,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.effect.MobEffectInstance;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.TideDeathrepellerEntity;
-import net.apocalypse.careunite.entity.TideBishopEntity;
+import net.apocalypse.careunite.entity.tidelinked.AbstractTidelinkedEntity;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 
 import java.util.Comparator;
 
@@ -19,9 +19,9 @@ public class OnTindelinkedDeathProcedure {
 			return false;
 		boolean keepup = false;
 		LivingEntity another = null;
-		if (entity instanceof TideDeathrepellerEntity entity2) {
+		if (entity instanceof AbstractTidelinkedEntity entity2) {
 			keepup = true;
-			another = world.getEntitiesOfClass(TideBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
+			another = world.getEntitiesOfClass(TidelinkedBishopEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 					return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 				}
@@ -41,9 +41,9 @@ public class OnTindelinkedDeathProcedure {
 					entity2.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FAKE_DEATH.get(), 200, 1, false, false));
 			}
 		}
-		if (entity instanceof TideBishopEntity entity1) {
+		if (entity instanceof TidelinkedBishopEntity entity1) {
 			keepup = true;
-			another = world.getEntitiesOfClass(TideDeathrepellerEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
+			another = world.getEntitiesOfClass(AbstractTidelinkedEntity.class, AABB.ofSize(new Vec3(x, y, z), 128, 128, 128), e -> true).stream().sorted(new Object() {
 				Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
 					return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
 				}

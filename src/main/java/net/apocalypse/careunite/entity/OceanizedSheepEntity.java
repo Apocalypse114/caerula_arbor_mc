@@ -211,22 +211,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            if (!((Entity) this instanceof OceanizedSheepEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_fur))) {
-                if ((world.getBlockState(BlockPos.containing(x + getLookAngle().x, y, z + getLookAngle().z))).getBlock() == CaerulaArborModBlocks.TRAIL_MUSHROOM.get()) {
-                    if (this instanceof OceanizedSheepEntity) {
-                        ((OceanizedSheepEntity) this).setAnimation("animation.oceanized_sheep.eat");
-                    }
-                    if ((Entity) this instanceof OceanizedSheepEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_fur, true);
-                    world.setBlock(BlockPos.containing(x + getLookAngle().x, y, z + getLookAngle().z), Blocks.AIR.defaultBlockState(), 3);
-                    CaerulaArborMod.queueServerWork(20, () -> {
-                        if ((Entity) this instanceof OceanizedSheepEntity _datEntL10 && _datEntL10.getEntityData().get(DATA_fur)) {
-                            if ((Entity) this instanceof OceanizedSheepEntity animatable)
-                                animatable.setTexture("oceanized_sheep");
-                        }
-                    });
+        if (!((Entity) this instanceof OceanizedSheepEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_fur))) {
+            if ((world.getBlockState(BlockPos.containing(x + getLookAngle().x, y, z + getLookAngle().z))).getBlock() == CaerulaArborModBlocks.TRAIL_MUSHROOM.get()) {
+                if (this instanceof OceanizedSheepEntity) {
+                    ((OceanizedSheepEntity) this).setAnimation("animation.oceanized_sheep.eat");
                 }
+                if ((Entity) this instanceof OceanizedSheepEntity _datEntSetL)
+                    _datEntSetL.getEntityData().set(DATA_fur, true);
+                world.setBlock(BlockPos.containing(x + getLookAngle().x, y, z + getLookAngle().z), Blocks.AIR.defaultBlockState(), 3);
+                CaerulaArborMod.queueServerWork(20, () -> {
+                    if ((Entity) this instanceof OceanizedSheepEntity _datEntL10 && _datEntL10.getEntityData().get(DATA_fur)) {
+                        if ((Entity) this instanceof OceanizedSheepEntity animatable)
+                            animatable.setTexture("oceanized_sheep");
+                    }
+                });
             }
         }
         this.refreshDimensions();

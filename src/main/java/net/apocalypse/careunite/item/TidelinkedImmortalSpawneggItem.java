@@ -14,8 +14,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
-public class DeathrepellerSpawneggItem extends ForgeSpawnEggItem {
-	public DeathrepellerSpawneggItem() {
-		super(CaerulaArborModEntities.TIDE_DEATHREPELLER, -1, -1, new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
+public class TidelinkedImmortalSpawneggItem extends ForgeSpawnEggItem {
+	public TidelinkedImmortalSpawneggItem() {
+		super(CaerulaArborModEntities.TIDELINKED_IMMORTAL, -1, -1, new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
 	}
 }

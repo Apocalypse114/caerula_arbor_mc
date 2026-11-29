@@ -195,7 +195,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
                     _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cat.hiss")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
@@ -248,16 +248,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double t = 0;
-            double angl = 0;
-            if (tickCount % 400 == 40) {
-                if (GetSeabornAroundProcedure.execute(world, x, y, z, this) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) {
-                    t = Mth.nextInt(RandomSource.create(), 2, 4);
-                    for (int index0 = 0; index0 < (int) t; index0++) {
-                        angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                        summonMyCatAt(world, x + 4 * Math.sin(angl), y + 1, z + 4 * Math.cos(angl), this);
-                    }
+        double t = 0;
+        double angl = 0;
+        if (tickCount % 400 == 40) {
+            if (GetSeabornAroundProcedure.execute(world, x, y, z, this) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) {
+                t = Mth.nextInt(RandomSource.create(), 2, 4);
+                for (int index0 = 0; index0 < (int) t; index0++) {
+                    angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                    summonMyCatAt(world, x + 4 * Math.sin(angl), y + 1, z + 4 * Math.cos(angl), this);
                 }
             }
         }
@@ -371,8 +369,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this == null)
-                return;
             double t = 0;
             double angl = 0;
             double yyy = 0;

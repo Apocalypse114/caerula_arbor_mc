@@ -11,7 +11,7 @@ public class CauseSanityProcedure {
 		if (entity == null || sourceentity == null)
 			return;
 		DeductPlayerSanityProcedure.execute(entity, 6);
-		RevivesPlayerSanityProcedure.execute(sourceentity, 60);
+		RevivesPlayerSanityProcedure.execute(sourceentity, 3);
 		new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
 				if (world instanceof ServerLevel _level)

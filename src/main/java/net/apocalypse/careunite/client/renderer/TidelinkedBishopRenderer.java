@@ -3,8 +3,8 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.TideBishopEntity;
-import net.apocalypse.careunite.entity.model.TideBishopModel;
+import net.apocalypse.careunite.entity.model.TidelinkedBishopModel;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -12,19 +12,19 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-public class TideBishopRenderer extends GeoEntityRenderer<TideBishopEntity> {
-	public TideBishopRenderer(EntityRendererProvider.Context renderManager) {
-		super(renderManager, new TideBishopModel());
+public class TidelinkedBishopRenderer extends GeoEntityRenderer<TidelinkedBishopEntity> {
+	public TidelinkedBishopRenderer(EntityRendererProvider.Context renderManager) {
+		super(renderManager, new TidelinkedBishopModel());
 		this.shadowRadius = 0.8f;
 	}
 
 	@Override
-	public RenderType getRenderType(TideBishopEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
+	public RenderType getRenderType(TidelinkedBishopEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
 		return RenderType.entityTranslucent(getTextureLocation(animatable));
 	}
 
 	@Override
-	public void preRender(PoseStack poseStack, TideBishopEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green,
+	public void preRender(PoseStack poseStack, TidelinkedBishopEntity entity, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green,
 			float blue, float alpha) {
 		float scale = 1.5f;
 		this.scaleHeight = scale;
@@ -33,7 +33,7 @@ public class TideBishopRenderer extends GeoEntityRenderer<TideBishopEntity> {
 	}
 
 	@Override
-	protected float getDeathMaxRotation(TideBishopEntity entityLivingBaseIn) {
+	protected float getDeathMaxRotation(TidelinkedBishopEntity entityLivingBaseIn) {
 		return 0.0F;
 	}
 }

@@ -1,4 +1,3 @@
-
 package net.apocalypse.careunite.item.extension;
 
 import net.apocalypse.careunite.entity.FleefishBulletEntity;
@@ -20,16 +19,16 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class DispenserShotDrifterBallItemExtension {
-	@SubscribeEvent
-	public static void init(FMLCommonSetupEvent event) {
-		event.enqueueWork(() -> DispenserBlock.registerBehavior(CaerulaArborModItems.DRIFTER_BALL.get(), new OptionalDispenseItemBehavior() {
-			public ItemStack execute(BlockSource blockSource, ItemStack stack) {
-				ItemStack itemstack = stack.copy();
-				Level world = blockSource.getLevel();
-				Direction direction = blockSource.getBlockState().getValue(DispenserBlock.FACING);
-				int x = blockSource.getPos().getX();
-				int y = blockSource.getPos().getY();
-				int z = blockSource.getPos().getZ();
+    @SubscribeEvent
+    public static void init(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> DispenserBlock.registerBehavior(CaerulaArborModItems.DRIFTER_BALL.get(), new OptionalDispenseItemBehavior() {
+            public ItemStack execute(BlockSource blockSource, ItemStack stack) {
+                ItemStack itemstack = stack.copy();
+                Level world = blockSource.getLevel();
+                Direction direction = blockSource.getBlockState().getValue(DispenserBlock.FACING);
+                int x = blockSource.getPos().getX();
+                int y = blockSource.getPos().getY();
+                int z = blockSource.getPos().getZ();
                 double xx = 0;
                 double yy = 0;
                 double zz = 0;
@@ -54,8 +53,8 @@ public class DispenserShotDrifterBallItemExtension {
                     projectileLevel.addFreshEntity(_entityToSpawn);
                 }
                 itemstack.shrink(1);
-				return itemstack;
-			}
-		}));
-	}
+                return itemstack;
+            }
+        }));
+    }
 }

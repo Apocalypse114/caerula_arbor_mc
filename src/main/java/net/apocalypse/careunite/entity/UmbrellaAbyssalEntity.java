@@ -190,53 +190,51 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double angle = 0;
-            double d = 0;
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-            for (int index0 = 0; index0 < 7; index0++) {
+        double angle = 0;
+        double d = 0;
+        if ((Entity) this instanceof LivingEntity _entity)
+            _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        for (int index0 = 0; index0 < 7; index0++) {
+            angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+            d = Mth.nextDouble(RandomSource.create(), 3.75, 5.25);
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+            angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+            d = Mth.nextDouble(RandomSource.create(), 3.75, 5.25);
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+        }
+        if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 3) {
+            for (int index1 = 0; index1 < 9; index1++) {
                 angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                d = Mth.nextDouble(RandomSource.create(), 3.75, 5.25);
+                d = Mth.nextDouble(RandomSource.create(), 6.5, 7.5);
                 if (world instanceof ServerLevel _level)
-                    _level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+                    _level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.15, 0.15, 0.15, 0.1);
                 angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                d = Mth.nextDouble(RandomSource.create(), 3.75, 5.25);
+                d = Mth.nextDouble(RandomSource.create(), 6.5, 7.5);
                 if (world instanceof ServerLevel _level)
-                    _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+                    _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.15, 0.15, 0.15, 0.1);
             }
-            if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 3) {
-                for (int index1 = 0; index1 < 9; index1++) {
-                    angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                    d = Mth.nextDouble(RandomSource.create(), 6.5, 7.5);
-                    if (world instanceof ServerLevel _level)
-                        _level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.15, 0.15, 0.15, 0.1);
-                    angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                    d = Mth.nextDouble(RandomSource.create(), 6.5, 7.5);
-                    if (world instanceof ServerLevel _level)
-                        _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), (x + d * Math.sin(angle)), (y + 0.4), (z + d * Math.cos(angle)), 2, 0.15, 0.15, 0.15, 0.1);
-                }
-            }
-            if (tickCount % 20 == 0) {
-                for (Entity entityiterator : world.getEntities(this, new AABB((x - 4), (y - 1.5), (z - 4), (x + 4), (y + 2), (z + 4)))) {
-                    if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 4) {
-                        if (EnemyTargets.forSeaborn(entityiterator, this)) {
-                            DeductPlayerSanityProcedure.execute(entityiterator,
-                                    ((Entity) this instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.2);
-                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
-                                    (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                        }
+        }
+        if (tickCount % 20 == 0) {
+            for (Entity entityiterator : world.getEntities(this, new AABB((x - 4), (y - 1.5), (z - 4), (x + 4), (y + 2), (z + 4)))) {
+                if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 4) {
+                    if (EnemyTargets.forSeaborn(entityiterator, this)) {
+                        DeductPlayerSanityProcedure.execute(entityiterator,
+                                ((Entity) this instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.2);
+                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
+                                (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                     }
                 }
-                if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 3) {
-                    for (Entity entityiterator : world.getEntities(this, new AABB((x - 7), (y - 1.75), (z - 7), (x + 7), (y + 3), (z + 7)))) {
-                        if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 7) {
-                            if (EnemyTargets.forSeaborn(entityiterator, this)) {
-                                DeductPlayerSanityProcedure.execute(entityiterator,
-                                        ((Entity) this instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity21.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.2);
-                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
-                                        (float) ((Entity) this instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity22.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                            }
+            }
+            if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 3) {
+                for (Entity entityiterator : world.getEntities(this, new AABB((x - 7), (y - 1.75), (z - 7), (x + 7), (y + 3), (z + 7)))) {
+                    if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 7) {
+                        if (EnemyTargets.forSeaborn(entityiterator, this)) {
+                            DeductPlayerSanityProcedure.execute(entityiterator,
+                                    ((Entity) this instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity21.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.2);
+                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
+                                    (float) ((Entity) this instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity22.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                         }
                     }
                 }

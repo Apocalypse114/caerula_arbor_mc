@@ -11,17 +11,22 @@ import net.apocalypse.careunite.procedures.LastKnightDoHurtTargetProcedure;
 import net.apocalypse.careunite.procedures.LastKnightFreezeProcedure;
 import net.apocalypse.careunite.procedures.SyncTeamAndTargetProcedure;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -56,11 +61,6 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 import java.util.List;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.TagKey;
 
 public class TheLastKnightEntity extends Animal implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TheLastKnightEntity.class, EntityDataSerializers.BOOLEAN);
@@ -289,53 +289,51 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double skillp = 0;
-            double duration = 0;
-            if (isAlive()) {
-                skillp = (Entity) this instanceof TheLastKnightEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                duration = (Entity) this instanceof TheLastKnightEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-                if (duration > 0) {
-                    if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, (int) (duration - 1));
-                }
-                setTicksFrozen(0);
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (skillp > 0) {
-                    if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (skillp - 1));
-                } else {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if (distanceTo(enemy) < 4) {
-                            if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_duration, 90);
-                            if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, 390);
-                            LivingEntity _entity = (LivingEntity) this;
-                            if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 0, false, false));
-                            if (this instanceof TheLastKnightEntity) {
-                                ((TheLastKnightEntity) this).setAnimation("animation.last_knight.skill");
-                            }
-                            CaerulaArborMod.queueServerWork(27, () -> {
-                                if (isAlive()) {
-                                    knightCrossAttack(world, x, y, z, this);
-                                }
-                            });
-                            CaerulaArborMod.queueServerWork(45, () -> {
-                                if (isAlive()) {
-                                    knightCrossAttack(world, x, y, z, this);
-                                }
-                            });
-                            CaerulaArborMod.queueServerWork(57, () -> {
-                                if (isAlive()) {
-                                    knightCrossAttack(world, x, y, z, this);
-                                }
-                            });
+        Entity enemy = null;
+        double skillp = 0;
+        double duration = 0;
+        if (isAlive()) {
+            skillp = (Entity) this instanceof TheLastKnightEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            duration = (Entity) this instanceof TheLastKnightEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            if (duration > 0) {
+                if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_duration, (int) (duration - 1));
+            }
+            setTicksFrozen(0);
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (skillp > 0) {
+                if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (skillp - 1));
+            } else {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if (distanceTo(enemy) < 4) {
+                        if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 90);
+                        if ((Entity) this instanceof TheLastKnightEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp, 390);
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 0, false, false));
+                        if (this instanceof TheLastKnightEntity) {
+                            ((TheLastKnightEntity) this).setAnimation("animation.last_knight.skill");
                         }
+                        CaerulaArborMod.queueServerWork(27, () -> {
+                            if (isAlive()) {
+                                knightCrossAttack(world, x, y, z, this);
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(45, () -> {
+                            if (isAlive()) {
+                                knightCrossAttack(world, x, y, z, this);
+                            }
+                        });
+                        CaerulaArborMod.queueServerWork(57, () -> {
+                            if (isAlive()) {
+                                knightCrossAttack(world, x, y, z, this);
+                            }
+                        });
                     }
                 }
             }
@@ -462,16 +460,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		++this.deathTime;
 		if (this.deathTime == 35) {
             LevelAccessor world = this.level();
-            if (this != null) {
-                if (world instanceof ServerLevel _level) {
-                    Entity entityToSpawn = CaerulaArborModEntities.LAST_KNIGHT_AND_HORSE.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
-                    if (entityToSpawn != null) {
-                        entityToSpawn.setYRot(getYRot());
-                        entityToSpawn.setYBodyRot(getYRot());
-                        entityToSpawn.setYHeadRot(getYRot());
-                        entityToSpawn.setXRot(getXRot());
-                        SyncTeamAndTargetProcedure.execute(this, entityToSpawn);
-                    }
+            if (world instanceof ServerLevel _level) {
+                Entity entityToSpawn = CaerulaArborModEntities.LAST_KNIGHT_AND_HORSE.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
+                if (entityToSpawn != null) {
+                    entityToSpawn.setYRot(getYRot());
+                    entityToSpawn.setYBodyRot(getYRot());
+                    entityToSpawn.setYHeadRot(getYRot());
+                    entityToSpawn.setXRot(getXRot());
+                    SyncTeamAndTargetProcedure.execute(this, entityToSpawn);
                 }
             }
 

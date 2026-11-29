@@ -40,4 +40,3 @@ public class CABarrierElement extends Element {
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 }
-

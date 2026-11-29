@@ -81,7 +81,7 @@ public class HighmoreShootEntity extends AbstractArrow implements ItemSupplier {
         LevelAccessor world = this.level();
         Entity entity = entityHitResult.getEntity();
         Entity sourceentity = this.getOwner();
-        if (entity == null || this == null || sourceentity == null)
+        if (entity == null || sourceentity == null)
             return;
         entity.invulnerableTime = 0;
         if (!(sourceentity == entity)) {
@@ -150,14 +150,12 @@ discard();
 	public void tick() {
 		super.tick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            setNoGravity(true);
-            if (tickCount > 160) {
-                if (!level().isClientSide())
-                    discard();
-            }
-            BulletParticleProcedure.execute(world, this.getX(), this.getY(), this.getZ());
+        setNoGravity(true);
+        if (tickCount > 160) {
+            if (!level().isClientSide())
+                discard();
         }
+        BulletParticleProcedure.execute(world, this.getX(), this.getY(), this.getZ());
         if (this.inGround)
 			this.discard();
 	}

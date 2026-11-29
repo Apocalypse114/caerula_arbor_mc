@@ -260,22 +260,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-        if (this != null) {
-            if ((Entity) this instanceof CreeperPetEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_CHARGED, true);
-            clearFire();
-            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0));
-        }
+        if ((Entity) this instanceof CreeperPetEntity _datEntSetL)
+            _datEntSetL.getEntityData().set(DATA_CHARGED, true);
+        clearFire();
+        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0));
         this.clearFire();
 	}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if (this != null) {
-            if ((Entity) this instanceof CreeperPetEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_SIT, false);
-        }
+        if ((Entity) this instanceof CreeperPetEntity _datEntSetL)
+            _datEntSetL.getEntityData().set(DATA_SIT, false);
         if (source.is(DamageTypes.DROWN))
 			return false;
 		if (source.is(DamageTypes.EXPLOSION))
@@ -398,30 +394,28 @@ if ((LevelAccessor) world instanceof Level _level) {
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            Entity owner = null;
-            Entity enemy = null;
-            double at = 0;
-            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-            if ((Entity) this instanceof CreeperPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SIT)) {
-                if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                    if (!_datEntL2.level().isClientSide())
-                        _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
-                }
-                setShiftKeyDown(true);
-                RemoveTargetProcedure.execute(this);
-            } else {
-                setShiftKeyDown(false);
+        Entity owner = null;
+        Entity enemy = null;
+        double at = 0;
+        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if ((Entity) this instanceof CreeperPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SIT)) {
+            if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                if (!_datEntL2.level().isClientSide())
+                    _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
             }
-            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
-                RemoveTargetProcedure.execute(this);
-            }
-            at = (Entity) this instanceof CreeperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_ANIM_TICK) : 0;
-            if (at > 0) {
-                if ((Entity) this instanceof CreeperPetEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_ANIM_TICK, (int) (at - 1));
-            }
+            setShiftKeyDown(true);
+            RemoveTargetProcedure.execute(this);
+        } else {
+            setShiftKeyDown(false);
+        }
+        if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+            RemoveTargetProcedure.execute(this);
+        }
+        at = (Entity) this instanceof CreeperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_ANIM_TICK) : 0;
+        if (at > 0) {
+            if ((Entity) this instanceof CreeperPetEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_ANIM_TICK, (int) (at - 1));
         }
         this.refreshDimensions();
 	}

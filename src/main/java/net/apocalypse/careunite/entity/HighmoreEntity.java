@@ -5,7 +5,6 @@ import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
-import net.apocalypse.careunite.procedures.IsNotFakeDyingProcedure;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.client.Minecraft;
@@ -147,8 +146,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = HighmoreEntity.this.getZ();
 				Entity entity = HighmoreEntity.this;
 				Level world = HighmoreEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 			@Override
 			public boolean canContinueToUse() {
@@ -157,8 +156,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = HighmoreEntity.this.getZ();
 				Entity entity = HighmoreEntity.this;
 				Level world = HighmoreEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 		});
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
@@ -188,8 +187,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = HighmoreEntity.this.getZ();
 				Entity entity = HighmoreEntity.this;
 				Level world = HighmoreEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 			@Override
 			public boolean canContinueToUse() {
@@ -198,8 +197,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = HighmoreEntity.this.getZ();
 				Entity entity = HighmoreEntity.this;
 				Level world = HighmoreEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
-			}
+                return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+            }
 
 		});
 		this.goalSelector.addGoal(15, new RandomLookAroundGoal(this));
@@ -327,16 +326,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
         LevelAccessor world = this.level();
-        if (this != null) {
-            for (Entity entityiterator : new ArrayList<>(world.players())) {
-                if ((level().dimension()) == (entityiterator.level().dimension())) {
-                    if (entityiterator instanceof ServerPlayer _player) {
-                        Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:speechless_break"));
-                        AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
-                        if (!_ap.isDone()) {
-                            for (String criteria : _ap.getRemainingCriteria())
-                                _player.getAdvancements().award(_adv, criteria);
-                        }
+        for (Entity entityiterator : new ArrayList<>(world.players())) {
+            if ((level().dimension()) == (entityiterator.level().dimension())) {
+                if (entityiterator instanceof ServerPlayer _player) {
+                    Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:speechless_break"));
+                    AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
+                    if (!_ap.isDone()) {
+                        for (String criteria : _ap.getRemainingCriteria())
+                            _player.getAdvancements().award(_adv, criteria);
                     }
                 }
             }
@@ -349,10 +346,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if (this instanceof HighmoreEntity) {
-                ((HighmoreEntity) this).setAnimation("animation.highmore.start");
-            }
+        if (this instanceof HighmoreEntity) {
+            ((HighmoreEntity) this).setAnimation("animation.highmore.start");
         }
         return retval;
 	}
@@ -386,239 +381,233 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double range = 0;
-            double lvl = 0;
-            double sklp1 = 0;
-            double sklp2 = 0;
-            Entity eennnee = null;
-            if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 0) {
-                range = 7;
-            } else if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 1) {
-                range = 11;
-                lvl = 1;
-            } else {
-                range = 17;
-                lvl = 2;
+        double range = 0;
+        double lvl = 0;
+        double sklp1 = 0;
+        double sklp2 = 0;
+        Entity eennnee = null;
+        if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 0) {
+            range = 7;
+        } else if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 1) {
+            range = 11;
+            lvl = 1;
+        } else {
+            range = 17;
+            lvl = 2;
+        }
+        sklp1 = (Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+        sklp2 = (Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+        if (isAlive() && !((Entity) this instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
+            for (int index0 = 0; index0 < 120; index0++) {
+                if (world instanceof ServerLevel _level)
+                    _level.sendParticles(ParticleTypes.DOLPHIN, (x + range * Math.sin(Math.toRadians(3 * index0))), y, (z + range * Math.cos(Math.toRadians(3 * index0))), 6, 0.15, 0.2, 0.15, 0.1);
             }
-            sklp1 = (Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-            sklp2 = (Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-            if (isAlive() && !((Entity) this instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
-                for (int index0 = 0; index0 < 120; index0++) {
-                    if (world instanceof ServerLevel _level)
-                        _level.sendParticles(ParticleTypes.DOLPHIN, (x + range * Math.sin(Math.toRadians(3 * index0))), y, (z + range * Math.cos(Math.toRadians(3 * index0))), 6, 0.15, 0.2, 0.15, 0.1);
-                }
-                if (tickCount % 20 == 10) {
-                    final Vec3 _center = new Vec3(x, (y + 1.5), z);
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((range * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if (entityiterator == this) {
+            if (tickCount % 20 == 10) {
+                final Vec3 _center = new Vec3(x, (y + 1.5), z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((range * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator == this) {
+                        continue;
+                    }
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                        if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
                             continue;
                         }
-                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                            if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                    }
+                    if (new Object() {
+                        public boolean checkGamemode(Entity _ent) {
+                            if (_ent instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                            }
+                            return false;
+                        }
+                    }.checkGamemode(entityiterator)) {
+                        continue;
+                    }
+                    if (distanceTo(entityiterator) <= range) {
+                        if (!(entityiterator instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.FADINGSHADOW.get()))) {
+                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FADINGSHADOW.get(), 20, (int) lvl, false, false));
+                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 20, (int) lvl, false, true));
+                        }
+                    }
+                }
+            }
+            eennnee = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (sklp1 <= 0 && !((Entity) this instanceof LivingEntity _livEnt19 && _livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
+                if (!(null == eennnee) && eennnee.isAlive()) {
+                    if (this instanceof HighmoreEntity) {
+                        ((HighmoreEntity) this).setAnimation("animation.highmore.skill");
+                    }
+                    if (!world.isClientSide()) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:highmore_preamble")), SoundSource.HOSTILE, 4, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:highmore_preamble")), SoundSource.HOSTILE, 4, 1, false);
+                            }
+                        }
+                    }
+                    if (lvl == 0) {
+                        CaerulaArborMod.queueServerWork(15, () -> {
+                            if (!(null == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                                highmoreMutltiShoot(world, x, y, z, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, 3);
+                            }
+                        });
+                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp1, 200);
+                    } else {
+                        CaerulaArborMod.queueServerWork(15, () -> {
+                            Mob _mobEnt = (Mob) this;
+                            if (!(null == (Entity) _mobEnt.getTarget())) {
+                                highmoreMutltiShoot(world, x, y, z, this, (Entity) _mobEnt.getTarget(), 5);
+                            }
+                        });
+                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp1, 140);
+                    }
+                }
+            } else {
+                if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+            }
+            if (sklp2 <= 0) {
+                if (!(null == eennnee) && eennnee.isAlive()) {
+                    if (this instanceof HighmoreEntity) {
+                        ((HighmoreEntity) this).setAnimation("animation.highmore.charge");
+                    }
+                    LivingEntity _entity = (LivingEntity) this;
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 80, 0, false, false));
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 0, false, false));
+                    CaerulaArborMod.queueServerWork(15, () -> {
+                        push((Mth.nextDouble(RandomSource.create(), -0.3, 0.3)), (Mth.nextDouble(RandomSource.create(), 0, 0.3)), (Mth.nextDouble(RandomSource.create(), -0.3, 0.3)));
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                double angl = 0;
+                                double rng = 0;
+                                angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                                rng = Mth.nextDouble(RandomSource.create(), 5, 17);
+                                if (world instanceof ServerLevel _level)
+                                    _level.sendParticles(ParticleTypes.END_ROD, x, (y + 1), z, 72, 2, 2, 2, 0.2);
+                                if (world instanceof ServerLevel projectileLevel) {
+                                    Projectile _entityToSpawn = new Object() {
+                                        public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
+                                            AbstractArrow entityToSpawn = new HighmoreShootEntity(CaerulaArborModEntities.HIGHMORE_SHOOT.get(), level);
+                                            entityToSpawn.setOwner(shooter);
+                                            entityToSpawn.setBaseDamage(damage);
+                                            entityToSpawn.setKnockback(knockback);
+                                            entityToSpawn.setSilent(true);
+                                            return entityToSpawn;
+                                        }
+                                    }.getArrow(projectileLevel, (Entity) HighmoreEntity.this,
+                                            (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5), 0);
+                                    _entityToSpawn.setPos(x, (y + 9), z);
+                                    _entityToSpawn.shoot((rng * Math.sin(angl)), (-9), (rng * Math.cos(angl)), (float) 1.5, 5);
+                                    projectileLevel.addFreshEntity(_entityToSpawn);
+                                }
+                                for (int index0 = 0; index0 < 120; index0++) {
+                                    if (world instanceof ServerLevel _level)
+                                        _level.sendParticles(ParticleTypes.ENCHANTED_HIT, (x + 24 * Math.sin(Math.toRadians(3 * index0))), y, (z + 24 * Math.cos(Math.toRadians(3 * index0))), 3, 0.15, 0.15, 0.15, 0.1);
+                                }
+                                final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, 9, 3);
+                    });
+                    CaerulaArborMod.queueServerWork(65, () -> {
+                        final Vec3 _center = new Vec3(x, y, z);
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (entityiterator == this) {
                                 continue;
                             }
-                        }
-                        if (new Object() {
-                            public boolean checkGamemode(Entity _ent) {
-                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-                                }
-                                return false;
-                            }
-                        }.checkGamemode(entityiterator)) {
-                            continue;
-                        }
-                        if (distanceTo(entityiterator) <= range) {
-                            if (!(entityiterator instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.FADINGSHADOW.get()))) {
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FADINGSHADOW.get(), 20, (int) lvl, false, false));
-                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 20, (int) lvl, false, true));
-                            }
-                        }
-                    }
-                }
-                eennnee = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (sklp1 <= 0 && !((Entity) this instanceof LivingEntity _livEnt19 && _livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
-                    if (!(null == eennnee) && eennnee.isAlive()) {
-                        if (this instanceof HighmoreEntity) {
-                            ((HighmoreEntity) this).setAnimation("animation.highmore.skill");
-                        }
-                        if (!world.isClientSide()) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:highmore_preamble")), SoundSource.HOSTILE, 4, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:highmore_preamble")), SoundSource.HOSTILE, 4, 1, false);
-                                }
-                            }
-                        }
-                        if (lvl == 0) {
-                            CaerulaArborMod.queueServerWork(15, () -> {
-                                if (!(null == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
-                                    highmoreMutltiShoot(world, x, y, z, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null, 3);
-                                }
-                            });
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp1, 200);
-                        } else {
-                            CaerulaArborMod.queueServerWork(15, () -> {
-                                Mob _mobEnt = (Mob) this;
-                                if (!(null == (Entity) _mobEnt.getTarget())) {
-                                    highmoreMutltiShoot(world, x, y, z, this, (Entity) _mobEnt.getTarget(), 5);
-                                }
-                            });
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp1, 140);
-                        }
-                    }
-                } else {
-                    if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
-                }
-                if (sklp2 <= 0) {
-                    if (!(null == eennnee) && eennnee.isAlive()) {
-                        if (this instanceof HighmoreEntity) {
-                            ((HighmoreEntity) this).setAnimation("animation.highmore.charge");
-                        }
-                        LivingEntity _entity = (LivingEntity) this;
-                        if (!_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 80, 0, false, false));
-                        if (!_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 0, false, false));
-                        CaerulaArborMod.queueServerWork(15, () -> {
-                            push((Mth.nextDouble(RandomSource.create(), -0.3, 0.3)), (Mth.nextDouble(RandomSource.create(), 0, 0.3)), (Mth.nextDouble(RandomSource.create(), -0.3, 0.3)));
-                            new Object() {
-                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                    if (HighmoreEntity.this != null) {
-                                        double angl = 0;
-                                        double rng = 0;
-                                        angl = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                                        rng = Mth.nextDouble(RandomSource.create(), 5, 17);
-                                        if (world instanceof ServerLevel _level)
-                                            _level.sendParticles(ParticleTypes.END_ROD, x, (y + 1), z, 72, 2, 2, 2, 0.2);
-                                        if (world instanceof ServerLevel projectileLevel) {
-                                            Projectile _entityToSpawn = new Object() {
-                                                public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
-                                                    AbstractArrow entityToSpawn = new HighmoreShootEntity(CaerulaArborModEntities.HIGHMORE_SHOOT.get(), level);
-                                                    entityToSpawn.setOwner(shooter);
-                                                    entityToSpawn.setBaseDamage(damage);
-                                                    entityToSpawn.setKnockback(knockback);
-                                                    entityToSpawn.setSilent(true);
-                                                    return entityToSpawn;
-                                                }
-                                            }.getArrow(projectileLevel, (Entity) HighmoreEntity.this,
-                                                    (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5), 0);
-                                            _entityToSpawn.setPos(x, (y + 9), z);
-                                            _entityToSpawn.shoot((rng * Math.sin(angl)), (-9), (rng * Math.cos(angl)), (float) 1.5, 5);
-                                            projectileLevel.addFreshEntity(_entityToSpawn);
-                                        }
-                                        for (int index0 = 0; index0 < 120; index0++) {
-                                            if (world instanceof ServerLevel _level)
-                                                _level.sendParticles(ParticleTypes.ENCHANTED_HIT, (x + 24 * Math.sin(Math.toRadians(3 * index0))), y, (z + 24 * Math.cos(Math.toRadians(3 * index0))), 3, 0.15, 0.15, 0.15, 0.1);
-                                        }
-                                    }
-                                    final int tick2 = ticks;
-                                    CaerulaArborMod.queueServerWork(tick2, () -> {
-                                        if (timedlooptotal > timedloopiterator + 1) {
-                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                        }
-                                    });
-                                }
-                            }.timedLoop(0, 9, 3);
-                        });
-                        CaerulaArborMod.queueServerWork(65, () -> {
-                            if (this == null)
-                                return;
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (entityiterator == this) {
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
                                     continue;
                                 }
-                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                    if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
-                                        continue;
-                                    }
-                                }
-                                if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
-                                    continue;
-                                }
-                                if (distanceTo(entityiterator) <= 24) {
-                                    new Object() {
-                                        void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                            entityiterator.hurt(
-                                                    new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))), HighmoreEntity.this),
-                                                    (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
-                                                            * (3.5 + ((Entity) HighmoreEntity.this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0))));
-                                            final int tick2 = ticks;
-                                            CaerulaArborMod.queueServerWork(tick2, () -> {
-                                                if (timedlooptotal > timedloopiterator + 1) {
-                                                    timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                                }
-                                            });
-                                        }
-                                    }.timedLoop(0, (int) (2 + ((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0)), 1);
-                                    if ((Entity) this instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
-                                        _entity1.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 0));
-                                }
                             }
-                            for (int index0 = 0; index0 < 120; index0++) {
-                                if (world instanceof ServerLevel _level)
-                                    _level.sendParticles(ParticleTypes.ENCHANTED_HIT, (x + 24 * Math.sin(Math.toRadians(3 * index0))), y, (z + 24 * Math.cos(Math.toRadians(3 * index0))), 6, 0.15, 0.15, 0.15, 0.1);
+                            if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
+                                continue;
                             }
-                            new Object() {
-                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                    for (int index1 = 0; index1 < 12; index1++) {
-                                        if (world instanceof ServerLevel projectileLevel) {
-                                            Projectile _entityToSpawn = new Object() {
-                                                public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
-                                                    AbstractArrow entityToSpawn = new HighmoreShootEntity(CaerulaArborModEntities.HIGHMORE_SHOOT.get(), level);
-                                                    entityToSpawn.setOwner(shooter);
-                                                    entityToSpawn.setBaseDamage(damage);
-                                                    entityToSpawn.setKnockback(knockback);
-                                                    entityToSpawn.setSilent(true);
-                                                    return entityToSpawn;
-                                                }
-                                            }.getArrow(projectileLevel, (Entity) HighmoreEntity.this,
-                                                    (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3.3), 0);
-                                            _entityToSpawn.setPos(x, (y + 0.75), z);
-                                            _entityToSpawn.shoot(Math.sin(30 * index1), 0, Math.cos(30 * index1), 1, 0);
-                                            projectileLevel.addFreshEntity(_entityToSpawn);
-                                        }
+                            if (distanceTo(entityiterator) <= 24) {
+                                new Object() {
+                                    void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                        entityiterator.hurt(
+                                                new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))), HighmoreEntity.this),
+                                                (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                        * (3.5 + ((Entity) HighmoreEntity.this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0))));
+                                        final int tick2 = ticks;
+                                        CaerulaArborMod.queueServerWork(tick2, () -> {
+                                            if (timedlooptotal > timedloopiterator + 1) {
+                                                timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                            }
+                                        });
                                     }
-                                    final int tick2 = ticks;
-                                    CaerulaArborMod.queueServerWork(tick2, () -> {
-                                        if (timedlooptotal > timedloopiterator + 1) {
-                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                        }
-                                    });
-                                }
-                            }.timedLoop(0, (int) (1 + ((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0)), 3);
-                        });
-                        if (lvl == 0) {
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 680);
-                        } else if (lvl == 1) {
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 600);
-                        } else {
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 520);
+                                }.timedLoop(0, (int) (2 + ((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0)), 1);
+                                if ((Entity) this instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                    _entity1.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 0));
+                            }
                         }
+                        for (int index0 = 0; index0 < 120; index0++) {
+                            if (world instanceof ServerLevel _level)
+                                _level.sendParticles(ParticleTypes.ENCHANTED_HIT, (x + 24 * Math.sin(Math.toRadians(3 * index0))), y, (z + 24 * Math.cos(Math.toRadians(3 * index0))), 6, 0.15, 0.15, 0.15, 0.1);
+                        }
+                        new Object() {
+                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                for (int index1 = 0; index1 < 12; index1++) {
+                                    if (world instanceof ServerLevel projectileLevel) {
+                                        Projectile _entityToSpawn = new Object() {
+                                            public Projectile getArrow(Level level, Entity shooter, float damage, int knockback) {
+                                                AbstractArrow entityToSpawn = new HighmoreShootEntity(CaerulaArborModEntities.HIGHMORE_SHOOT.get(), level);
+                                                entityToSpawn.setOwner(shooter);
+                                                entityToSpawn.setBaseDamage(damage);
+                                                entityToSpawn.setKnockback(knockback);
+                                                entityToSpawn.setSilent(true);
+                                                return entityToSpawn;
+                                            }
+                                        }.getArrow(projectileLevel, (Entity) HighmoreEntity.this,
+                                                (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3.3), 0);
+                                        _entityToSpawn.setPos(x, (y + 0.75), z);
+                                        _entityToSpawn.shoot(Math.sin(30 * index1), 0, Math.cos(30 * index1), 1, 0);
+                                        projectileLevel.addFreshEntity(_entityToSpawn);
+                                    }
+                                }
+                                final int tick2 = ticks;
+                                CaerulaArborMod.queueServerWork(tick2, () -> {
+                                    if (timedlooptotal > timedloopiterator + 1) {
+                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                    }
+                                });
+                            }
+                        }.timedLoop(0, (int) (1 + ((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0)), 3);
+                    });
+                    if (lvl == 0) {
+                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 680);
+                    } else if (lvl == 1) {
+                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 600);
+                    } else {
+                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 520);
                     }
-                } else {
+                }
+            } else {
+                if ((Entity) this instanceof HighmoreEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
                     if ((Entity) this instanceof HighmoreEntity _datEntSetI)
                         _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
-                    if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
-                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
-                    }
                 }
             }
         }

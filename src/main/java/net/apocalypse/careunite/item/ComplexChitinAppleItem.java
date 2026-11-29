@@ -59,7 +59,7 @@ public class ComplexChitinAppleItem extends Item {
                 _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 500, 4, false, false));
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 500, 0, false, false));
-            RevivesPlayerSanityProcedure.execute(entity, 100);
+            RevivesPlayerSanityProcedure.execute(entity, 5);
             AddLivingBarrierProcedure.execute(entity, ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.15);
         }
         return retval;

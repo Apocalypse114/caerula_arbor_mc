@@ -178,29 +178,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.baseTick();
 		CompoundTag tag = this.getPersistentData();
 		if(!tag.getBoolean("Resized")){
-            if (this != null) {
-                double size = 0;
-                size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
-                if (size > 1) {
-                    LivingEntity _livingEntity2 = (LivingEntity) this;
-                    if (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
-                        _livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
-                                (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * Math.pow(size, 2));
-                    }
-                    LivingEntity _livingEntity4 = (LivingEntity) this;
-                    if (_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
-                        _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE)
-                                .setBaseValue((_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * size);
-                    }
-                    LivingEntity _livingEntity5 = (LivingEntity) this;
-                    if (_livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED))
-                        _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((0.2 + 0.025 * Math.max(size, 4)));
-                    LivingEntity _livingEntity6 = (LivingEntity) this;
-                    if (_livingEntity6.getAttributes().hasAttribute(Attributes.KNOCKBACK_RESISTANCE))
-                        _livingEntity6.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue((size * 0.2));
-                    LivingEntity _entity = (LivingEntity) this;
-                    _entity.setHealth(_entity.getMaxHealth());
+            double size = 0;
+            size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
+            if (size > 1) {
+                LivingEntity _livingEntity2 = (LivingEntity) this;
+                if (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
+                    _livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
+                            (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * Math.pow(size, 2));
                 }
+                LivingEntity _livingEntity4 = (LivingEntity) this;
+                if (_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
+                    _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE)
+                            .setBaseValue((_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * size);
+                }
+                LivingEntity _livingEntity5 = (LivingEntity) this;
+                if (_livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED))
+                    _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((0.2 + 0.025 * Math.max(size, 4)));
+                LivingEntity _livingEntity6 = (LivingEntity) this;
+                if (_livingEntity6.getAttributes().hasAttribute(Attributes.KNOCKBACK_RESISTANCE))
+                    _livingEntity6.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue((size * 0.2));
+                LivingEntity _entity = (LivingEntity) this;
+                _entity.setHealth(_entity.getMaxHealth());
             }
             tag.putBoolean("Resized", true);
 		}
@@ -275,8 +273,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this == null)
-                return;
             int size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
             if (size > 1) {
                 size = (int) (size * 0.5);

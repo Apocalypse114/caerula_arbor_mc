@@ -257,14 +257,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            if (!((Entity) this instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) && Math.random() < 0.001) {
-                if (this instanceof PregnantFishEntity) {
-                    ((PregnantFishEntity) this).setAnimation("animation.pregnant.random");
-                }
+        if (!((Entity) this instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) && Math.random() < 0.001) {
+            if (this instanceof PregnantFishEntity) {
+                ((PregnantFishEntity) this).setAnimation("animation.pregnant.random");
             }
-            SeabornRidePolarProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
         }
+        SeabornRidePolarProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this);
         this.refreshDimensions();
 	}
 

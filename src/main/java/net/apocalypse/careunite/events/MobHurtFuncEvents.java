@@ -1,12 +1,12 @@
 package net.apocalypse.careunite.events;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.Echo;
 import net.apocalypse.careunite.entity.OceanizedLlamaEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
 import net.apocalypse.careunite.procedures.GiveLessArmorProcedure;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,7 +51,8 @@ public class MobHurtFuncEvents {
         if (entity instanceof Player livEnt1) {
             double evo = 0;
             double perc = 0;
-            if (IsSeabornProcedure.execute(damagesource.getEntity()) && Echo.REMOULD.ratio(entity) != 0) {
+            Entity entity1 = damagesource.getEntity();
+            if (entity1 != null && entity1.getType().is(BabelEntityTypeTags.SEABORN) && Echo.REMOULD.ratio(entity) != 0) {
                 evo = CaerulaArborModVariables.MapVariables.get(world).evo_point_subsisting;
                 if (evo >= 3) {
                     perc = 0.075;

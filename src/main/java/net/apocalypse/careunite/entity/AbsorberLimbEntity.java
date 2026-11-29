@@ -161,12 +161,10 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.setHealth((((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) / 3);
-            if (this instanceof AbsorberLimbEntity) {
-                ((AbsorberLimbEntity) this).setAnimation("animation.absorber_limb.start");
-            }
+        if ((Entity) this instanceof LivingEntity _entity)
+            _entity.setHealth((((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) / 3);
+        if (this instanceof AbsorberLimbEntity) {
+            ((AbsorberLimbEntity) this).setAnimation("animation.absorber_limb.start");
         }
         return retval;
 	}
@@ -188,11 +186,9 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            setDeltaMovement(new Vec3(0, 0, 0));
-            if (tickCount >= 16 && ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
-                hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL)), 999999);
-            }
+        setDeltaMovement(new Vec3(0, 0, 0));
+        if (tickCount >= 16 && ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+            hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL)), 999999);
         }
         this.refreshDimensions();
 	}

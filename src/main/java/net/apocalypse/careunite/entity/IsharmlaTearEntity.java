@@ -139,22 +139,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            if ((LevelAccessor) world instanceof Level _level) {
-                if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_place")), SoundSource.HOSTILE, 2, 1);
-                } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_place")), SoundSource.HOSTILE, 2, 1, false);
-                }
+        if ((LevelAccessor) world instanceof Level _level) {
+            if (!_level.isClientSide()) {
+                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_place")), SoundSource.HOSTILE, 2, 1);
+            } else {
+                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_place")), SoundSource.HOSTILE, 2, 1, false);
             }
-            if (this instanceof IsharmlaTearEntity) {
-                ((IsharmlaTearEntity) this).setAnimation("animation.isharmla_tear.start");
-            }
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(60);
-            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(6);
         }
+        if (this instanceof IsharmlaTearEntity) {
+            ((IsharmlaTearEntity) this).setAnimation("animation.isharmla_tear.start");
+        }
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(60);
+        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(6);
         return retval;
 	}
 
@@ -181,99 +179,95 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double dura = 0;
-            boolean isAttack = false;
-            Entity _ent = this;
-            _ent.setYRot(0);
-            _ent.setXRot(0);
-            _ent.setYBodyRot(_ent.getYRot());
-            _ent.setYHeadRot(_ent.getYRot());
-            _ent.yRotO = _ent.getYRot();
-            _ent.xRotO = _ent.getXRot();
-            if (_ent instanceof LivingEntity _entity) {
-                _entity.yBodyRotO = _entity.getYRot();
-                _entity.yHeadRotO = _entity.getYRot();
-            }
-            setDeltaMovement(new Vec3(0, 0, 0));
-            if (isAlive()) {
-                dura = (Entity) this instanceof IsharmlaTearEntity _datEntI ? _datEntI.getEntityData().get(DATA_FUNC_COOLDOWN) : 0;
-                if (dura > 0) {
+        double dura = 0;
+        boolean isAttack = false;
+        Entity _ent = this;
+        _ent.setYRot(0);
+        _ent.setXRot(0);
+        _ent.setYBodyRot(_ent.getYRot());
+        _ent.setYHeadRot(_ent.getYRot());
+        _ent.yRotO = _ent.getYRot();
+        _ent.xRotO = _ent.getXRot();
+        if (_ent instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
+        }
+        setDeltaMovement(new Vec3(0, 0, 0));
+        if (isAlive()) {
+            dura = (Entity) this instanceof IsharmlaTearEntity _datEntI ? _datEntI.getEntityData().get(DATA_FUNC_COOLDOWN) : 0;
+            if (dura > 0) {
+                if ((Entity) this instanceof IsharmlaTearEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_FUNC_COOLDOWN, (int) (dura - 1));
+            } else {
+                boolean result = false;
+                double d = 0;
+                d = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                final Vec3 _center = new Vec3(x, (y + 1), z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(3 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                        continue;
+                    }
+                    if (!(entityiterator instanceof LivingEntity)) {
+                        continue;
+                    }
+                    if (new Object() {
+                        public boolean checkGamemode(Entity _ent1) {
+                            if (_ent1 instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                            } else if (_ent1.level().isClientSide() && _ent1 instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                            }
+                            return false;
+                        }
+                    }.checkGamemode(entityiterator)) {
+                        continue;
+                    }
+                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:isharmla_attack"))), this),
+                            (float) d);
+                    result = true;
+                    break;
+                }
+                isAttack = result;
+                boolean result1 = false;
+                Entity isharmla = null;
+                double skillP = 0;
+                isharmla = world.getEntitiesOfClass(IsharmlaEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
+                    Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                        return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                    }
+                }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                if (isharmla != null) {
+                    if (!(isharmla instanceof IsharmlaEntity _datEntL2) || !_datEntL2.getEntityData().get(IsharmlaEntity.DATA_IS_MONSTER)) {
+                        skillP = isharmla instanceof IsharmlaEntity _datEntI ? _datEntI.getEntityData().get(IsharmlaEntity.DATA_SKILLP_1) : 0;
+                        if (skillP > 0) {
+                            if (isharmla instanceof IsharmlaEntity _datEntSetI1)
+                                _datEntSetI1.getEntityData().set(IsharmlaEntity.DATA_SKILLP_1, (int) Math.max(skillP - 500, 0));
+                            result1 = true;
+                        }
+                    }
+                }
+                if (isAttack || result1) {
+                    if (this instanceof IsharmlaTearEntity) {
+                        ((IsharmlaTearEntity) this).setAnimation("animation.isharmla_tear.attack");
+                    }
                     if ((Entity) this instanceof IsharmlaTearEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_FUNC_COOLDOWN, (int) (dura - 1));
-                } else {
-                    boolean result = false;
-                    if (this != null) {
-                        double d = 0;
-                        d = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                        final Vec3 _center = new Vec3(x, (y + 1), z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(3 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                continue;
-                            }
-                            if (!(entityiterator instanceof LivingEntity)) {
-                                continue;
-                            }
-                            if (new Object() {
-                                public boolean checkGamemode(Entity _ent1) {
-                                    if (_ent1 instanceof ServerPlayer _serverPlayer) {
-                                        return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                    } else if (_ent1.level().isClientSide() && _ent1 instanceof Player _player) {
-                                        return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                                && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-                                    }
-                                    return false;
-                                }
-                            }.checkGamemode(entityiterator)) {
-                                continue;
-                            }
-                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:isharmla_attack"))), this),
-                                    (float) d);
-                            result = true;
-                            break;
-                        }
-                    }
-                    isAttack = result;
-                    boolean result1 = false;
-                    Entity isharmla = null;
-                    double skillP = 0;
-                    isharmla = world.getEntitiesOfClass(IsharmlaEntity.class, AABB.ofSize(new Vec3(x, y, z), 64, 64, 64), e -> true).stream().sorted(new Object() {
-                        Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-                            return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
-                        }
-                    }.compareDistOf(x, y, z)).findFirst().orElse(null);
-                    if (isharmla != null) {
-                        if (!(isharmla instanceof IsharmlaEntity _datEntL2) || !_datEntL2.getEntityData().get(IsharmlaEntity.DATA_IS_MONSTER)) {
-                            skillP = isharmla instanceof IsharmlaEntity _datEntI ? _datEntI.getEntityData().get(IsharmlaEntity.DATA_SKILLP_1) : 0;
-                            if (skillP > 0) {
-                                if (isharmla instanceof IsharmlaEntity _datEntSetI1)
-                                    _datEntSetI1.getEntityData().set(IsharmlaEntity.DATA_SKILLP_1, (int) Math.max(skillP - 500, 0));
-                                result1 = true;
+                        _datEntSetI.getEntityData().set(DATA_FUNC_COOLDOWN, 60);
+                    if (isAttack) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_1")), SoundSource.HOSTILE, 2, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_1")), SoundSource.HOSTILE, 2, 1, false);
                             }
                         }
-                    }
-                    if (isAttack || result1) {
-                        if (this instanceof IsharmlaTearEntity) {
-                            ((IsharmlaTearEntity) this).setAnimation("animation.isharmla_tear.attack");
-                        }
-                        if ((Entity) this instanceof IsharmlaTearEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_FUNC_COOLDOWN, 60);
-                        if (isAttack) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_1")), SoundSource.HOSTILE, 2, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_1")), SoundSource.HOSTILE, 2, 1, false);
-                                }
-                            }
-                        } else {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_0")), SoundSource.HOSTILE, 2, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_0")), SoundSource.HOSTILE, 2, 1, false);
-                                }
+                    } else {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_0")), SoundSource.HOSTILE, 2, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_tear_hurt_0")), SoundSource.HOSTILE, 2, 1, false);
                             }
                         }
                     }

@@ -172,16 +172,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
 		if (this.IS_STATIC) this.setDeltaMovement(Vec3.ZERO);
-        if (this != null) {
-            if (!isAlive()) {
+        if (!isAlive()) {
+            setDeltaMovement(new Vec3(0, 0, 0));
+        } else {
+            if (tickCount < 5) {
                 setDeltaMovement(new Vec3(0, 0, 0));
-            } else {
-                if (tickCount < 5) {
-                    setDeltaMovement(new Vec3(0, 0, 0));
-                }
-                clearFire();
-                setAirSupply(20);
             }
+            clearFire();
+            setAirSupply(20);
         }
         this.refreshDimensions();
 	}
@@ -299,8 +297,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this == null)
-                return;
             double d = 0;
             Entity enderina = null;
             if (world.isClientSide()) {

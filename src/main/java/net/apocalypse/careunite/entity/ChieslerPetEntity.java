@@ -335,10 +335,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if (this != null) {
-            if ((Entity) this instanceof ChieslerPetEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_SITTING, false);
-        }
+        if ((Entity) this instanceof ChieslerPetEntity _datEntSetL)
+            _datEntSetL.getEntityData().set(DATA_SITTING, false);
         if (source.is(DamageTypes.CACTUS))
 			return false;
 		if (source.is(DamageTypes.DROWN))
@@ -440,29 +438,27 @@ if ((LevelAccessor) world instanceof Level _level) {
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            Entity owner = null;
-            Entity enemy = null;
-            owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-            if ((Entity) this instanceof ChieslerPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SITTING)) {
-                if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                    if (!_datEntL2.level().isClientSide())
-                        _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
-                }
-                setShiftKeyDown(true);
-                RemoveTargetProcedure.execute(this);
-            } else {
-                setShiftKeyDown(false);
+        Entity owner = null;
+        Entity enemy = null;
+        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
+        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if ((Entity) this instanceof ChieslerPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SITTING)) {
+            if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                if (!_datEntL2.level().isClientSide())
+                    _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
             }
-            if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
-                RemoveTargetProcedure.execute(this);
-            }
-            if (!(enemy == null) && enemy.isAlive()) {
-                LivingEntity _entity = (LivingEntity) this;
-                if (!_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 10, 9, false, false));
-            }
+            setShiftKeyDown(true);
+            RemoveTargetProcedure.execute(this);
+        } else {
+            setShiftKeyDown(false);
+        }
+        if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
+            RemoveTargetProcedure.execute(this);
+        }
+        if (!(enemy == null) && enemy.isAlive()) {
+            LivingEntity _entity = (LivingEntity) this;
+            if (!_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 10, 9, false, false));
         }
         this.refreshDimensions();
 	}

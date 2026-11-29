@@ -336,10 +336,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if (this instanceof RunvolutionEntity) {
-                ((RunvolutionEntity) this).setAnimation("animation.runvolution.merge");
-            }
+        if (this instanceof RunvolutionEntity) {
+            ((RunvolutionEntity) this).setAnimation("animation.runvolution.merge");
         }
         return retval;
 	}
@@ -382,150 +380,147 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double dura = 0;
-            double sklp1 = 0;
-            double deadTime = 0;
-            deadTime = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0;
-            if (deadTime == 20 || deadTime == 25 || deadTime == 30 || deadTime == 35) {
-                if (deadTime == 35) {
-                    DedonateTrialProcedure.execute(world, x, y, z);
-                    world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
-                    if (world instanceof ServerLevel _level)
-                        FallingBlockEntity.fall(_level, BlockPos.containing(x, y + 3, z), CaerulaArborModBlocks.RUNVOLUTION_SPAWN_BLOCK.get().defaultBlockState());
-                }
-                ItemStack drop = ItemStack.EMPTY;
-                if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-                    if (world instanceof ServerLevel _level1)
-                        _level1.addFreshEntity(new ExperienceOrb(_level1, x, (y + 2), z, Mth.nextInt(RandomSource.create(), 24, 32)));
-                    drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:translationgrain"))).copy();
-                    drop.setCount(Mth.nextInt(RandomSource.create(), 3, 6));
-                    if (drop.getItem() == ItemStack.EMPTY.getItem()) {
-                        drop = new ItemStack(CaerulaArborModItems.REDSTONE_INGOT.get()).copy();
-                        drop.setCount(Mth.nextInt(RandomSource.create(), 2, 4));
-                    }
-                    if (world instanceof ServerLevel _level1) {
-                        ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
-                        entityToSpawn.setPickUpDelay(10);
-                        _level1.addFreshEntity(entityToSpawn);
-                    }
-                    drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:translationtie"))).copy();
-                    if (drop.getItem() == ItemStack.EMPTY.getItem()) {
-                        drop = new ItemStack(CaerulaArborModItems.REDSTONE_INGOT.get()).copy();
-                    }
-                    drop.setCount(Mth.nextInt(RandomSource.create(), 2, 4));
-                    if (world instanceof ServerLevel _level1) {
-                        ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
-                        entityToSpawn.setPickUpDelay(10);
-                        _level1.addFreshEntity(entityToSpawn);
-                    }
-                    drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:translationhuge"))).copy();
-                    if (drop.getItem() == ItemStack.EMPTY.getItem()) {
-                        drop = new ItemStack(CaerulaArborModItems.CHITIN_INGOT.get()).copy();
-                    }
-                    drop.setCount(Mth.nextInt(RandomSource.create(), 1, 2));
-                    if (world instanceof ServerLevel _level1) {
-                        ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
-                        entityToSpawn.setPickUpDelay(10);
-                        _level1.addFreshEntity(entityToSpawn);
-                    }
-                    drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:oriparticle_1"))).copy();
-                    if (drop.getItem() == ItemStack.EMPTY.getItem()) {
-                        drop = new ItemStack(CaerulaArborModItems.REDSTONE_INGOT.get()).copy();
-                    }
-                    drop.setCount(Mth.nextInt(RandomSource.create(), 1, 4));
-                    if (world instanceof ServerLevel _level1) {
-                        ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
-                        entityToSpawn.setPickUpDelay(10);
-                        _level1.addFreshEntity(entityToSpawn);
-                    }
-                    if (Math.random() < 0.33) {
-                        drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:orismithingtemplate"))).copy();
-                        if (drop.getItem() == ItemStack.EMPTY.getItem()) {
-                            drop = new ItemStack(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).copy();
-                        }
-                        if (world instanceof ServerLevel _level1) {
-                            ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
-                            entityToSpawn.setPickUpDelay(10);
-                            _level1.addFreshEntity(entityToSpawn);
-                        }
-                    }
-                }
+        Entity enemy = null;
+        double dura = 0;
+        double sklp1 = 0;
+        double deadTime = 0;
+        deadTime = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0;
+        if (deadTime == 20 || deadTime == 25 || deadTime == 30 || deadTime == 35) {
+            if (deadTime == 35) {
+                DedonateTrialProcedure.execute(world, x, y, z);
+                world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
                 if (world instanceof ServerLevel _level)
-                    _level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 2.5), z, 3, 0.5, 1, 0.5, 0.1);
+                    FallingBlockEntity.fall(_level, BlockPos.containing(x, y + 3, z), CaerulaArborModBlocks.RUNVOLUTION_SPAWN_BLOCK.get().defaultBlockState());
             }
-            if (isAlive()) {
-                if (tickCount % 3 == 0) {
-                    if (this != null) {
-                        double ang = 0;
-                        invulnerableTime = 10;
-                        ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                        if (isRunvoltuionInPhase(this)) {
-                            if (world instanceof ServerLevel _level)
-                                _level.sendParticles(CaerulaArborModParticleTypes.SEORDS_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
-                            if (world instanceof ServerLevel _level)
-                                _level.sendParticles(CaerulaArborModParticleTypes.BOW_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
-                        } else {
-                            if (GetHealthPercProcedure.execute(this) <= 0.5) {
-                                if (world instanceof ServerLevel _level)
-                                    _level.sendParticles(CaerulaArborModParticleTypes.SEORDS_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
-                            } else {
-                                if (world instanceof ServerLevel _level)
-                                    _level.sendParticles(CaerulaArborModParticleTypes.BOW_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
-                            }
-                        }
+            ItemStack drop = ItemStack.EMPTY;
+            if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
+                if (world instanceof ServerLevel _level1)
+                    _level1.addFreshEntity(new ExperienceOrb(_level1, x, (y + 2), z, Mth.nextInt(RandomSource.create(), 24, 32)));
+                drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:translationgrain"))).copy();
+                drop.setCount(Mth.nextInt(RandomSource.create(), 3, 6));
+                if (drop.getItem() == ItemStack.EMPTY.getItem()) {
+                    drop = new ItemStack(CaerulaArborModItems.REDSTONE_INGOT.get()).copy();
+                    drop.setCount(Mth.nextInt(RandomSource.create(), 2, 4));
+                }
+                if (world instanceof ServerLevel _level1) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
+                    entityToSpawn.setPickUpDelay(10);
+                    _level1.addFreshEntity(entityToSpawn);
+                }
+                drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:translationtie"))).copy();
+                if (drop.getItem() == ItemStack.EMPTY.getItem()) {
+                    drop = new ItemStack(CaerulaArborModItems.REDSTONE_INGOT.get()).copy();
+                }
+                drop.setCount(Mth.nextInt(RandomSource.create(), 2, 4));
+                if (world instanceof ServerLevel _level1) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
+                    entityToSpawn.setPickUpDelay(10);
+                    _level1.addFreshEntity(entityToSpawn);
+                }
+                drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:translationhuge"))).copy();
+                if (drop.getItem() == ItemStack.EMPTY.getItem()) {
+                    drop = new ItemStack(CaerulaArborModItems.CHITIN_INGOT.get()).copy();
+                }
+                drop.setCount(Mth.nextInt(RandomSource.create(), 1, 2));
+                if (world instanceof ServerLevel _level1) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
+                    entityToSpawn.setPickUpDelay(10);
+                    _level1.addFreshEntity(entityToSpawn);
+                }
+                drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:oriparticle_1"))).copy();
+                if (drop.getItem() == ItemStack.EMPTY.getItem()) {
+                    drop = new ItemStack(CaerulaArborModItems.REDSTONE_INGOT.get()).copy();
+                }
+                drop.setCount(Mth.nextInt(RandomSource.create(), 1, 4));
+                if (world instanceof ServerLevel _level1) {
+                    ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
+                    entityToSpawn.setPickUpDelay(10);
+                    _level1.addFreshEntity(entityToSpawn);
+                }
+                if (Math.random() < 0.33) {
+                    drop = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("bobsoriginiumdream:orismithingtemplate"))).copy();
+                    if (drop.getItem() == ItemStack.EMPTY.getItem()) {
+                        drop = new ItemStack(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).copy();
+                    }
+                    if (world instanceof ServerLevel _level1) {
+                        ItemEntity entityToSpawn = new ItemEntity(_level1, x, (y + 2), z, drop);
+                        entityToSpawn.setPickUpDelay(10);
+                        _level1.addFreshEntity(entityToSpawn);
                     }
                 }
-                stopRiding();
-                sklp1 = (Entity) this instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                dura = (Entity) this instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (dura > 0) {
-                    if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
-                }
-                if (GetSeabornNumProcedure.execute(world, x, y, z) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)) * 3) {
-                    if (isRunvoltuionInPhase(this) && tickCount % 40 == 15) {
-                        runvolutionSummonR(world, this, x, y, z);
-                    } else if (GetHealthPercProcedure.execute(this) <= 0.5 && tickCount % 60 == 45 || GetHealthPercProcedure.execute(this) > 0.5 && tickCount % 100 == 75) {
-                        runvolutionSummonR(world, this, x, y, z);
+            }
+            if (world instanceof ServerLevel _level)
+                _level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 2.5), z, 3, 0.5, 1, 0.5, 0.1);
+        }
+        if (isAlive()) {
+            if (tickCount % 3 == 0) {
+                double ang = 0;
+                invulnerableTime = 10;
+                ang = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                if (isRunvoltuionInPhase(this)) {
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(CaerulaArborModParticleTypes.SEORDS_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(CaerulaArborModParticleTypes.BOW_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+                } else {
+                    if (GetHealthPercProcedure.execute(this) <= 0.5) {
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(CaerulaArborModParticleTypes.SEORDS_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
+                    } else {
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(CaerulaArborModParticleTypes.BOW_ICON.get(), (x + 2 * Math.sin(ang)), (y + 2), (z + 2 * Math.cos(ang)), 1, 0.1, 2, 0.1, 0.2);
                     }
                 }
-                if (sklp1 > 0) {
-                    if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
-                } else if (dura <= 0) {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if (this instanceof RunvolutionEntity) {
-                            ((RunvolutionEntity) this).setAnimation("animation.runvolution.skill");
-                        }
-                        if (isRunvoltuionInPhase(this)) {
-                            if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
-                            if (GetHealthPercProcedure.execute(this) > 0.05) {
-                                LivingEntity _entity = (LivingEntity) this;
-                                _entity.setHealth((float) (_entity.getMaxHealth() * (GetHealthPercProcedure.execute(this) - 0.05)));
-                            }
-                        } else if (GetHealthPercProcedure.execute(this) <= 0.5) {
-                            if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
-                        } else {
-                            if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_P, 440);
-                        }
+            }
+            stopRiding();
+            sklp1 = (Entity) this instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+            dura = (Entity) this instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (dura > 0) {
+                if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+            }
+            if (GetSeabornNumProcedure.execute(world, x, y, z) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)) * 3) {
+                if (isRunvoltuionInPhase(this) && tickCount % 40 == 15) {
+                    runvolutionSummonR(world, this, x, y, z);
+                } else if (GetHealthPercProcedure.execute(this) <= 0.5 && tickCount % 60 == 45 || GetHealthPercProcedure.execute(this) > 0.5 && tickCount % 100 == 75) {
+                    runvolutionSummonR(world, this, x, y, z);
+                }
+            }
+            if (sklp1 > 0) {
+                if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
+            } else if (dura <= 0) {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if (this instanceof RunvolutionEntity) {
+                        ((RunvolutionEntity) this).setAnimation("animation.runvolution.skill");
+                    }
+                    if (isRunvoltuionInPhase(this)) {
                         if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 22);
-                        dura = 22;
-                        CaerulaArborMod.queueServerWork(10, () -> {
-                            if (isAlive()) {
-                                if (world instanceof Level _level) {
-                                    if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, 3, 1);
-                                    } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, 3, 1, false);
-                                    }
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
+                        if (GetHealthPercProcedure.execute(this) > 0.05) {
+                            LivingEntity _entity = (LivingEntity) this;
+                            _entity.setHealth((float) (_entity.getMaxHealth() * (GetHealthPercProcedure.execute(this) - 0.05)));
+                        }
+                    } else if (GetHealthPercProcedure.execute(this) <= 0.5) {
+                        if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
+                    } else {
+                        if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 440);
+                    }
+                    if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_DURATION, 22);
+                    dura = 22;
+                    CaerulaArborMod.queueServerWork(10, () -> {
+                        if (isAlive()) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, 3, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, 3, 1, false);
                                 }
+                            }
 								for (int index0 = 0; index0 < 8; index0++) {
 									if (!world.isEmptyBlock(BlockPos.containing(x, y - index0 - 1, z))) {
 										if (world instanceof ServerLevel _level) {
@@ -535,18 +530,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 									}
 								}
 							}
-                        });
-                    }
+                    });
                 }
-                boolean result = false;
-                if (!(y < -64)) {
-                    result = world.isEmptyBlock(BlockPos.containing(x, y - 1, z));
-                }
-                if (result) {
-                    setDeltaMovement(new Vec3(0, (getDeltaMovement().y()), 0));
-                } else {
-                    setDeltaMovement(new Vec3(0, 0, 0));
-                }
+            }
+            boolean result = false;
+            if (!(y < -64)) {
+                result = world.isEmptyBlock(BlockPos.containing(x, y - 1, z));
+            }
+            if (result) {
+                setDeltaMovement(new Vec3(0, (getDeltaMovement().y()), 0));
+            } else {
+                setDeltaMovement(new Vec3(0, 0, 0));
             }
         }
         this.refreshDimensions();
@@ -564,7 +558,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         boolean shouldAttackTwo = this.getHealth() <= this.getMaxHealth() * 0.5;
-        if (this == null || target == null)
+        if (target == null)
             return;
         double dada = 0;
         Entity subTarget1 = null;
@@ -597,7 +591,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         }
         if (shouldAttackTwo) {
 Entity result = null;
-if (this != null && target != null && target != null && this != null) {
+if (target != null && target != null) {
 Entity enemy = null;
 double d = 0;
 final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));

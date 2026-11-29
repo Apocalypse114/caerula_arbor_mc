@@ -1,61 +1,74 @@
 
 package net.apocalypse.careunite.entity;
 
-import net.apocalypse.careunite.procedures.SquidSquizProcedure;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.level.LevelAccessor;
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.animatable.GeoEntity;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.common.ForgeMod;
-
-import net.minecraft.world.level.pathfinder.BlockPathTypes;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.monster.RangedAttackMob;
-import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomSwimmingGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.control.MoveControl;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.Mth;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-
-import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.MoveControl;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WaterBoundPathNavigation;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Squid;
+import net.minecraft.world.entity.monster.RangedAttackMob;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.pathfinder.BlockPathTypes;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.Team;
+import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.animatable.GeoEntity;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
-
+import java.util.Comparator;
 import java.util.EnumSet;
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.ai.goal.BreedGoal;
+import java.util.List;
 
 public class PromotedSquidEntity extends Animal implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(PromotedSquidEntity.class, EntityDataSerializers.BOOLEAN);
@@ -64,6 +77,7 @@ public class PromotedSquidEntity extends Animal implements RangedAttackMob, GeoE
 	public static final EntityDataAccessor<Integer> DATA_SKILL_P = SynchedEntityData.defineId(PromotedSquidEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_TRANS_T = SynchedEntityData.defineId(PromotedSquidEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_DURATION = SynchedEntityData.defineId(PromotedSquidEntity.class, EntityDataSerializers.INT);
+	private static final TagKey<EntityType<?>> OCEAN_OFFSPRING = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"));
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
 	private boolean lastloop;
@@ -81,7 +95,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this(CaerulaArborModEntities.PROMOTED_SQUID.get(), world);
 	}
 
-	public PromotedSquidEntity(EntityType<PromotedSquidEntity> type, Level world) {
+	public PromotedSquidEntity(EntityType<? extends PromotedSquidEntity> type, Level world) {
 		super(type, world);
 		xpReward = 2;
 		setNoAi(false);
@@ -318,50 +332,124 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.entityData.set(DATA_DURATION, compound.getInt("DataDURATION"));
 	}
 
+	protected void emitAmbientParticles() {
+	}
+
 	@Override
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double skillP = 0;
-            double transT = 0;
-            double dura = 0;
-            Entity enemy = null;
-            if (isAlive()) {
-                skillP = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                transT = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRANS_T) : 0;
-                dura = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-                if (dura > 0) {
+        double skillP = 0;
+        double transT = 0;
+        double dura = 0;
+        Entity enemy = null;
+        if (isAlive()) {
+            this.emitAmbientParticles();
+            skillP = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+            transT = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRANS_T) : 0;
+            dura = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            if (dura > 0) {
+                if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+            }
+            if (transT > 0) {
+                if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_TRANS_T, (int) (transT - 1));
+            }
+            if (skillP > 0) {
+                if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+            } else if (transT <= 0) {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 6) {
                     if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
-                }
-                if (transT > 0) {
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
                     if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_TRANS_T, (int) (transT - 1));
-                }
-                if (skillP > 0) {
-                    if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
-                } else if (transT <= 0) {
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 6) {
-                        if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
-                        if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 25);
-                        if (this instanceof PromotedSquidEntity) {
-                            ((PromotedSquidEntity) this).setAnimation("blast");
-                        }
-                        CaerulaArborMod.queueServerWork(13, () -> {
-                            if (isAlive()) {
-                                SquidSquizProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this, false);
-                            }
-                        });
+                        _datEntSetI.getEntityData().set(DATA_DURATION, 25);
+                    if (this instanceof PromotedSquidEntity) {
+                        ((PromotedSquidEntity) this).setAnimation("blast");
                     }
+                    CaerulaArborMod.queueServerWork(13, () -> {
+	                    if (isAlive()) {
+	                        double x = this.getX();
+	                        double y = this.getY();
+	                        double z = this.getZ();
+	                        if (world instanceof Level _level) {
+	                            if (world instanceof ServerLevel serverLevel)
+	                                serverLevel.sendParticles(this.getInkParticle(), x, y, z, 32, 2, 2, 2, 0.1);
+	                            if (!_level.isClientSide()) {
+	                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(this.getSquirtSound()), SoundSource.HOSTILE, (float) 2.5, 1);
+	                            } else {
+	                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(this.getSquirtSound()), SoundSource.HOSTILE, (float) 2.5, 1, false);
+	                            }
+	                        }
+	                        Entity enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+	                        final Vec3 _center = new Vec3(x, y, z);
+	                        List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+	                        for (LivingEntity entityiterator : _entfound) {
+	                            if (entityiterator instanceof Squid) {
+	                                continue;
+	                            }
+	                            if (entityiterator instanceof PromotedSquidEntity) {
+	                                continue;
+	                            }
+	                            if (isSameTeam(this, entityiterator)) {
+	                                continue;
+	                            }
+	                            if (entityiterator.getType().is(OCEAN_OFFSPRING)) {
+	                                if (!(entityiterator == enemy1)) {
+	                                    continue;
+	                                }
+	                            }
+	                            if (entityiterator instanceof Player) {
+	                                if (isInGameMode(entityiterator, GameType.CREATIVE) || isInGameMode(entityiterator, GameType.SPECTATOR)) {
+	                                    continue;
+	                                }
+	                            }
+	                            if (distanceTo(entityiterator) < 6) {
+	                                if (!entityiterator.level().isClientSide()) {
+	                                    entityiterator.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0, false, false));
+	                                    entityiterator.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1, false, false));
+	                                    entityiterator.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get(), 100, 1, false, false));
+	                                }
+	                            }
+	                        }
+	                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+	                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get(), 400, 0, false, false));
+	                    }
+                    });
                 }
             }
         }
         this.refreshDimensions();
+	}
+
+	protected ParticleOptions getInkParticle() {
+		return ParticleTypes.SQUID_INK;
+	}
+
+	protected ResourceLocation getSquirtSound() {
+		return new ResourceLocation("entity.squid.squirt");
+	}
+
+	private static boolean isInGameMode(Entity entity, GameType gameMode) {
+		boolean result = false;
+		if (entity instanceof ServerPlayer serverPlayer) {
+			result = serverPlayer.gameMode.getGameModeForPlayer() == gameMode;
+		} else if (entity.level().isClientSide() && entity instanceof Player player) {
+			PlayerInfo info = Minecraft.getInstance().getConnection().getPlayerInfo(player.getGameProfile().getId());
+			result = info != null && info.getGameMode() == gameMode;
+		}
+		return result;
+	}
+
+	private static boolean isSameTeam(Entity a, Entity b) {
+		if (a != null && b != null) {
+			Team aTeam = a.getTeam();
+			Team bTeam = b.getTeam();
+			return aTeam != null && bTeam != null && aTeam.isAlliedTo(bTeam);
+		}
+		return false;
 	}
 
 	@Override

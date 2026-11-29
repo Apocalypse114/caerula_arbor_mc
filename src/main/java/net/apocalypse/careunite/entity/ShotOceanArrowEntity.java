@@ -96,10 +96,10 @@ public class ShotOceanArrowEntity extends AbstractArrow implements ItemSupplier 
         LevelAccessor world = this.level();
         Entity entity = entityHitResult.getEntity();
         Entity sourceentity = this.getOwner();
-        if (entity == null || this == null || sourceentity == null)
+        if (entity == null || sourceentity == null)
             return;
         bombArrow(world, this);
-        if (entity != null && this != null && sourceentity != null) {
+        if (entity != null && sourceentity != null) {
             if (!(entity == sourceentity)) {
                 entity.invulnerableTime = 0;
             }
@@ -116,7 +116,7 @@ public class ShotOceanArrowEntity extends AbstractArrow implements ItemSupplier 
 		}
         if (sourceentity instanceof TuitionHandbowEntity livingEntity7) {
 double amount = livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-if (entity == null || this == null || sourceentity == null)
+if (entity == null || sourceentity == null)
 return;
 double damage;
 double r;

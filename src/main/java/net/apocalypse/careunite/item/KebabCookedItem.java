@@ -34,7 +34,7 @@ public class KebabCookedItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		RevivesPlayerSanityProcedure.execute(entity, 50);
+		RevivesPlayerSanityProcedure.execute(entity, 2.5);
 		if (itemstack.isEmpty()) {
 			return retval;
 		} else {

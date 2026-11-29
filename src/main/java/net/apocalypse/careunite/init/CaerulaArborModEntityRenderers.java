@@ -46,11 +46,12 @@ public class CaerulaArborModEntityRenderers {
 		event.registerEntityRenderer(CaerulaArborModEntities.REAPER_PET.get(), ReaperPetRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.PATHFINDER_FINS.get(), PathfinderFinsRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.BISHOP_FISH.get(), BishopFishRenderer::new);
-		event.registerEntityRenderer(CaerulaArborModEntities.TIDE_BISHOP.get(), TideBishopRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.TIDELINKED_BISHOP.get(), TidelinkedBishopRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.SONS.get(), SonsRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.FLOATER_PROKARYOTE.get(), FloaterProkaryoteRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.CHITIN_GOLEM.get(), ChitinGolemRenderer::new);
-		event.registerEntityRenderer(CaerulaArborModEntities.TIDE_DEATHREPELLER.get(), TideDeathrepellerRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.TIDELINKED_IMMORTAL.get(), TidelinkedImmortalRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.TIDELINKED_ARCHON.get(), TidelinkedArchonRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.MEGA_CHEST.get(), MegaChestRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.APOSTLE_PROKARYOTE.get(), ApostleProkaryoteRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.HIGHMORE_SHOOT.get(), HighmoreShootRenderer::new);

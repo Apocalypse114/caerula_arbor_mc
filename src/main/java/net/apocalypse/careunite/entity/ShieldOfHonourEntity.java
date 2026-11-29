@@ -176,13 +176,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            double ddd = 0;
-            ddd = (Entity) this instanceof ShieldOfHonourEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
-            if (ddd > 0) {
-                if ((Entity) this instanceof ShieldOfHonourEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURA, (int) (ddd - 1));
-            }
+        double ddd = 0;
+        ddd = (Entity) this instanceof ShieldOfHonourEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
+        if (ddd > 0) {
+            if ((Entity) this instanceof ShieldOfHonourEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_DURA, (int) (ddd - 1));
         }
         this.refreshDimensions();
 	}

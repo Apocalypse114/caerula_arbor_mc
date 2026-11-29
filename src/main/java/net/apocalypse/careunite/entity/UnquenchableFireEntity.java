@@ -182,7 +182,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 double y = this.getY();
                 double z = this.getZ();
                 Entity sourceentity = sss.getEntity(ownerUUID);
-                if (this != null && sourceentity != null) {
+                if (sourceentity != null) {
                     double atk = 0;
                     if (world instanceof ServerLevel _level)
                         _level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 0.5), z, 1, 0.1, 0.1, 0.1, 0.1);
@@ -204,7 +204,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 					if (ownerUUID != null) {
                         LevelAccessor world = this.level();
                         Entity sourceentity = sss.getEntity(ownerUUID);
-                        if (this != null && sourceentity != null) {
+                        if (sourceentity != null) {
                             final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
                             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                             for (Entity entityiterator : _entfound) {

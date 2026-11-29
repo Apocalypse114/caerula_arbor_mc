@@ -340,41 +340,39 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy;
-            double lockT;
-            double damage;
-            double eye;
-            if (isAlive()) {
-                lockT = (Entity) this instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_LOCK_TICK) : 0;
-                if (lockT > 0) {
-                    if ((Entity) this instanceof PromotedGuardianEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_LOCK_TICK, (int) (lockT - 1));
-                    Mob _mobEnt = (Mob) this;
-                    enemy = _mobEnt.getTarget();
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                        if (lockT == 29) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, 2,
-                                            (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
-                                }
+        Entity enemy;
+        double lockT;
+        double damage;
+        double eye;
+        if (isAlive()) {
+            lockT = (Entity) this instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_LOCK_TICK) : 0;
+            if (lockT > 0) {
+                if ((Entity) this instanceof PromotedGuardianEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_LOCK_TICK, (int) (lockT - 1));
+                Mob _mobEnt = (Mob) this;
+                enemy = _mobEnt.getTarget();
+                if (!(enemy == null) && enemy.isAlive()) {
+                    lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                    if (lockT == 29) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, 2,
+                                        (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
                             }
                         }
-                        if (lockT <= 20 && lockT % 2 == 1) {
-                            eye = (Entity) this instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXTRA_EYE) : 0;
-                            LivingEntity _livingEntity13 = (LivingEntity) this;
-                            damage = (_livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + eye * 0.4);
-                            if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
-                            enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
-                                    (float) (damage * 0.04));
-                            enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                    (float) (damage * 0.16));
-                        }
+                    }
+                    if (lockT <= 20 && lockT % 2 == 1) {
+                        eye = (Entity) this instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXTRA_EYE) : 0;
+                        LivingEntity _livingEntity13 = (LivingEntity) this;
+                        damage = (_livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + eye * 0.4);
+                        if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
+                        enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
+                                (float) (damage * 0.04));
+                        enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                (float) (damage * 0.16));
                     }
                 }
             }

@@ -1,10 +1,9 @@
-
-package net.apocalypse.careunite.entity;
+package net.apocalypse.careunite.entity.tidelinked;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.IMCRSyncable;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
+import net.apocalypse.careunite.entity.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.procedures.FakingMobProcedure;
@@ -30,7 +29,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -49,7 +47,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -62,38 +59,35 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.Comparator;
 import java.util.List;
 
-public class TideDeathrepellerEntity extends Monster implements IMCRSyncable {
-	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(TideDeathrepellerEntity.class, EntityDataSerializers.BOOLEAN);
-	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(TideDeathrepellerEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(TideDeathrepellerEntity.class, EntityDataSerializers.STRING);
-	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(TideDeathrepellerEntity.class, EntityDataSerializers.INT);
-	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(TideDeathrepellerEntity.class, EntityDataSerializers.INT);
+public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSyncable {
+	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.BOOLEAN);
+	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.STRING);
+	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.STRING);
+	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
 	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
-public void setAnimationProcedure(String an) {animationprocedure = an;}
-	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.PROGRESS);
+	protected final ServerBossEvent bossInfo;
 
-	public TideDeathrepellerEntity(PlayMessages.SpawnEntity packet, Level world) {
-		this(CaerulaArborModEntities.TIDE_DEATHREPELLER.get(), world);
-	}
-
-	public TideDeathrepellerEntity(EntityType<TideDeathrepellerEntity> type, Level world) {
+	protected AbstractTidelinkedEntity(EntityType<? extends AbstractTidelinkedEntity> type, Level world, ServerBossEvent.BossBarColor color) {
 		super(type, world);
+		this.bossInfo = new ServerBossEvent(this.getDisplayName(), color, ServerBossEvent.BossBarOverlay.PROGRESS);
 		xpReward = 6;
 		setNoAi(false);
 		setMaxUpStep(1.5f);
 		setPersistenceRequired();
 	}
 
+
 	@Override
 	protected void defineSynchedData() {
 		super.defineSynchedData();
 		this.entityData.define(SHOOT, false);
 		this.entityData.define(ANIMATION, "undefined");
-		this.entityData.define(TEXTURE, "deathrepellertexture");
+		this.entityData.define(TEXTURE, getEntityPath());
 		this.entityData.define(DATA_skillp, 100);
 		this.entityData.define(DATA_duration, 0);
 	}
@@ -117,21 +111,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
 			@Override
 			public boolean canUse() {
-				double x = TideDeathrepellerEntity.this.getX();
-				double y = TideDeathrepellerEntity.this.getY();
-				double z = TideDeathrepellerEntity.this.getZ();
-				Entity entity = TideDeathrepellerEntity.this;
-				Level world = TideDeathrepellerEntity.this.level();
+				double x = AbstractTidelinkedEntity.this.getX();
+				double y = AbstractTidelinkedEntity.this.getY();
+				double z = AbstractTidelinkedEntity.this.getZ();
+				Entity entity = AbstractTidelinkedEntity.this;
+				Level world = AbstractTidelinkedEntity.this.level();
 				return super.canUse() && FakingMobProcedure.execute(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = TideDeathrepellerEntity.this.getX();
-				double y = TideDeathrepellerEntity.this.getY();
-				double z = TideDeathrepellerEntity.this.getZ();
-				Entity entity = TideDeathrepellerEntity.this;
-				Level world = TideDeathrepellerEntity.this.level();
+				double x = AbstractTidelinkedEntity.this.getX();
+				double y = AbstractTidelinkedEntity.this.getY();
+				double z = AbstractTidelinkedEntity.this.getZ();
+				Entity entity = AbstractTidelinkedEntity.this;
+				Level world = AbstractTidelinkedEntity.this.level();
 				return super.canContinueToUse() && FakingMobProcedure.execute(entity);
 			}
 		});
@@ -143,21 +137,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 			@Override
 			public boolean canUse() {
-				double x = TideDeathrepellerEntity.this.getX();
-				double y = TideDeathrepellerEntity.this.getY();
-				double z = TideDeathrepellerEntity.this.getZ();
-				Entity entity = TideDeathrepellerEntity.this;
-				Level world = TideDeathrepellerEntity.this.level();
+				double x = AbstractTidelinkedEntity.this.getX();
+				double y = AbstractTidelinkedEntity.this.getY();
+				double z = AbstractTidelinkedEntity.this.getZ();
+				Entity entity = AbstractTidelinkedEntity.this;
+				Level world = AbstractTidelinkedEntity.this.level();
 				return super.canUse() && FakingMobProcedure.execute(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = TideDeathrepellerEntity.this.getX();
-				double y = TideDeathrepellerEntity.this.getY();
-				double z = TideDeathrepellerEntity.this.getZ();
-				Entity entity = TideDeathrepellerEntity.this;
-				Level world = TideDeathrepellerEntity.this.level();
+				double x = AbstractTidelinkedEntity.this.getX();
+				double y = AbstractTidelinkedEntity.this.getY();
+				double z = AbstractTidelinkedEntity.this.getZ();
+				Entity entity = AbstractTidelinkedEntity.this;
+				Level world = AbstractTidelinkedEntity.this.level();
 				return super.canContinueToUse() && FakingMobProcedure.execute(entity);
 			}
 
@@ -165,21 +159,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false) {
 			@Override
 			public boolean canUse() {
-				double x = TideDeathrepellerEntity.this.getX();
-				double y = TideDeathrepellerEntity.this.getY();
-				double z = TideDeathrepellerEntity.this.getZ();
-				Entity entity = TideDeathrepellerEntity.this;
-				Level world = TideDeathrepellerEntity.this.level();
+				double x = AbstractTidelinkedEntity.this.getX();
+				double y = AbstractTidelinkedEntity.this.getY();
+				double z = AbstractTidelinkedEntity.this.getZ();
+				Entity entity = AbstractTidelinkedEntity.this;
+				Level world = AbstractTidelinkedEntity.this.level();
 				return super.canUse() && FakingMobProcedure.execute(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = TideDeathrepellerEntity.this.getX();
-				double y = TideDeathrepellerEntity.this.getY();
-				double z = TideDeathrepellerEntity.this.getZ();
-				Entity entity = TideDeathrepellerEntity.this;
-				Level world = TideDeathrepellerEntity.this.level();
+				double x = AbstractTidelinkedEntity.this.getX();
+				double y = AbstractTidelinkedEntity.this.getY();
+				double z = AbstractTidelinkedEntity.this.getZ();
+				Entity entity = AbstractTidelinkedEntity.this;
+				Level world = AbstractTidelinkedEntity.this.level();
 				return super.canContinueToUse() && FakingMobProcedure.execute(entity);
 			}
 		});
@@ -225,7 +219,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         Entity sourceentity = source.getEntity();
-        if (this != null && sourceentity != null) {
+        if (sourceentity != null) {
             double num = 0;
             if (isAlive() && !((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))
                     && !((Entity) this instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
@@ -241,9 +235,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     }
                     if (num >= 2 || ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-                        if (this instanceof TideDeathrepellerEntity) {
-                            ((TideDeathrepellerEntity) this).setAnimation("animation.deathrepeller.enchantattack");
-                        }
+                        this.setAnimation(anim("enchantattack"));
                         if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 60, 0, false, false));
                         lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
@@ -281,18 +273,49 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean doHurtTarget(Entity pEntity){
         LevelAccessor world = this.level();
-        if (pEntity != null && this != null) {
-            CaerulaArborMod.queueServerWork(12, () -> {
-                if (isAlive()) {
-                    if (distanceTo(pEntity) <= 3) {
-                        pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                        GiveLessArmorProcedure.execute(pEntity, 4);
-                    }
+        CaerulaArborMod.queueServerWork(12, () -> {
+            if (isAlive()) {
+                if (distanceTo(pEntity) <= 3) {
+                    pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), this),
+                            (float) ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                    GiveLessArmorProcedure.execute(pEntity, 4);
                 }
-            });
-        }
+            }
+        });
         return true;
+	}
+
+	protected String getEntityPath() {
+		ResourceLocation key = ForgeRegistries.ENTITY_TYPES.getKey(this.getType());
+		return key != null ? key.getPath() : "tidelinked_immortal";
+	}
+
+	public String anim(String name) {
+		return "animation." + getEntityPath() + "." + name;
+	}
+
+	public int getSkillp() {
+		return this.entityData.get(DATA_skillp);
+	}
+
+	public void setSkillp(int value) {
+		this.entityData.set(DATA_skillp, value);
+	}
+
+	public int getDuration() {
+		return this.entityData.get(DATA_duration);
+	}
+
+	public void setDuration(int value) {
+		this.entityData.set(DATA_duration, value);
+	}
+
+	public boolean isSkillLocked() {
+		return this.entityData.get(DATA_duration) > 0;
+	}
+
+	public void setAnimationProcedure(String an) {
+		this.animationprocedure = an;
 	}
 
 	@Override
@@ -355,34 +378,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
 	}
 
-	public static void init() {
-	}
-
-	public static AttributeSupplier.Builder createAttributes() {
-		AttributeSupplier.Builder builder = Mob.createMobAttributes();
-		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.3);
-		builder = builder.add(Attributes.MAX_HEALTH, 75);
-		builder = builder.add(Attributes.ARMOR, 10);
-		builder = builder.add(Attributes.ATTACK_DAMAGE, 8);
-		builder = builder.add(Attributes.FOLLOW_RANGE, 16);
-		builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 0.65);
-		return builder;
-	}
-
 	private PlayState movementPredicate(AnimationState event) {
 		if (this.isDeadOrDying()) {
-			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.deathrepeller.die"));
+			return event.setAndContinue(RawAnimation.begin().thenPlay(anim("die")));
 		}
 		if (this.isShiftKeyDown()) {
-			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.deathrepeller.die_loop"));
+			return event.setAndContinue(RawAnimation.begin().thenLoop(anim("die_loop")));
 		}
 		if (this.animationprocedure.equals("empty")) {
 			
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.1F && event.getLimbSwingAmount() < 0.1F))
 			) {
-				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.deathrepeller.move"));
+				return event.setAndContinue(RawAnimation.begin().thenLoop(anim("move")));
 			}
-			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.deathrepeller.idle"));
+			return event.setAndContinue(RawAnimation.begin().thenLoop(anim("idle")));
 		}
 		return PlayState.STOP;
 	}
@@ -400,7 +409,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		}
 		if (this.swinging && event.getController().getAnimationState() == AnimationController.State.STOPPED) {
 			event.getController().forceAnimationReset();
-			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.deathrepeller.attack"));
+			return event.setAndContinue(RawAnimation.begin().thenPlay(anim("attack")));
 		}
 		return PlayState.CONTINUE;
 	}
@@ -428,7 +437,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void tickDeath() {
 		++this.deathTime;
 		if (this.deathTime == 22) {
-			this.remove(TideDeathrepellerEntity.RemovalReason.KILLED);
+			this.remove(RemovalReason.KILLED);
 			this.dropExperience();
 		}
 	}

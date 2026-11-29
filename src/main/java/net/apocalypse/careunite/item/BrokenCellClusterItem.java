@@ -1,4 +1,3 @@
-
 package net.apocalypse.careunite.item;
 
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
@@ -20,28 +19,28 @@ import net.minecraft.world.level.LevelAccessor;
 import java.util.List;
 
 public class BrokenCellClusterItem extends Item {
-	public BrokenCellClusterItem() {
-		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.15f).meat().build()));
-	}
+    public BrokenCellClusterItem() {
+        super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON).food((new FoodProperties.Builder()).nutrition(3).saturationMod(0.15f).meat().build()));
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, level, list, flag);
-		list.add(Component.translatable("item.caerula_arbor_reunite.broken_cell_cluster.description_0"));
-		list.add(Component.translatable("item.caerula_arbor_reunite.broken_cell_cluster.description_1"));
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, level, list, flag);
+        list.add(Component.translatable("item.caerula_arbor_reunite.broken_cell_cluster.description_0"));
+        list.add(Component.translatable("item.caerula_arbor_reunite.broken_cell_cluster.description_1"));
+    }
 
-	@Override
-	public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
-		ItemStack retval = super.finishUsingItem(itemstack, world, entity);
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
+    @Override
+    public ItemStack finishUsingItem(ItemStack itemstack, Level world, LivingEntity entity) {
+        ItemStack retval = super.finishUsingItem(itemstack, world, entity);
+        double x = entity.getX();
+        double y = entity.getY();
+        double z = entity.getZ();
         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
             _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 0));
         DeductPlayerSanityProcedure.execute(entity, 3.75);
         if ((LevelAccessor) world instanceof ServerLevel _level)
             _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, (y + 1), z, 32, 0.5, 1, 0.5, 0.1);
         return retval;
-	}
+    }
 }

@@ -282,17 +282,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if (this instanceof Endspeaker2Entity) {
-                ((Endspeaker2Entity) this).setAnimation("animation.endspeaker_2.start");
-            }
-            if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(30);
-            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 68, 9, false, false));
-            InitEndspeakerAbilitiesProcedure.execute(world, this);
-            GetEndspeakerPrefixesProcedure.execute(world, this);
+        if (this instanceof Endspeaker2Entity) {
+            ((Endspeaker2Entity) this).setAnimation("animation.endspeaker_2.start");
         }
+        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(30);
+        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 68, 9, false, false));
+        InitEndspeakerAbilitiesProcedure.execute(world, this);
+        GetEndspeakerPrefixesProcedure.execute(world, this);
         return retval;
 	}
 
@@ -328,145 +326,139 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            boolean iEvol = false;
-            double gap = 0;
-            double sklp1 = 0;
-            double dura = 0;
-            double evo = 0;
-            if (isAlive()) {
-                if (tickCount >= 35) {
-                    evo = (Entity) this instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
-                    if (evo > 0) {
-                        if ((Entity) this instanceof Endspeaker2Entity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_isEvolving, true);
-                        LivingEntity _entity = (LivingEntity) this;
-                        _entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
-                        LivingEntity _livEnt6 = (LivingEntity) this;
-                        if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+        Entity enemy = null;
+        boolean iEvol = false;
+        double gap = 0;
+        double sklp1 = 0;
+        double dura = 0;
+        double evo = 0;
+        if (isAlive()) {
+            if (tickCount >= 35) {
+                evo = (Entity) this instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
+                if (evo > 0) {
+                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_isEvolving, true);
+                    LivingEntity _entity = (LivingEntity) this;
+                    _entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
+                    LivingEntity _livEnt6 = (LivingEntity) this;
+                    if (!_livEnt6.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+                    }
+                    if (evo <= 260) {
+                        LivingEntity _livEnt8 = (LivingEntity) this;
+                        if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
                             if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+                                _entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
                         }
-                        if (evo <= 260) {
-                            LivingEntity _livEnt8 = (LivingEntity) this;
-                            if (!_livEnt8.hasEffect(MobEffects.INVISIBILITY)) {
-                                if (!_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
-                            }
-                        }
-                        if (evo == 1) {
-                            EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 3);
-                            if (!level().isClientSide())
-                                discard();
-                        }
+                    }
+                    if (evo == 1) {
+                        EndspeakerToPhase2Procedure.execute(world, x, y, z, this, 3);
+                        if (!level().isClientSide())
+                            discard();
+                    }
+                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+                } else {
+                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetL)
+                        _datEntSetL.getEntityData().set(DATA_isEvolving, false);
+                }
+                iEvol = (Entity) this instanceof Endspeaker2Entity _datEntL13 && _datEntL13.getEntityData().get(DATA_isEvolving);
+                gap = 400;
+                if (iEvol) {
+                    gap = 80;
+                }
+                if (tickCount % gap == 33 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
+                    EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.1, 5);
+                }
+                EndspeakerTickFuncProcedure.execute(world, this);
+                sklp1 = (Entity) this instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+                dura = (Entity) this instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (dura > 0) {
+                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                }
+                if (iEvol) {
+                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, 10000);
+                } else {
+                    if (sklp1 > 0) {
                         if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+                            _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
                     } else {
-                        if ((Entity) this instanceof Endspeaker2Entity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_isEvolving, false);
-                    }
-                    iEvol = (Entity) this instanceof Endspeaker2Entity _datEntL13 && _datEntL13.getEntityData().get(DATA_isEvolving);
-                    gap = 400;
-                    if (iEvol) {
-                        gap = 80;
-                    }
-                    if (tickCount % gap == 33 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
-                        EndspeakerSpawnMobsProcedure.execute(world, x, y, z, this, 0.1, 5);
-                    }
-                    EndspeakerTickFuncProcedure.execute(world, this);
-                    sklp1 = (Entity) this instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                    dura = (Entity) this instanceof Endspeaker2Entity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (dura > 0) {
-                        if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
-                    }
-                    if (iEvol) {
-                        if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 10000);
-                    } else {
-                        if (sklp1 > 0) {
-                            if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
-                        } else {
-                            if (!(enemy == null) && enemy.isAlive()) {
-                                if (distanceTo(enemy) <= 4) {
-                                    if (this instanceof Endspeaker2Entity) {
-                                        ((Endspeaker2Entity) this).setAnimation("animation.endspeaker_2.skill");
-                                    }
-                                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_duration, 36);
-                                    if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_skillp, 170);
-                                    CaerulaArborMod.queueServerWork(9, () -> {
-                                        if (isAlive()) {
-                                            if (this == null)
-                                                return;
-                                            Entity enemy1 = null;
-                                            double count = 0;
-                                            double atk = 0;
-                                            enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                                            atk = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                                            count = 4;
-                                            if (!(enemy1 == null) && enemy1.isAlive()) {
-                                                enemy1.push(0, 0.33, 0);
-                                                enemy1.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), this),
-                                                        (float) (atk * 1.75));
-                                                count = 3;
+                        if (!(enemy == null) && enemy.isAlive()) {
+                            if (distanceTo(enemy) <= 4) {
+                                if (this instanceof Endspeaker2Entity) {
+                                    ((Endspeaker2Entity) this).setAnimation("animation.endspeaker_2.skill");
+                                }
+                                if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_duration, 36);
+                                if ((Entity) this instanceof Endspeaker2Entity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_skillp, 170);
+                                CaerulaArborMod.queueServerWork(9, () -> {
+                                    if (isAlive()) {
+                                        Entity enemy1 = null;
+                                        double count = 0;
+                                        double atk = 0;
+                                        enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                        atk = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                        count = 4;
+                                        if (!(enemy1 == null) && enemy1.isAlive()) {
+                                            enemy1.push(0, 0.33, 0);
+                                            enemy1.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), this),
+                                                    (float) (atk * 1.75));
+                                            count = 3;
+                                        }
+                                        final Vec3 _center = new Vec3(getX(), getY(), getZ());
+                                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                        for (Entity entityiterator : _entfound) {
+                                            if (!(entityiterator instanceof LivingEntity)) {
+                                                continue;
                                             }
-                                            final Vec3 _center = new Vec3(getX(), getY(), getZ());
-                                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                            for (Entity entityiterator : _entfound) {
-                                                if (!(entityiterator instanceof LivingEntity)) {
+                                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                                if (!(entityiterator == enemy1)) {
                                                     continue;
                                                 }
-                                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                                    if (!(entityiterator == enemy1)) {
-                                                        continue;
-                                                    }
-                                                }
-                                                if (entityiterator == this) {
-                                                    continue;
-                                                }
-                                                if (distanceTo(entityiterator) <= 4) {
-                                                    entityiterator.push(0, 0.33, 0);
-                                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), this),
-                                                            (float) (atk * 1.75));
+                                            }
+                                            if (entityiterator == this) {
+                                                continue;
+                                            }
+                                            if (distanceTo(entityiterator) <= 4) {
+                                                entityiterator.push(0, 0.33, 0);
+                                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), this),
+                                                        (float) (atk * 1.75));
+                                                count = count - 1;
+                                            }
+                                            if (count <= 0) {
+                                                break;
+                                            }
+                                        }
+                                    }
+                                });
+                                CaerulaArborMod.queueServerWork(19, () -> {
+                                    if (isAlive()) {
+                                        double count = 0;
+                                        double atk = 0;
+                                        atk = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                        count = 9;
+                                        final Vec3 _center = new Vec3(getX(), getY(), getZ());
+                                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                        for (Entity entityiterator : _entfound) {
+                                            if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
+                                                if (EnemyTargets.forSeaborn(entityiterator, this)) {
+                                                    entityiterator.hurt(
+                                                            new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), this),
+                                                            (float) (atk * 2.25));
                                                     count = count - 1;
                                                 }
-                                                if (count <= 0) {
-                                                    break;
-                                                }
+                                            }
+                                            if (count <= 0) {
+                                                break;
                                             }
                                         }
-                                    });
-                                    CaerulaArborMod.queueServerWork(19, () -> {
-                                        if (isAlive()) {
-                                            if (this == null)
-                                                return;
-                                            double count = 0;
-                                            double atk = 0;
-                                            atk = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                                            count = 9;
-                                            final Vec3 _center = new Vec3(getX(), getY(), getZ());
-                                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                            for (Entity entityiterator : _entfound) {
-                                                if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
-                                                    if (EnemyTargets.forSeaborn(entityiterator, this)) {
-                                                        entityiterator.hurt(
-                                                                new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:endspeaker_attack"))), this),
-                                                                (float) (atk * 2.25));
-                                                        count = count - 1;
-                                                    }
-                                                }
-                                                if (count <= 0) {
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                    });
-                                }
+                                    }
+                                });
                             }
                         }
                     }

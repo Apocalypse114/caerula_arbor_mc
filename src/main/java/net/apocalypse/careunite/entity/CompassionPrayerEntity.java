@@ -1,11 +1,14 @@
 
 package net.apocalypse.careunite.entity;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
-import net.apocalypse.careunite.procedures.*;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.apocalypse.careunite.procedures.GetHealthPercProcedure;
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -119,7 +122,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = CompassionPrayerEntity.this.getZ();
 				Entity entity = CompassionPrayerEntity.this;
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
+				return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			}
 
 			@Override
@@ -129,7 +132,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = CompassionPrayerEntity.this.getZ();
 				Entity entity = CompassionPrayerEntity.this;
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
+				return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			}
 		});
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
@@ -151,7 +154,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = CompassionPrayerEntity.this.getZ();
 				Entity entity = CompassionPrayerEntity.this;
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
+				return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			}
 
 			@Override
@@ -161,7 +164,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = CompassionPrayerEntity.this.getZ();
 				Entity entity = CompassionPrayerEntity.this;
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
+				return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			}
 		});
 		this.goalSelector.addGoal(14, new RandomLookAroundGoal(this) {
@@ -172,7 +175,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = CompassionPrayerEntity.this.getZ();
 				Entity entity = CompassionPrayerEntity.this;
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canUse() && IsNotFakeDyingProcedure.execute(entity);
+				return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			}
 
 			@Override
@@ -182,7 +185,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double z = CompassionPrayerEntity.this.getZ();
 				Entity entity = CompassionPrayerEntity.this;
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canContinueToUse() && IsNotFakeDyingProcedure.execute(entity);
+				return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			}
 		});
 		this.goalSelector.addGoal(15, new FloatGoal(this));
@@ -231,7 +234,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
 				Entity entity = CompassionPrayerEntity.this;
-				return IsNotFakeDyingProcedure.execute(entity);
+				return !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 			} else {
 				return false;
 			}
@@ -337,95 +340,91 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double dura = 0;
-            double P = 0;
-            double perc = 0;
-            double d = 0;
-            if (isAlive()) {
-                dura = (Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_TICK) : 0;
-                if (dura > 0) {
-                    if (dura <= 100) {
-                        if ((Entity) this instanceof CompassionPrayerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_PHASE, 1);
-                    }
-                    if (dura == 198) {
-                        if (this != null) {
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (!(this == entityiterator)) {
-                                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                        if (entityiterator.isAlive()) {
-                                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IMMORTAL.get(), 200, 0, false, false));
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+        double dura = 0;
+        double P = 0;
+        double perc = 0;
+        double d = 0;
+        if (isAlive()) {
+            dura = (Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_TICK) : 0;
+            if (dura > 0) {
+                if (dura <= 100) {
                     if ((Entity) this instanceof CompassionPrayerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, (int) (dura - 1));
-                    setShiftKeyDown(true);
-                } else {
-                    setShiftKeyDown(false);
+                        _datEntSetI.getEntityData().set(DATA_PHASE, 1);
                 }
-                P = (Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
-                if (P == 0) {
-                    if ((Entity) this instanceof CompassionPrayerEntity animatable)
-                        animatable.setTexture("compassion_prayer");
-                    if (tickCount % 10 == 0) {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (!entityiterator.isAlive()) {
-                                continue;
-                            }
-                            if (EnemyTargets.forSeaborn(entityiterator, this)) {
-                                continue;
-                            }
-                            if (IsSeabornProcedure.execute(entityiterator)) {
-                                if (IsSeabornBossProcedure.execute(entityiterator)) {
-                                    continue;
-                                }
-                                if (!(entityiterator instanceof LivingEntity _livEnt10 && _livEnt10.hasEffect(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get()))) {
-                                    perc = GetHealthPercProcedure.execute(entityiterator);
+                if (dura == 198) {
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (!(this == entityiterator)) {
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                if (entityiterator.isAlive()) {
                                     if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get(), 32768, 1, false, false));
-                                    if (entityiterator instanceof LivingEntity _entity)
-                                        _entity.setHealth((float) ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * perc));
+                                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IMMORTAL.get(), 200, 0, false, false));
                                 }
                             }
                         }
                     }
-                } else {
-                    if ((Entity) this instanceof CompassionPrayerEntity animatable)
-                        animatable.setTexture("compassion_prayer_a");
-                    LivingEntity _livingEntity17 = (LivingEntity) this;
-                    d = _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                    if (tickCount % 20 == 0) {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (!(entityiterator instanceof LivingEntity)) {
+                }
+                if ((Entity) this instanceof CompassionPrayerEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, (int) (dura - 1));
+                setShiftKeyDown(true);
+            } else {
+                setShiftKeyDown(false);
+            }
+            P = (Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
+            if (P == 0) {
+                if ((Entity) this instanceof CompassionPrayerEntity animatable)
+                    animatable.setTexture("compassion_prayer");
+                if (tickCount % 10 == 0) {
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (!entityiterator.isAlive()) {
+                            continue;
+                        }
+                        if (EnemyTargets.forSeaborn(entityiterator, this)) {
+                            continue;
+                        }
+							if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN)) {
+                            if (IsSeabornBossProcedure.execute(entityiterator)) {
                                 continue;
                             }
-                            if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) <= 5) {
-                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
-                                        (float) (d * 0.2));
-                                DeductPlayerSanityProcedure.execute(entityiterator, d * 1.5);
+                            if (!(entityiterator instanceof LivingEntity _livEnt10 && _livEnt10.hasEffect(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get()))) {
+                                perc = GetHealthPercProcedure.execute(entityiterator);
+                                if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_HEALTH_PERCLY.get(), 32768, 1, false, false));
+                                if (entityiterator instanceof LivingEntity _entity)
+                                    _entity.setHealth((float) ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * perc));
                             }
                         }
                     }
-                    double angle = 0;
-                    double d1 = 0;
-                    d1 = 5;
-                    for (int index0 = 0; index0 < 6; index0++) {
-                        angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                        if (world instanceof ServerLevel _level)
-                            _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (x + d1 * Math.sin(angle)), (y + 0.4), (z + d1 * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+                }
+            } else {
+                if ((Entity) this instanceof CompassionPrayerEntity animatable)
+                    animatable.setTexture("compassion_prayer_a");
+                LivingEntity _livingEntity17 = (LivingEntity) this;
+                d = _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                if (tickCount % 20 == 0) {
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(10 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (!(entityiterator instanceof LivingEntity)) {
+                            continue;
+                        }
+                        if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) <= 5) {
+                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
+                                    (float) (d * 0.2));
+                            DeductPlayerSanityProcedure.execute(entityiterator, d * 1.5);
+                        }
                     }
+                }
+                double angle = 0;
+                double d1 = 0;
+                d1 = 5;
+                for (int index0 = 0; index0 < 6; index0++) {
+                    angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                    if (world instanceof ServerLevel _level)
+                        _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (x + d1 * Math.sin(angle)), (y + 0.4), (z + d1 * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
                 }
             }
         }
@@ -441,8 +440,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void performRangedAttack(LivingEntity target, float flval) {
 		if(this.entityData.get(DATA_PHASE) < 1) {
             LevelAccessor world = this.level();
-            if (this == null)
-                return;
             double count = 0;
             double atk = 0;
             if (((Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0) > 0) {

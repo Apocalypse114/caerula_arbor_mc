@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.events;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import com.susen36.babel.util.LifePointUtils;
 import net.apocalypse.careunite.core.CaerulaUtil.Rejections;
 import net.apocalypse.careunite.core.Echo;
@@ -11,7 +12,6 @@ import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
 import net.apocalypse.careunite.procedures.ReducePlayerLightsProcedure;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
@@ -70,41 +70,43 @@ public class MobFinalHurtFuncEvents {
             double per = 0;
             double light = 0;
             if (!((entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_oceanization > 2)) {
-                if (entity instanceof Player livEnt && IsSeabornProcedure.execute(sss)) {
-                    light = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light;
-                    if (light < 85 && PlayerRejections.belowFullMask(entity)) {
-                        per = Math.min(amount / livEnt.getMaxHealth(), 1);
-                        rate1 = 0.0025 + 0.0125 * per;
-                        if (light < 1) {
-                            rate1 = rate1 * 2;
-                        } else if (light >= 50) {
-                            rate1 = rate1 * 0.5;
-                        }
-                        if (CheckRejectionEnchantmentEvents.execute(world, entity)) {
-                            rate1 = rate1 * 2;
-                        }
-                        if (Math.random() < rate1) {
-                            Rejections rejection = Rejections.values()[Mth.nextInt(RandomSource.create(), 0, 3)];
-                            if (!PlayerRejections.has(entity, rejection)) {
-                                PlayerRejections.set(entity, rejection, true);
-                                if (world instanceof Level _level1) {
-                                    if (!_level1.isClientSide()) {
-                                        _level1.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie_villager.cure")), SoundSource.PLAYERS, 1, 1);
-                                    } else {
-                                        _level1.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie_villager.cure")), SoundSource.PLAYERS, 1, 1, false);
+                if (entity instanceof Player livEnt) {
+                    if (sss != null && sss.getType().is(BabelEntityTypeTags.SEABORN)) {
+                        light = (entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).player_light;
+                        if (light < 85 && PlayerRejections.belowFullMask(entity)) {
+                            per = Math.min(amount / livEnt.getMaxHealth(), 1);
+                            rate1 = 0.0025 + 0.0125 * per;
+                            if (light < 1) {
+                                rate1 = rate1 * 2;
+                            } else if (light >= 50) {
+                                rate1 = rate1 * 0.5;
+                            }
+                            if (CheckRejectionEnchantmentEvents.execute(world, entity)) {
+                                rate1 = rate1 * 2;
+                            }
+                            if (Math.random() < rate1) {
+                                Rejections rejection = Rejections.values()[Mth.nextInt(RandomSource.create(), 0, 3)];
+                                if (!PlayerRejections.has(entity, rejection)) {
+                                    PlayerRejections.set(entity, rejection, true);
+                                    if (world instanceof Level _level1) {
+                                        if (!_level1.isClientSide()) {
+                                            _level1.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie_villager.cure")), SoundSource.PLAYERS, 1, 1);
+                                        } else {
+                                            _level1.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie_villager.cure")), SoundSource.PLAYERS, 1, 1, false);
+                                        }
                                     }
-                                }
-                                if (entity instanceof Player _player1 && !_player1.level().isClientSide())
-                                    _player1.displayClientMessage(
-                                            Component.literal(
-                                                    (Component.translatable("item.caerula_arbor_reunite.rejection_key.description_0").getString() + "" + Component.translatable(("item.caerula_arbor_reunite.rejection_key.description_" + (rejection.index() + 1))).getString())),
-                                            false);
-                                if (entity instanceof ServerPlayer _player1) {
-                                    Advancement _adv = _player1.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:to_we_many"));
-                                    AdvancementProgress _ap = _player1.getAdvancements().getOrStartProgress(_adv);
-                                    if (!_ap.isDone()) {
-                                        for (String criteria : _ap.getRemainingCriteria())
-                                            _player1.getAdvancements().award(_adv, criteria);
+                                    if (entity instanceof Player _player1 && !_player1.level().isClientSide())
+                                        _player1.displayClientMessage(
+                                                Component.literal(
+                                                        (Component.translatable("item.caerula_arbor_reunite.rejection_key.description_0").getString() + "" + Component.translatable(("item.caerula_arbor_reunite.rejection_key.description_" + (rejection.index() + 1))).getString())),
+                                                false);
+                                    if (entity instanceof ServerPlayer _player1) {
+                                        Advancement _adv = _player1.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:to_we_many"));
+                                        AdvancementProgress _ap = _player1.getAdvancements().getOrStartProgress(_adv);
+                                        if (!_ap.isDone()) {
+                                            for (String criteria : _ap.getRemainingCriteria())
+                                                _player1.getAdvancements().award(_adv, criteria);
+                                        }
                                     }
                                 }
                             }

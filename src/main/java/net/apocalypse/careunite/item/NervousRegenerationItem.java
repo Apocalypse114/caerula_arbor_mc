@@ -34,7 +34,7 @@ public class NervousRegenerationItem extends Item {
 		double y = entity.getY();
 		double z = entity.getZ();
         if (entity != null) {
-            RevivesPlayerSanityProcedure.execute(entity, 1000);
+            RevivesPlayerSanityProcedure.execute(entity, 50);
             if ((Entity) entity instanceof LivingEntity _entity)
                 _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
             if ((Entity) entity instanceof LivingEntity _entity)

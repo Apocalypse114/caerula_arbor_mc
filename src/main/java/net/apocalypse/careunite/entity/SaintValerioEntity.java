@@ -1,10 +1,10 @@
 
 package net.apocalypse.careunite.entity;
 
-import net.apocalypse.careunite.core.EnemyTargets;
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -333,36 +333,34 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void setHealth(float pHealth){
 		if (pHealth <= 0) {
             boolean result = false;
-            if (this != null) {
-                if (((Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0) < 0.5
-                        && ((Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_T) : 0) < 0.5) {
-                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_REVIVE_T, 200);
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 9, false, false));
-                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_IGNITE_T, 0);
-                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_T, 0);
-                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_COOLDOWN, 400);
-                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_T, 0);
-                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, 0);
-                    if ((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                        _livingEntity10.getAttribute(Attributes.MAX_HEALTH)
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity9.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) + 100));
-                    if ((Entity) this instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(Attributes.ARMOR))
-                        _livingEntity12.getAttribute(Attributes.ARMOR)
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity11.getAttribute(Attributes.ARMOR).getBaseValue() : 0) - 6));
-                    if ((Entity) this instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                        _livingEntity14.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                        ? _livingEntity13.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                                        : 0) + 50));
-                    result = true;
-                }
+            if (((Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0) < 0.5
+                    && ((Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_T) : 0) < 0.5) {
+                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_REVIVE_T, 200);
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 9, false, false));
+                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_IGNITE_T, 0);
+                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_T, 0);
+                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_COOLDOWN, 400);
+                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_T, 0);
+                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, 0);
+                if ((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+                    _livingEntity10.getAttribute(Attributes.MAX_HEALTH)
+                            .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity9.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) + 100));
+                if ((Entity) this instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(Attributes.ARMOR))
+                    _livingEntity12.getAttribute(Attributes.ARMOR)
+                            .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity11.getAttribute(Attributes.ARMOR).getBaseValue() : 0) - 6));
+                if ((Entity) this instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                    _livingEntity14.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                            .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                                    ? _livingEntity13.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+                                    : 0) + 50));
+                result = true;
             }
             if (result) {
                 super.setHealth(1);
@@ -423,228 +421,220 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this != null) {
-                boolean mayRelease = false;
-                Entity enemy = null;
-                double skillPierceT = 0;
-                double skillPierceCld = 0;
-                double skillShootT = 0;
-                double skillShootCld = 0;
-                double igniteT = 0;
-                double igniteCld = 0;
-                double PHASE = 0;
-                double atkAnim = 0;
-                double reviveT = 0;
-                double bshd = 0;
-                double burnRange = 0;
-                if (isAlive()) {
-                    if (!world.isClientSide()) {
-                        bshd = GetBaseHeldProcedure.execute(this, false, 0);
-                        if (tickCount % 5 == 0) {
-                            if (bshd > 0) {
-                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (bshd * 3 - 1), false, false));
-                            }
+            boolean mayRelease = false;
+            Entity enemy = null;
+            double skillPierceT = 0;
+            double skillPierceCld = 0;
+            double skillShootT = 0;
+            double skillShootCld = 0;
+            double igniteT = 0;
+            double igniteCld = 0;
+            double PHASE = 0;
+            double atkAnim = 0;
+            double reviveT = 0;
+            double bshd = 0;
+            double burnRange = 0;
+            if (isAlive()) {
+                if (!world.isClientSide()) {
+                    bshd = GetBaseHeldProcedure.execute(this, false, 0);
+                    if (tickCount % 5 == 0) {
+                        if (bshd > 0) {
+                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (bshd * 3 - 1), false, false));
                         }
-                        skillPierceT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_PIERCE_T) : 0;
-                        skillPierceCld = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_PIERCE_COOLDOWN) : 0;
-                        skillShootT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_SHOOT_T) : 0;
-                        skillShootCld = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_SHOOT_COOLDOWN) : 0;
-                        igniteT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_IGNITE_T) : 0;
-                        igniteCld = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_IGNITE_P) : 0;
-                        PHASE = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
-                        atkAnim = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
-                        reviveT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_T) : 0;
-                        if (reviveT > 0) {
+                    }
+                    skillPierceT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_PIERCE_T) : 0;
+                    skillPierceCld = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_PIERCE_COOLDOWN) : 0;
+                    skillShootT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_SHOOT_T) : 0;
+                    skillShootCld = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_SHOOT_COOLDOWN) : 0;
+                    igniteT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_IGNITE_T) : 0;
+                    igniteCld = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_IGNITE_P) : 0;
+                    PHASE = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
+                    atkAnim = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
+                    reviveT = (Entity) this instanceof SaintValerioEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_T) : 0;
+                    if (reviveT > 0) {
+                        if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_REVIVE_T, (int) (reviveT - 1));
+                        setDeltaMovement(new Vec3(0, 0, 0));
+                        LivingEntity _entity = (LivingEntity) this;
+                        _entity.setHealth((float) Math.max(_entity.getMaxHealth() * (200 - reviveT) * 0.005, 1));
+                        if (reviveT <= 40) {
                             if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_REVIVE_T, (int) (reviveT - 1));
-                            setDeltaMovement(new Vec3(0, 0, 0));
-                            LivingEntity _entity = (LivingEntity) this;
-                            _entity.setHealth((float) Math.max(_entity.getMaxHealth() * (200 - reviveT) * 0.005, 1));
-                            if (reviveT <= 40) {
-                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_PHASE, 2);
-                            }
-                            if (reviveT <= 1) {
-                                if (!_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
-                                _entity.setHealth(_entity.getMaxHealth());
-                            }
-                            if (reviveT <= 100) {
-                                burnRange = 3 * (100 - reviveT) * 0.01;
-                            }
-                        } else if (PHASE > 0) {
-                            burnRange = 3;
+                                _datEntSetI.getEntityData().set(DATA_PHASE, 2);
                         }
-                        if (burnRange > 0) {
-                            if (this != null) {
-                                double atk = 0;
-                                if (world instanceof ServerLevel _level)
-                                    _level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, (y + 0.1), z, 2, burnRange, 0.1, burnRange, 0.1);
-                                if (tickCount % 20 == 10) {
-                                    atk = ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.3;
-                                    final Vec3 _center = new Vec3(x, y, z);
-                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * burnRange) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                    for (Entity entityiterator : _entfound) {
-                                        if (EnemyTargets.forAlchemy(entityiterator, this)) {
-                                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), (float) atk);
-                                            if (!DealZhixuBurnProcedure.execute(entityiterator, 50)) {
-                                                doElementalBurn(world, entityiterator, 35);
-                                            }
-                                        }
+                        if (reviveT <= 1) {
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 200, 1, false, false));
+                            _entity.setHealth(_entity.getMaxHealth());
+                        }
+                        if (reviveT <= 100) {
+                            burnRange = 3 * (100 - reviveT) * 0.01;
+                        }
+                    } else if (PHASE > 0) {
+                        burnRange = 3;
+                    }
+                    if (burnRange > 0) {
+                        double atk = 0;
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, (y + 0.1), z, 2, burnRange, 0.1, burnRange, 0.1);
+                        if (tickCount % 20 == 10) {
+                            atk = ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.3;
+                            final Vec3 _center = new Vec3(x, y, z);
+                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * burnRange) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                            for (Entity entityiterator : _entfound) {
+                                if (EnemyTargets.forAlchemy(entityiterator, this)) {
+                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), (float) atk);
+                                    if (!DealZhixuBurnProcedure.execute(entityiterator, 50)) {
+                                        doElementalBurn(world, entityiterator, 35);
                                     }
                                 }
                             }
                         }
-                        if (atkAnim > 0) {
-                            if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atkAnim - 1));
+                    }
+                    if (atkAnim > 0) {
+                        if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atkAnim - 1));
+                    }
+                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    mayRelease = !(enemy == null) && enemy.isAlive();
+                    if (skillPierceT > 0) {
+                        if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_T, (int) (skillPierceT - 1));
+                        setDeltaMovement(new Vec3(0, 0, 0));
+                        if (mayRelease) {
+                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), y, (enemy.getZ())));
                         }
-                        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                        mayRelease = !(enemy == null) && enemy.isAlive();
-                        if (skillPierceT > 0) {
-                            if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_T, (int) (skillPierceT - 1));
-                            setDeltaMovement(new Vec3(0, 0, 0));
-                            if (mayRelease) {
-                                lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), y, (enemy.getZ())));
-                            }
-                            if (skillPierceT == 24 || skillPierceT == 18 || skillPierceT == 11 || bshd >= 2 && skillPierceT == 20 || bshd >= 4 && skillPierceT == 22 || bshd >= 6 && skillPierceT == 15) {
-                                if (world instanceof Level _level) {
-                                    if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_hit")), SoundSource.NEUTRAL, (float) 0.87,
-                                                Mth.nextInt(RandomSource.create(), (int) 0.7, (int) 1.25));
-                                    } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_hit")), SoundSource.NEUTRAL, (float) 0.87, Mth.nextInt(RandomSource.create(), (int) 0.7, (int) 1.25),
-                                                false);
-                                    }
-                                }
-                                if (PHASE < 0.5) {
-                                    valerioPierceAttack(world, x, y, z, this, 5);
+                        if (skillPierceT == 24 || skillPierceT == 18 || skillPierceT == 11 || bshd >= 2 && skillPierceT == 20 || bshd >= 4 && skillPierceT == 22 || bshd >= 6 && skillPierceT == 15) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_hit")), SoundSource.NEUTRAL, (float) 0.87,
+                                            Mth.nextInt(RandomSource.create(), (int) 0.7, (int) 1.25));
                                 } else {
-                                    valerioPierceAttack(world, x, y, z, this, 14);
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_hit")), SoundSource.NEUTRAL, (float) 0.87, Mth.nextInt(RandomSource.create(), (int) 0.7, (int) 1.25),
+                                            false);
                                 }
                             }
-                            mayRelease = false;
-                        } else if (atkAnim <= 0) {
-                            if (skillPierceCld <= 0 && mayRelease) {
-                                if (distanceTo(enemy) <= 3.5) {
-                                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_COOLDOWN, 5);
-                                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_T, 75);
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_pre")), SoundSource.NEUTRAL, (float) 1.5,
-                                                    Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2));
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_pre")), SoundSource.NEUTRAL, (float) 1.5,
-                                                    Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2), false);
-                                        }
-                                    }
-                                }
+                            if (PHASE < 0.5) {
+                                valerioPierceAttack(world, x, y, z, this, 5);
+                            } else {
+                                valerioPierceAttack(world, x, y, z, this, 14);
                             }
                         }
-                        if (skillShootT > 0) {
-                            if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_T, (int) (skillShootT - 1));
-                            if (skillShootT == 21) {
+                        mayRelease = false;
+                    } else if (atkAnim <= 0) {
+                        if (skillPierceCld <= 0 && mayRelease) {
+                            if (distanceTo(enemy) <= 3.5) {
+                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_COOLDOWN, 5);
+                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_SKILL_PIERCE_T, 75);
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_burst")), SoundSource.NEUTRAL, (float) 1.5,
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_pre")), SoundSource.NEUTRAL, (float) 1.5,
                                                 Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2));
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_burst")), SoundSource.NEUTRAL, (float) 1.5, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2),
-                                                false);
-                                    }
-                                }
-                            }
-                            if (skillShootT == 72) {
-                                if (this != null) {
-                                    double num = 0;
-                                    final Vec3 _center = new Vec3(x, y, z);
-                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                    for (Entity entityiterator : _entfound) {
-                                        if (EnemyTargets.forAlchemy(entityiterator, this)) {
-                                            num++;
-                                            if (this != null && entityiterator != null) {
-                                                if (world instanceof ServerLevel _level) {
-                                                    Entity entityToSpawn = CaerulaArborModEntities.UNQUENCHABLE_FIRE.get().create(_level);
-                                                    if (entityToSpawn instanceof UnquenchableFireEntity fff) {
-                                                        fff.setLinked(entityiterator);
-                                                        fff.setOwner(this);
-                                                        fff.setPos(entityiterator.position());
-                                                        _level.addFreshEntity(fff);
-                                                    }
-                                                }
-                                            }
-                                            if (num >= 3 + 3 * PHASE) {
-                                                break;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            mayRelease = false;
-                        } else if (atkAnim <= 0) {
-                            if (skillShootCld > 0) {
-                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_COOLDOWN, (int) (skillShootCld - 1));
-                            } else if (mayRelease) {
-                                if (distanceTo(enemy) <= 16) {
-                                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_COOLDOWN, 480);
-                                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_T, 82);
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_pre")), SoundSource.NEUTRAL, 2,
-                                                    Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2));
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_pre")), SoundSource.NEUTRAL, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2), false);
-                                        }
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_pierce_pre")), SoundSource.NEUTRAL, (float) 1.5,
+                                                Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2), false);
                                     }
                                 }
                             }
                         }
-                        if (igniteT > 0) {
-                            if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_IGNITE_T, (int) (igniteT - 1));
-                            mayRelease = false;
-                        } else if (!(enemy == null) && enemy.isAlive()) {
-                            if (igniteCld > 0) {
-                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_IGNITE_P, (int) (igniteCld - 1));
-                            } else if (reviveT <= 0 && tickCount % 5 == 0) {
-                                boolean result = false;
-                                if (this != null) {
-                                    double num = 0;
-                                    for (Entity entityiterator : world.getEntities(this, new AABB((x + 12 + 4 * PHASE), (y + 8), (z + 12 + 4 * PHASE), (x - (12 + 4 * PHASE)), (y - 6), (z - (12 + 4 * PHASE))))) {
-                                        if (EnemyTargets.forAlchemy(entityiterator, this)) {
-                                            if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= 0 && !entityiterator.getPersistentData().getBoolean("valerioPunished")) {
-                                                entityiterator.getPersistentData().putBoolean("valerioPunished", true);
-                                                if (world instanceof ServerLevel _level) {
-                                                    Entity entityToSpawn = CaerulaArborModEntities.INQUISITION_FIRE.get().spawn(_level, BlockPos.containing(entityiterator.getX(), entityiterator.getY(), entityiterator.getZ()), MobSpawnType.MOB_SUMMONED);
-                                                    if (entityToSpawn instanceof InquisitionFireEntity fff) {
-                                                        fff.setAge((int) (double) 10);
-                                                        fff.setOwner(this);
-                                                    }
-                                                }
-                                                num++;
+                    }
+                    if (skillShootT > 0) {
+                        if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_T, (int) (skillShootT - 1));
+                        if (skillShootT == 21) {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_burst")), SoundSource.NEUTRAL, (float) 1.5,
+                                            Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2));
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_burst")), SoundSource.NEUTRAL, (float) 1.5, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2),
+                                            false);
+                                }
+                            }
+                        }
+                        if (skillShootT == 72) {
+                            double num = 0;
+                            final Vec3 _center = new Vec3(x, y, z);
+                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                            for (Entity entityiterator : _entfound) {
+                                if (EnemyTargets.forAlchemy(entityiterator, this)) {
+                                    num++;
+                                    if (entityiterator != null) {
+                                        if (world instanceof ServerLevel _level) {
+                                            Entity entityToSpawn = CaerulaArborModEntities.UNQUENCHABLE_FIRE.get().create(_level);
+                                            if (entityToSpawn instanceof UnquenchableFireEntity fff) {
+                                                fff.setLinked(entityiterator);
+                                                fff.setOwner(this);
+                                                fff.setPos(entityiterator.position());
+                                                _level.addFreshEntity(fff);
                                             }
                                         }
-                                        if (num >= 4) {
-                                            break;
-                                        }
                                     }
-                                    result = num > 0;
+                                    if (num >= 3 + 3 * PHASE) {
+                                        break;
+                                    }
                                 }
-                                if (result) {
-                                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_IGNITE_T, 15);
-                                    if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_IGNITE_P, 100);
+                            }
+                        }
+                        mayRelease = false;
+                    } else if (atkAnim <= 0) {
+                        if (skillShootCld > 0) {
+                            if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_COOLDOWN, (int) (skillShootCld - 1));
+                        } else if (mayRelease) {
+                            if (distanceTo(enemy) <= 16) {
+                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_COOLDOWN, 480);
+                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_SKILL_SHOOT_T, 82);
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_pre")), SoundSource.NEUTRAL, 2,
+                                                Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2));
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:valerio_shoot_pre")), SoundSource.NEUTRAL, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.2), false);
+                                    }
                                 }
+                            }
+                        }
+                    }
+                    if (igniteT > 0) {
+                        if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_IGNITE_T, (int) (igniteT - 1));
+                        mayRelease = false;
+                    } else if (!(enemy == null) && enemy.isAlive()) {
+                        if (igniteCld > 0) {
+                            if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_IGNITE_P, (int) (igniteCld - 1));
+                        } else if (reviveT <= 0 && tickCount % 5 == 0) {
+                            boolean result = false;
+                            double num = 0;
+                            for (Entity entityiterator : world.getEntities(this, new AABB((x + 12 + 4 * PHASE), (y + 8), (z + 12 + 4 * PHASE), (x - (12 + 4 * PHASE)), (y - 6), (z - (12 + 4 * PHASE))))) {
+                                if (EnemyTargets.forAlchemy(entityiterator, this)) {
+                                    if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= 0 && !entityiterator.getPersistentData().getBoolean("valerioPunished")) {
+                                        entityiterator.getPersistentData().putBoolean("valerioPunished", true);
+                                        if (world instanceof ServerLevel _level) {
+                                            Entity entityToSpawn = CaerulaArborModEntities.INQUISITION_FIRE.get().spawn(_level, BlockPos.containing(entityiterator.getX(), entityiterator.getY(), entityiterator.getZ()), MobSpawnType.MOB_SUMMONED);
+                                            if (entityToSpawn instanceof InquisitionFireEntity fff) {
+                                                fff.setAge((int) (double) 10);
+                                                fff.setOwner(this);
+                                            }
+                                        }
+                                        num++;
+                                    }
+                                }
+                                if (num >= 4) {
+                                    break;
+                                }
+                            }
+                            result = num > 0;
+                            if (result) {
+                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_IGNITE_T, 15);
+                                if ((Entity) this instanceof SaintValerioEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_IGNITE_P, 100);
                             }
                         }
                     }

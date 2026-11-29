@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.events;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.entity.*;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.*;
@@ -42,7 +43,7 @@ public class WarriorTacticEvents {
 		double less = 0;
 		double rate = 0;
 		double llll = 0;
-		if (IsSeabornProcedure.execute(entity) && sourceentity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:warriors")))) {
+		if (entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN) && sourceentity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:warriors")))) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 100, 0, false, false));
 		}
@@ -140,12 +141,12 @@ public class WarriorTacticEvents {
 			rate = 1;
 			if (cosine > 1.5) {
 				llll = 0.4;
-				if (IsSeabornProcedure.execute(sourceentity)) {
+				if (sourceentity != null && sourceentity.getType().is(BabelEntityTypeTags.SEABORN)) {
 					rate = 0.65;
 				}
 			} else if (cosine > 0.5) {
 				llll = 0.64;
-				if (IsSeabornProcedure.execute(sourceentity)) {
+				if (sourceentity != null && sourceentity.getType().is(BabelEntityTypeTags.SEABORN)) {
 					rate = 0.8;
 				}
 			}

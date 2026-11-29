@@ -257,32 +257,30 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double atk = 0;
-            double base = 0;
-            double dura = 0;
-            if (!world.isClientSide()) {
-                base = GetBaseHeldProcedure.execute(this, false, 0);
-                if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+        double atk = 0;
+        double base = 0;
+        double dura = 0;
+        if (!world.isClientSide()) {
+            base = GetBaseHeldProcedure.execute(this, false, 0);
+            if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+        }
+        if (isAlive()) {
+            if (base > 0) {
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (base - 1), false, false));
+                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 5, (int) (base * 2 - 1), false, false));
             }
-            if (isAlive()) {
-                if (base > 0) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (base - 1), false, false));
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 5, (int) (base * 2 - 1), false, false));
-                }
-                atk = (Entity) this instanceof ChemistWashbasinEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
-                if (atk > 0) {
-                    if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atk - 1));
-                }
-                dura = (Entity) this instanceof ChemistWashbasinEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
-                if (dura > 0) {
-                    if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURA, (int) (dura - 1));
-                }
+            atk = (Entity) this instanceof ChemistWashbasinEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
+            if (atk > 0) {
+                if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atk - 1));
+            }
+            dura = (Entity) this instanceof ChemistWashbasinEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
+            if (dura > 0) {
+                if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_DURA, (int) (dura - 1));
             }
         }
         this.refreshDimensions();

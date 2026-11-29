@@ -1,5 +1,7 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.Echo;
 import net.apocalypse.careunite.core.SpecialEvolution;
 import net.apocalypse.careunite.core.WorldEvolution;
@@ -14,7 +16,6 @@ import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.procedures.AddLivingBarrierProcedure;
 import net.apocalypse.careunite.procedures.IsSameTeamProcedure;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -49,7 +50,7 @@ public class MobTickFuncEvents {
 			return;
         double amplifi = 0;
         double pnt = 0;
-        if (IsSeabornProcedure.execute(entity)) {
+        if (entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN)) {
             if (entity != null) {
                 Entity enemy = entity instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
                 if (enemy == null || !enemy.isAlive()) {
@@ -98,8 +99,10 @@ public class MobTickFuncEvents {
                                 List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center)))
                                         .toList();
                                 for (Entity entityiterator : _entfound) {
-                                    if (!(entityiterator == entity) && IsSeabornProcedure.execute(entityiterator)) {
-                                        amplifi = amplifi + 2;
+                                    if (!(entityiterator == entity)) {
+                                        if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN)) {
+                                            amplifi = amplifi + 2;
+                                        }
                                     }
                                     if (amplifi > 29) {
                                         amplifi = 29;
@@ -111,8 +114,10 @@ public class MobTickFuncEvents {
                                 List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center)))
                                         .toList();
                                 for (Entity entityiterator : _entfound) {
-                                    if (!(entityiterator == entity) && IsSeabornProcedure.execute(entityiterator)) {
-                                        amplifi = amplifi + 1;
+                                    if (!(entityiterator == entity)) {
+                                        if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN)) {
+                                            amplifi = amplifi + 1;
+                                        }
                                     }
                                     if (amplifi > 9) {
                                         amplifi = 9;
@@ -179,7 +184,7 @@ public class MobTickFuncEvents {
                     double maxHealth = 0;
                     boolean isElite = false;
                     boolean isTiny = false;
-                    if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring")))) {
+                    if (!IsSeabornBossProcedure.execute(entity)) {
                         if (!world.isClientSide()) {
                             subl = CaerulaArborModVariables.MapVariables.get(world).strategy_sublimation;
                             subs = CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting;

@@ -81,7 +81,7 @@ public class FakerggShootEntity extends AbstractArrow implements ItemSupplier {
 		super.onHitEntity(entityHitResult);
         LevelAccessor world = this.level();
         Entity sourceentity = this.getOwner();
-        if (this == null || sourceentity == null)
+        if (sourceentity == null)
             return;
         if (world instanceof ServerLevel _level) {
             Entity entityToSpawn = CaerulaArborModEntities.FAKE_OFFSPRING.get().spawn(_level, BlockPos.containing(this.getX() + Mth.nextDouble(RandomSource.create(), -0.5, 0.5), this.getY(), this.getZ() + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)),
@@ -103,7 +103,7 @@ public class FakerggShootEntity extends AbstractArrow implements ItemSupplier {
         double y = blockHitResult.getBlockPos().getY();
         double z = blockHitResult.getBlockPos().getZ();
         Entity entity = this.getOwner();
-        if (entity == null || this == null)
+        if (entity == null)
             return;
         if (world instanceof ServerLevel _level) {
             Entity entityToSpawn = CaerulaArborModEntities.FAKE_OFFSPRING.get().spawn(_level, BlockPos.containing(x + Mth.nextDouble(RandomSource.create(), 0, 1), y + 1, z + Mth.nextDouble(RandomSource.create(), 0, 1)), MobSpawnType.MOB_SUMMONED);

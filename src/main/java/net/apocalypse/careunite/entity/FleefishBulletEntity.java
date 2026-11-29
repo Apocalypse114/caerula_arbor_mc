@@ -75,7 +75,7 @@ public class FleefishBulletEntity extends AbstractArrow implements ItemSupplier 
 		super.onHitEntity(entityHitResult);
         Entity entity = entityHitResult.getEntity();
         Entity sourceentity = this.getOwner();
-        if (entity == null || this == null)
+        if (entity == null)
             return;
         if (!(entity == sourceentity)) {
             GiveLessArmorProcedure.execute(entity, 3);

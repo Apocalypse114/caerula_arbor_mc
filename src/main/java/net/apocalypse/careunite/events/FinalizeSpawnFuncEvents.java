@@ -1,6 +1,8 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import com.susen36.babel.init.BabelAttributes;
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
@@ -59,7 +61,7 @@ public class FinalizeSpawnFuncEvents {
         health_index = 1;
         attack_index = 1;
         armor_index = 1;
-        isSeaborn = IsSeabornProcedure.execute(entity);
+        isSeaborn = entity != null && entity.getType().is(BabelEntityTypeTags.SEABORN);
         if (isSeaborn || entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:golems")))) {
             if ((Entity) entity instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ARMOR))
                 _livingEntity6.getAttribute(Attributes.ARMOR)
@@ -93,7 +95,7 @@ if (entity == null)
 return;
 if (!((Entity) entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.POWER_OF_ANCHOR.get()))) {
 if (CaerulaArborModVariables.MapVariables.get(world).strategy_breed > 0) {
-if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bossoffspring"))) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanspawn")))
+if (!IsSeabornBossProcedure.execute(entity) && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanspawn")))
 && !entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanpet")))) {
 if (getFellowAround(world, x, y, z, entity) < 5) {
 if (Math.random() < 0.05 + 0.05 * CaerulaArborModVariables.MapVariables.get(world).strategy_breed) {

@@ -1,32 +1,30 @@
 
 package net.apocalypse.careunite.potion;
 
+import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.entity.*;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.IsSameTeamProcedure;
-import net.apocalypse.careunite.procedures.IsSeabornProcedure;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
-import net.minecraft.client.gui.GuiGraphics;
-
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class AngerOfTideMobEffect extends MobEffect {
 	public AngerOfTideMobEffect() {
@@ -81,7 +79,7 @@ public class AngerOfTideMobEffect extends MobEffect {
                 if ((entity.level().dimension()) == Level.END && entityiterator instanceof OceanizedEndermanEntity) {
                     continue;
                 }
-                if (IsSeabornProcedure.execute(entityiterator)) {
+                if (entityiterator != null && entityiterator.getType().is(BabelEntityTypeTags.SEABORN)) {
                     continue;
                 }
                 if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:sea_friend")))) {

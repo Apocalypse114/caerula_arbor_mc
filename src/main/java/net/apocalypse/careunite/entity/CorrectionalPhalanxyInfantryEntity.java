@@ -149,7 +149,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if(flag) {
             LevelAccessor world = this.level();
             Entity sourceentity = source.getEntity();
-            if (this != null && sourceentity != null) {
+            if (sourceentity != null) {
                 if (!(sourceentity instanceof Player)) {
                     if (((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0) <= 0) {
                         if (distanceTo(sourceentity) <= 5 && isAlive()) {
@@ -251,48 +251,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double sklp1 = 0;
-            double sklp2 = 0;
-            Entity enemy = null;
-            if (isAlive()) {
-                sklp1 = (Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-                sklp2 = (Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-                if (sklp1 > 0) {
-                    if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
-                }
-                if (sklp2 > 0) {
-                    if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
-                } else {
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (!(enemy == null)) {
-                        if (distanceTo(enemy) <= 5 && enemy.isAlive()) {
-                            if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 200);
-                            if (this instanceof CorrectionalPhalanxyInfantryEntity) {
-                                ((CorrectionalPhalanxyInfantryEntity) this).setAnimation("animation.correctional_phalanx _infantry.swing");
-                            }
-                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                            CaerulaArborMod.queueServerWork(16, () -> {
-                                if (isAlive()) {
-                                    if (this == null)
-                                        return;
-                                    final Vec3 _center = new Vec3((this.getX() + 2 * getLookAngle().x), (this.getY() + 2 * getLookAngle().y), (this.getZ() + 2 * getLookAngle().z));
-                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                    for (Entity entityiterator : _entfound) {
-                                        if (!(entityiterator instanceof Mob) || entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
-                                            if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
-                                                continue;
-                                            }
-                                        }
-                                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack")))),
-                                                (float) (((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
-                                    }
-                                }
-                            });
+        double sklp1 = 0;
+        double sklp2 = 0;
+        Entity enemy = null;
+        if (isAlive()) {
+            sklp1 = (Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+            sklp2 = (Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+            if (sklp1 > 0) {
+                if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+            }
+            if (sklp2 > 0) {
+                if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+            } else {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(enemy == null)) {
+                    if (distanceTo(enemy) <= 5 && enemy.isAlive()) {
+                        if ((Entity) this instanceof CorrectionalPhalanxyInfantryEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 200);
+                        if (this instanceof CorrectionalPhalanxyInfantryEntity) {
+                            ((CorrectionalPhalanxyInfantryEntity) this).setAnimation("animation.correctional_phalanx _infantry.swing");
                         }
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                        CaerulaArborMod.queueServerWork(16, () -> {
+                            if (isAlive()) {
+                                final Vec3 _center = new Vec3((this.getX() + 2 * getLookAngle().x), (this.getY() + 2 * getLookAngle().y), (this.getZ() + 2 * getLookAngle().z));
+                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                for (Entity entityiterator : _entfound) {
+                                    if (!(entityiterator instanceof Mob) || entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:inquisition")))) {
+                                        if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                                            continue;
+                                        }
+                                    }
+                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack")))),
+                                            (float) (((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
+                                }
+                            }
+                        });
                     }
                 }
             }

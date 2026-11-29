@@ -195,48 +195,46 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double ttt = 0;
-            Entity followee = null;
-            ttt = (Entity) this instanceof IzumilDollEntity _datEntI ? _datEntI.getEntityData().get(DATA_TransformTick) : 0;
-            stopRiding();
-            if (ttt >= 0 && (Entity) this instanceof IzumilDollEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_CanLoot)) {
-                setDeltaMovement(new Vec3(0, 0, 0));
-                if (ttt >= 40) {
-                    if (!world.isClientSide() && world.getServer() != null) {
-                        for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(new ResourceLocation("caerula_arbor_reunite:izumik_loot")).getRandomItems(new LootParams.Builder((ServerLevel) world).create(LootContextParamSets.EMPTY))) {
-                            if (world instanceof ServerLevel _level) {
-                                ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, itemstackiterator);
-                                entityToSpawn.setPickUpDelay(10);
-                                entityToSpawn.setUnlimitedLifetime();
-                                _level.addFreshEntity(entityToSpawn);
-                            }
+        double ttt = 0;
+        Entity followee = null;
+        ttt = (Entity) this instanceof IzumilDollEntity _datEntI ? _datEntI.getEntityData().get(DATA_TransformTick) : 0;
+        stopRiding();
+        if (ttt >= 0 && (Entity) this instanceof IzumilDollEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_CanLoot)) {
+            setDeltaMovement(new Vec3(0, 0, 0));
+            if (ttt >= 40) {
+                if (!world.isClientSide() && world.getServer() != null) {
+                    for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(new ResourceLocation("caerula_arbor_reunite:izumik_loot")).getRandomItems(new LootParams.Builder((ServerLevel) world).create(LootContextParamSets.EMPTY))) {
+                        if (world instanceof ServerLevel _level) {
+                            ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, itemstackiterator);
+                            entityToSpawn.setPickUpDelay(10);
+                            entityToSpawn.setUnlimitedLifetime();
+                            _level.addFreshEntity(entityToSpawn);
                         }
                     }
-                    if (!level().isClientSide())
-                        discard();
                 }
-                if ((Entity) this instanceof IzumilDollEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_TransformTick, (int) (ttt + 1));
-            } else {
-                if (tickCount % 5 == 0) {
-                    followee = world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
+                if (!level().isClientSide())
+                    discard();
+            }
+            if ((Entity) this instanceof IzumilDollEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_TransformTick, (int) (ttt + 1));
+        } else {
+            if (tickCount % 5 == 0) {
+                followee = world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
+                    Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                        return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                    }
+                }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                if (followee == null) {
+                    followee = world.getEntitiesOfClass(IzumikOffspringEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
                         Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
                             return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
                         }
                     }.compareDistOf(x, y, z)).findFirst().orElse(null);
-                    if (followee == null) {
-                        followee = world.getEntitiesOfClass(IzumikOffspringEntity.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
-                            Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-                                return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
-                            }
-                        }.compareDistOf(x, y, z)).findFirst().orElse(null);
-                    }
-                    if (!(followee == null)) {
-                        if (distanceTo(followee) > 2.5) {
-                            if ((Entity) this instanceof Mob _entity)
-                                _entity.getNavigation().moveTo((followee.getX()), (followee.getY() + 1), (followee.getZ()), 1);
-                        }
+                }
+                if (!(followee == null)) {
+                    if (distanceTo(followee) > 2.5) {
+                        if ((Entity) this instanceof Mob _entity)
+                            _entity.getNavigation().moveTo((followee.getX()), (followee.getY() + 1), (followee.getZ()), 1);
                     }
                 }
             }

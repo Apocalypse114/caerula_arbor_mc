@@ -320,125 +320,82 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity enemy = null;
-            double sklp1 = 0;
-            double sklp2 = 0;
-            double dura = 0;
-            double gap = 0;
-            if (isAlive()) {
-                if (tickCount % 100 == 0) {
-                    final Vec3 _center = new Vec3(x, y, z);
-                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                    for (Entity entityiterator : _entfound) {
-                        if (new Object() {
-                            public boolean checkGamemode(Entity _ent) {
-                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-                                }
-                                return false;
+        Entity enemy = null;
+        double sklp1 = 0;
+        double sklp2 = 0;
+        double dura = 0;
+        double gap = 0;
+        if (isAlive()) {
+            if (tickCount % 100 == 0) {
+                final Vec3 _center = new Vec3(x, y, z);
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(24 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (new Object() {
+                        public boolean checkGamemode(Entity _ent) {
+                            if (_ent instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
                             }
-                        }.checkGamemode(entityiterator) || new Object() {
-                            public boolean checkGamemode(Entity _ent) {
-                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-                                }
-                                return false;
+                            return false;
+                        }
+                    }.checkGamemode(entityiterator) || new Object() {
+                        public boolean checkGamemode(Entity _ent) {
+                            if (_ent instanceof ServerPlayer _serverPlayer) {
+                                return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+                            } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                        && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
                             }
-                        }.checkGamemode(entityiterator)) {
-                            continue;
+                            return false;
                         }
-                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                            continue;
-                        }
-                        if (!(entityiterator instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(MobEffects.DARKNESS))) {
-                            if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 1200, 0, false, false));
-                        }
+                    }.checkGamemode(entityiterator)) {
+                        continue;
+                    }
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                        continue;
+                    }
+                    if (!(entityiterator instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(MobEffects.DARKNESS))) {
+                        if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 1200, 0, false, false));
                     }
                 }
-                sklp1 = (Entity) this instanceof OceanizedWardenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-                sklp2 = (Entity) this instanceof OceanizedWardenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-                dura = (Entity) this instanceof OceanizedWardenEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                if (dura > 0) {
-                    if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
-                }
-                gap = 40;
-                if (sklp1 > 0) {
-                    if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
-                } else {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if (!((enemy != null ? distanceTo(enemy) : -1) > 32 || dura > 0)) {
-                            if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_duration, 45);
-                            if (this instanceof OceanizedWardenEntity) {
-                                ((OceanizedWardenEntity) this).setAnimation("animation.oceanized_warden.sonic");
-                            }
-                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 45, 0, false, false));
-                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 9, false, false));
-                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1, false);
-                                }
-                            }
-                            CaerulaArborMod.queueServerWork(30, () -> {
-                                if (isAlive()) {
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1, false);
-                                        }
-                                    }
-                                    WardenSonicBoomProcedure.execute(world, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null);
-                                }
-                            });
-                            if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp1, 200);
+            }
+            sklp1 = (Entity) this instanceof OceanizedWardenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
+            sklp2 = (Entity) this instanceof OceanizedWardenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+            dura = (Entity) this instanceof OceanizedWardenEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            if (dura > 0) {
+                if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+            }
+            gap = 40;
+            if (sklp1 > 0) {
+                if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+            } else {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if (!((enemy != null ? distanceTo(enemy) : -1) > 32 || dura > 0)) {
+                        if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 45);
+                        if (this instanceof OceanizedWardenEntity) {
+                            ((OceanizedWardenEntity) this).setAnimation("animation.oceanized_warden.sonic");
                         }
-                    }
-                }
-                if (sklp2 > 0) {
-                    if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
-                } else {
-                    if (!(enemy == null) && enemy.isAlive()) {
-                        if (!((enemy != null ? distanceTo(enemy) : -1) > 4 || dura > 0)) {
-                            if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_duration, 45);
-                            if (this instanceof OceanizedWardenEntity) {
-                                ((OceanizedWardenEntity) this).setAnimation("animation.oceanized_warden.combo");
+                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 45, 0, false, false));
+                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 9, false, false));
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1, false);
                             }
-                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
-                            CaerulaArborMod.queueServerWork(12, () -> {
-                                WardenThrowFlyProcedure.execute(world, this);
-                            });
-                            CaerulaArborMod.queueServerWork(20, () -> {
-                                if (world instanceof Level _level) {
-                                    if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1);
-                                    } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1, false);
-                                    }
-                                }
-                                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 9, false, false));
-                            });
-                            CaerulaArborMod.queueServerWork(27, () -> {
+                        }
+                        CaerulaArborMod.queueServerWork(30, () -> {
+                            if (isAlive()) {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
                                         _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1);
@@ -446,31 +403,72 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                         _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1, false);
                                     }
                                 }
-                                WardenLightBoomProcedure.execute(world, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null);
-                            });
-                            if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 300);
-                        }
+                                WardenSonicBoomProcedure.execute(world, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null);
+                            }
+                        });
+                        if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp1, 200);
                     }
                 }
-                if (sklp1 < 60) {
-                    gap = 10;
-                } else if (sklp1 < 100) {
-                    gap = 20;
-                }
-                if (sklp2 < 60) {
-                    gap = 10;
-                } else if (sklp2 < 100) {
-                    gap = 20;
-                }
-                if (gap > 0 && !(enemy == null) && enemy.isAlive()) {
-                    if (tickCount % gap == 0) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.heartbeat")), SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05));
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.heartbeat")), SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05), false);
+            }
+            if (sklp2 > 0) {
+                if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+            } else {
+                if (!(enemy == null) && enemy.isAlive()) {
+                    if (!((enemy != null ? distanceTo(enemy) : -1) > 4 || dura > 0)) {
+                        if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_duration, 45);
+                        if (this instanceof OceanizedWardenEntity) {
+                            ((OceanizedWardenEntity) this).setAnimation("animation.oceanized_warden.combo");
+                        }
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
+                        CaerulaArborMod.queueServerWork(12, () -> {
+                            WardenThrowFlyProcedure.execute(world, this);
+                        });
+                        CaerulaArborMod.queueServerWork(20, () -> {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1, false);
+                                }
                             }
+                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 9, false, false));
+                        });
+                        CaerulaArborMod.queueServerWork(27, () -> {
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1);
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1, false);
+                                }
+                            }
+                            WardenLightBoomProcedure.execute(world, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null);
+                        });
+                        if ((Entity) this instanceof OceanizedWardenEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp2, 300);
+                    }
+                }
+            }
+            if (sklp1 < 60) {
+                gap = 10;
+            } else if (sklp1 < 100) {
+                gap = 20;
+            }
+            if (sklp2 < 60) {
+                gap = 10;
+            } else if (sklp2 < 100) {
+                gap = 20;
+            }
+            if (gap > 0 && !(enemy == null) && enemy.isAlive()) {
+                if (tickCount % gap == 0) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.heartbeat")), SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05));
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.heartbeat")), SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05), false);
                         }
                     }
                 }

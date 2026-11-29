@@ -152,7 +152,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 15) return false;
 		lastAttackTick = this.tickCount;
         LevelAccessor world = this.level();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             CaerulaArborMod.queueServerWork(11, () -> {
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 3) {
@@ -209,59 +209,55 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         LevelAccessor world = this.level();
-        if (this != null) {
-            double bonus = 0;
-            Entity tgt = null;
-            bonus = (Entity) this instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0;
-            tgt = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-            if (!(tgt == null) && tgt.isAlive() && GetSpeedProcedure.execute(this) > 0.1) {
-                if (bonus < 8 && tickCount % 10 == 5) {
-                    if (!world.isClientSide()
-                            && ((Entity) this instanceof LivingEntity _livEnt6 && _livEnt6.hasEffect(CaerulaArborModMobEffects.DIZZY.get()) || (Entity) this instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.FROZEN.get())
-                            || (Entity) this instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(CaerulaArborModMobEffects.TRAPPED.get()) || (Entity) this instanceof LivingEntity _livEnt9 && _livEnt9.hasEffect(MobEffects.SLOW_FALLING)
-                            || ((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? _livEnt.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() : 0) >= 2)) {
-                        if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_RUN_BONUS, 0);
-                    } else {
-                        if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_RUN_BONUS, (int) (bonus + 1));
-                    }
+        double bonus = 0;
+        Entity tgt = null;
+        bonus = (Entity) this instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0;
+        tgt = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if (!(tgt == null) && tgt.isAlive() && GetSpeedProcedure.execute(this) > 0.1) {
+            if (bonus < 8 && tickCount % 10 == 5) {
+                if (!world.isClientSide()
+                        && ((Entity) this instanceof LivingEntity _livEnt6 && _livEnt6.hasEffect(CaerulaArborModMobEffects.DIZZY.get()) || (Entity) this instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.FROZEN.get())
+                        || (Entity) this instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(CaerulaArborModMobEffects.TRAPPED.get()) || (Entity) this instanceof LivingEntity _livEnt9 && _livEnt9.hasEffect(MobEffects.SLOW_FALLING)
+                        || ((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? _livEnt.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() : 0) >= 2)) {
+                    if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_RUN_BONUS, 0);
+                } else {
+                    if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_RUN_BONUS, (int) (bonus + 1));
                 }
-                if (tickCount % 2 == 1) {
-                    if (this != null) {
-                        Entity enemy = null;
-                        double d = 0;
-                        String uuid1 = "";
-                        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                        d = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + 0.15 * bonus);
-                        uuid1 = getStringUUID();
-                        final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2.5 * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator == this) {
-                                continue;
-                            }
-                            if (entityiterator == enemy) {
-                                continue;
-                            }
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == this)) {
-                                    continue;
-                                }
-                            }
-                            if (!(entityiterator instanceof LivingEntity)) {
-                                continue;
-                            }
-                            if ((uuid1).equals(entityiterator.getPersistentData().getString("caerula_lastHurtByDireswine"))) {
-                                continue;
-                            }
-                            if (distanceTo(entityiterator) <= 2.5) {
-                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                        (float) d);
-                                entityiterator.push(0, 0.64, 0);
-                                entityiterator.getPersistentData().putString("caerula_lastHurtByDireswine", uuid1);
-                            }
+            }
+            if (tickCount % 2 == 1) {
+                Entity enemy = null;
+                double d = 0;
+                String uuid1 = "";
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                d = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + 0.15 * bonus);
+                uuid1 = getStringUUID();
+                final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
+                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2.5 * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                for (Entity entityiterator : _entfound) {
+                    if (entityiterator == this) {
+                        continue;
+                    }
+                    if (entityiterator == enemy) {
+                        continue;
+                    }
+                    if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                        if (!((entityiterator instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == this)) {
+                            continue;
                         }
+                    }
+                    if (!(entityiterator instanceof LivingEntity)) {
+                        continue;
+                    }
+                    if ((uuid1).equals(entityiterator.getPersistentData().getString("caerula_lastHurtByDireswine"))) {
+                        continue;
+                    }
+                    if (distanceTo(entityiterator) <= 2.5) {
+                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                                (float) d);
+                        entityiterator.push(0, 0.64, 0);
+                        entityiterator.getPersistentData().putString("caerula_lastHurtByDireswine", uuid1);
                     }
                 }
             }

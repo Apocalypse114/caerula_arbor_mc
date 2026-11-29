@@ -388,10 +388,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (entityData.get(DATA_FAKE_DEATH_T) > 0) amount *= 0.75f;
 		boolean flag = super.hurt(source, amount);
 		if (flag) {
-            if (this != null) {
-                if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_HEAL_PER_S, Math.max(((Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_HEAL_PER_S) : 0) - 1, 1));
-            }
+            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                _datEntSetI.getEntityData().set(DATA_HEAL_PER_S, Math.max(((Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_HEAL_PER_S) : 0) - 1, 1));
         }
 		return flag;
 	}
@@ -400,24 +398,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
 		if (reason != MobSpawnType.BUCKET) {
-            if (this != null) {
-                double rrr = 0;
-                rrr = Math.random();
-                if (rrr > 0.45) {
-                    if (rrr < 0.9) {
-                        if ((Entity) this instanceof PromotedAxolotlEntity animatable)
-                            animatable.setTexture("axolotl_nethersea");
-                    } else {
-                        if ((Entity) this instanceof PromotedAxolotlEntity animatable)
-                            animatable.setTexture("axolotl_cellular");
-                    }
+            double rrr = 0;
+            rrr = Math.random();
+            if (rrr > 0.45) {
+                if (rrr < 0.9) {
+                    if ((Entity) this instanceof PromotedAxolotlEntity animatable)
+                        animatable.setTexture("axolotl_nethersea");
+                } else {
+                    if ((Entity) this instanceof PromotedAxolotlEntity animatable)
+                        animatable.setTexture("axolotl_cellular");
                 }
-                if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                    _livingEntity3.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                            .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                    ? _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                                    : 0) + 45));
             }
+            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+                _livingEntity3.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                                ? _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+                                : 0) + 45));
         }
 		return retval;
 	}
@@ -472,67 +468,64 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        if (this != null) {
-            double fkdt = 0;
-            double cooldown = 0;
-            double percPerTick = 0;
-            Entity lastEnemy = null;
-            Entity lastEnemyEnemy = null;
-            if (isAlive()) {
-                fkdt = (Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_FAKE_DEATH_T) : 0;
-                cooldown = (Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_FAKE_D_COOLDOWN) : 0;
-                percPerTick = ((Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_HEAL_PER_S) : 0) * 0.05 * 0.01;
-                if (fkdt > 0) {
-                    if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, (int) (fkdt - 1));
-                    percPerTick = percPerTick * 2;
-                    LivingEntity _entity = (LivingEntity) this;
-                    if (!_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 9, false, false));
-                    if (!_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 10, 9, false, false));
-                    if (!_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get(), 10, 0, false, false));
-                    if (fkdt < 170 && fkdt > 20) {
-                        LivingEntity _livEnt = (LivingEntity) this;
-                        if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
-                            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, 20);
-                            fkdt = 20;
-                        }
-                    }
-                    if (fkdt == 20) {
-                        if (this instanceof PromotedAxolotlEntity) {
-                            ((PromotedAxolotlEntity) this).setAnimation("exit_fake_death");
-                        }
-                    }
-                } else {
-                    if (cooldown > 0) {
+        double fkdt = 0;
+        double cooldown = 0;
+        double percPerTick = 0;
+        Entity lastEnemy = null;
+        Entity lastEnemyEnemy = null;
+        if (isAlive()) {
+            fkdt = (Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_FAKE_DEATH_T) : 0;
+            cooldown = (Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_FAKE_D_COOLDOWN) : 0;
+            percPerTick = ((Entity) this instanceof PromotedAxolotlEntity _datEntI ? _datEntI.getEntityData().get(DATA_HEAL_PER_S) : 0) * 0.05 * 0.01;
+            if (fkdt > 0) {
+                if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, (int) (fkdt - 1));
+                percPerTick = percPerTick * 2;
+                LivingEntity _entity = (LivingEntity) this;
+                if (!_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 9, false, false));
+                if (!_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 10, 9, false, false));
+                if (!_entity.level().isClientSide())
+                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get(), 10, 0, false, false));
+                if (fkdt < 170 && fkdt > 20) {
+                    LivingEntity _livEnt = (LivingEntity) this;
+                    if (_livEnt.getHealth() >= _livEnt.getMaxHealth()) {
                         if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_FAKE_D_COOLDOWN, (int) (cooldown - 1));
-                    } else {
-                        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-                            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, 300);
-                            if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_FAKE_D_COOLDOWN, 300);
-                            if (this instanceof PromotedAxolotlEntity) {
-                                ((PromotedAxolotlEntity) this).setAnimation("to_fake_death");
-                            }
+                            _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, 20);
+                        fkdt = 20;
+                    }
+                }
+                if (fkdt == 20) {
+                    if (this instanceof PromotedAxolotlEntity) {
+                        ((PromotedAxolotlEntity) this).setAnimation("exit_fake_death");
+                    }
+                }
+            } else {
+                if (cooldown > 0) {
+                    if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_FAKE_D_COOLDOWN, (int) (cooldown - 1));
+                } else {
+                    if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
+                        if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_FAKE_DEATH_T, 300);
+                        if ((Entity) this instanceof PromotedAxolotlEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_FAKE_D_COOLDOWN, 300);
+                        if (this instanceof PromotedAxolotlEntity) {
+                            ((PromotedAxolotlEntity) this).setAnimation("to_fake_death");
                         }
                     }
                 }
+            }
 				double amount1 = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * percPerTick;
-				if (this != null) {
-					if ((Entity) this instanceof LivingEntity living1) {
-						living1.heal((float) amount1);
-					}
+				if ((Entity) this instanceof LivingEntity living1) {
+					living1.heal((float) amount1);
 				}
 				lastEnemy = ((Entity) this instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
-                if (!(lastEnemy == null)) {
-                    lastEnemyEnemy = (lastEnemy instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
-                    if (!(lastEnemyEnemy == null)) {
-                        if (!(lastEnemyEnemy == this)) {
+            if (!(lastEnemy == null)) {
+                lastEnemyEnemy = (lastEnemy instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
+                if (!(lastEnemyEnemy == null)) {
+                    if (!(lastEnemyEnemy == this)) {
 							double amount = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * percPerTick * 0.5;
 							if (lastEnemyEnemy != null) {
 								if (lastEnemyEnemy instanceof LivingEntity living) {
@@ -540,7 +533,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 								}
 							}
 						}
-                    }
                 }
             }
         }

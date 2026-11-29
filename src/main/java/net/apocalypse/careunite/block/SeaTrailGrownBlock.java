@@ -4,7 +4,10 @@ package net.apocalypse.careunite.block;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.procedures.*;
+import net.apocalypse.careunite.procedures.DamagedByNethseabrandProcedure;
+import net.apocalypse.careunite.procedures.IsOrganicProcedure;
+import net.apocalypse.careunite.procedures.PokePlayerProcedure;
+import net.apocalypse.careunite.procedures.TrailReplaceProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -130,7 +133,11 @@ public class SeaTrailGrownBlock extends Block implements SimpleWaterloggedBlock,
 	@Override
 	public void onPlace(BlockState blockstate, Level world, BlockPos pos, BlockState oldState, boolean moving) {
 		super.onPlace(blockstate, world, pos, oldState, moving);
-		SaveWaterProcedure.execute(world, pos.getX(), pos.getY(), pos.getZ(), oldState);
+		if (oldState.getBlock() == Blocks.WATER) {
+			BlockState state = world.getBlockState(pos);
+			if (state.hasProperty(WATERLOGGED))
+				world.setBlock(pos, state.setValue(WATERLOGGED, true), 3);
+		}
 	}
 
 	@Override

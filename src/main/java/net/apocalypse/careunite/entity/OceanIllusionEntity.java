@@ -281,47 +281,45 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            Entity illusioner = null;
-            Entity enemy = null;
-            if (isAlive()) {
-                if (tickCount % 40 == 20) {
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (!(enemy == null) && enemy.isAlive()) {
+        Entity illusioner = null;
+        Entity enemy = null;
+        if (isAlive()) {
+            if (tickCount % 40 == 20) {
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (!(enemy == null) && enemy.isAlive()) {
+                    finished = true;
+                } else {
+                    illusioner = world.getEntitiesOfClass(OceanizedIllusionerEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
+                        Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
+                            return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
+                        }
+                    }.compareDistOf(x, y, z)).findFirst().orElse(null);
+                    if (illusioner == null) {
                         finished = true;
                     } else {
-                        illusioner = world.getEntitiesOfClass(OceanizedIllusionerEntity.class, AABB.ofSize(new Vec3(x, y, z), 48, 48, 48), e -> true).stream().sorted(new Object() {
-                            Comparator<Entity> compareDistOf(double _x, double _y, double _z) {
-                                return Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_x, _y, _z));
-                            }
-                        }.compareDistOf(x, y, z)).findFirst().orElse(null);
-                        if (illusioner == null) {
-                            finished = true;
-                        } else {
-                            Vec3 ownerPos = illusioner.position();
-                            Vec3 goal;
-                            Vec3 v = ownerPos.vectorTo(position());
-                            Vec3 v1 = new Vec3(v.x, 0, v.z);
-                            if (v1.lengthSqr() > 30.25)
-                                goal = ownerPos.add(v1.normalize().scale(5));
-                            else{
-                                RandomSource random1 = level().random;
-                                int yaw = Mth.nextInt(random1, 30, 90);
-                                double r = Mth.nextDouble(random1, 3, 5);
-                                goal = ownerPos.add(v1.normalize().scale(r).yRot((float) Math.toRadians(yaw)));
-                            }
-                            if (goal.distanceToSqr(position()) > 0.25) {
-                                if ((Entity) this instanceof Mob mob){
-                                    mob.getNavigation().moveTo(goal.x, goal.y, goal.z, 1);
-                                }
+                        Vec3 ownerPos = illusioner.position();
+                        Vec3 goal;
+                        Vec3 v = ownerPos.vectorTo(position());
+                        Vec3 v1 = new Vec3(v.x, 0, v.z);
+                        if (v1.lengthSqr() > 30.25)
+                            goal = ownerPos.add(v1.normalize().scale(5));
+                        else{
+                            RandomSource random1 = level().random;
+                            int yaw = Mth.nextInt(random1, 30, 90);
+                            double r = Mth.nextDouble(random1, 3, 5);
+                            goal = ownerPos.add(v1.normalize().scale(r).yRot((float) Math.toRadians(yaw)));
+                        }
+                        if (goal.distanceToSqr(position()) > 0.25) {
+                            if ((Entity) this instanceof Mob mob){
+                                mob.getNavigation().moveTo(goal.x, goal.y, goal.z, 1);
                             }
                         }
                     }
                 }
-                if (!finished) {
-                    if ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                        _livingEntity7.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(0);
-                }
+            }
+            if (!finished) {
+                if ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                    _livingEntity7.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(0);
             }
         }
         if (!this.level().isClientSide() && this.hasEffect(CaerulaArborModMobEffects.MUTE.get())) this.discard();
@@ -406,10 +404,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		++this.deathTime;
 		if (this.deathTime == 20) {
             LevelAccessor world = this.level();
-            if (this != null) {
-                if (Math.random() < 0.6) {
-                    RavagerSummonFellowsProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this, 1);
-                }
+            if (Math.random() < 0.6) {
+                RavagerSummonFellowsProcedure.execute(world, this.getX(), this.getY(), this.getZ(), this, 1);
             }
             this.remove(OceanIllusionEntity.RemovalReason.KILLED);
 			this.dropExperience();

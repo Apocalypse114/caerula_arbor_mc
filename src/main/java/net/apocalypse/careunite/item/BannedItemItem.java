@@ -1,4 +1,3 @@
-
 package net.apocalypse.careunite.item;
 
 import net.minecraft.network.chat.Component;
@@ -16,19 +15,19 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public class BannedItemItem extends Item {
-	public BannedItemItem() {
-		super(new Item.Properties().stacksTo(64).fireResistant().rarity(Rarity.EPIC));
-	}
+    public BannedItemItem() {
+        super(new Item.Properties().stacksTo(64).fireResistant().rarity(Rarity.EPIC));
+    }
 
-	@Override
-	public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
-		super.appendHoverText(itemstack, level, list, flag);
-		list.add(Component.translatable("item.caerula_arbor_reunite.banned_item.description_0"));
-		list.add(Component.translatable("item.caerula_arbor_reunite.banned_item.description_1"));
-		list.add(Component.translatable("item.caerula_arbor_reunite.banned_item.description_2"));
-	}
+    @Override
+    public void appendHoverText(ItemStack itemstack, Level level, List<Component> list, TooltipFlag flag) {
+        super.appendHoverText(itemstack, level, list, flag);
+        list.add(Component.translatable("item.caerula_arbor_reunite.banned_item.description_0"));
+        list.add(Component.translatable("item.caerula_arbor_reunite.banned_item.description_1"));
+        list.add(Component.translatable("item.caerula_arbor_reunite.banned_item.description_2"));
+    }
 
-	@Override
+    @Override
     public @NotNull InteractionResult interactLivingEntity(
             @NotNull ItemStack pStack, @NotNull Player pPlayer, @NotNull LivingEntity pTarget, @NotNull InteractionHand pHand
     ) {
@@ -37,5 +36,5 @@ public class BannedItemItem extends Item {
         }
         pTarget.getPersistentData().putBoolean("seabornForgive", true);
         return InteractionResult.SUCCESS;
-	}
+    }
 }

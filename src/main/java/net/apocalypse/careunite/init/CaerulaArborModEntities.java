@@ -6,6 +6,9 @@ package net.apocalypse.careunite.init;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.*;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedArchonEntity;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
+import net.apocalypse.careunite.entity.tidelinked.TidelinkedImmortalEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -136,8 +139,8 @@ public class CaerulaArborModEntities {
 			EntityType.Builder.<BishopFishEntity>of(BishopFishEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(18).setUpdateInterval(3).setCustomClientFactory(BishopFishEntity::new)
 
 					.sized(1.4f, 2.2f));
-	public static final RegistryObject<EntityType<TideBishopEntity>> TIDE_BISHOP = register("tide_bishop",
-			EntityType.Builder.<TideBishopEntity>of(TideBishopEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(16).setUpdateInterval(3).setCustomClientFactory(TideBishopEntity::new)
+	public static final RegistryObject<EntityType<TidelinkedBishopEntity>> TIDELINKED_BISHOP = register("tidelinked_bishop",
+			EntityType.Builder.<TidelinkedBishopEntity>of(TidelinkedBishopEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(16).setUpdateInterval(3).setCustomClientFactory(TidelinkedBishopEntity::new)
 
 					.sized(1.1f, 2.2f));
 	public static final RegistryObject<EntityType<SonsEntity>> SONS = register("sons",
@@ -152,8 +155,12 @@ public class CaerulaArborModEntities {
 			EntityType.Builder.<ChitinGolemEntity>of(ChitinGolemEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(12).setUpdateInterval(3).setCustomClientFactory(ChitinGolemEntity::new)
 
 					.sized(1.75f, 4f));
-	public static final RegistryObject<EntityType<TideDeathrepellerEntity>> TIDE_DEATHREPELLER = register("tide_deathrepeller",
-			EntityType.Builder.<TideDeathrepellerEntity>of(TideDeathrepellerEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(12).setUpdateInterval(3).setCustomClientFactory(TideDeathrepellerEntity::new)
+	public static final RegistryObject<EntityType<TidelinkedImmortalEntity>> TIDELINKED_IMMORTAL = register("tidelinked_immortal",
+			EntityType.Builder.<TidelinkedImmortalEntity>of(TidelinkedImmortalEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(12).setUpdateInterval(3).setCustomClientFactory(TidelinkedImmortalEntity::new)
+
+					.sized(1.5f, 2f));
+	public static final RegistryObject<EntityType<TidelinkedArchonEntity>> TIDELINKED_ARCHON = register("tidelinked_archon",
+			EntityType.Builder.<TidelinkedArchonEntity>of(TidelinkedArchonEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(12).setUpdateInterval(3).setCustomClientFactory(TidelinkedArchonEntity::new)
 
 					.sized(1.5f, 2f));
 	public static final RegistryObject<EntityType<MegaChestEntity>> MEGA_CHEST = register("mega_chest",
@@ -769,11 +776,12 @@ public class CaerulaArborModEntities {
 			ReaperPetEntity.init();
 			SpawnPlacements.register(PATHFINDER_FINS.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules);
 			BishopFishEntity.init();
-			TideBishopEntity.init();
+			TidelinkedBishopEntity.init();
 			SonsEntity.init();
 			FloaterProkaryoteEntity.init();
 			ChitinGolemEntity.init();
-			TideDeathrepellerEntity.init();
+			TidelinkedImmortalEntity.init();
+			TidelinkedArchonEntity.init();
 			MegaChestEntity.init();
 			ApostleProkaryoteEntity.init();
 			HighmoreEntity.init();
@@ -947,11 +955,12 @@ public class CaerulaArborModEntities {
 		event.put(REAPER_PET.get(), ReaperPetEntity.createAttributes().build());
 		event.put(PATHFINDER_FINS.get(), PathfinderFinsEntity.createAttributes().build());
 		event.put(BISHOP_FISH.get(), BishopFishEntity.createAttributes().build());
-		event.put(TIDE_BISHOP.get(), TideBishopEntity.createAttributes().build());
+		event.put(TIDELINKED_BISHOP.get(), TidelinkedBishopEntity.createAttributes().build());
 		event.put(SONS.get(), SonsEntity.createAttributes().build());
 		event.put(FLOATER_PROKARYOTE.get(), FloaterProkaryoteEntity.createAttributes().build());
 		event.put(CHITIN_GOLEM.get(), ChitinGolemEntity.createAttributes().build());
-		event.put(TIDE_DEATHREPELLER.get(), TideDeathrepellerEntity.createAttributes().build());
+		event.put(TIDELINKED_IMMORTAL.get(), TidelinkedImmortalEntity.createAttributes().build());
+		event.put(TIDELINKED_ARCHON.get(), TidelinkedArchonEntity.createAttributes().build());
 		event.put(MEGA_CHEST.get(), MegaChestEntity.createAttributes().build());
 		event.put(APOSTLE_PROKARYOTE.get(), ApostleProkaryoteEntity.createAttributes().build());
 		event.put(HIGHMORE.get(), HighmoreEntity.createAttributes().build());

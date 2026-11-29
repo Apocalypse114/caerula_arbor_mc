@@ -178,7 +178,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public static boolean getCanAttack(Entity entity){
 		boolean result = false;
 		if (entity != null) {
-			result = (entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) > 0 && IsNotFakeDyingProcedure.execute(entity);
+            result = (entity instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) > 0 && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
 		}
 		return result && entity instanceof IzumikEntity izumik && izumik.attackCooldown <= 0;
 	}
@@ -290,7 +290,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (pEntity != null && this != null) {
+        if (pEntity != null) {
             CaerulaArborMod.queueServerWork(16, () -> {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
@@ -351,25 +351,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            if (this instanceof IzumikEntity) {
-                ((IzumikEntity) this).setAnimation("animation.izumik.start");
-            }
-            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 1, false, false));
-            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                ? _livingEntity2.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                : 0) + 10));
-            if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                ? _livingEntity4.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                                : 0) + 50));
-            if ((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-                _livingEntity6.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
+        if (this instanceof IzumikEntity) {
+            ((IzumikEntity) this).setAnimation("animation.izumik.start");
         }
+        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 1, false, false));
+        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+            _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                            ? _livingEntity2.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                            : 0) + 10));
+        if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                            ? _livingEntity4.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+                            : 0) + 50));
+        if ((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
+            _livingEntity6.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
         return retval;
 	}
 
@@ -413,7 +411,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		InteractionResult res = super.mobInteract(sourceentity, hand);
 		Level world = this.level();
 		if (!world.isClientSide()) {
-            if (this == null || sourceentity == null)
+            if (sourceentity == null)
                 return InteractionResult.PASS;
             if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 0) {
                 if (new Object() {
@@ -449,65 +447,130 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double sklp = 0;
-            double grow = 0;
-            double phase = 0;
-            double sklp1 = 0;
-            double waves = 0;
-            double amplifi = 0;
-            if (isAlive()) {
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-                sklp = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-                sklp1 = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp_1) : 0;
-                grow = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_growth_p) : 0;
-                phase = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
-                waves = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_wave) : 0;
-                if (GetSpeedProcedure.execute(this) > ((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity9.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
-                        * 1.2) {
-                    setDeltaMovement(new Vec3(0, 0, 0));
+        double sklp = 0;
+        double grow = 0;
+        double phase = 0;
+        double sklp1 = 0;
+        double waves = 0;
+        double amplifi = 0;
+        if (isAlive()) {
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+            if ((Entity) this instanceof LivingEntity _entity)
+                _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
+            sklp = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            sklp1 = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp_1) : 0;
+            grow = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_growth_p) : 0;
+            phase = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
+            waves = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_wave) : 0;
+            if (GetSpeedProcedure.execute(this) > ((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity9.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
+                    * 1.2) {
+                setDeltaMovement(new Vec3(0, 0, 0));
+            }
+            if (!((Entity) this instanceof LivingEntity _livEnt11 && _livEnt11.hasEffect(CaerulaArborModMobEffects.IZUMIK_LEARN.get()))) {
+                amplifi = Math.floor(grow / 5);
+                if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 3) {
+                    amplifi = amplifi * 4;
+                } else if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow > 3) {
+                    amplifi = amplifi * 3;
+                } else {
+                    amplifi = amplifi * 2;
                 }
-                if (!((Entity) this instanceof LivingEntity _livEnt11 && _livEnt11.hasEffect(CaerulaArborModMobEffects.IZUMIK_LEARN.get()))) {
-                    amplifi = Math.floor(grow / 5);
-                    if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 3) {
-                        amplifi = amplifi * 4;
-                    } else if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow > 3) {
-                        amplifi = amplifi * 3;
-                    } else {
-                        amplifi = amplifi * 2;
+                if (amplifi > 0) {
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_LEARN.get(), 20, (int) (amplifi - 1), false, false));
+                }
+            }
+            if (phase == 0) {
+                if ((Entity) this instanceof LivingEntity _entity)
+                    _entity.removeEffect(MobEffects.REGENERATION);
+                if (!((Entity) this instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
+                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 2, false, false));
+                }
+                if (grow < 20) {
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(14 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator instanceof IzumikOffspringEntity && distanceTo(entityiterator) <= 7) {
+                            if (!entityiterator.level().isClientSide())
+                                entityiterator.discard();
+                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_growth_p, (int) (grow + 1));
+                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                                _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                            if (world instanceof ServerLevel _level)
+                                _level.sendParticles(ParticleTypes.CLOUD, (entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()), 32, 0.6, 0.6, 0.6, 0.1);
+                            break;
+                        }
                     }
-                    if (amplifi > 0) {
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_LEARN.get(), 20, (int) (amplifi - 1), false, false));
+                } else {
+                    if (this instanceof IzumikEntity) {
+                        ((IzumikEntity) this).setAnimation("animation.izumik.revive");
+                    }
+                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_phase, 1);
+                    LivingEntity _entity = (LivingEntity) this;
+                    _entity.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
+                    if (!_entity.level().isClientSide())
+                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
+                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                    final Vec3 _center = new Vec3(x, y, z);
+                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                    for (Entity entityiterator : _entfound) {
+                        if (entityiterator instanceof Player _player && !_player.level().isClientSide())
+                            _player.displayClientMessage(Component.literal((Component.translatable("izumik.saying").getString())), false);
                     }
                 }
-                if (phase == 0) {
-                    if ((Entity) this instanceof LivingEntity _entity)
-                        _entity.removeEffect(MobEffects.REGENERATION);
-                    if (!((Entity) this instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 2, false, false));
+                if (sklp <= 0) {
+                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, 5);
+                    if (grow + 1 < 20) {
+                        if (this instanceof IzumikEntity) {
+                            ((IzumikEntity) this).setAnimation("animation.izumik.grow");
+                        }
                     }
-                    if (grow < 20) {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(14 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (entityiterator instanceof IzumikOffspringEntity && distanceTo(entityiterator) <= 7) {
-                                if (!entityiterator.level().isClientSide())
-                                    entityiterator.discard();
-                                if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_growth_p, (int) (grow + 1));
-                                if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
-                                if (world instanceof ServerLevel _level)
-                                    _level.sendParticles(ParticleTypes.CLOUD, (entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()), 32, 0.6, 0.6, 0.6, 0.1);
-                                break;
+                    CaerulaArborMod.queueServerWork(25, () -> {
+                        double rate = 0;
+                        double range = 0;
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_learn")), SoundSource.HOSTILE, (float) 2.5, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_learn")), SoundSource.HOSTILE, (float) 2.5, 1, false);
                             }
                         }
-                    } else {
+                        rate = 1;
+                        range = 16;
+                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+                            rate = 1.5;
+                            range = 24;
+                        }
+                        for (int index0 = 0; index0 < 120; index0++) {
+                            if (world instanceof ServerLevel _level)
+                                _level.sendParticles(ParticleTypes.END_ROD, (x + range * Math.sin(Math.toRadians(index0 * 3))), (y + 0.5), (z + range * Math.cos(Math.toRadians(index0 * 3))), 3, 0.15, 0.5, 0.15, 0.15);
+                        }
+                        final Vec3 _center = new Vec3(x, y, z);
+                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * range) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                        for (Entity entityiterator : _entfound) {
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                                    continue;
+                                }
+                            }
+                            if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
+                                continue;
+                            }
+                            if (distanceTo(entityiterator) <= range) {
+                                entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))),
+                                        (float) (((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
+                            }
+                        }
+                    });
+                    shocking = true;
+                } else {
+                    if (waves <= 0) {
                         if (this instanceof IzumikEntity) {
                             ((IzumikEntity) this).setAnimation("animation.izumik.revive");
                         }
@@ -526,294 +589,219 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 _player.displayClientMessage(Component.literal((Component.translatable("izumik.saying").getString())), false);
                         }
                     }
-                    if (sklp <= 0) {
-                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 5);
-                        if (grow + 1 < 20) {
-                            if (this instanceof IzumikEntity) {
-                                ((IzumikEntity) this).setAnimation("animation.izumik.grow");
-                            }
-                        }
-                        CaerulaArborMod.queueServerWork(25, () -> {
-                            if (this == null)
-                                return;
-                            double rate = 0;
+                    if (sklp1 <= 0 && waves > 0) {
+                        for (int index0 = 0; index0 < 12; index0++) {
                             double range = 0;
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_learn")), SoundSource.HOSTILE, (float) 2.5, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_learn")), SoundSource.HOSTILE, (float) 2.5, 1, false);
-                                }
-                            }
-                            rate = 1;
-                            range = 16;
-                            if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
-                                rate = 1.5;
-                                range = 24;
-                            }
-                            for (int index0 = 0; index0 < 120; index0++) {
-                                if (world instanceof ServerLevel _level)
-                                    _level.sendParticles(ParticleTypes.END_ROD, (x + range * Math.sin(Math.toRadians(index0 * 3))), (y + 0.5), (z + range * Math.cos(Math.toRadians(index0 * 3))), 3, 0.15, 0.5, 0.15, 0.15);
-                            }
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * range) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                    if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
-                                        continue;
+                            double t = 0;
+                            double tgtX = 0;
+                            double tgtZ = 0;
+                            double validY = 0;
+                            validY = 114514;
+                            for (int index2 = 0; index2 < 24; index2++) {
+                                range = Mth.nextInt(RandomSource.create(), 28, 42);
+                                t = Mth.nextDouble(RandomSource.create(), 0, 6.283);
+                                tgtX = x + range * Math.sin(t);
+                                tgtZ = z + range * Math.cos(t);
+                                double result = 114514;
+                                double y_found = 0;
+                                if (world instanceof Level _level) {
+                                    if (!_level.isClientSide()) {
+                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.azalea.hit")), SoundSource.NEUTRAL, 0, 1);
+                                    } else {
+                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.azalea.hit")), SoundSource.NEUTRAL, 0, 1, false);
                                     }
                                 }
-                                if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
-                                    continue;
-                                }
-                                if (distanceTo(entityiterator) <= range) {
-                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))),
-                                            (float) (((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
-                                }
-                            }
-                        });
-                        shocking = true;
-                    } else {
-                        if (waves <= 0) {
-                            if (this instanceof IzumikEntity) {
-                                ((IzumikEntity) this).setAnimation("animation.izumik.revive");
-                            }
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_phase, 1);
-                            LivingEntity _entity = (LivingEntity) this;
-                            _entity.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
-                            if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, 300);
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (entityiterator instanceof Player _player && !_player.level().isClientSide())
-                                    _player.displayClientMessage(Component.literal((Component.translatable("izumik.saying").getString())), false);
-                            }
-                        }
-                        if (sklp1 <= 0 && waves > 0) {
-                            for (int index0 = 0; index0 < 12; index0++) {
-                                if (this == null)
-                                    continue;
-                                double range = 0;
-                                double t = 0;
-                                double tgtX = 0;
-                                double tgtZ = 0;
-                                double validY = 0;
-                                validY = 114514;
-                                for (int index2 = 0; index2 < 24; index2++) {
-                                    range = Mth.nextInt(RandomSource.create(), 28, 42);
-                                    t = Mth.nextDouble(RandomSource.create(), 0, 6.283);
-                                    tgtX = x + range * Math.sin(t);
-                                    tgtZ = z + range * Math.cos(t);
-                                    double result = 114514;
-                                    double y_found = 0;
-                                    if (world instanceof Level _level) {
-                                        if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.azalea.hit")), SoundSource.NEUTRAL, 0, 1);
-                                        } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.azalea.hit")), SoundSource.NEUTRAL, 0, 1, false);
-                                        }
+                                y_found = y + 4;
+                                for (int index1 = 0; index1 < 12; index1++) {
+                                    y_found = y + 4 + index1;
+                                    if (!(world.getBlockFloorHeight(BlockPos.containing(tgtX, y_found, tgtZ)) > 0)) {
+                                        result = y_found;
+                                        break;
                                     }
-                                    y_found = y + 4;
-                                    for (int index1 = 0; index1 < 12; index1++) {
-                                        y_found = y + 4 + index1;
-                                        if (!(world.getBlockFloorHeight(BlockPos.containing(tgtX, y_found, tgtZ)) > 0)) {
-                                            result = y_found;
-                                            break;
-                                        }
-                                        y_found = (y + 4) - index1 - 1;
-                                        if (!(world.getBlockFloorHeight(BlockPos.containing(tgtX, y_found, tgtZ)) > 0)) {
-                                            result = y_found;
-                                            break;
-                                        }
-                                    }
-                                    validY = result;
-                                    if (validY < 114513) {
+                                    y_found = (y + 4) - index1 - 1;
+                                    if (!(world.getBlockFloorHeight(BlockPos.containing(tgtX, y_found, tgtZ)) > 0)) {
+                                        result = y_found;
                                         break;
                                     }
                                 }
+                                validY = result;
                                 if (validY < 114513) {
-                                    if (world instanceof ServerLevel _level) {
-                                        Entity entityToSpawn = CaerulaArborModEntities.IZUMIK_OFFSPRING.get().spawn(_level, BlockPos.containing(tgtX, validY, tgtZ), MobSpawnType.MOB_SUMMONED);
-                                        if (entityToSpawn != null) {
-                                            entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
-                                            EmrelySyncTeamProcedure.execute(this, entityToSpawn);
-                                            _level.sendParticles(ParticleTypes.CLOUD, tgtX, validY, tgtZ, 32, 0.5, 0.5, 0.5, 0.15);
-                                        }
+                                    break;
+                                }
+                            }
+                            if (validY < 114513) {
+                                if (world instanceof ServerLevel _level) {
+                                    Entity entityToSpawn = CaerulaArborModEntities.IZUMIK_OFFSPRING.get().spawn(_level, BlockPos.containing(tgtX, validY, tgtZ), MobSpawnType.MOB_SUMMONED);
+                                    if (entityToSpawn != null) {
+                                        entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
+                                        EmrelySyncTeamProcedure.execute(this, entityToSpawn);
+                                        _level.sendParticles(ParticleTypes.CLOUD, tgtX, validY, tgtZ, 32, 0.5, 0.5, 0.5, 0.15);
                                     }
                                 }
                             }
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_wave, (int) (waves - 1));
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp_1, 600);
-                        } else {
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp_1, (int) (sklp1 - 1));
                         }
-                    }
-                } else if (sklp <= 0) {
-                    Mob _mobEnt = (Mob) this;
-                    if (!((Entity) _mobEnt.getTarget() == null)) {
-                        if (((Entity) _mobEnt.getTarget()).isAlive()) {
-                            if (((Entity) _mobEnt.getTarget() != null ? distanceTo((Entity) _mobEnt.getTarget()) : -1) <= 24) {
-                                if (phase >= 2) {
-                                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_skillp, 400);
-                                } else {
-                                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                        _datEntSetI.getEntityData().set(DATA_skillp, 600);
-                                }
-                                LivingEntity _entity = (LivingEntity) this;
-                                if (!_entity.level().isClientSide())
-                                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
-                                if (this instanceof IzumikEntity) {
-                                    ((IzumikEntity) this).setAnimation("animation.izumik.skill");
-                                }
-                                CaerulaArborMod.queueServerWork(35, () -> {
-                                    if (isAlive()) {
-                                        _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + _entity.getMaxHealth() * 0.03));
-                                        LivingEntity _livingEntity65 = (LivingEntity) this;
-                                        if (_livingEntity65.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
-                                            _livingEntity65.getAttribute(BabelAttributes.DEFENSE.get())
-                                                    .setBaseValue(Math.min(((Entity) this instanceof LivingEntity _livingEntity63 && _livingEntity63.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                                            ? _livingEntity63.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                                            : 0) + 1, _livingEntity65.getMaxHealth() * 0.05));
-                                        }
-                                        if (this == null)
-                                            return;
-                                        double range = 0;
-                                        if (world instanceof Level _level) {
-                                            if (!_level.isClientSide()) {
-                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_shock")), SoundSource.HOSTILE, (float) 3.5, 1);
-                                            } else {
-                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_shock")), SoundSource.HOSTILE, (float) 3.5, 1, false);
-                                            }
-                                        }
-                                        range = 11;
-                                        if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
-                                            range = 14;
-                                        }
-                                        if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
-                                            range = range + 3;
-                                        }
-                                        new Object() {
-                                            void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                                                if (IzumikEntity.this != null) {
-                                                    double rate = 0;
-                                                    rate = 0.25;
-                                                    if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
-                                                        rate = 0.35;
-                                                    }
-                                                    for (int index0 = 0; index0 < 120; index0++) {
-                                                        if (world instanceof ServerLevel _level)
-                                                            _level.sendParticles(ParticleTypes.END_ROD, (x + (double) ((timedloopiterator + 1) * 2) * Math.sin(Math.toRadians(index0 * 3))), (y + 0.5), (z + (double) ((timedloopiterator + 1) * 2) * Math.cos(Math.toRadians(index0 * 3))), 3, 0.15, 0.5, 0.15, 0.15);
-                                                    }
-                                                    final Vec3 _center = new Vec3(x, y, z);
-                                                    List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * (double) ((timedloopiterator + 1) * 2)) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                                    for (Entity entityiterator : _entfound) {
-                                                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                                            if (!(entityiterator == ((Entity) IzumikEntity.this instanceof Mob _mobEnt1 ? (Entity) _mobEnt1.getTarget() : null))) {
-                                                                continue;
-                                                            }
-                                                        }
-                                                        if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
-                                                            continue;
-                                                        }
-                                                        if (new Object() {
-                                                            public boolean checkGamemode(Entity _ent) {
-                                                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
-                                                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
-                                                                }
-                                                                return false;
-                                                            }
-                                                        }.checkGamemode(entityiterator)) {
-                                                            continue;
-                                                        }
-                                                        if (new Object() {
-                                                            public boolean checkGamemode(Entity _ent) {
-                                                                if (_ent instanceof ServerPlayer _serverPlayer) {
-                                                                    return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
-                                                                } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
-                                                                    return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
-                                                                            && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
-                                                                }
-                                                                return false;
-                                                            }
-                                                        }.checkGamemode(entityiterator)) {
-                                                            continue;
-                                                        }
-                                                        if (IsSameTeamProcedure.execute(IzumikEntity.this, entityiterator)) {
-                                                            continue;
-                                                        }
-                                                        if (distanceTo(entityiterator) <= (double) ((timedloopiterator + 1) * 2)) {
-                                                            entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))),
-                                                                    (float) (((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
-                                                            if (!(entityiterator instanceof LivingEntity _livEnt12 && _livEnt12.hasEffect(CaerulaArborModMobEffects.IZUMIK_SHOCK.get()))) {
-                                                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
-                                                                    _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_SHOCK.get(), 160, 0, false, false));
-                                                            }
-                                                            if (!(entityiterator instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.DIZZY.get()))) {
-                                                                if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
-                                                                    _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 160, 0, false, false));
-                                                            }
-                                                            if ((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                                                                _livingEntity18.getAttribute(BabelAttributes.DEFENSE.get())
-                                                                        .setBaseValue(Math.min(((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                                                                ? _livingEntity16.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                                                                : 0) + 0.25, ((Entity) IzumikEntity.this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05));
-                                                            if (((Entity) IzumikEntity.this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
-                                                                if (Math.random() < 0.33) {
-                                                                    if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
-                                                                        if (entityiterator instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
-                                                                            _livingEntity21.getAttribute(CaerulaArborModAttributes.NUMB.get())
-                                                                                    .setBaseValue(((entityiterator instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get())
-                                                                                            ? _livingEntity20.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue()
-                                                                                            : 0) + 2));
-                                                                    } else {
-                                                                        if (entityiterator instanceof LivingEntity _livingEntity23 && _livingEntity23.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
-                                                                            _livingEntity23.getAttribute(CaerulaArborModAttributes.NUMB.get())
-                                                                                    .setBaseValue(((entityiterator instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get())
-                                                                                            ? _livingEntity22.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue()
-                                                                                            : 0) + 1));
-                                                                    }
-                                                                }
-                                                                LivingEntity _entity1 = (LivingEntity) IzumikEntity.this;
-                                                                _entity1.setHealth((float) (((Entity) IzumikEntity.this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + _entity1.getMaxHealth() * 0.01));
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                                final int tick2 = ticks;
-                                                CaerulaArborMod.queueServerWork(tick2, () -> {
-                                                    if (timedlooptotal > timedloopiterator + 1) {
-                                                        timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
-                                                    }
-                                                });
-                                            }
-                                        }.timedLoop(0, (int) range, 1);
-                                    }
-                                });
-                                shocking = true;
-                            }
-                        }
-                    }
-                } else {
-                    LivingEntity _livEnt = (LivingEntity) this;
-                    if (_livEnt.getHealth() < _livEnt.getMaxHealth() * 0.33) {
                         if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 2));
+                            _datEntSetI.getEntityData().set(DATA_wave, (int) (waves - 1));
+                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                            _datEntSetI.getEntityData().set(DATA_skillp_1, 600);
                     } else {
                         if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                            _datEntSetI.getEntityData().set(DATA_skillp_1, (int) (sklp1 - 1));
                     }
+                }
+            } else if (sklp <= 0) {
+                Mob _mobEnt = (Mob) this;
+                if (!((Entity) _mobEnt.getTarget() == null)) {
+                    if (((Entity) _mobEnt.getTarget()).isAlive()) {
+                        if (((Entity) _mobEnt.getTarget() != null ? distanceTo((Entity) _mobEnt.getTarget()) : -1) <= 24) {
+                            if (phase >= 2) {
+                                if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_skillp, 400);
+                            } else {
+                                if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                                    _datEntSetI.getEntityData().set(DATA_skillp, 600);
+                            }
+                            LivingEntity _entity = (LivingEntity) this;
+                            if (!_entity.level().isClientSide())
+                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
+                            if (this instanceof IzumikEntity) {
+                                ((IzumikEntity) this).setAnimation("animation.izumik.skill");
+                            }
+                            CaerulaArborMod.queueServerWork(35, () -> {
+                                if (isAlive()) {
+                                    _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + _entity.getMaxHealth() * 0.03));
+                                    LivingEntity _livingEntity65 = (LivingEntity) this;
+                                    if (_livingEntity65.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
+                                        _livingEntity65.getAttribute(BabelAttributes.DEFENSE.get())
+                                                .setBaseValue(Math.min(((Entity) this instanceof LivingEntity _livingEntity63 && _livingEntity63.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                                        ? _livingEntity63.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                                        : 0) + 1, _livingEntity65.getMaxHealth() * 0.05));
+                                    }
+                                    double range = 0;
+                                    if (world instanceof Level _level) {
+                                        if (!_level.isClientSide()) {
+                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_shock")), SoundSource.HOSTILE, (float) 3.5, 1);
+                                        } else {
+                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_shock")), SoundSource.HOSTILE, (float) 3.5, 1, false);
+                                        }
+                                    }
+                                    range = 11;
+                                    if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+                                        range = 14;
+                                    }
+                                    if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
+                                        range = range + 3;
+                                    }
+                                    new Object() {
+                                        void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                            double rate = 0;
+                                            rate = 0.25;
+                                            if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+                                                rate = 0.35;
+                                            }
+                                            for (int index0 = 0; index0 < 120; index0++) {
+                                                if (world instanceof ServerLevel _level)
+                                                    _level.sendParticles(ParticleTypes.END_ROD, (x + (double) ((timedloopiterator + 1) * 2) * Math.sin(Math.toRadians(index0 * 3))), (y + 0.5), (z + (double) ((timedloopiterator + 1) * 2) * Math.cos(Math.toRadians(index0 * 3))), 3, 0.15, 0.5, 0.15, 0.15);
+                                            }
+                                            final Vec3 _center = new Vec3(x, y, z);
+                                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * (double) ((timedloopiterator + 1) * 2)) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                            for (Entity entityiterator : _entfound) {
+                                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                                    if (!(entityiterator == ((Entity) IzumikEntity.this instanceof Mob _mobEnt1 ? (Entity) _mobEnt1.getTarget() : null))) {
+                                                        continue;
+                                                    }
+                                                }
+                                                if (!(entityiterator instanceof Mob) && !(entityiterator instanceof Player)) {
+                                                    continue;
+                                                }
+                                                if (new Object() {
+                                                    public boolean checkGamemode(Entity _ent) {
+                                                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                                                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                                                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.CREATIVE;
+                                                        }
+                                                        return false;
+                                                    }
+                                                }.checkGamemode(entityiterator)) {
+                                                    continue;
+                                                }
+                                                if (new Object() {
+                                                    public boolean checkGamemode(Entity _ent) {
+                                                        if (_ent instanceof ServerPlayer _serverPlayer) {
+                                                            return _serverPlayer.gameMode.getGameModeForPlayer() == GameType.SPECTATOR;
+                                                        } else if (_ent.level().isClientSide() && _ent instanceof Player _player) {
+                                                            return Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()) != null
+                                                                    && Minecraft.getInstance().getConnection().getPlayerInfo(_player.getGameProfile().getId()).getGameMode() == GameType.SPECTATOR;
+                                                        }
+                                                        return false;
+                                                    }
+                                                }.checkGamemode(entityiterator)) {
+                                                    continue;
+                                                }
+                                                if (IsSameTeamProcedure.execute(IzumikEntity.this, entityiterator)) {
+                                                    continue;
+                                                }
+                                                if (distanceTo(entityiterator) <= (double) ((timedloopiterator + 1) * 2)) {
+                                                    entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))),
+                                                            (float) (((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
+                                                    if (!(entityiterator instanceof LivingEntity _livEnt12 && _livEnt12.hasEffect(CaerulaArborModMobEffects.IZUMIK_SHOCK.get()))) {
+                                                        if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                                            _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_SHOCK.get(), 160, 0, false, false));
+                                                    }
+                                                    if (!(entityiterator instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.DIZZY.get()))) {
+                                                        if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
+                                                            _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 160, 0, false, false));
+                                                    }
+                                                    if ((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
+                                                        _livingEntity18.getAttribute(BabelAttributes.DEFENSE.get())
+                                                                .setBaseValue(Math.min(((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
+                                                                        ? _livingEntity16.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                                                        : 0) + 0.25, ((Entity) IzumikEntity.this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05));
+                                                    if (((Entity) IzumikEntity.this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
+                                                        if (Math.random() < 0.33) {
+                                                            if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
+                                                                if (entityiterator instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
+                                                                    _livingEntity21.getAttribute(CaerulaArborModAttributes.NUMB.get())
+                                                                            .setBaseValue(((entityiterator instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get())
+                                                                                    ? _livingEntity20.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue()
+                                                                                    : 0) + 2));
+                                                            } else {
+                                                                if (entityiterator instanceof LivingEntity _livingEntity23 && _livingEntity23.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
+                                                                    _livingEntity23.getAttribute(CaerulaArborModAttributes.NUMB.get())
+                                                                            .setBaseValue(((entityiterator instanceof LivingEntity _livingEntity22 && _livingEntity22.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get())
+                                                                                    ? _livingEntity22.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue()
+                                                                                    : 0) + 1));
+                                                            }
+                                                        }
+                                                        LivingEntity _entity1 = (LivingEntity) IzumikEntity.this;
+                                                        _entity1.setHealth((float) (((Entity) IzumikEntity.this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + _entity1.getMaxHealth() * 0.01));
+                                                    }
+                                                }
+                                            }
+                                            final int tick2 = ticks;
+                                            CaerulaArborMod.queueServerWork(tick2, () -> {
+                                                if (timedlooptotal > timedloopiterator + 1) {
+                                                    timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                                }
+                                            });
+                                        }
+                                    }.timedLoop(0, (int) range, 1);
+                                }
+                            });
+                            shocking = true;
+                        }
+                    }
+                }
+            } else {
+                LivingEntity _livEnt = (LivingEntity) this;
+                if (_livEnt.getHealth() < _livEnt.getMaxHealth() * 0.33) {
+                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 2));
+                } else {
+                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
                 }
             }
         }

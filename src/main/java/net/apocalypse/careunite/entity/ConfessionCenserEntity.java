@@ -3,11 +3,14 @@ package net.apocalypse.careunite.entity;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
+import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.procedures.DoCenserRangedProcedure;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.procedures.GetBaseHeldProcedure;
 import net.apocalypse.careunite.procedures.InitCnesorMagicProcedure;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -15,6 +18,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -35,6 +39,8 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -49,6 +55,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 import java.util.EnumSet;
+import java.util.List;
 
 public class ConfessionCenserEntity extends AlchemyCreation implements RangedAttackMob, GeoEntity {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ConfessionCenserEntity.class, EntityDataSerializers.BOOLEAN);
@@ -111,17 +118,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public ResourceLocation getGlowmask(){
 		String t = this.getTexture();
-		if (t == "p") return LP;
-		if (t == "0") return L0;
-		if (t == "1") return L1;
+		if (t.equals("p")) return LP;
+		if (t.equals("0")) return L0;
+		if (t.equals("1")) return L1;
 		return L2;
 	}
 
 	public ResourceLocation getTextureRes(){
 		String t = this.getTexture();
-		if (t == "p") return TP;
-		if (t == "0") return T0;
-		if (t == "1") return T1;
+		if (t.equals("p")) return TP;
+		if (t.equals("0")) return T0;
+		if (t.equals("1")) return T1;
 		return T2;
 	}
 
@@ -328,40 +335,76 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this != null) {
-                Entity enemy = null;
-                double sklp = 0;
-                double atk = 0;
-                if (isAlive()) {
-                    sklp = (Entity) this instanceof ConfessionCenserEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                    if (sklp > -20) {
-                        if (sklp > 0) {
-                            LivingEntity _entity = (LivingEntity) this;
-                            if (!_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
-                            if (sklp % 20 == 10) {
-                                LivingEntity _livingEntity4 = (LivingEntity) this;
-                                atk = _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                                DoCenserRangedProcedure.execute(world, x, y, z, this, 2 * atk);
-                                if (world instanceof Level _level) {
-                                    if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:censer_skill")), SoundSource.NEUTRAL, 1,
-                                                (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
-                                    } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:censer_skill")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+            Entity enemy = null;
+            double sklp = 0;
+            double atk = 0;
+            if (isAlive()) {
+                sklp = (Entity) this instanceof ConfessionCenserEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                if (sklp > -20) {
+                    if (sklp > 0) {
+                        LivingEntity _entity = (LivingEntity) this;
+                        if (!_entity.level().isClientSide())
+                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+                        if (sklp % 20 == 10) {
+                            LivingEntity _livingEntity4 = (LivingEntity) this;
+                            atk = _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                            double amount = 2 * atk;
+                            new Object() {
+                                void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
+                                    double d = (timedloopiterator + 1) * 3.6;
+                                    for (int index0 = 0; index0 < 120; index0++) {
+                                        double angle = index0 * 3;
+                                        if (world instanceof ServerLevel _serverLevel)
+                                            _serverLevel.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), (x + d * Math.sin(angle)), y + 1, (z + d * Math.cos(angle)), 1, 0.1, 0.1, 0.1, 0.1);
                                     }
+                                    final int tick2 = ticks;
+                                    CaerulaArborMod.queueServerWork(tick2, () -> {
+                                        if (timedlooptotal > timedloopiterator + 1) {
+                                            timedLoop(timedloopiterator + 1, timedlooptotal, tick2);
+                                        }
+                                    });
+                                }
+                            }.timedLoop(0, 5, 1);
+                            final Vec3 _center = new Vec3(x, y, z);
+                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(36 / 2d),
+                                e -> EnemyTargets.forAlchemy(e, this));
+                            if (!_entfound.isEmpty()) {
+                                int num = _entfound.size() / 2;
+                                if (num > 1) amount /= num;
+                                for (Entity entityiterator : _entfound) {
+                                    if (!(entityiterator instanceof LivingEntity)) {
+                                        continue;
+                                    }
+                                    if (entityiterator == this) {
+                                        continue;
+                                    }
+                                    if (this.distanceTo(entityiterator) <= 18) {
+                                        entityiterator.invulnerableTime = 0;
+                                        if (entityiterator instanceof LivingEntity _livingTarget && !_livingTarget.level().isClientSide())
+                                            _livingTarget.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 5, 8, false, false));
+                                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this), (float) amount);
+                                    }
+                                }
+                                heal((float) (amount * 0.25));
+                            }
+                            if (world instanceof Level _level) {
+                                if (!_level.isClientSide()) {
+                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:censer_skill")), SoundSource.NEUTRAL, 1,
+                                            (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
+                                } else {
+                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:censer_skill")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                                 }
                             }
                         }
+                    }
+                    if ((Entity) this instanceof ConfessionCenserEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+                } else {
+                    if (!(enemy == null) && enemy.isAlive() && GetBaseHeldProcedure.execute(this, false, 0) > 0 && distanceTo(enemy) <= 18) {
                         if ((Entity) this instanceof ConfessionCenserEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
-                    } else {
-                        if (!(enemy == null) && enemy.isAlive() && GetBaseHeldProcedure.execute(this, false, 0) > 0 && distanceTo(enemy) <= 18) {
-                            if ((Entity) this instanceof ConfessionCenserEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_SKILL_P, 160);
-                            GetBaseHeldProcedure.execute(this, true, -1);
-                        }
+                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 160);
+                        GetBaseHeldProcedure.execute(this, true, -1);
                     }
                 }
             }

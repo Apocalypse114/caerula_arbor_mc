@@ -237,7 +237,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.die(source);
         LevelAccessor world = this.level();
         Entity sourceentity = source.getEntity();
-        if (this == null || sourceentity == null)
+        if (sourceentity == null)
             return;
         ItemStack mainHandItem = ItemStack.EMPTY;
         if (((Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0) > 0) {
@@ -277,21 +277,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this != null) {
-            Entity _ent = this;
-            _ent.setYRot((float) (90 * Mth.nextInt(RandomSource.create(), 0, 3)));
-            _ent.setXRot(0);
-            _ent.setYBodyRot(_ent.getYRot());
-            _ent.setYHeadRot(_ent.getYRot());
-            _ent.yRotO = _ent.getYRot();
-            _ent.xRotO = _ent.getXRot();
-            if (_ent instanceof LivingEntity _entity) {
-                _entity.yBodyRotO = _entity.getYRot();
-                _entity.yHeadRotO = _entity.getYRot();
-            }
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(25);
+        Entity _ent = this;
+        _ent.setYRot((float) (90 * Mth.nextInt(RandomSource.create(), 0, 3)));
+        _ent.setXRot(0);
+        _ent.setYBodyRot(_ent.getYRot());
+        _ent.setYHeadRot(_ent.getYRot());
+        _ent.yRotO = _ent.getYRot();
+        _ent.xRotO = _ent.getXRot();
+        if (_ent instanceof LivingEntity _entity) {
+            _entity.yBodyRotO = _entity.getYRot();
+            _entity.yHeadRotO = _entity.getYRot();
         }
+        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
+            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(25);
         return retval;
 	}
 
@@ -334,52 +332,50 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this != null) {
-            double scream = 0;
-            double d = 0;
-            double angle = 0;
-            double t = 0;
-            if (!((Entity) this instanceof ScreamChestFishEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_release))) {
-                setShiftKeyDown(true);
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 8, false, false));
-            } else {
-                if (isAlive()) {
-                    setShiftKeyDown(false);
-                    scream = (Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0;
-                    if (scream > 0) {
-                        if ((Entity) this instanceof ScreamChestFishEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SCREAM_TICK, (int) (scream - 1));
-                        t = tickCount;
-                        if (scream % 10 == 0) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1, false);
-                                }
+        double scream = 0;
+        double d = 0;
+        double angle = 0;
+        double t = 0;
+        if (!((Entity) this instanceof ScreamChestFishEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_release))) {
+            setShiftKeyDown(true);
+            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 8, false, false));
+        } else {
+            if (isAlive()) {
+                setShiftKeyDown(false);
+                scream = (Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0;
+                if (scream > 0) {
+                    if ((Entity) this instanceof ScreamChestFishEntity _datEntSetI)
+                        _datEntSetI.getEntityData().set(DATA_SCREAM_TICK, (int) (scream - 1));
+                    t = tickCount;
+                    if (scream % 10 == 0) {
+                        if (world instanceof Level _level) {
+                            if (!_level.isClientSide()) {
+                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1);
+                            } else {
+                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1, false);
                             }
                         }
-                        for (int index0 = 0; index0 < 60; index0++) {
-                            angle = Math.toRadians(index0 * 6 + t * 0.6);
-                            d = (t * 0.5) % 5;
-                            if (world instanceof ServerLevel _level)
-                                _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (x + d * Math.sin(angle)), (y + 0.25), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
-                        }
-                        for (Entity entityiterator : world.getEntities(this, new AABB((x - 5), (y - 2), (z - 5), (x + 5), (y + 3), (z + 5)))) {
-                            if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
-                                if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                    if (!(entityiterator == (Entity) _datEntL0.getTarget())) {
-                                        continue;
-                                    }
-                                }
-                                if (!(entityiterator instanceof LivingEntity)) {
+                    }
+                    for (int index0 = 0; index0 < 60; index0++) {
+                        angle = Math.toRadians(index0 * 6 + t * 0.6);
+                        d = (t * 0.5) % 5;
+                        if (world instanceof ServerLevel _level)
+                            _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (x + d * Math.sin(angle)), (y + 0.25), (z + d * Math.cos(angle)), 2, 0.1, 0.1, 0.1, 0.1);
+                    }
+                    for (Entity entityiterator : world.getEntities(this, new AABB((x - 5), (y - 2), (z - 5), (x + 5), (y + 3), (z + 5)))) {
+                        if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
+                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                                if (!(entityiterator == (Entity) _datEntL0.getTarget())) {
                                     continue;
                                 }
-                                DeductPlayerSanityProcedure.execute(entityiterator, 0.25);
-                                if (!_datEntL0.level().isClientSide())
-                                    _datEntL0.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1));
                             }
+                            if (!(entityiterator instanceof LivingEntity)) {
+                                continue;
+                            }
+                            DeductPlayerSanityProcedure.execute(entityiterator, 0.25);
+                            if (!_datEntL0.level().isClientSide())
+                                _datEntL0.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1));
                         }
                     }
                 }

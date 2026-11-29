@@ -1,69 +1,60 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.core.IMCRSyncable;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModBlocks;
+import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.phys.AABB;
-import net.minecraftforge.registries.ForgeRegistries;
-import software.bernie.geckolib.util.GeckoLibUtil;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import net.apocalypse.careunite.core.IMCRSyncable;
-
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityDimensions;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.nbt.CompoundTag;
-import net.apocalypse.careunite.core.AlchemyCreation;
-
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.init.CaerulaArborModBlocks;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageSources;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.registries.ForgeRegistries;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.core.animation.AnimationController;
+import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.core.animation.RawAnimation;
+import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Comparator;
 import java.util.List;
@@ -268,70 +259,66 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            if (this != null) {
-                double sprT = 0;
-                Entity enemy = null;
-                if (isAlive()) {
-                    sprT = (Entity) this instanceof PumpkinCarriageEntity _datEntI ? _datEntI.getEntityData().get(DATA_SPRINT_T) : 0;
+            double sprT = 0;
+            Entity enemy = null;
+            if (isAlive()) {
+                sprT = (Entity) this instanceof PumpkinCarriageEntity _datEntI ? _datEntI.getEntityData().get(DATA_SPRINT_T) : 0;
+            }
+            if (sprT > 0) {
+                if ((Entity) this instanceof PumpkinCarriageEntity _datEntSetI)
+                    _datEntSetI.getEntityData().set(DATA_SPRINT_T, (int) (sprT - 1));
+                Mob _mobEnt = (Mob) this;
+                enemy = _mobEnt.getTarget();
+                if (sprT == 19) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75,
+                                    (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                        }
+                    }
                 }
-                if (sprT > 0) {
-                    if ((Entity) this instanceof PumpkinCarriageEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SPRINT_T, (int) (sprT - 1));
-                    Mob _mobEnt = (Mob) this;
-                    enemy = _mobEnt.getTarget();
-                    if (sprT == 19) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75,
-                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
-                            }
+                if (sprT > 13) {
+                    if (!(enemy == null) && enemy.isAlive()) {
+                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + enemy.getBbHeight() * 0.5), (enemy.getZ())));
+                    }
+                } else if (sprT == 13) {
+                    if (world instanceof Level _level) {
+                        if (!_level.isClientSide()) {
+                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75,
+                                    (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                        } else {
+                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                         }
                     }
-                    if (sprT > 13) {
-                        if (!(enemy == null) && enemy.isAlive()) {
-                            lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY() + enemy.getBbHeight() * 0.5), (enemy.getZ())));
+                    if (this instanceof Mob) {
+                        Mob mob = (Mob) this;
+                        Entity enemy1 = mob.getTarget();
+                        double dx;
+                        double dz;
+                        if (enemy1 != null && enemy1.isAlive()) {
+                            dx = enemy1.getX() - getX();
+                            dz = enemy1.getZ() - getZ();
+                        } else {
+                            dx = mob.getLookAngle().x;
+                            dz = mob.getLookAngle().z;
                         }
-                    } else if (sprT == 13) {
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75,
-                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
-                            } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
-                            }
+                        double r = Math.sqrt(dx * dx + dz * dz);
+                        if (r > 0.001) {
+                            r /= 2.5;
+                            dx /= r;
+                            dz /= r;
+                            push(dx, 0, dz);
                         }
-                        if (this != null) {
-                            if (this instanceof Mob) {
-                                Mob mob = (Mob) this;
-                                Entity enemy1 = mob.getTarget();
-                                double dx;
-                                double dz;
-                                if (enemy1 != null && enemy1.isAlive()) {
-                                    dx = enemy1.getX() - getX();
-                                    dz = enemy1.getZ() - getZ();
-                                } else {
-                                    dx = mob.getLookAngle().x;
-                                    dz = mob.getLookAngle().z;
-                                }
-                                double r = Math.sqrt(dx * dx + dz * dz);
-                                if (r > 0.001) {
-                                    r /= 2.5;
-                                    dx /= r;
-                                    dz /= r;
-                                    push(dx, 0, dz);
-                                }
-                            }
-                        }
-                        LivingEntity _livingEntity15 = (LivingEntity) this;
-                        carriageRanged(world, x, y, z, this,
-                                _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
-                    } else if (sprT >= 5) {
-                        LivingEntity _livingEntity16 = (LivingEntity) this;
-                        carriageRanged(world, x, y, z, this,
-                                _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
                     }
+                    LivingEntity _livingEntity15 = (LivingEntity) this;
+                    carriageRanged(world, x, y, z, this,
+                            _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
+                } else if (sprT >= 5) {
+                    LivingEntity _livingEntity16 = (LivingEntity) this;
+                    carriageRanged(world, x, y, z, this,
+                            _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
                 }
             }
         }
