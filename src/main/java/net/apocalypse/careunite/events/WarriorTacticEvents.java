@@ -47,7 +47,7 @@ public class WarriorTacticEvents {
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 100, 0, false, false));
 		}
 		if (entity instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get())) {
-			DeductPlayerSanityProcedure.execute(sourceentity, amount * 20);
+			DeductPlayerSanityProcedure.execute(sourceentity, amount);
 		}
 		if (entity instanceof JuniorWarriorPriestEntity) {
 			if (GetCosineProcedure.execute(sourceentity.getX() - entity.getX(), entity.getLookAngle().x, sourceentity.getZ() - entity.getZ(), entity.getLookAngle().z) >= 0.5) {

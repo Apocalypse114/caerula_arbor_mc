@@ -4,28 +4,18 @@
  */
 package net.apocalypse.careunite.init;
 
-import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-
-import net.minecraft.world.inventory.MenuType;
-
-import net.apocalypse.careunite.world.inventory.PlayerEvoMenu;
-import net.apocalypse.careunite.world.inventory.InfoStrategySubsisMenu;
-import net.apocalypse.careunite.world.inventory.InfoStrategyMigrationMenu;
-import net.apocalypse.careunite.world.inventory.InfoStrategyGrowMenu;
-import net.apocalypse.careunite.world.inventory.InfoStrategyBreedMenu;
-import net.apocalypse.careunite.world.inventory.InfoStrategyAllMenu;
-import net.apocalypse.careunite.world.inventory.EvoTreeMenu;
-import net.apocalypse.careunite.world.inventory.EchoShowMenu;
-import net.apocalypse.careunite.world.inventory.DisoclutionShowMenu;
-import net.apocalypse.careunite.world.inventory.CentrifugerSelectMenu;
-import net.apocalypse.careunite.world.inventory.CaerulaRecordGUIMenu;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.world.inventory.*;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 public class CaerulaArborModMenus {
 	public static final DeferredRegister<MenuType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.MENU_TYPES, CaerulaArborMod.MODID);
+	public static final RegistryObject<MenuType<CoinOfTradeMenu>> COIN_OF_TRADE = REGISTRY.register("coin_of_trade",
+			() -> IForgeMenuType.create((id, inventory, data) -> new CoinOfTradeMenu(id, inventory)));
 	public static final RegistryObject<MenuType<CaerulaRecordGUIMenu>> CAERULA_RECORD_GUI = REGISTRY.register("caerula_record_gui", () -> IForgeMenuType.create(CaerulaRecordGUIMenu::new));
 	//public static final RegistryObject<MenuType<RelicShowcaseMenu>> RELIC_SHOWCASE = REGISTRY.register("relic_showcase", () -> IForgeMenuType.create(RelicShowcaseMenu::new));
 	public static final RegistryObject<MenuType<InfoStrategySubsisMenu>> INFO_STRATEGY_SUBSIS = REGISTRY.register("info_strategy_subsis", () -> IForgeMenuType.create(InfoStrategySubsisMenu::new));

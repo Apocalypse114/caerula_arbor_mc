@@ -198,7 +198,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     _level.addFreshEntity(entityToSpawn);
                 }
             }
-            DeductPlayerSanityProcedure.execute(sourceentity, 64);
+            DeductPlayerSanityProcedure.execute(sourceentity, 3.2);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;

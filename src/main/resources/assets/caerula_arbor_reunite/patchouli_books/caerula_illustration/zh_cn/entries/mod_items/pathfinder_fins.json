@@ -1,0 +1,20 @@
+{
+  "name": "No.032 指路鳞",
+  "icon": "caerula_arbor_reunite:pathfinder_fins",
+  "category": "caerula_arbor_reunite:mod_items",
+  "read_by_default": true,
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "caerula_arbor_reunite:pathfinder_fins",
+      "title": "指路鳞",
+      "text": "生息于伊比利亚沿岸的无性别海栖生物，时常为渔民指引回海岸的航向，因此得名。近期已不多见，被新生代伊比利亚人视作幸运的象征。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "获取条件",
+      "text": "中稀有度。基础售价：12 源石锭。$(br2)首次使用时，灯火 +30。$(br2)击杀指路鳞时有低概率掉落。"
+    }
+  ]
+}

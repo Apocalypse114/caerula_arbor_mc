@@ -37,7 +37,7 @@ public class DeductOneSanityMobEffect extends MobEffect {
         LevelAccessor world = entity.level();
         if (entity == null)
             return;
-        DeductPlayerSanityProcedure.execute(entity, (double) amplifier + 1);
+        DeductPlayerSanityProcedure.execute(entity, ((double) amplifier + 1) * 0.05);
         if (world instanceof ServerLevel _level)
             _level.sendParticles(CaerulaArborModParticleTypes.NERVOUS_IMPAIRMENT.get(), entity.getX(), (entity.getY() + 1), entity.getZ(), (int) ((double) amplifier + 1), 0.5, 0.8, 0.5, 0.1);
     }

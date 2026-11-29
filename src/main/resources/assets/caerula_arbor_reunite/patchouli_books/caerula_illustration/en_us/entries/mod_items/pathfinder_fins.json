@@ -1,0 +1,20 @@
+{
+  "name": "No.032 Pathfinder Fins",
+  "icon": "caerula_arbor_reunite:pathfinder_fins",
+  "category": "caerula_arbor_reunite:mod_items",
+  "read_by_default": true,
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "caerula_arbor_reunite:pathfinder_fins",
+      "title": "Pathfinder Fins",
+      "text": "An asexual marine creature endemic to the coasts of Iberia, named because they are often said to guide fincatchers back to shore. These days, they are rarely seen, and are now regarded as a symbol of luck by the new generation of Iberians."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Acquisition",
+      "text": "Medium rarity. Base price: 12 Originium Ingots.$(br2)Gain 30 Light when first used.$(br2)Has a low chance to drop when Pathfinder Fins is killed."
+    }
+  ]
+}

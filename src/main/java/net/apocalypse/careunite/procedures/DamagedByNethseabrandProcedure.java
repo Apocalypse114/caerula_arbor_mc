@@ -1,26 +1,25 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.tags.TagKey;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.registries.Registries;
-
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.LevelAccessor;
 
 public class DamagedByNethseabrandProcedure {
 	public static void execute(LevelAccessor world, Entity entity) {
@@ -95,7 +94,7 @@ public class DamagedByNethseabrandProcedure {
 				if (!(entity instanceof LivingEntity _livEnt38 && _livEnt38.getMobType() == MobType.UNDEAD)) {
 					entity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:trail_damage")))), 2);
 				}
-				DeductPlayerSanityProcedure.execute(entity, 20);
+				DeductPlayerSanityProcedure.execute(entity, 1);
 			}
 		}
 	}

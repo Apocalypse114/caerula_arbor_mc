@@ -1,6 +1,10 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.CreeperFishEntity;
+import net.apocalypse.careunite.entity.CreeperPetEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.procedures.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -9,25 +13,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.entity.CreeperPetEntity;
-import net.apocalypse.careunite.entity.CreeperFishEntity;
-import net.apocalypse.careunite.CaerulaArborMod;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Comparator;
@@ -131,7 +129,7 @@ public class CreeprHitFuncEvents {
                             } else {
                                 entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
                                         (float) atk);
-                                DeductPlayerSanityProcedure.execute(entityiterator, atk * 150);
+                                DeductPlayerSanityProcedure.execute(entityiterator, atk * 7.5);
                             }
                         }
                     }

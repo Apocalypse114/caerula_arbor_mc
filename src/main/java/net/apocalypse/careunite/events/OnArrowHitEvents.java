@@ -59,7 +59,7 @@ public class OnArrowHitEvents {
 		arrow = damagesource.getDirectEntity();
 		if (arrow instanceof Arrow || arrow instanceof ShotOceanArrowEntity || arrow instanceof LargeArrowEntity) {
 			if (arrow.getPersistentData().getBoolean("ComplexChitin")) {
-				DeductPlayerSanityProcedure.execute(entity, amount * 4);
+				DeductPlayerSanityProcedure.execute(entity, amount * 0.2);
 				for (int index0 = 0; index0 < 3; index0++) {
 					yaw = Mth.nextInt(RandomSource.create(), -30, 30);
 					sine = Math.sin(Math.toRadians(yaw));
@@ -137,7 +137,7 @@ public class OnArrowHitEvents {
                 if (lll > 4) {
 					if (world instanceof ServerLevel _level)
 						_level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, (y + 0.5), z, 2, 0.1, 0.1, 0.1, 0.1);
-					DeductPlayerSanityProcedure.execute(entity, amount * 5);
+					DeductPlayerSanityProcedure.execute(entity, amount * 0.25);
 					GiveLessArmorProcedure.execute(entity, 16);
 				}
 			}
@@ -199,7 +199,7 @@ public class OnArrowHitEvents {
                                     if (entity.distanceTo(entityiterator) <= r) {
                                         entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hand_firework"))),
                                                 arrow, sourceentity), (float) damage);
-                                        DeductPlayerSanityProcedure.execute(entityiterator, 2 * damage);
+                                        DeductPlayerSanityProcedure.execute(entityiterator, 0.1 * damage);
                                     } else {
                                         PullToMEProcedure.execute(entityiterator, entity);
                                     }
@@ -283,7 +283,7 @@ public class OnArrowHitEvents {
                 if (entity.distanceTo(entityiterator) <= r) {
                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:hand_firework"))),
                             immediatesourceentity, sourceentity), (float) damage);
-                    DeductPlayerSanityProcedure.execute(entityiterator, 4 * damage);
+                    DeductPlayerSanityProcedure.execute(entityiterator, 0.2 * damage);
                 } else {
                     PullToMEProcedure.execute(entityiterator, entity);
                 }

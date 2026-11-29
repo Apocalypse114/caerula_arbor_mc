@@ -327,7 +327,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                         continue;
                                     }
                                     if (distanceTo(entityiterator) < 20) {
-                                        DeductPlayerSanityProcedure.execute(entityiterator, 1000);
+                                        DeductPlayerSanityProcedure.execute(entityiterator, 50);
                                     }
                                 }
                             }
@@ -479,7 +479,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                     }
                                     if (distanceTo(entityiterator) < 20) {
                                         entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_real")))), (float) num);
-                                        DeductPlayerSanityProcedure.execute(entityiterator, num * 25);
+                                        DeductPlayerSanityProcedure.execute(entityiterator, num * 1.25);
                                     }
                                 }
                             }

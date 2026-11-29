@@ -1,20 +1,18 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.server.level.ServerLevel;
-
-import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 
@@ -39,7 +37,7 @@ public class SanityRateFunctionsEvents {
 			DeductPlayerSanityProcedure.execute(entity,
 					amount * (sourceentity instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
 							? _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getValue()
-							: 0));
+							: 0) * 0.05);
 			if (CaerulaConfigsConfiguration.SANITY_PTC.get()) {
 				new Object() {
 					void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {

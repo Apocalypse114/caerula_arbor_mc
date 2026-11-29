@@ -34,7 +34,7 @@ public class NetherseaStewItem extends Item {
 		double x = entity.getX();
 		double y = entity.getY();
 		double z = entity.getZ();
-		DeductPlayerSanityProcedure.execute(entity, 50);
+		DeductPlayerSanityProcedure.execute(entity, 2.5);
 		if (itemstack.isEmpty()) {
 			return retval;
 		} else {

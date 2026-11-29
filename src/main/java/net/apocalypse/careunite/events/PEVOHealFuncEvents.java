@@ -4,25 +4,24 @@ import net.apocalypse.careunite.core.PlayerEvolution;
 import net.apocalypse.careunite.core.PlayerEvolution.Node;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
 import net.apocalypse.careunite.procedures.IsSeabornProcedure;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.entity.living.LivingHealEvent;
-
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraftforge.event.entity.living.LivingHealEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber
 public class PEVOHealFuncEvents {
@@ -61,10 +60,10 @@ public class PEVOHealFuncEvents {
 				lvl = Node.HEAL_DAMAGE.level(entity);
 				if (lvl >= 4) {
 					rate = 1;
-					dRate = 20;
+					dRate = 1;
 				} else if (lvl >= 3) {
 					rate = 0.6;
-					dRate = 10;
+					dRate = 0.5;
 				} else if (lvl >= 2) {
 					rate = 0.3;
 				} else if (lvl >= 1) {

@@ -67,7 +67,7 @@ public class NetherseaCoffeItem extends Item {
                 _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 400, 2));
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 500, 1));
-            DeductPlayerSanityProcedure.execute(entity, 45);
+            DeductPlayerSanityProcedure.execute(entity, 2.25);
         }
         return retval;
 	}

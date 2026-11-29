@@ -1,14 +1,14 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.procedures.IsRejectionOnProcedure;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.TickEvent;
+import net.apocalypse.careunite.core.CaerulaUtil.Rejections;
+import net.apocalypse.careunite.core.PlayerRejections;
 import net.minecraft.client.KeyMapping;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class DisconcentrationFuncEvents {
@@ -22,7 +22,7 @@ public class DisconcentrationFuncEvents {
         if (player == null) return;
         if (!player.isAlive()) return;
         if(player.tickCount%20!=0) return;
-		if (IsRejectionOnProcedure.execute(player, 0)) handleRejection(player);
+		if (PlayerRejections.has(player, Rejections.DISCONCENTRATION)) handleRejection(player);
     }
 
     private static void handleRejection(LocalPlayer player) {

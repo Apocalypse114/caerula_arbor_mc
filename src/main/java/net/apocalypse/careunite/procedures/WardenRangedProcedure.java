@@ -36,7 +36,7 @@ public class WardenRangedProcedure {
                 if (isSonic) {
                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:warden_sonic"))), obj),
                             (float) damage);
-                    DeductPlayerSanityProcedure.execute(entityiterator, damage * 1.5);
+                    DeductPlayerSanityProcedure.execute(entityiterator, damage * 0.075);
                 } else {
                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:warden_attack"))), obj),
                             (float) damage);

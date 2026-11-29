@@ -376,7 +376,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 if (!(entityiterator instanceof LivingEntity)) {
                                     continue;
                                 }
-                                DeductPlayerSanityProcedure.execute(entityiterator, 5);
+                                DeductPlayerSanityProcedure.execute(entityiterator, 0.25);
                                 if (!_datEntL0.level().isClientSide())
                                     _datEntL0.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1));
                             }

@@ -46,7 +46,7 @@ public class TrailedNetheriteSwordItem extends SwordItem {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		double dam = 80 + 16 * itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
+		double dam = 4 + 0.8 * itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
 		DeductPlayerSanityProcedure.execute(entity, dam);
 		new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {

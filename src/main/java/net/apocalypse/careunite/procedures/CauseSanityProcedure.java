@@ -1,18 +1,16 @@
 package net.apocalypse.careunite.procedures;
 
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.core.particles.SimpleParticleType;
-
-import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.LevelAccessor;
 
 public class CauseSanityProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity sourceentity) {
 		if (entity == null || sourceentity == null)
 			return;
-		DeductPlayerSanityProcedure.execute(entity, 120);
+		DeductPlayerSanityProcedure.execute(entity, 6);
 		RevivesPlayerSanityProcedure.execute(sourceentity, 60);
 		new Object() {
 			void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {

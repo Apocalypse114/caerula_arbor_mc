@@ -5,21 +5,16 @@ import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.UseAnim;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.network.chat.Component;
-
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.items.ItemHandlerHelper;
 
 import java.util.List;
@@ -68,7 +63,7 @@ public class NetherseaStimutantItem extends Item {
                 _entity.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 300, 3));
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 480, 0));
-            DeductPlayerSanityProcedure.execute(entity, 75);
+            DeductPlayerSanityProcedure.execute(entity, 3.75);
             itemstack.shrink(1);
             if ((Entity) entity instanceof Player _player) {
                 ItemStack _setstack = new ItemStack(CaerulaArborModItems.OCEANGLASS_CUP.get()).copy();
@@ -84,7 +79,7 @@ public class NetherseaStimutantItem extends Item {
                         if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 280, 0));
                     }
-                    DeductPlayerSanityProcedure.execute(entity, 125);
+                    DeductPlayerSanityProcedure.execute(entity, 6.25);
                 }
             });
         }

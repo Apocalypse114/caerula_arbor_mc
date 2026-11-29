@@ -40,7 +40,7 @@ public class CellClusterItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
-            DeductPlayerSanityProcedure.execute(entity, 225);
+            DeductPlayerSanityProcedure.execute(entity, 11.25);
             if ((LevelAccessor) world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 64, 0.75, 2, 0.75, 0.1);
         }

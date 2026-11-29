@@ -37,7 +37,7 @@ public class ShieldFuncEvents {
 		ItemStack shield = ItemStack.EMPTY;
 		shield = (entity instanceof LivingEntity _entUseItem0 ? _entUseItem0.getUseItem() : ItemStack.EMPTY).copy();
 		if (shield.getItem() == CaerulaArborModItems.COMPLEX_CHITIN_SHIELD.get()) {
-			DeductPlayerSanityProcedure.execute(sourceentity, Math.min(blockedamount * 2, 333));
+			DeductPlayerSanityProcedure.execute(sourceentity, Math.min(blockedamount * 0.1, 16.65));
 			if (world instanceof ServerLevel _level)
 				_level.sendParticles(ParticleTypes.ELECTRIC_SPARK, (sourceentity.getX()), (sourceentity.getY() + 0.5), (sourceentity.getZ()), 8, 0.5, 0.5, 0.5, 0.1);
 		} else if (shield.getItem() == CaerulaArborModItems.TIDELINKED_SHIELD.get()) {
@@ -69,7 +69,7 @@ public class ShieldFuncEvents {
 							_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 60, 0, false, false));
 					}
 				}
-				DeductPlayerSanityProcedure.execute(sourceentity, blockedamount * 2.5);
+				DeductPlayerSanityProcedure.execute(sourceentity, blockedamount * 0.125);
 			}
 		}
 	}

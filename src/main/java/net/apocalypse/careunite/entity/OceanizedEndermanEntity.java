@@ -211,7 +211,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             if (EnemyTargets.forSeaborn(sourceentity, this) || ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
                                 teleportTo(world, this, this.getX(), this.getY(), this.getZ(), sx, sy, sz);
                                 DeductPlayerSanityProcedure.execute(sourceentity,
-                                        ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 15);
+                                        ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.75);
                                 if ((Entity) this instanceof Mob _entity && sourceentity instanceof LivingEntity _ent)
                                     _entity.setTarget(_ent);
                                 sourceentity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),

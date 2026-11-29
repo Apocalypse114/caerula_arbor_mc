@@ -2,12 +2,16 @@
   "required": true,
   "package": "net.apocalypse.careunite.mixins",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "mixins.caerula_arbor_careunite.refmap.json",
+  "refmap": "mixins.caerula_arbor.refmap.json",
   "mixins": [
-            "AddEffectMixinMixin"
+    "AddEffectMixinMixin",
+    "PathfinderFinsExchangeMenuMixin",
+    "PathfinderFinsRandomPoolMixin"
   ],
   "client": [
-            "RendererMixin"
+    "CoinOfTradeButtonMixin",
+    "PathfinderFinsExchangeScreenMixin",
+    "RendererMixin"
   ],
   "minVersion": "0.8"
 }

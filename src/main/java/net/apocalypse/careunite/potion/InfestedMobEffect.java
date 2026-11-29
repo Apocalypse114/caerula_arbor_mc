@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.potion;
 
+import net.apocalypse.careunite.core.PlayerRejections;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
@@ -109,7 +110,7 @@ public class InfestedMobEffect extends MobEffect {
                     capability.syncPlayerVariables(entity);
                 });
             }
-            DeductPlayerSanityProcedure.execute(entity, 750 * ((double) amplifier + 1));
+            DeductPlayerSanityProcedure.execute(entity, 37.5 * ((double) amplifier + 1));
             if ((Entity) entity instanceof ServerPlayer _player) {
                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:they_shall_welcome"));
                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
@@ -127,12 +128,8 @@ public class InfestedMobEffect extends MobEffect {
                             _player.getAdvancements().award(_adv, criteria);
                     }
                 }
-double _setval = 0;
-entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-capability.disoclusion = _setval;
-capability.syncPlayerVariables(entity);
-});
-}
+                PlayerRejections.clear(entity);
+            }
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
                     _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.infect")), SoundSource.PLAYERS, 2, 1);

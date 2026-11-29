@@ -1,22 +1,21 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.procedures.IsRejectionOnProcedure;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.core.BlockPos;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.core.CaerulaUtil.Rejections;
+import net.apocalypse.careunite.core.PlayerRejections;
 import net.apocalypse.careunite.init.CaerulaArborModEnchantments;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 import javax.annotation.Nullable;
 
@@ -44,7 +43,7 @@ public class PlayerHitFuncEvents {
 		}
 		if (event != null && !event.isCanceled()) {
 			if (entity instanceof Player entity1) {
-				if (IsRejectionOnProcedure.execute(entity, 2)) {
+				if (PlayerRejections.has(entity, Rejections.NEURODEGRESSION)) {
 					rate = 0.04;
 					time = 40;
 					if (world.getBiome(BlockPos.containing(x, y, z)).value().getBaseTemperature() * 100f >= 180) {

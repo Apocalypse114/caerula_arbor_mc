@@ -51,7 +51,7 @@ public class NourishedApplePieItem extends Item {
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ESSENCE_RESISTANCE.get(), 3600, 0));
             if ((Entity) entity instanceof LivingEntity _entity)
                 _entity.setHealth((float) (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.15));
-            DeductPlayerSanityProcedure.execute(entity, 75);
+            DeductPlayerSanityProcedure.execute(entity, 3.75);
         }
         return retval;
 	}

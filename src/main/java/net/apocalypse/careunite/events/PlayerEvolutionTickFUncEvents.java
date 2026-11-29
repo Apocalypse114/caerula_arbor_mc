@@ -3,10 +3,9 @@ package net.apocalypse.careunite.events;
 import net.apocalypse.careunite.core.PlayerEvolution;
 import net.apocalypse.careunite.core.PlayerEvolution.Nexus;
 import net.apocalypse.careunite.core.PlayerEvolution.Node;
+import net.apocalypse.careunite.core.PlayerRejections;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.procedures.GetHealthPercProcedure;
-import net.apocalypse.careunite.procedures.HasDisoProcedure;
 import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
 import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -34,12 +33,8 @@ public class PlayerEvolutionTickFUncEvents {
 		if (PlayerEvolution.canEvolve(entity)) {
 			tickCount = entity.tickCount;
 			if (Nexus.NO_REJECTION.isSelected(entity)) {
-				if (HasDisoProcedure.execute(entity)) {
-                    double _setval = -1;
-                    entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-                        capability.disoclusion = _setval;
-                        capability.syncPlayerVariables(entity);
-                    });
+				if (PlayerRejections.hasState(entity)) {
+                    PlayerRejections.suppress(entity);
                 }
 			}
 			if (Nexus.REG_SANITY.isSelected(entity)) {

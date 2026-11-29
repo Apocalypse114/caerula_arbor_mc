@@ -1,28 +1,22 @@
 package net.apocalypse.careunite.client.gui;
 
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.Component;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.GuiGraphics;
-
-import net.apocalypse.careunite.world.inventory.DisoclutionShowMenu;
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.core.CaerulaUtil.Rejections;
+import net.apocalypse.careunite.core.PlayerRejections;
 import net.apocalypse.careunite.network.DisoclutionShowButtonMessage;
-
-import net.apocalypse.careunite.procedures.HasDisoNeuroProcedure;
-import net.apocalypse.careunite.procedures.HasDisoFleshProcedure;
-import net.apocalypse.careunite.procedures.HasDisoBloodProcedure;
-import net.apocalypse.careunite.procedures.HasDisoAttentionProcedure;
+import net.apocalypse.careunite.world.inventory.DisoclutionShowMenu;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 import java.util.HashMap;
-import net.apocalypse.careunite.CaerulaArborMod;
-
-import com.mojang.blaze3d.systems.RenderSystem;
-import org.checkerframework.checker.units.qual.degrees;
-import net.minecraft.client.gui.Font;
 
 public class DisoclutionShowScreen extends AbstractContainerScreen<DisoclutionShowMenu> {
 	private final static HashMap<String, Object> guistate = DisoclutionShowMenu.guistate;
@@ -59,10 +53,10 @@ public class DisoclutionShowScreen extends AbstractContainerScreen<DisoclutionSh
 		this.renderBackground(guiGraphics);
 		super.render(guiGraphics, mouseX, mouseY, partialTicks);
 
-		boolean attention = HasDisoAttentionProcedure.execute(entity);
-		boolean blood = HasDisoBloodProcedure.execute(entity);
-		boolean flesh = HasDisoFleshProcedure.execute(entity);
-		boolean neuro = HasDisoNeuroProcedure.execute(entity);
+		boolean attention = PlayerRejections.has(entity, Rejections.DISCONCENTRATION);
+		boolean blood = PlayerRejections.has(entity, Rejections.HAEMOPHILIA);
+		boolean flesh = PlayerRejections.has(entity, Rejections.FLESHDEFORMITY);
+		boolean neuro = PlayerRejections.has(entity, Rejections.NEURODEGRESSION);
 
 		int centerX = this.leftPos + 40;
 		int centerY = this.topPos + 56;

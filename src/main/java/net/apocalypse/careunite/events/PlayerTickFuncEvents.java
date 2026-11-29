@@ -1,36 +1,37 @@
 package net.apocalypse.careunite.events;
 
+import net.apocalypse.careunite.core.CaerulaUtil.Rejections;
 import net.apocalypse.careunite.core.Echo;
 import net.apocalypse.careunite.core.EchoRewards;
+import net.apocalypse.careunite.core.PlayerRejections;
+import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
-import net.apocalypse.careunite.procedures.*;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.network.CaerulaArborModVariables;
+import net.apocalypse.careunite.procedures.LightIsCeasedProcedure;
+import net.apocalypse.careunite.procedures.LightIsDimProcedure;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementProgress;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.event.TickEvent;
-
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.client.Minecraft;
-import net.minecraft.advancements.AdvancementProgress;
-import net.minecraft.advancements.Advancement;
-
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
@@ -159,7 +160,7 @@ public class PlayerTickFuncEvents {
 			if (entity instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
 				_livingEntity3.getAttribute(CaerulaArborModAttributes.NUMB.get()).setBaseValue(0);
 		}
-		if (IsRejectionOnProcedure.execute(entity, 1)) {
+		if (PlayerRejections.has(entity, Rejections.HAEMOPHILIA)) {
 			if (!(entity instanceof LivingEntity _livEnt4 && _livEnt4.hasEffect(CaerulaArborModMobEffects.HAEMOPHILIA.get()))) {
 				if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 					_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.HAEMOPHILIA.get(), 200, 1, false, false));
@@ -168,14 +169,14 @@ public class PlayerTickFuncEvents {
 			if (entity instanceof LivingEntity _entity)
 				_entity.removeEffect(CaerulaArborModMobEffects.HAEMOPHILIA.get());
 		}
-		if (IsRejectionOnProcedure.execute(entity, 3)) {
+		if (PlayerRejections.has(entity, Rejections.FLESHDEFORMITY)) {
 			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
 				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.FLESHDEFORMITY.get(), 200, 1, false, false));
 		} else {
 			if (entity instanceof LivingEntity _entity)
 				_entity.removeEffect(CaerulaArborModMobEffects.FLESHDEFORMITY.get());
 		}
-		if (IsRejectionOnProcedure.execute(entity, 0) && IsRejectionOnProcedure.execute(entity, 1) && IsRejectionOnProcedure.execute(entity, 2) && IsRejectionOnProcedure.execute(entity, 3)) {
+		if (PlayerRejections.has(entity, Rejections.DISCONCENTRATION) && PlayerRejections.has(entity, Rejections.HAEMOPHILIA) && PlayerRejections.has(entity, Rejections.NEURODEGRESSION) && PlayerRejections.has(entity, Rejections.FLESHDEFORMITY)) {
 			if (entity instanceof ServerPlayer _player) {
 				Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:to_dance_with_we_many"));
 				AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);

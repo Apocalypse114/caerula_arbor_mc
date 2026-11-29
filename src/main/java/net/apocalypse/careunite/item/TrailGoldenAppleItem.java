@@ -32,7 +32,7 @@ public class TrailGoldenAppleItem extends Item {
 		double y = entity.getY();
 		double z = entity.getZ();
         if (entity != null) {
-            DeductPlayerSanityProcedure.execute(entity, 80);
+            DeductPlayerSanityProcedure.execute(entity, 4);
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1250, 1));
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())

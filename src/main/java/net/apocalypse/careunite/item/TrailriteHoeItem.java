@@ -23,7 +23,7 @@ public class TrailriteHoeItem extends HoeItem {
 	@Override
 	public boolean hurtEnemy(ItemStack itemstack, LivingEntity entity, LivingEntity sourceentity) {
 		boolean retval = super.hurtEnemy(itemstack, entity, sourceentity);
-		DeductPlayerSanityProcedure.execute(entity, 128);
+		DeductPlayerSanityProcedure.execute(entity, 6.4);
 		return retval;
 	}
 

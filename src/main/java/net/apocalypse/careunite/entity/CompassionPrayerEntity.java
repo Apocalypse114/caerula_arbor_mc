@@ -414,7 +414,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) <= 5) {
                                 entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
                                         (float) (d * 0.2));
-                                DeductPlayerSanityProcedure.execute(entityiterator, d * 30);
+                                DeductPlayerSanityProcedure.execute(entityiterator, d * 1.5);
                             }
                         }
                     }

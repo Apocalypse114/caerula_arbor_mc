@@ -52,7 +52,7 @@ public class OceanCavairItem extends Item {
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 600, 1));
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 0));
-            DeductPlayerSanityProcedure.execute(entity, 325);
+            DeductPlayerSanityProcedure.execute(entity, 16.25);
         }
         if (itemstack.isEmpty()) {
 			return retval;

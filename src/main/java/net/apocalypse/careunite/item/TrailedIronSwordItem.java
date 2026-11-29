@@ -50,7 +50,7 @@ public class TrailedIronSwordItem extends SwordItem {
         LevelAccessor world = entity.level();
         if (entity != null) {
             double dam = 0;
-            dam = 60 + 12 * itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
+            dam = 3 + 0.6 * itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
             DeductPlayerSanityProcedure.execute(entity, dam);
             new Object() {
                 void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {

@@ -4,19 +4,13 @@ package net.apocalypse.careunite.item;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.network.chat.Component;
-
 import net.minecraft.world.level.LevelAccessor;
 
 import java.util.List;
@@ -56,7 +50,7 @@ public class TrailedGoldenSwordItem extends SwordItem {
         LevelAccessor world = entity.level();
         if (entity != null) {
             double dam = 0;
-            dam = 85 + 20 * itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
+            dam = 4.25 + itemstack.getEnchantmentLevel(Enchantments.SHARPNESS);
             DeductPlayerSanityProcedure.execute(entity, dam);
             new Object() {
                 void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {

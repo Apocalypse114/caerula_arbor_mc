@@ -373,7 +373,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                             if (EnemyTargets.forSeaborn(entityiterator, this)) {
                                                 entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
                                                         (float) (ayk * 0.6));
-                                                DeductPlayerSanityProcedure.execute(entityiterator, ayk * 60);
+                                                DeductPlayerSanityProcedure.execute(entityiterator, ayk * 3);
                                             }
                                         }
                                         if (world instanceof ServerLevel projectileLevel) {
@@ -393,7 +393,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                             projectileLevel.addFreshEntity(_entityToSpawn);
                                         }
                                         enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))), (float) (ayk * 0.6));
-                                        DeductPlayerSanityProcedure.execute(enemy, ayk * 60);
+                                        DeductPlayerSanityProcedure.execute(enemy, ayk * 3);
                                     }
                                 }
                             }

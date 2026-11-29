@@ -5,13 +5,11 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.apocalypse.careunite.core.CaerulaUtil.Rejections;
 import net.apocalypse.careunite.core.Echo;
 import net.apocalypse.careunite.core.EchoRewards;
+import net.apocalypse.careunite.core.PlayerRejections;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.procedures.GrantRandomExistingRejectionProcedure;
-import net.apocalypse.careunite.procedures.RemoveRandomOnRejectionProcedure;
-import net.apocalypse.careunite.procedures.SetRejectionOffProcedure;
-import net.apocalypse.careunite.procedures.SetRejectionOnProcedure;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -226,12 +224,8 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            if ((entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion != 0) {
-                                double _setval = 0;
-                                entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
-                                    capability.disoclusion = _setval;
-                                    capability.syncPlayerVariables(entityiterator);
-                                });
+                            if (PlayerRejections.hasState(entityiterator)) {
+                                PlayerRejections.clear(entityiterator);
                                 info = Component.translatable("command.rejection.clear").getString();
                                 info = info.replace("<player>", entityiterator.getDisplayName().getString());
                                 final String _success = info;
@@ -262,8 +256,8 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            if ((entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion < 15) {
-                                GrantRandomExistingRejectionProcedure.execute(entityiterator);
+                            if (PlayerRejections.belowFullMask(entityiterator)) {
+                                PlayerRejections.setRandom(entityiterator, true);
                                 info = Component.translatable("command.rejection.clear.random.give").getString();
                                 info = info.replace("<player>", entityiterator.getDisplayName().getString());
                                 final String _success = info;
@@ -294,8 +288,8 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            if ((entityiterator.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).orElseGet(CaerulaArborModVariables.PlayerVariables::new)).disoclusion > 0) {
-                                RemoveRandomOnRejectionProcedure.execute(entityiterator);
+                            if (PlayerRejections.hasActive(entityiterator)) {
+                                PlayerRejections.setRandom(entityiterator, false);
                                 info = Component.translatable("command.rejection.clear.random.remove").getString();
                                 info = info.replace("<player>", entityiterator.getDisplayName().getString());
                                 final String _success = info;
@@ -326,7 +320,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOnProcedure.execute(entityiterator, 0);
+                            PlayerRejections.set(entityiterator, Rejections.DISCONCENTRATION, true);
                             info = Component.translatable("command.rejection.set_disconcentration").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -352,7 +346,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOffProcedure.execute(entityiterator, 0);
+                            PlayerRejections.set(entityiterator, Rejections.DISCONCENTRATION, false);
                             info = Component.translatable("command.rejection.erace_disconcentration").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -378,7 +372,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOnProcedure.execute(entityiterator, 1);
+                            PlayerRejections.set(entityiterator, Rejections.HAEMOPHILIA, true);
                             info = Component.translatable("command.rejection.set_haemophilia").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -404,7 +398,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOffProcedure.execute(entityiterator, 1);
+                            PlayerRejections.set(entityiterator, Rejections.HAEMOPHILIA, false);
                             info = Component.translatable("command.rejection.erace_haemophilia").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -430,7 +424,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOnProcedure.execute(entityiterator, 2);
+                            PlayerRejections.set(entityiterator, Rejections.NEURODEGRESSION, true);
                             info = Component.translatable("command.rejection.set_neurodegression").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -456,7 +450,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOffProcedure.execute(entityiterator, 2);
+                            PlayerRejections.set(entityiterator, Rejections.NEURODEGRESSION, false);
                             info = Component.translatable("command.rejection.erace_neurodegression").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -482,7 +476,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOnProcedure.execute(entityiterator, 3);
+                            PlayerRejections.set(entityiterator, Rejections.FLESHDEFORMITY, true);
                             info = Component.translatable("command.rejection.set_deformity").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -508,7 +502,7 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOffProcedure.execute(entityiterator, 3);
+                            PlayerRejections.set(entityiterator, Rejections.FLESHDEFORMITY, false);
                             info = Component.translatable("command.rejection.erace_deformity").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -534,10 +528,10 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOnProcedure.execute(entityiterator, 0);
-                            SetRejectionOnProcedure.execute(entityiterator, 1);
-                            SetRejectionOnProcedure.execute(entityiterator, 2);
-                            SetRejectionOnProcedure.execute(entityiterator, 3);
+                            PlayerRejections.set(entityiterator, Rejections.DISCONCENTRATION, true);
+                            PlayerRejections.set(entityiterator, Rejections.HAEMOPHILIA, true);
+                            PlayerRejections.set(entityiterator, Rejections.NEURODEGRESSION, true);
+                            PlayerRejections.set(entityiterator, Rejections.FLESHDEFORMITY, true);
                             info = Component.translatable("command.rejection.set_all").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;
@@ -563,10 +557,10 @@ public class SetPlayerLifeCommand {
                     String info = "";
                     try {
                         for (Entity entityiterator : EntityArgument.getEntities(arguments, "name")) {
-                            SetRejectionOffProcedure.execute(entityiterator, 0);
-                            SetRejectionOffProcedure.execute(entityiterator, 1);
-                            SetRejectionOffProcedure.execute(entityiterator, 2);
-                            SetRejectionOffProcedure.execute(entityiterator, 3);
+                            PlayerRejections.set(entityiterator, Rejections.DISCONCENTRATION, false);
+                            PlayerRejections.set(entityiterator, Rejections.HAEMOPHILIA, false);
+                            PlayerRejections.set(entityiterator, Rejections.NEURODEGRESSION, false);
+                            PlayerRejections.set(entityiterator, Rejections.FLESHDEFORMITY, false);
                             info = Component.translatable("command.rejection.erace_all").getString();
                             info = info.replace("<player>", entityiterator.getDisplayName().getString());
                             final String _success = info;

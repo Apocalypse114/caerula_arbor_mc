@@ -97,7 +97,7 @@ public class MobHurtFuncEvents {
 			if (event instanceof LivingHurtEvent _hurt) {
 				_hurt.setAmount((float) (amount * 0.5));
 			}
-			DeductPlayerSanityProcedure.execute(entity, Math.min(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1, amount) * 7.5);
+			DeductPlayerSanityProcedure.execute(entity, Math.min(entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1, amount) * 0.375);
 		}
 	}
 

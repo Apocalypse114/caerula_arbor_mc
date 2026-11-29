@@ -1,46 +1,19 @@
 package net.apocalypse.careunite.core;
 
-import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.procedures.ChangePlayerLPOrShieldProcedure;
-import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
-import net.apocalypse.careunite.procedures.GiveLessArmorProcedure;
-import net.apocalypse.careunite.procedures.GrantRandomExistingRejectionProcedure;
-import net.apocalypse.careunite.procedures.IsRejectionOnProcedure;
-import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.procedures.ReducePlayerLightsProcedure;
-import net.apocalypse.careunite.procedures.RemoveRandomOnRejectionProcedure;
-import net.apocalypse.careunite.procedures.SetRejectionOffProcedure;
-import net.apocalypse.careunite.procedures.SetRejectionOnProcedure;
-import net.apocalypse.careunite.procedures.TransformIndexProcedure;
-import net.minecraft.world.entity.player.Player;
-import net.apocalypse.careunite.network.CaerulaArborModVariables;
-
-import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
-import net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure;
-import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
-import net.apocalypse.careunite.procedures.GiveLessArmorProcedure;
-import net.apocalypse.careunite.procedures.IsRejectionOnProcedure;
-import net.apocalypse.careunite.procedures.SetRejectionOnProcedure;
-import net.apocalypse.careunite.procedures.SetRejectionOffProcedure;
-import net.apocalypse.careunite.procedures.GrantRandomExistingRejectionProcedure;
-import net.apocalypse.careunite.procedures.RemoveRandomOnRejectionProcedure;
-import net.apocalypse.careunite.procedures.ChangePlayerLPOrShieldProcedure;
-import net.apocalypse.careunite.procedures.ReducePlayerLightsProcedure;
-import net.apocalypse.careunite.procedures.TransformIndexProcedure;
-import net.minecraft.world.entity.LivingEntity;
+import net.apocalypse.careunite.procedures.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.tags.TagKey;
-import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.ChatFormatting;
+import net.minecraft.world.level.block.Block;
 
 import java.util.function.Predicate;
 
@@ -66,7 +39,7 @@ public class CaerulaUtil {
 		}
 	}
 	public static void dealSanityInjury(LivingEntity living, double amount){
-		DeductPlayerSanityProcedure.execute(living, amount);
+		DeductPlayerSanityProcedure.execute(living, amount * 0.05);
 	}
 	public static void healSanityInjury(LivingEntity living, double amount){
 		net.apocalypse.careunite.procedures.RevivesPlayerSanityProcedure.execute(living, amount);
@@ -78,23 +51,19 @@ public class CaerulaUtil {
 	}
 
 	public static boolean hasRejection(Player player, Rejections rejection){
-		return IsRejectionOnProcedure.execute(player, rejection.index());
+		return PlayerRejections.has(player, rejection);
 	}
 
 	public static void setRejection(Player player, Rejections rejection, boolean on){
-		if(on){
-			SetRejectionOnProcedure.execute(player, rejection.index());
-		} else {
-			SetRejectionOffProcedure.execute(player, rejection.index());
-		}
+		PlayerRejections.set(player, rejection, on);
 	}
 
 	public static void giveRejectionWithoutRepetition(Player player){
-		GrantRandomExistingRejectionProcedure.execute(player);
+		PlayerRejections.setRandom(player, true);
 	}
 
 	public static void removeRejectionWithoutRepetition(Player player){
-		RemoveRandomOnRejectionProcedure.execute(player);
+		PlayerRejections.setRandom(player, false);
 	}
 
 	public static void addCustomOceanizationEntry(Predicate<LivingEntity> predicate, EntityType<?> result, float percentage){

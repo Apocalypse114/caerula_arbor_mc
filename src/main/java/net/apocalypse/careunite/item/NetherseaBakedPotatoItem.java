@@ -35,7 +35,7 @@ public class NetherseaBakedPotatoItem extends Item {
 		double z = entity.getZ();
         if (entity != null) {
             RevivesPlayerLightsProcedure.execute(entity, Mth.nextInt(RandomSource.create(), 1, 7));
-            DeductPlayerSanityProcedure.execute(entity, Mth.nextInt(RandomSource.create(), 2, 6));
+            DeductPlayerSanityProcedure.execute(entity, Mth.nextInt(RandomSource.create(), 2, 6) * 0.05);
         }
         return retval;
 	}

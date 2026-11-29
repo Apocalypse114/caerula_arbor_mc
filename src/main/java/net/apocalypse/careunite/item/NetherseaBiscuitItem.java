@@ -36,7 +36,7 @@ public class NetherseaBiscuitItem extends Item {
         if (entity != null) {
             if ((Entity) entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 640, 13, false, false));
-            DeductPlayerSanityProcedure.execute(entity, 50);
+            DeductPlayerSanityProcedure.execute(entity, 2.5);
         }
         return retval;
 	}

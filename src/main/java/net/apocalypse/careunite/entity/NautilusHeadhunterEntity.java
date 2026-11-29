@@ -287,7 +287,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             }
                             vehicle.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.IN_WALL), this),
                                     (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                            DeductPlayerSanityProcedure.execute(vehicle, 50);
+                            DeductPlayerSanityProcedure.execute(vehicle, 2.5);
                         }
                     } else {
                         if (!(enemy == null) && enemy.isAlive() && !(enemy instanceof Player)) {

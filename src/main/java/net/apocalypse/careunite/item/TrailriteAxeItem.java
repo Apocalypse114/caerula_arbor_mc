@@ -54,7 +54,7 @@ public class TrailriteAxeItem extends AxeItem {
                     }
                 }
             }
-            DeductPlayerSanityProcedure.execute(entity, 225);
+            DeductPlayerSanityProcedure.execute(entity, 11.25);
         }
         return retval;
 	}

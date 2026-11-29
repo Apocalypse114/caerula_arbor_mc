@@ -4,30 +4,19 @@
  */
 package net.apocalypse.careunite.init;
 
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.api.distmarker.Dist;
-
+import net.apocalypse.careunite.client.gui.*;
 import net.minecraft.client.gui.screens.MenuScreens;
-
-import net.apocalypse.careunite.client.gui.PlayerEvoScreen;
-import net.apocalypse.careunite.client.gui.InfoStrategySubsisScreen;
-import net.apocalypse.careunite.client.gui.InfoStrategyMigrationScreen;
-import net.apocalypse.careunite.client.gui.InfoStrategyGrowScreen;
-import net.apocalypse.careunite.client.gui.InfoStrategyBreedScreen;
-import net.apocalypse.careunite.client.gui.InfoStrategyAllScreen;
-import net.apocalypse.careunite.client.gui.EvoTreeScreen;
-import net.apocalypse.careunite.client.gui.EchoShowScreen;
-import net.apocalypse.careunite.client.gui.DisoclutionShowScreen;
-import net.apocalypse.careunite.client.gui.CentrifugerSelectScreen;
-import net.apocalypse.careunite.client.gui.CaerulaRecordGUIScreen;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class CaerulaArborModScreens {
 	@SubscribeEvent
 	public static void clientLoad(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
+			MenuScreens.register(CaerulaArborModMenus.COIN_OF_TRADE.get(), CoinOfTradeScreen::new);
 			MenuScreens.register(CaerulaArborModMenus.CAERULA_RECORD_GUI.get(), CaerulaRecordGUIScreen::new);
 			//MenuScreens.register(CaerulaArborModMenus.RELIC_SHOWCASE.get(), RelicShowcaseScreen::new);
 			MenuScreens.register(CaerulaArborModMenus.INFO_STRATEGY_SUBSIS.get(), InfoStrategySubsisScreen::new);

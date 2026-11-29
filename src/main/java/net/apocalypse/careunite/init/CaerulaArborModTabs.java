@@ -4,19 +4,17 @@
  */
 package net.apocalypse.careunite.init;
 
-import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.network.chat.Component;
-import net.minecraft.core.registries.Registries;
-
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class CaerulaArborModTabs {
@@ -225,8 +223,6 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.MUTAGENISIS_CAPSULE.get());
 				tabData.accept(CaerulaArborModItems.OCEANIZE_CATALYST.get());
 				tabData.accept(CaerulaArborModItems.COLOURFULL_JELLY.get());
-				tabData.accept(CaerulaArborModItems.TULIP_MEDCINE.get());
-				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
 				tabData.accept(CaerulaArborModItems.NURTURE_GENE_SET.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_NORMAL.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_UPGRADED.get());
@@ -275,6 +271,9 @@ public class CaerulaArborModTabs {
 				//tabData.accept(CaerulaArborModItems.ROYAL_FATE.get());
 				//tabData.accept(CaerulaArborModItems.CRIMSON_TREATY.get());
 				tabData.accept(CaerulaArborModItems.HAND_OF_BARREN.get());
+				tabData.accept(CaerulaArborModItems.PATHFINDER_FINS.get());
+				tabData.accept(CaerulaArborModItems.TULIP_MEDCINE.get());
+				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
 				//tabData.accept(CaerulaArborModItems.CANNED_CHERRY.get());
 				//tabData.accept(CaerulaArborModItems.COFFEE_CANDY.get());
 				//tabData.accept(CaerulaArborModItems.RAINBOW_CANDY.get());
@@ -323,6 +322,7 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.CHEMIST_WASHBASIN_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.SAINT_VALERIO_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.NOVICE_ALCHEMIST_SPAWN_EGG.get());
+				tabData.accept(CaerulaArborModItems.PATHFINDER_FINS_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.BONE_FISH_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.CHISELER_FISH_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.PREGNANT_FISH_SPAWN_EGG.get());

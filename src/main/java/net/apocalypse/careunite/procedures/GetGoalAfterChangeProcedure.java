@@ -1,17 +1,16 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.entity.*;
+import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
-
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Comparator;
 
@@ -37,40 +36,36 @@ public class GetGoalAfterChangeProcedure {
 			}.compareDistOf(x, y, z)).findFirst().orElse(null);
 		} else if (enemy instanceof MartusEntity livEnt7 && livEnt7.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
             Entity result;
-            if (entity == null) {
-                result = null;
+            Entity tgt_ent = null;
+            Entity tgt_blessed = null;
+            double max_h = 0;
+            double blesses_h = 0;
+            double d1 = 0;
+            max_h = 999;
+            blesses_h = 999;
+            for (Entity entityiterator : world.getEntities(entity, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
+                if (!(entityiterator instanceof Mob)) {
+                    continue;
+                }
+                if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                    continue;
+                }
+                if (entityiterator instanceof MartusEntity) {
+                    continue;
+                }
+                d1 = entity.distanceTo(entityiterator);
+                if (entityiterator.getPersistentData().getBoolean("blessed") && d1 < blesses_h) {
+                    blesses_h = d1;
+                    tgt_blessed = entityiterator;
+                } else if (d1 < max_h) {
+                    max_h = d1;
+                    tgt_ent = entityiterator;
+                }
+            }
+            if (!(tgt_blessed == null)) {
+                result = tgt_blessed;
             } else {
-                Entity tgt_ent = null;
-                Entity tgt_blessed = null;
-                double max_h = 0;
-                double blesses_h = 0;
-                double d1 = 0;
-                max_h = 999;
-                blesses_h = 999;
-                for (Entity entityiterator : world.getEntities(entity, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
-                    if (!(entityiterator instanceof Mob)) {
-                        continue;
-                    }
-                    if (!entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                        continue;
-                    }
-                    if (entityiterator instanceof MartusEntity) {
-                        continue;
-                    }
-                    d1 = entity.distanceTo(entityiterator);
-                    if (entityiterator.getPersistentData().getBoolean("blessed") && d1 < blesses_h) {
-                        blesses_h = d1;
-                        tgt_blessed = entityiterator;
-                    } else if (d1 < max_h) {
-                        max_h = d1;
-                        tgt_ent = entityiterator;
-                    }
-                }
-                if (!(tgt_blessed == null)) {
-                    result = tgt_blessed;
-                } else {
-                    result = tgt_ent;
-                }
+                result = tgt_ent;
             }
             other = result;
 		} else {
@@ -78,25 +73,23 @@ public class GetGoalAfterChangeProcedure {
                 LivingEntity _livEnt11 = (LivingEntity) enemy;
                 if (_livEnt11.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
                     Entity result = null;
-                    if (enemy != null) {
-                        Entity enemy1 = null;
-                        double minDist = 0;
-                        double d = 0;
-                        minDist = 999;
-                        for (Entity entityiterator : world.getEntities(enemy, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
-                            if (!(entityiterator instanceof LivingEntity)) {
-                                continue;
-                            }
-                            if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                d = enemy.distanceTo(entityiterator);
-                                if (d < minDist) {
-                                    minDist = d;
-                                    enemy1 = entityiterator;
-                                }
+                    Entity enemy1 = null;
+                    double minDist = 0;
+                    double d = 0;
+                    minDist = 999;
+                    for (Entity entityiterator : world.getEntities(enemy, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
+                        if (!(entityiterator instanceof LivingEntity)) {
+                            continue;
+                        }
+                        if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
+                            d = enemy.distanceTo(entityiterator);
+                            if (d < minDist) {
+                                minDist = d;
+                                enemy1 = entityiterator;
                             }
                         }
-                        result = enemy1;
                     }
+                    result = enemy1;
                     other = result;
                 }
             } else if (enemy instanceof OceanizedIllusionerEntity) {
@@ -125,10 +118,8 @@ public class GetGoalAfterChangeProcedure {
                 }.compareDistOf(x, y, z)).findFirst().orElse(null);
             } else if (enemy instanceof RaidSignEntity) {
                 Entity result = null;
-                if (enemy != null) {
-                    if (enemy instanceof RaidSignEntity sign) {
-                        result = sign.getARaider();
-                    }
+                if (enemy instanceof RaidSignEntity sign) {
+                    result = sign.getARaider();
                 }
                 other = result;
             }

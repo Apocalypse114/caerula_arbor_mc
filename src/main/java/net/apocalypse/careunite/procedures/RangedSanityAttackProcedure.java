@@ -95,7 +95,7 @@ public class RangedSanityAttackProcedure {
                         entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
                                 (float) atk);
                     }
-                    DeductPlayerSanityProcedure.execute(entityiterator, atk * 150);
+                    DeductPlayerSanityProcedure.execute(entityiterator, atk * 7.5);
                 }
             }
         }

@@ -21,7 +21,7 @@ public final class PlayerEvolution {
 
 	public static boolean canEvolve(Entity entity) {
 		return entity != null && variables(entity).can_player_evo
-				&& (variables(entity).disoclusion != 0 || variables(entity).player_oceanization > 2.9);
+				&& (PlayerRejections.hasState(entity) || variables(entity).player_oceanization > 2.9);
 	}
 
 	public static boolean isComplete(Entity entity) {

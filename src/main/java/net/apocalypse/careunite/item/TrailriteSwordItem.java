@@ -41,7 +41,7 @@ public class TrailriteSwordItem extends SwordItem {
         if (entity != null && sourceentity != null) {
             double absorp = 0;
             double rate = 0;
-            DeductPlayerSanityProcedure.execute(entity, 330);
+            DeductPlayerSanityProcedure.execute(entity, 16.5);
             if (!(entity instanceof Player)) {
                 if (Math.random() < 0.2 + itemstack.getEnchantmentLevel(Enchantments.MOB_LOOTING) * 0.02) {
                     rate = 0.025 + itemstack.getEnchantmentLevel(Enchantments.SHARPNESS) * 0.005;
@@ -85,8 +85,6 @@ public class TrailriteSwordItem extends SwordItem {
 	public void inventoryTick(ItemStack itemstack, Level world, Entity entity, int slot, boolean selected) {
 		super.inventoryTick(itemstack, world, entity, slot, selected);
 		if (selected) {
-            if (entity == null)
-                return;
             if (!(entity instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.ADD_REACH.get()))) {
                 if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
                     _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_REACH.get(), 20, 2, false, false));

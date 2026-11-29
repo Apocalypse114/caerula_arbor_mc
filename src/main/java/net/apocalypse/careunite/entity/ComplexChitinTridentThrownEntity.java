@@ -206,7 +206,7 @@ public class ComplexChitinTridentThrownEntity extends AbstractArrow {
                EnchantmentHelper.doPostHurtEffects(livingentity1, entity1);
                EnchantmentHelper.doPostDamageEffects((LivingEntity)entity1, livingentity1);
             }
-			DeductPlayerSanityProcedure.execute(entity, f * 12);
+			DeductPlayerSanityProcedure.execute(entity, f * 0.6);
             this.doPostHurtEffects(livingentity1);
          }
       }

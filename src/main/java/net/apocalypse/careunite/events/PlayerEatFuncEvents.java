@@ -3,9 +3,11 @@ package net.apocalypse.careunite.events;
 import com.susen36.babel.util.LifePointUtils;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
+import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.procedures.ChangePlayerLPOrShieldProcedure;
 import net.apocalypse.careunite.procedures.RevivesPlayerLightsProcedure;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +24,19 @@ public class PlayerEatFuncEvents {
 	@SubscribeEvent
 	public static void onUseItemFinish(LivingEntityUseItemEvent.Finish event) {
 		if (event != null && event.getEntity() != null) {
-			execute(event.getEntity(), event.getItem());
+			ItemStack used = event.getItem();
+			execute(event.getEntity(), used);
+			if (event.getEntity() instanceof ServerPlayer player && !player.getAbilities().instabuild
+					&& (used.is(CaerulaArborModItems.TULIP_MEDCINE.get()) || used.is(CaerulaArborModItems.OIL_AND_CREAM.get()))) {
+				ItemStack result = event.getResultStack();
+				ItemStack material = new ItemStack(used.is(CaerulaArborModItems.TULIP_MEDCINE.get())
+						? CaerulaArborModItems.OCEAN_PHLOEM.get() : CaerulaArborModItems.EMPTY_CAN.get());
+				if (result.isEmpty()) {
+					event.setResultStack(material);
+				} else if (result.is(used.getItem()) && result.getCount() < used.getCount()) {
+					player.getInventory().placeItemBackInInventory(material);
+				}
+			}
 		}
 	}
 

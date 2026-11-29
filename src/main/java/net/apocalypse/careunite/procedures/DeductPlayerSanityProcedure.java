@@ -2,8 +2,8 @@ package net.apocalypse.careunite.procedures;
 
 import com.susen36.babel.util.EPUtils;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 
 public class DeductPlayerSanityProcedure {

@@ -2,21 +2,20 @@
 package net.apocalypse.careunite.potion;
 
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffectCategory;
-import net.minecraft.world.effect.MobEffect;
-import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
-import net.minecraft.client.gui.GuiGraphics;
-
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class InstantSanityMobEffect extends MobEffect {
 	public InstantSanityMobEffect() {
@@ -39,7 +38,7 @@ public class InstantSanityMobEffect extends MobEffect {
         if (entity == null)
             return;
         if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:immue_to_inst_sanity")))) {
-            DeductPlayerSanityProcedure.execute(entity, 125 * ((double) amplifier + 1));
+            DeductPlayerSanityProcedure.execute(entity, 6.25 * ((double) amplifier + 1));
         }
     }
 
