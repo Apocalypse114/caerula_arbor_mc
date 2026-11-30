@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.PredatorAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.PredatorAbyssalEntity;
 import net.apocalypse.careunite.entity.model.PredatorAbyssalModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

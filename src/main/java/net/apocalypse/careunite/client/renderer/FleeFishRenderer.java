@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.FleeFishEntity;
+import net.apocalypse.careunite.entity.seaborn.FleeFishEntity;
 import net.apocalypse.careunite.entity.layer.FleeFishLayer;
 import net.apocalypse.careunite.entity.model.FleeFishModel;
 import net.minecraft.client.renderer.MultiBufferSource;

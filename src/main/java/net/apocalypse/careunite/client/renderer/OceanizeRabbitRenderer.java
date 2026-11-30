@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizeRabbitModel;
-import net.apocalypse.careunite.entity.OceanizeRabbitEntity;
+import net.apocalypse.careunite.entity.converted.OceanizeRabbitEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

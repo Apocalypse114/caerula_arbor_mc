@@ -1,8 +1,8 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.entity.ChiselerFishEntity;
-import net.apocalypse.careunite.entity.CreeperFishEntity;
-import net.apocalypse.careunite.entity.OceanizedHorseEntity;
+import net.apocalypse.careunite.entity.seaborn.ChiselerFishEntity;
+import net.apocalypse.careunite.entity.seaborn.CreeperFishEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedHorseEntity;
 import net.apocalypse.careunite.entity.ReaperFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;

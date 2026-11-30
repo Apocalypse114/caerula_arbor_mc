@@ -15,8 +15,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.entity.TombstoneUndertidesEntity;
 import net.apocalypse.careunite.entity.ReaperFishEntity;
-import net.apocalypse.careunite.entity.PunctureFishEntity;
-import net.apocalypse.careunite.entity.CreeperFishEntity;
+import net.apocalypse.careunite.entity.seaborn.PunctureFishEntity;
+import net.apocalypse.careunite.entity.seaborn.CreeperFishEntity;
 
 public class FishDropTombProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {

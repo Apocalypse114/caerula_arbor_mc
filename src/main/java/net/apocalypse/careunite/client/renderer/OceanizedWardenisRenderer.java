@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizedWardenisModel;
 import net.apocalypse.careunite.entity.layer.OceanizedWardenisLayer;
-import net.apocalypse.careunite.entity.OceanizedWardenisEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWardenisEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

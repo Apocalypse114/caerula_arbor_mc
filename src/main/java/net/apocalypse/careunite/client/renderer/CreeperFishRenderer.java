@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.CreeperFishModel;
 import net.apocalypse.careunite.entity.layer.CreeperFishLayer;
-import net.apocalypse.careunite.entity.CreeperFishEntity;
+import net.apocalypse.careunite.entity.seaborn.CreeperFishEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

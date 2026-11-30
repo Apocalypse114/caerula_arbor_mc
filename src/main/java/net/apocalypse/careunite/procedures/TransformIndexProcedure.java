@@ -48,7 +48,6 @@ import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.entity.TribunalHealerEntity;
-import net.apocalypse.careunite.entity.OceanizedLlamaEntity;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.core.Seaborn;
 import java.util.function.Predicate;

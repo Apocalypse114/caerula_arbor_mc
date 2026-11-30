@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanWitherSkeletonModel;
 import net.apocalypse.careunite.entity.layer.OceanWitherSkeletonLayer;
-import net.apocalypse.careunite.entity.OceanWitherSkeletonEntity;
+import net.apocalypse.careunite.entity.converted.OceanWitherSkeletonEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

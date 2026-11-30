@@ -3,7 +3,7 @@ package net.apocalypse.careunite.entity.tidelinked;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.IMCRSyncable;
-import net.apocalypse.careunite.entity.RunFishEntity;
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.procedures.FakingMobProcedure;

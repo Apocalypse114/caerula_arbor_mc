@@ -2,15 +2,14 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 
-import net.apocalypse.careunite.entity.OceanizedVindicatorEntity;
-import net.apocalypse.careunite.entity.OceanizedVillagerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedVindicatorEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedVillagerEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 public class IllagersDoHurtTargetProcedure {

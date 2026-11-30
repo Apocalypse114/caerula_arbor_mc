@@ -2,7 +2,7 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraft.world.entity.Entity;
 
-import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedEnderinaEntity;
 import net.minecraft.network.syncher.SynchedEntityData;
 
 public class IsEnderinaDurativeProcedure {

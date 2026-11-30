@@ -3,6 +3,7 @@ package net.apocalypse.careunite.entity;
 
 import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;

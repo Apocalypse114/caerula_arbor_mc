@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedPigEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedPigEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedPigLayer;
 import net.apocalypse.careunite.entity.model.OceanizedPigModel;
 import net.minecraft.client.renderer.MultiBufferSource;

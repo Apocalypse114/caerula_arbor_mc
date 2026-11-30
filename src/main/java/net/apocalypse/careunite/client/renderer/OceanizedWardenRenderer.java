@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedWardenEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWardenEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedWardenLayer;
 import net.apocalypse.careunite.entity.model.OceanizedWardenModel;
 import net.minecraft.client.renderer.MultiBufferSource;

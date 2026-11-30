@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.NucleicMaleficentEntity;
+import net.apocalypse.careunite.entity.seaborn.NucleicMaleficentEntity;
 import net.apocalypse.careunite.entity.layer.NucleicMaleficentLayer;
 import net.apocalypse.careunite.entity.model.NucleicMaleficentModel;
 import net.minecraft.client.renderer.MultiBufferSource;

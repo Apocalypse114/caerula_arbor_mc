@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.entity.OceanizedPolarBearEntity;
-import net.apocalypse.careunite.entity.OceanizedRavagerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedPolarBearEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedRavagerEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;

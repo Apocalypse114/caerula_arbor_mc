@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.UmbrellaAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.UmbrellaAbyssalEntity;
 
 public class UmbrellaAbyssalModel extends GeoModel<UmbrellaAbyssalEntity> {
 	@Override

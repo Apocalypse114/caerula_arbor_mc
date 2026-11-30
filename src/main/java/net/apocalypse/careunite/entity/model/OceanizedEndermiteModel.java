@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.OceanizedEndermiteEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedEndermiteEntity;
 
 public class OceanizedEndermiteModel extends GeoModel<OceanizedEndermiteEntity> {
 	@Override

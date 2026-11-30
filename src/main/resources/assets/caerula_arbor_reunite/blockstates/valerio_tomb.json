@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "caerula_arbor_reunite:block/valerio_tomb"
+    },
+    "facing=east": {
+      "model": "caerula_arbor_reunite:block/valerio_tomb",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "caerula_arbor_reunite:block/valerio_tomb",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "caerula_arbor_reunite:block/valerio_tomb",
+      "y": 270
+    }
+  }
+}

@@ -2,7 +2,7 @@ package net.apocalypse.careunite.events;
 
 import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.Echo;
-import net.apocalypse.careunite.entity.OceanizedLlamaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedLlamaEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;

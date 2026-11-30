@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizedIllusionerModel;
 import net.apocalypse.careunite.entity.layer.OceanizedIllusionerLayer;
-import net.apocalypse.careunite.entity.OceanizedIllusionerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedIllusionerEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

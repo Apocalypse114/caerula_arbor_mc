@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.BeeStingerEntity;
+import net.apocalypse.careunite.entity.projectile.BeeStingerEntity;
 import net.apocalypse.careunite.client.model.BeeStingerModel;
 
 import com.mojang.math.Axis;

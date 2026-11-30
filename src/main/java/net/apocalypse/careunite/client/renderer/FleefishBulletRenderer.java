@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.FleefishBulletEntity;
+import net.apocalypse.careunite.entity.projectile.FleefishBulletEntity;
 import net.apocalypse.careunite.client.model.FleeFishModel;
 
 import com.mojang.math.Axis;

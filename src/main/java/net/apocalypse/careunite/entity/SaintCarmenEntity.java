@@ -3,6 +3,7 @@ package net.apocalypse.careunite.entity;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
+import net.apocalypse.careunite.entity.projectile.CarmenBulletEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.procedures.IreneBurnBrandAroundProcedure;

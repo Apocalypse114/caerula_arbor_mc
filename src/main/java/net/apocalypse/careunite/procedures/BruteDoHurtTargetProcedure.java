@@ -11,8 +11,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.entity.OceanizedPiglinEntity;
-import net.apocalypse.careunite.entity.OceanizedHoglinEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedPiglinEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedHoglinEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 public class BruteDoHurtTargetProcedure {

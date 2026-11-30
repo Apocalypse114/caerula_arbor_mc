@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.SliderFishEntity;
+import net.apocalypse.careunite.entity.seaborn.SliderFishEntity;
 import net.apocalypse.careunite.entity.model.SliderFishModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

@@ -84,6 +84,8 @@
     "caerula_arbor_reunite:block_spear",
     "caerula_arbor_reunite:block_crown",
     "caerula_arbor_reunite:kings_armor",
-    "caerula_arbor_reunite:emergency_light"
+    "caerula_arbor_reunite:emergency_light",
+    "caerula_arbor_reunite:inquisition_tomb",
+    "caerula_arbor_reunite:valerio_tomb"
   ]
 }

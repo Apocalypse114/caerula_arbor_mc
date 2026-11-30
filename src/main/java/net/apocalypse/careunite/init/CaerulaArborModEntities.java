@@ -6,6 +6,11 @@ package net.apocalypse.careunite.init;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.*;
+import net.apocalypse.careunite.entity.converted.*;
+import net.apocalypse.careunite.entity.projectile.*;
+import net.apocalypse.careunite.entity.seaborn.*;
+import net.apocalypse.careunite.entity.technical.BeaconSelectorEntity;
+import net.apocalypse.careunite.entity.technical.BeaconSignEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedArchonEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedImmortalEntity;
@@ -740,6 +745,10 @@ public class CaerulaArborModEntities {
 					.sized(0.6f, 0.8f));
 	public static final RegistryObject<EntityType<InquisitionFireEntity>> INQUISITION_FIRE = register("inquisition_fire", EntityType.Builder.<InquisitionFireEntity>of(InquisitionFireEntity::new, MobCategory.MISC)
 			.setCustomClientFactory(InquisitionFireEntity::new).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(4f, 0.5f));
+
+	public static final RegistryObject<EntityType<IsharmlaSignEntity>> ISHARMLA_SIGN = register("isharmla_sign",
+			EntityType.Builder.<IsharmlaSignEntity>of(IsharmlaSignEntity::new, MobCategory.MISC).setCustomClientFactory(IsharmlaSignEntity::new).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
+
 
 	// Start of user code block custom entities
 	// End of user code block custom entities

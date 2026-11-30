@@ -1,8 +1,8 @@
 
 package net.apocalypse.careunite.potion;
 
-import net.apocalypse.careunite.entity.GuideAbyssalEntity;
-import net.apocalypse.careunite.entity.OceanizedHorseEntity;
+import net.apocalypse.careunite.entity.seaborn.GuideAbyssalEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedHorseEntity;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.ModGriefSettingsProcedure;

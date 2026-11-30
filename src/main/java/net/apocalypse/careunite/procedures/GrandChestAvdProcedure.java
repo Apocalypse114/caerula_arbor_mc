@@ -16,7 +16,7 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.advancements.Advancement;
 
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
-import net.apocalypse.careunite.entity.ChestFishEntity;
+import net.apocalypse.careunite.entity.seaborn.ChestFishEntity;
 
 public class GrandChestAvdProcedure {
 	public static void execute(LevelAccessor world, Entity entity, Entity sourceentity) {

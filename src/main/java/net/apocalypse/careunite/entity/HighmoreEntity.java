@@ -2,6 +2,8 @@
 package net.apocalypse.careunite.entity;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.projectile.HighmoreShootEntity;
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModSounds;

@@ -16,7 +16,7 @@ import net.minecraft.core.registries.Registries;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.entity.DivicellularGoEntity;
-import net.apocalypse.careunite.entity.AccumulatorProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.AccumulatorProkaryoteEntity;
 
 import javax.annotation.Nullable;
 

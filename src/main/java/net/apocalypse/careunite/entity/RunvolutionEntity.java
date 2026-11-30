@@ -2,6 +2,7 @@
 package net.apocalypse.careunite.entity;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.*;
 import net.apocalypse.careunite.procedures.DedonateTrialProcedure;
 import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;

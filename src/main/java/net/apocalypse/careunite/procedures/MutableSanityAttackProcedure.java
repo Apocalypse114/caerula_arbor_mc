@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.entity.CreeperFishEntity;
+import net.apocalypse.careunite.entity.seaborn.CreeperFishEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

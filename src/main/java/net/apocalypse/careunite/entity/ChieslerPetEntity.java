@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.entity.projectile.FishShootEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.*;
 import net.minecraft.core.BlockPos;

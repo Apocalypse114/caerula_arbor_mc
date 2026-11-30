@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.entity.OceanIllusionEntity;
+import net.apocalypse.careunite.entity.converted.OceanIllusionEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

@@ -1,6 +1,7 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.entity.*;
+import net.apocalypse.careunite.entity.converted.*;
 import net.apocalypse.careunite.entity.tidelinked.AbstractTidelinkedEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;

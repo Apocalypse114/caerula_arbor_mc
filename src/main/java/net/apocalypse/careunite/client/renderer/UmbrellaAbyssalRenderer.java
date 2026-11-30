@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.UmbrellaAbyssalModel;
-import net.apocalypse.careunite.entity.UmbrellaAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.UmbrellaAbyssalEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

@@ -2,7 +2,7 @@ package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.EnemyTargets;
-import net.apocalypse.careunite.entity.CreeperFishEntity;
+import net.apocalypse.careunite.entity.seaborn.CreeperFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;

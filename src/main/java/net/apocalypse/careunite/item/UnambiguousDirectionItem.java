@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.item;
 
-import net.apocalypse.careunite.entity.AnchorFlyEntity;
+import net.apocalypse.careunite.entity.projectile.AnchorFlyEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.client.Minecraft;

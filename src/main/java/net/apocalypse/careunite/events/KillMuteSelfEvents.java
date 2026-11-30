@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.damagesource.DamageSource;
 
-import net.apocalypse.careunite.entity.BaselayerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.BaselayerAbyssalEntity;
 
 @Mod.EventBusSubscriber
 public class KillMuteSelfEvents {

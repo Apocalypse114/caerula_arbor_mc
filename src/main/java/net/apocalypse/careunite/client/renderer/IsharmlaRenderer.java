@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.apocalypse.careunite.entity.IsharmlaEntity;
 import net.apocalypse.careunite.entity.layer.IsharmlaLayer;
 import net.apocalypse.careunite.entity.model.IsharmlaModel;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -28,10 +29,22 @@ public class IsharmlaRenderer extends GeoEntityRenderer<IsharmlaEntity> {
     public void render(
             IsharmlaEntity entity, float entityYaw, float partialTick,
             PoseStack poseStack, MultiBufferSource bufferSource, int packedLight
-    ) {
+    ){
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
+        float t = entity.tickSinceTexiao() + partialTick;
+        if (t <= 15){
+            float h = (t <= 10 ? t * 0.1f: (15 - t) * 0.2f) * 6f;
+            float w = (t <= 10 ? 3: (15 - t) * 0.6f);
+            renderTexiao(poseStack, bufferSource, w, h);
+        }
+    }
 
-        //ThirsterRenderer.renderPrism(entity, partialTick, poseStack, bufferSource, LightTexture.FULL_BRIGHT);
+    public void renderTexiao(PoseStack poseStack, MultiBufferSource bufferSource, float w, float h){
+        //12E0FF
+        ThirsterRenderer.renderPrism(poseStack, bufferSource,
+                w, h,
+                0.75f, 0.33f,
+                (float)0x12/255f, (float)0xe0/255f, (float)0xff/255f, LightTexture.FULL_BRIGHT, 0);
     }
 
     @Override

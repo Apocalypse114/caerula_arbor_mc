@@ -8,7 +8,7 @@ import net.apocalypse.careunite.core.PlayerEvolution;
 import net.apocalypse.careunite.core.SpecialEvolution;
 import net.apocalypse.careunite.core.WorldEvolution;
 import com.susen36.babel.util.LifePointUtils;
-import net.apocalypse.careunite.entity.CaerulaOffspringEntity;
+import net.apocalypse.careunite.entity.seaborn.CaerulaOffspringEntity;
 import net.apocalypse.careunite.entity.IzumikOffspringEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.procedures.*;

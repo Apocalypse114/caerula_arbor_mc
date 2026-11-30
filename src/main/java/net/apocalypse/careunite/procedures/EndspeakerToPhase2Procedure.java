@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.core.EnemyTargets;
-import net.apocalypse.careunite.entity.*;
+import net.apocalypse.careunite.entity.seaborn.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;

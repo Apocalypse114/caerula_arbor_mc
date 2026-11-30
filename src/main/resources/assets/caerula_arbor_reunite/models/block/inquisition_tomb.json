@@ -1,0 +1,12 @@
+{
+  "parent": "caerula_arbor_reunite:custom/valerio_tomb",
+  "textures": {
+    "all": "caerula_arbor_reunite:block/valerio_tomb",
+    "particle": "caerula_arbor_reunite:block/valerio_tomb",
+    "side": "minecraft:block/podzol_side",
+    "top": "minecraft:block/podzol_top",
+    "tulip": "minecraft:block/white_tulip",
+    "stone": "caerula_arbor_reunite:block/valerio_tomb"
+  },
+  "render_type": "cutout"
+}

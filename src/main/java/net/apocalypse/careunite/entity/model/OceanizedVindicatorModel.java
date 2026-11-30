@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.OceanizedVindicatorEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedVindicatorEntity;
 
 public class OceanizedVindicatorModel extends GeoModel<OceanizedVindicatorEntity> {
 	@Override

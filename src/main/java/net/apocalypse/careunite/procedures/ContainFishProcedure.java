@@ -10,12 +10,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.InteractionResult;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.entity.SliderFishEntity;
-import net.apocalypse.careunite.entity.RunFishEntity;
-import net.apocalypse.careunite.entity.FloaterProkaryoteEntity;
-import net.apocalypse.careunite.entity.CollectorProkaryoteEntity;
-import net.apocalypse.careunite.entity.ChiselerFishEntity;
-import net.apocalypse.careunite.entity.BoneFishEntity;
+import net.apocalypse.careunite.entity.seaborn.SliderFishEntity;
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
+import net.apocalypse.careunite.entity.seaborn.FloaterProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.CollectorProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.ChiselerFishEntity;
+import net.apocalypse.careunite.entity.seaborn.BoneFishEntity;
 
 public class ContainFishProcedure {
 	public static InteractionResult execute(Entity entity, Entity sourceentity) {

@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.PregnantFishEntity;
+import net.apocalypse.careunite.entity.seaborn.PregnantFishEntity;
 import net.apocalypse.careunite.entity.layer.PregnantFishLayer;
 import net.apocalypse.careunite.entity.model.PregnantFishModel;
 import net.minecraft.client.renderer.MultiBufferSource;

@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.OceanizedShulkerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedShulkerEntity;
 import net.minecraft.core.Direction;
 
 public class OceanizedShulkerModel extends GeoModel<OceanizedShulkerEntity> {

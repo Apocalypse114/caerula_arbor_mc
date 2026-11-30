@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedPillagerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedPillagerEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedPillagerLayer;
 import net.apocalypse.careunite.entity.model.OceanizedPillagerModel;
 import net.minecraft.client.renderer.MultiBufferSource;

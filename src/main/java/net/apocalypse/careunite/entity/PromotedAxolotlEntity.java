@@ -3,6 +3,7 @@ package net.apocalypse.careunite.entity;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.entity.seaborn.ApostleProkaryoteEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;

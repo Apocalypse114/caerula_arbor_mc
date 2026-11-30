@@ -2,6 +2,7 @@
 package net.apocalypse.careunite.entity;
 
 import com.susen36.babel.init.BabelAttributes;
+import com.susen36.babel.util.EPUtils;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.core.EnemyTargets;
@@ -18,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -48,8 +50,10 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
@@ -94,6 +98,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			res[i] = so.nextFloat() * 360;
 		}
 		return res;
+	}
+
+	public void spawnedFromInjection(BlockState state, Player pPlayer){
+		pPlayer.displayClientMessage(Component.translatable("entity.caerula_arbor_reunite.saint_valerio.spawn"), false);
 	}
 
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.PROGRESS);
@@ -306,20 +314,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		CaerulaArborMod.queueServerWork(12, ()->{
 			if (!this.isStunned() && !this.isDeadOrDying())
 				pEntity.invulnerableTime = 0;
-				if (this.level() instanceof ServerLevel _level)
-					_level.sendParticles(CaerulaArborModParticleTypes.PRESAINT_HIT.get(),
-						pEntity.getX(), (pEntity.getY() + pEntity.getBbHeight() * 0.5), pEntity.getZ(), 1, 0.2, 0.2, 0.2, 0);
-				if (this.getPhase() > 0){
-					AttributeInstance inst = this.getAttribute(Attributes.ATTACK_DAMAGE);
-					float amt = inst == null ? 7: (float)inst.getValue();
-					if (pEntity.hurt(new DamageSource(
-							this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-								.getHolderOrThrow(key), this), amt)){
-						if (!DealZhixuBurnProcedure.execute(pEntity, amt * 20)) doElementalBurn(this.level(), pEntity, 60);
-					}
-				} else super.doHurtTarget(pEntity);
-				this.level().playSound(null, this.blockPosition(), CaerulaArborModSounds.VALERIO_HIT.get(), SoundSource.NEUTRAL, 1.25f,
-					Mth.nextFloat(this.getRandom(), 0.9f, 1.1f));
+			if (this.level() instanceof ServerLevel _level)
+				_level.sendParticles(CaerulaArborModParticleTypes.PRESAINT_HIT.get(),
+					pEntity.getX(), (pEntity.getY() + pEntity.getBbHeight() * 0.5), pEntity.getZ(), 1, 0.2, 0.2, 0.2, 0);
+			if (this.getPhase() > 0){
+				AttributeInstance inst = this.getAttribute(Attributes.ATTACK_DAMAGE);
+				float amt = inst == null ? 7: (float)inst.getValue();
+				if (pEntity instanceof LivingEntity living && pEntity.hurt(new DamageSource(
+						this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+							.getHolderOrThrow(key), this), amt)){
+					EPUtils.causeBurnInjury(living, 3);
+				}
+			} else super.doHurtTarget(pEntity);
+			this.level().playSound(null, this.blockPosition(), CaerulaArborModSounds.VALERIO_HIT.get(), SoundSource.NEUTRAL, 1.25f,
+				Mth.nextFloat(this.getRandom(), 0.9f, 1.1f));
 			}
 		);
 		return true;
@@ -413,6 +421,46 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			this.entityData.set(DATA_REVIVE_T, compound.getInt("DataREVIVE_T"));
 	}
 
+	public static void deployUnquenchableFire(Level world, Entity owner, Entity entityiterator){
+		if (world instanceof ServerLevel _level) {
+			Entity entityToSpawn = CaerulaArborModEntities.UNQUENCHABLE_FIRE.get().create(_level);
+			if (entityToSpawn instanceof UnquenchableFireEntity fff) {
+				fff.setLinked(entityiterator);
+				fff.setOwner(owner);
+				fff.setPos(entityiterator.position());
+				_level.addFreshEntity(fff);
+			}
+		}
+	}
+	public static void deployInquisitionFire(Level world, Entity owner, Entity entityiterator){
+		deployInquisitionFire(world, owner, entityiterator, 10);
+	}
+	public static void deployInquisitionFire(Level world, Entity owner, Entity entityiterator, int age){
+		if (world instanceof ServerLevel _level) {
+			Entity entityToSpawn = CaerulaArborModEntities.INQUISITION_FIRE.get().spawn(_level, entityiterator.blockPosition(), MobSpawnType.MOB_SUMMONED);
+			if (entityToSpawn instanceof InquisitionFireEntity fff) {
+				fff.setAge(10);
+				fff.setOwner(owner);
+			}
+		}
+	}
+	public static int valerioDoShootSkill(Level world, int limit, Vec3 pos, Entity me){
+		int num = 0;
+		List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(pos, pos).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(pos))).toList();
+		for (Entity entityiterator : _entfound) {
+			if (EnemyTargets.forAlchemy(entityiterator, me)) {
+				num++;
+				if (entityiterator != null) {
+					deployUnquenchableFire(me.level(), me, entityiterator);
+				}
+				if (num >= limit) {
+					break;
+				}
+			}
+		}
+		return num;
+	}
+
 	@Override
 	public void baseTick() {
 		super.baseTick();
@@ -439,7 +487,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     bshd = GetBaseHeldProcedure.execute(this, false, 0);
                     if (tickCount % 5 == 0) {
                         if (bshd > 0) {
-                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
+                            LivingEntity _entity = this;
+                            if (!_entity.level().isClientSide())
                                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (bshd * 3 - 1), false, false));
                         }
                     }
@@ -482,11 +531,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             final Vec3 _center = new Vec3(x, y, z);
                             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * burnRange) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                             for (Entity entityiterator : _entfound) {
-                                if (EnemyTargets.forAlchemy(entityiterator, this)) {
+                                if (entityiterator instanceof LivingEntity living && EnemyTargets.forAlchemy(entityiterator, this)) {
                                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC)), (float) atk);
-                                    if (!DealZhixuBurnProcedure.execute(entityiterator, 50)) {
-                                        doElementalBurn(world, entityiterator, 35);
-                                    }
+                                    EPUtils.causeBurnInjury(living, 2);
                                 }
                             }
                         }
@@ -555,28 +602,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             }
                         }
                         if (skillShootT == 72) {
-                            double num = 0;
-                            final Vec3 _center = new Vec3(x, y, z);
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (EnemyTargets.forAlchemy(entityiterator, this)) {
-                                    num++;
-                                    if (entityiterator != null) {
-                                        if (world instanceof ServerLevel _level) {
-                                            Entity entityToSpawn = CaerulaArborModEntities.UNQUENCHABLE_FIRE.get().create(_level);
-                                            if (entityToSpawn instanceof UnquenchableFireEntity fff) {
-                                                fff.setLinked(entityiterator);
-                                                fff.setOwner(this);
-                                                fff.setPos(entityiterator.position());
-                                                _level.addFreshEntity(fff);
-                                            }
-                                        }
-                                    }
-                                    if (num >= 3 + 3 * PHASE) {
-                                        break;
-                                    }
-                                }
-                            }
+                            valerioDoShootSkill(this.level(), (int)(3 + 3 * PHASE), this.position(), this);
                         }
                         mayRelease = false;
                     } else if (atkAnim <= 0) {
@@ -615,13 +641,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 if (EnemyTargets.forAlchemy(entityiterator, this)) {
                                     if ((entityiterator instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= 0 && !entityiterator.getPersistentData().getBoolean("valerioPunished")) {
                                         entityiterator.getPersistentData().putBoolean("valerioPunished", true);
-                                        if (world instanceof ServerLevel _level) {
-                                            Entity entityToSpawn = CaerulaArborModEntities.INQUISITION_FIRE.get().spawn(_level, BlockPos.containing(entityiterator.getX(), entityiterator.getY(), entityiterator.getZ()), MobSpawnType.MOB_SUMMONED);
-                                            if (entityToSpawn instanceof InquisitionFireEntity fff) {
-                                                fff.setAge((int) (double) 10);
-                                                fff.setOwner(this);
-                                            }
-                                        }
+                                        deployInquisitionFire(this.level(), this, entityiterator);
                                         num++;
                                     }
                                 }

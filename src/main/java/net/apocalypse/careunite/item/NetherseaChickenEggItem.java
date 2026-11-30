@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.item;
 
-import net.apocalypse.careunite.entity.OceanizedChickenEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedChickenEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.BishopFishEntity;
+import net.apocalypse.careunite.entity.seaborn.BishopFishEntity;
 
 public class BishopFishModel extends GeoModel<BishopFishEntity> {
 	@Override

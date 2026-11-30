@@ -20,10 +20,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.core.BlockPos;
 
-import net.apocalypse.careunite.entity.OceanizedSpiderEntity;
-import net.apocalypse.careunite.entity.OceanizedRavagerEntity;
-import net.apocalypse.careunite.entity.OceanizedPolarBearEntity;
-import net.apocalypse.careunite.entity.OceanizedCatEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedSpiderEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedRavagerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedPolarBearEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedCatEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 import java.util.Comparator;

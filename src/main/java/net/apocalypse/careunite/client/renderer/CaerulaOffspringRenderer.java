@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.CaerulaOffspringEntity;
+import net.apocalypse.careunite.entity.seaborn.CaerulaOffspringEntity;
 import net.apocalypse.careunite.entity.layer.CaerulaOffspringLayer;
 import net.apocalypse.careunite.entity.model.CaerulaOffspringModel;
 import net.minecraft.client.renderer.MultiBufferSource;

@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.SplasherAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.SplasherAbyssalEntity;
 
 public class SplasherAbyssalModel extends GeoModel<SplasherAbyssalEntity> {
 	@Override

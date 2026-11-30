@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
-import net.apocalypse.careunite.entity.OceanizedRavagerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedRavagerEntity;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Entity;

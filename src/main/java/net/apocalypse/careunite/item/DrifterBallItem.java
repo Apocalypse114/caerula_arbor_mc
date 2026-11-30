@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.item;
 
-import net.apocalypse.careunite.entity.FleefishBulletEntity;
+import net.apocalypse.careunite.entity.projectile.FleefishBulletEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

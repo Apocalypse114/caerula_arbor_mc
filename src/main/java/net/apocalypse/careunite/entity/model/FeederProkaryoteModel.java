@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.FeederProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.FeederProkaryoteEntity;
 
 public class FeederProkaryoteModel extends GeoModel<FeederProkaryoteEntity> {
 	@Override

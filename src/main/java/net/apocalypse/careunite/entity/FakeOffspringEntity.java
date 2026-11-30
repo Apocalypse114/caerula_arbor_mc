@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

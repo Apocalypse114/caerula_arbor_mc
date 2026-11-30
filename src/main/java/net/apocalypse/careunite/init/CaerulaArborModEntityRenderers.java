@@ -216,5 +216,7 @@ public class CaerulaArborModEntityRenderers {
 		event.registerEntityRenderer(CaerulaArborModEntities.SAINT_VALERIO.get(), SaintValerioRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.UNQUENCHABLE_FIRE.get(), UnquenchableFireRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.INQUISITION_FIRE.get(), InquisitionFireRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.ISHARMLA_SIGN.get(), IsharmlaSignRenderer::new);
+
 	}
 }

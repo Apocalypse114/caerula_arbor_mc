@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizedSheepModel;
-import net.apocalypse.careunite.entity.OceanizedSheepEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedSheepEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

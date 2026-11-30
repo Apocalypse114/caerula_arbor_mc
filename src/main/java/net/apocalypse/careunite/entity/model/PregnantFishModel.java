@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.PregnantFishEntity;
+import net.apocalypse.careunite.entity.seaborn.PregnantFishEntity;
 
 public class PregnantFishModel extends GeoModel<PregnantFishEntity> {
 	@Override

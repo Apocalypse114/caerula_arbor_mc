@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.entity.OceanizedWitherEntity;
-import net.apocalypse.careunite.entity.OceannizedWitheriaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWitherEntity;
+import net.apocalypse.careunite.entity.converted.OceannizedWitheriaEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;

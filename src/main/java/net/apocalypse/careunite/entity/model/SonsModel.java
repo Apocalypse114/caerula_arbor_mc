@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.SonsEntity;
+import net.apocalypse.careunite.entity.seaborn.SonsEntity;
 
 public class SonsModel extends GeoModel<SonsEntity> {
 	@Override

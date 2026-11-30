@@ -1,0 +1,8 @@
+{
+  "parent": "caerula_arbor_reunite:custom/valerio_sword",
+  "textures": {
+    "sword": "caerula_arbor_reunite:block/vakerio_sword",
+    "fire": "caerula_arbor_reunite:block/valerio_sword_fire",
+    "particle": "caerula_arbor_reunite:item/vakerio_sword"
+  }
+}

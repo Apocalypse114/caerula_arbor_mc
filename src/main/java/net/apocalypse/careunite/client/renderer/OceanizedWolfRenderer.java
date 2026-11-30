@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedWolfEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWolfEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedWolfLayer;
 import net.apocalypse.careunite.entity.model.OceanizedWolfModel;
 import net.minecraft.client.renderer.MultiBufferSource;

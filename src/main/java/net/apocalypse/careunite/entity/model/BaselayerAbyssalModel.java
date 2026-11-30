@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.BaselayerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.BaselayerAbyssalEntity;
 
 public class BaselayerAbyssalModel extends GeoModel<BaselayerAbyssalEntity> {
 	@Override

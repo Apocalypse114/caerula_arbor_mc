@@ -11,8 +11,8 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 
-import net.apocalypse.careunite.entity.OceannizedWitheriaEntity;
-import net.apocalypse.careunite.entity.OceanizedWitherEntity;
+import net.apocalypse.careunite.entity.converted.OceannizedWitheriaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWitherEntity;
 
 import javax.annotation.Nullable;
 

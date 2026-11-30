@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedVexEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedVexEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedVexLayer;
 import net.apocalypse.careunite.entity.model.OceanizedVexModel;
 import net.minecraft.client.renderer.MultiBufferSource;

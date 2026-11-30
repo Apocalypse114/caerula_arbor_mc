@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.ApostleProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.ApostleProkaryoteEntity;
 
 public class ApostleProkaryoteModel extends GeoModel<ApostleProkaryoteEntity> {
 	@Override

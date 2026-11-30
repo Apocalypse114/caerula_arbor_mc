@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import net.apocalypse.careunite.entity.BishopFishEntity;
+import net.apocalypse.careunite.entity.seaborn.BishopFishEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;

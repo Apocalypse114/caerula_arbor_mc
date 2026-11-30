@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.GuideAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.GuideAbyssalEntity;
 
 public class GuideAbyssalModel extends GeoModel<GuideAbyssalEntity> {
 	@Override

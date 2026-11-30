@@ -7,7 +7,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.entity.OceanizedWardenisEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWardenisEntity;
 
 public class InitWardenProcedure {
 	public static void execute(Entity entity) {

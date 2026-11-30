@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.PunctureFishEntity;
+import net.apocalypse.careunite.entity.seaborn.PunctureFishEntity;
 
 public class PunctureFishModel extends GeoModel<PunctureFishEntity> {
 	@Override

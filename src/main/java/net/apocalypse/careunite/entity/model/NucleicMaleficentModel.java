@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.NucleicMaleficentEntity;
+import net.apocalypse.careunite.entity.seaborn.NucleicMaleficentEntity;
 
 public class NucleicMaleficentModel extends GeoModel<NucleicMaleficentEntity> {
 	@Override

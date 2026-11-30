@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.OceanizedBeeEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedBeeEntity;
 import software.bernie.geckolib.core.animation.AnimationState;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.core.animatable.model.CoreGeoBone;

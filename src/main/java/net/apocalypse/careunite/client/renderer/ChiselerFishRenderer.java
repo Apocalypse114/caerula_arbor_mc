@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.ChiselerFishModel;
-import net.apocalypse.careunite.entity.ChiselerFishEntity;
+import net.apocalypse.careunite.entity.seaborn.ChiselerFishEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

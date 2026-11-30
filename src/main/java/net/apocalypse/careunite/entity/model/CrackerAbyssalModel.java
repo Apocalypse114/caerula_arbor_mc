@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.CrackerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.CrackerAbyssalEntity;
 
 public class CrackerAbyssalModel extends GeoModel<CrackerAbyssalEntity> {
 	@Override

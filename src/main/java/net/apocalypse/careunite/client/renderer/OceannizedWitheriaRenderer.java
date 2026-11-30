@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceannizedWitheriaModel;
 import net.apocalypse.careunite.entity.layer.OceannizedWitheriaLayer;
-import net.apocalypse.careunite.entity.OceannizedWitheriaEntity;
+import net.apocalypse.careunite.entity.converted.OceannizedWitheriaEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

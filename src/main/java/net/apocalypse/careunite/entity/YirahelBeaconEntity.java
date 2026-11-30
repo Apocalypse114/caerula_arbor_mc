@@ -4,6 +4,7 @@ package net.apocalypse.careunite.entity;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.core.EnemyTargets;
+import net.apocalypse.careunite.entity.technical.BeaconSelectorEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;

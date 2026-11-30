@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.potion;
 
-import net.apocalypse.careunite.entity.OceanizedCowEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedCowEntity;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.ModGriefSettingsProcedure;

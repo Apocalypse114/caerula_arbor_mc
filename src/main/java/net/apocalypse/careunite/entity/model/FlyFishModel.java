@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.FlyFishEntity;
+import net.apocalypse.careunite.entity.seaborn.FlyFishEntity;
 
 public class FlyFishModel extends GeoModel<FlyFishEntity> {
 	@Override

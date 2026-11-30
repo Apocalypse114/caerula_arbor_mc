@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.CrackerAbyssalModel;
-import net.apocalypse.careunite.entity.CrackerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.CrackerAbyssalEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

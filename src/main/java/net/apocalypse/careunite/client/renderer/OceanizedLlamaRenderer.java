@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedLlamaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedLlamaEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedLlamaLayer;
 import net.apocalypse.careunite.entity.model.OceanizedLlamaModel;
 import net.minecraft.client.renderer.MultiBufferSource;

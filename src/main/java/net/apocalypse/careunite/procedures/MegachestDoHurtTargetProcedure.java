@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.registries.Registries;
 
-import net.apocalypse.careunite.entity.ChestFishEntity;
+import net.apocalypse.careunite.entity.seaborn.ChestFishEntity;
 import net.apocalypse.careunite.CaerulaArborMod;
 
 public class MegachestDoHurtTargetProcedure {

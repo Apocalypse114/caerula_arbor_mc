@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.ApostleProkaryoteModel;
 import net.apocalypse.careunite.entity.layer.ApostleProkaryoteLayer;
-import net.apocalypse.careunite.entity.ApostleProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.ApostleProkaryoteEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

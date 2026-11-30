@@ -1,8 +1,8 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.entity.CrackerAbyssalEntity;
-import net.apocalypse.careunite.entity.GuideAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.CrackerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.GuideAbyssalEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

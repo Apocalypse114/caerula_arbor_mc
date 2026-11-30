@@ -2,8 +2,8 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraft.world.entity.Entity;
 
-import net.apocalypse.careunite.entity.OceannizedWitheriaEntity;
-import net.apocalypse.careunite.entity.OceanizedWitherEntity;
+import net.apocalypse.careunite.entity.converted.OceannizedWitheriaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWitherEntity;
 
 public class IsWitherDurativeProcedure {
 	public static boolean execute(Entity entity) {

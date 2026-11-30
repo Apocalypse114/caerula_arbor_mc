@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.ShooterFishEntity;
+import net.apocalypse.careunite.entity.seaborn.ShooterFishEntity;
 import net.apocalypse.careunite.entity.model.ShooterFishModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

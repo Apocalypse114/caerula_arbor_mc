@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.item.extension;
 
-import net.apocalypse.careunite.entity.FleefishBulletEntity;
+import net.apocalypse.careunite.entity.projectile.FleefishBulletEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.minecraft.core.BlockSource;

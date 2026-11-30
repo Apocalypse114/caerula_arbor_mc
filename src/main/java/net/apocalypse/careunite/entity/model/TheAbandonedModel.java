@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.TheAbandonedEntity;
+import net.apocalypse.careunite.entity.seaborn.TheAbandonedEntity;
 
 public class TheAbandonedModel extends GeoModel<TheAbandonedEntity> {
 	@Override

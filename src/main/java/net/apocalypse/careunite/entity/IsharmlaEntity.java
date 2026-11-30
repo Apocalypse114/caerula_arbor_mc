@@ -81,6 +81,7 @@ public class IsharmlaEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_RECORDED_HEALTH = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_ABSORPTION = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_HEAL_P = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> DATA_TEXIAO = SynchedEntityData.defineId(IsharmlaEntity.class, EntityDataSerializers.INT);
 	private boolean IS_ANGERED;
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
@@ -118,6 +119,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.entityData.define(DATA_RECORDED_HEALTH, 1000);
 		this.entityData.define(DATA_ABSORPTION, 60);
 		this.entityData.define(DATA_HEAL_P, 60);
+		this.entityData.define(DATA_TEXIAO, -999);
 	}
 
 	public void setTexture(String texture) {
@@ -126,6 +128,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public String getTexture() {
 		return this.entityData.get(TEXTURE);
+	}
+
+	public void setTexiaoT(){
+		this.entityData.set(DATA_TEXIAO, this.tickCount);
+	}
+
+	public int tickSinceTexiao(){
+		return this.tickCount - this.entityData.get(DATA_TEXIAO);
 	}
 
 	@Override
@@ -953,20 +963,13 @@ isharmlaDroppedAttack(world, entityiterator.getX(), entityiterator.getY(), entit
 	private static void isharmlaDroppedAttack(LevelAccessor world, double x, double y, double z, Entity obj, double R, double rate) {
 		if (obj == null)
 			return;
-		for (int index0 = 0; index0 < 20; index0++) {
-            final int delay = index0;
-            CaerulaArborMod.queueServerWork(delay, () -> {
-                if (world instanceof ServerLevel _level)
-                    _level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), x, (y + 10 - (double) delay * 0.5), z, 1, 0, 0, 0, 0);
-                if (world instanceof ServerLevel _level)
-                    _level.sendParticles(ParticleTypes.END_ROD, (x + R * Math.cos(Math.toRadians((double) delay * 9))), y, (z + R * Math.sin(Math.toRadians((double) delay * 9))), 1, 0, 0, 0, 0);
-                if (world instanceof ServerLevel _level)
-                    _level.sendParticles(ParticleTypes.END_ROD, (x + R * Math.cos(Math.toRadians((double) delay * 9 + 180))), (y + 0.125), (z + R * Math.sin(Math.toRadians((double) delay * 9 + 180))), 1, 0, 0, 0, 0);
-            });
-        }
-		CaerulaArborMod.queueServerWork(20, () -> {
-			rangedIsharmlaAttack(world, x, y, z, obj, R, rate);
-		});
+		if (world instanceof ServerLevel _level) {
+			Entity entityToSpawn = CaerulaArborModEntities.ISHARMLA_SIGN.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
+			if (entityToSpawn instanceof IsharmlaSignEntity sss) {
+				sss.setOwner(obj);
+				sss.setRange(R, rate);
+			}
+		}
 	}
 	private static boolean isharmlaToHuman(LevelAccessor world, double x, double y, double z, Entity entity) {
 		if (entity == null)
@@ -1030,7 +1033,8 @@ isharmlaDroppedAttack(world, entityiterator.getX(), entityiterator.getY(), entit
 			return;
 		double mH = 0;
 		double cH = 0;
-		if (!(entity instanceof IsharmlaEntity _datEntL0 && _datEntL0.getEntityData().get(IsharmlaEntity.DATA_IS_MONSTER))) {
+		if (entity instanceof IsharmlaEntity _datEntL0 && !_datEntL0.getEntityData().get(IsharmlaEntity.DATA_IS_MONSTER)) {
+			_datEntL0.setTexiaoT();
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
 					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 3, 1);
@@ -1065,22 +1069,16 @@ isharmlaDroppedAttack(world, entityiterator.getX(), entityiterator.getY(), entit
 			if (entity instanceof IsharmlaEntity) {
 				((IsharmlaEntity) entity).setAnimation("animation.isharmla.to_monster");
 			}
-			if (entity instanceof IsharmlaEntity _datEntSetI)
+			if (entity instanceof IsharmlaEntity _datEntSetI) {
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_DURATION, 40);
-			if (entity instanceof IsharmlaEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_SKILLP_1, 200);
-			if (entity instanceof IsharmlaEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_SKILLP_2, 100);
-			if (entity instanceof IsharmlaEntity _datEntSetI)
 				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_RECORDED_HEALTH, (int) ((cH / mH) * 1000));
-			if (entity instanceof IsharmlaEntity _datEntSetL)
-				_datEntSetL.getEntityData().set(IsharmlaEntity.DATA_IS_MONSTER, true);
-			if (entity instanceof LivingEntity _entity)
-				_entity.setHealth((float) mH);
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 9, false, false));
-			if (entity instanceof LivingEntity _entity && !_entity.level().isClientSide())
-				_entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 99999, 2, false, false));
+				_datEntSetI.getEntityData().set(IsharmlaEntity.DATA_IS_MONSTER, true);
+				_datEntSetI.setHealth((float) mH);
+				_datEntSetI.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 9, false, false));
+				_datEntSetI.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 99999, 2, false, false));
+			}
             final Vec3 _center = new Vec3(x, y, z);
             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(64 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
             for (Entity entityiterator : _entfound) {
@@ -1092,7 +1090,7 @@ isharmlaDroppedAttack(world, entityiterator.getX(), entityiterator.getY(), entit
         }
 	}
 
-	private static void rangedIsharmlaAttack(LevelAccessor world, double x, double y, double z, Entity obj, double R, double rate) {
+	public static void rangedIsharmlaAttack(LevelAccessor world, double x, double y, double z, Entity obj, double R, double rate) {
 		if (obj == null)
 			return;
         double d = 0;

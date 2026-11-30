@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedEnderinaEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedEnderinaLayer;
 import net.apocalypse.careunite.entity.model.OceanizedEnderinaModel;
 import net.minecraft.client.renderer.MultiBufferSource;

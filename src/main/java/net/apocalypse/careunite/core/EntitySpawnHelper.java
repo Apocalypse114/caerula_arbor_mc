@@ -2,7 +2,7 @@ package net.apocalypse.careunite.core;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.entity.OceanizedWardenisEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWardenisEntity;
 import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

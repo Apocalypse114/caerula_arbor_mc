@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.client.gui;
 
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.entity.GuideAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.GuideAbyssalEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.minecraft.world.entity.Entity;

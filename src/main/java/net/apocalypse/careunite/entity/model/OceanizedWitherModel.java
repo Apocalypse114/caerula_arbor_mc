@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.OceanizedWitherEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWitherEntity;
 
 public class OceanizedWitherModel extends GeoModel<OceanizedWitherEntity> {
 	@Override

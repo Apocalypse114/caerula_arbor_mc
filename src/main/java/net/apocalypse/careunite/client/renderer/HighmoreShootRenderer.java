@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.apocalypse.careunite.client.model.HighmoreShootModel;
-import net.apocalypse.careunite.entity.HighmoreShootEntity;
+import net.apocalypse.careunite.entity.projectile.HighmoreShootEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;

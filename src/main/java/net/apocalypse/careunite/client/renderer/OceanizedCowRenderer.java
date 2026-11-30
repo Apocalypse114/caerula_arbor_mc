@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizedCowModel;
 import net.apocalypse.careunite.entity.layer.OceanizedCowLayer;
-import net.apocalypse.careunite.entity.OceanizedCowEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedCowEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

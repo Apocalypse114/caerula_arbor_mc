@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizedEvokerModel;
 import net.apocalypse.careunite.entity.layer.OceanizedEvokerLayer;
-import net.apocalypse.careunite.entity.OceanizedEvokerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedEvokerEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

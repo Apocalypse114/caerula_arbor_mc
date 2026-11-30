@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.FleeFishEntity;
+import net.apocalypse.careunite.entity.seaborn.FleeFishEntity;
 
 public class FleeFishModel extends GeoModel<FleeFishEntity> {
 	@Override

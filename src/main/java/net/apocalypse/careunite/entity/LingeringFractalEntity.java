@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;

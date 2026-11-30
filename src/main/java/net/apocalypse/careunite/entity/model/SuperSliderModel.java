@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.SuperSliderEntity;
+import net.apocalypse.careunite.entity.seaborn.SuperSliderEntity;
 
 public class SuperSliderModel extends GeoModel<SuperSliderEntity> {
 	@Override

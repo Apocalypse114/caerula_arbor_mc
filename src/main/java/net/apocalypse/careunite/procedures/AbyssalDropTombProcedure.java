@@ -13,14 +13,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.core.particles.ParticleTypes;
 
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
-import net.apocalypse.careunite.entity.UmbrellaAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.UmbrellaAbyssalEntity;
 import net.apocalypse.careunite.entity.TombstoneStultiferaSmallEntity;
 import net.apocalypse.careunite.entity.TombstoneStultiferaEntity;
-import net.apocalypse.careunite.entity.SplasherAbyssalEntity;
-import net.apocalypse.careunite.entity.PredatorAbyssalEntity;
-import net.apocalypse.careunite.entity.GuideAbyssalEntity;
-import net.apocalypse.careunite.entity.CrackerAbyssalEntity;
-import net.apocalypse.careunite.entity.BaselayerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.SplasherAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.PredatorAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.GuideAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.CrackerAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.BaselayerAbyssalEntity;
 
 public class AbyssalDropTombProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {

@@ -3,9 +3,9 @@ package net.apocalypse.careunite.procedures;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Entity;
-import net.apocalypse.careunite.entity.OceanizedHoglinEntity;
-import net.apocalypse.careunite.entity.OceanizedHorseEntity;
-import net.apocalypse.careunite.entity.OceanizedPolarBearEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedHoglinEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedHorseEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedPolarBearEntity;
 import net.minecraft.world.phys.AABB;
 
 public class SeabornRidePolarProcedure {

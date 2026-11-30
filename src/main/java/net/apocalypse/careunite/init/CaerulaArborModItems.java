@@ -793,6 +793,11 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> YIRAHEL_BEACON_SPAWN_EGG = REGISTRY.register("yirahel_beacon_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.YIRAHEL_BEACON, -1, -1, new Item.Properties()));
 	public static final RegistryObject<Item> BEACON_CRYSTAL = REGISTRY.register("beacon_crystal", BeaconCrystalItem::new);
 	public static final RegistryObject<Item> SAINT_VALERIO_SPAWN_EGG = REGISTRY.register("saint_valerio_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.SAINT_VALERIO, -1, -1, new Item.Properties()));
+	public static final RegistryObject<Item> INQUISITION_TOMB = block(CaerulaArborModBlocks.INQUISITION_TOMB);
+	public static final RegistryObject<Item> VALERIO_TOMB = block(CaerulaArborModBlocks.VALERIO_TOMB);
+	public static final RegistryObject<Item> VALERIO_SWORD = REGISTRY.register("valerio_sword", ValerioSwordItem::new);
+	public static final RegistryObject<Item> UNEXTINGUISHABLE_HEART_FIRE = REGISTRY.register("unextinguishable_heart_fire", UnextinguishableHeartFireItem::new);
+
 
 	// Start of user code block custom items
 	// End of user code block custom items
@@ -848,7 +853,9 @@ public class CaerulaArborModItems {
                 }
                 return (float) result;
             });
+			ItemProperties.register(VALERIO_SWORD.get(), new ResourceLocation("caerula_arbor_reunite:valerio_sword_charged"), (itemStackToRender, clientWorld, entity, itemEntityId) -> itemStackToRender.getOrCreateTag().getInt(ValerioSwordItem.TAG_CHARGE));
 		});
+
 	}
 
 	private static double echoDeviceDim(ItemStack itemstack) {

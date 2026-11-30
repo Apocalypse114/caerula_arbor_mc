@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.FlyFishModel;
-import net.apocalypse.careunite.entity.FlyFishEntity;
+import net.apocalypse.careunite.entity.seaborn.FlyFishEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

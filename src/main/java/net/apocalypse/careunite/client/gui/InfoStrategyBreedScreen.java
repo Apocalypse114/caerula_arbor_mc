@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.gui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.entity.PregnantFishEntity;
+import net.apocalypse.careunite.entity.seaborn.PregnantFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.network.CaerulaArborModVariables;
 import net.apocalypse.careunite.network.InfoStrategyBreedButtonMessage;

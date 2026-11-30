@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.FishShootEntity;
+import net.apocalypse.careunite.entity.projectile.FishShootEntity;
 import net.apocalypse.careunite.client.model.FishbulletModel;
 
 import com.mojang.math.Axis;

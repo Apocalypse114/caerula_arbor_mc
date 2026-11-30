@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.entity.ChiselerFishEntity;
+import net.apocalypse.careunite.entity.seaborn.ChiselerFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;

@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.OceanizedSnifferEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedSnifferEntity;
 
 public class OceanizedSnifferModel extends GeoModel<OceanizedSnifferEntity> {
 	@Override

@@ -261,6 +261,7 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.LINEAGE_REVERSE_COMPOUND.get());
 				tabData.accept(CaerulaArborModItems.AEGIR_BOLT.get());
 				tabData.accept(CaerulaArborModItems.BEACON_CRYSTAL.get());
+				tabData.accept(CaerulaArborModItems.UNEXTINGUISHABLE_HEART_FIRE.get());
 			}).build());
 	public static final RegistryObject<CreativeModeTab> CAECULA_RELICS = REGISTRY.register("caecula_relics",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caecula_relics")).icon(() -> new ItemStack(CaerulaArborModItems.HAND_OF_BARREN.get())).displayItems((parameters, tabData) -> {
@@ -588,6 +589,7 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.CHITIN_TRIDENT.get());
 				tabData.accept(CaerulaArborModItems.COMPLEX_CHITIN_TRIDENT.get());
 				tabData.accept(CaerulaArborModItems.TRAILRITE_TRIDENT.get());
+				tabData.accept(CaerulaArborModItems.VALERIO_SWORD.get());
 			}).withTabsBefore(SEA_FOOD.getId()).build());
 
 	@SubscribeEvent
@@ -721,6 +723,8 @@ public class CaerulaArborModTabs {
 			tabData.accept(CaerulaArborModBlocks.CENSER_OF_SINCERITY.get().asItem());
 			tabData.accept(CaerulaArborModBlocks.ATONE_HOLLOW_ARMOR.get().asItem());
 			tabData.accept(CaerulaArborModBlocks.MAGNICIFENT_ART_BASIN.get().asItem());
+			tabData.accept(CaerulaArborModBlocks.INQUISITION_TOMB.get());
+			tabData.accept(CaerulaArborModBlocks.VALERIO_TOMB.get());
 		}
 	}
 }

@@ -2,6 +2,7 @@
 package net.apocalypse.careunite.entity;
 
 import com.susen36.babel.init.BabelAttributes;
+import net.apocalypse.careunite.entity.projectile.FishShootEntity;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

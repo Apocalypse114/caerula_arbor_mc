@@ -43,11 +43,11 @@ import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.entity.SpikeChestEntity;
 import net.apocalypse.careunite.entity.HighmoreEntity;
-import net.apocalypse.careunite.entity.GuideAbyssalEntity;
+import net.apocalypse.careunite.entity.seaborn.GuideAbyssalEntity;
 import net.apocalypse.careunite.entity.FakeOffspringEntity;
 import net.apocalypse.careunite.entity.ComplexChitinGolemEntity;
 import net.apocalypse.careunite.entity.ChitinGolemEntity;
-import net.apocalypse.careunite.entity.BoneFishEntity;
+import net.apocalypse.careunite.entity.seaborn.BoneFishEntity;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.CaerulaArborMod;
 

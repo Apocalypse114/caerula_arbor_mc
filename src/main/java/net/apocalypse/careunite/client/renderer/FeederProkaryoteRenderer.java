@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.FeederProkaryoteEntity;
+import net.apocalypse.careunite.entity.seaborn.FeederProkaryoteEntity;
 import net.apocalypse.careunite.entity.layer.FeederProkaryoteLayer;
 import net.apocalypse.careunite.entity.model.FeederProkaryoteModel;
 import net.minecraft.client.renderer.MultiBufferSource;

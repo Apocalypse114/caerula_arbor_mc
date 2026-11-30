@@ -14,7 +14,7 @@ import net.minecraft.core.BlockPos;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.entity.OceanizedWitherEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedWitherEntity;
 
 public class DropMoistStarProcedure {
 	public static void execute(LevelAccessor world, double x, double y, double z, Entity entity) {

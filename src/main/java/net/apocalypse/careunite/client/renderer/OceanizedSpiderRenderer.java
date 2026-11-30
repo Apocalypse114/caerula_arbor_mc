@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.OceanizedSpiderEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedSpiderEntity;
 import net.apocalypse.careunite.entity.layer.OceanizedSpiderLayer;
 import net.apocalypse.careunite.entity.model.OceanizedSpiderModel;
 import net.minecraft.client.renderer.MultiBufferSource;

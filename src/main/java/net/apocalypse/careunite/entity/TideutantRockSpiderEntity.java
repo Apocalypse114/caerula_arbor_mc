@@ -5,6 +5,7 @@ import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.core.Seaborn;
+import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.procedures.GetSeabornNumProcedure;

@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import net.apocalypse.careunite.client.model.OceanizedSnifferEggModel;
 import net.apocalypse.careunite.client.model.animations.OceanizedSnifferEggAnimation;
-import net.apocalypse.careunite.entity.OceanizedSnifferEggEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedSnifferEggEntity;
 import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

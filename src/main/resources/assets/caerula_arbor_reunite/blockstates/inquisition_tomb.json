@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "caerula_arbor_reunite:block/inquisition_tomb"
+    },
+    "facing=east": {
+      "model": "caerula_arbor_reunite:block/inquisition_tomb",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "caerula_arbor_reunite:block/inquisition_tomb",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "caerula_arbor_reunite:block/inquisition_tomb",
+      "y": 270
+    }
+  }
+}

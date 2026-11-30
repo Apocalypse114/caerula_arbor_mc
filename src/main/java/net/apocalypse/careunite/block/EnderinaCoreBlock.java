@@ -2,7 +2,7 @@
 package net.apocalypse.careunite.block;
 
 import net.apocalypse.careunite.entity.MoistEnderCrystalEntity;
-import net.apocalypse.careunite.entity.OceanizedEnderinaEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedEnderinaEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.minecraft.core.BlockPos;

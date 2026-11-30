@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.events;
 
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.entity.OceanizedEvokerEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedEvokerEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.ChangePlayerLPOrShieldProcedure;
 import net.minecraft.world.effect.MobEffectInstance;

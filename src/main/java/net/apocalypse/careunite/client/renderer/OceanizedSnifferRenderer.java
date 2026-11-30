@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.OceanizedSnifferModel;
 import net.apocalypse.careunite.entity.layer.OceanizedSnifferLayer;
-import net.apocalypse.careunite.entity.OceanizedSnifferEntity;
+import net.apocalypse.careunite.entity.converted.OceanizedSnifferEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
