@@ -96,7 +96,7 @@ public class PromotedGuardianRenderer extends GeoEntityRenderer<PromotedGuardian
         super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
     }
 
-    private static final ResourceLocation GUARDIAN_BEAM_LOCATION = new ResourceLocation("caerula_arbor_reunite:textures/entities/guardian_beam.png");
+    private static final ResourceLocation GUARDIAN_BEAM_LOCATION = new ResourceLocation("caerula_arbor_reunite:textures/entity/guardian_beam.png");
     private static final RenderType BEAM_RENDER_TYPE = RenderType.eyes(GUARDIAN_BEAM_LOCATION);
 
     private void renderBeam(PoseStack poseStack, MultiBufferSource buffer,

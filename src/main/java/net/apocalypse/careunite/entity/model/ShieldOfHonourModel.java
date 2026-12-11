@@ -16,7 +16,7 @@ public class ShieldOfHonourModel extends GeoModel<ShieldOfHonourEntity> {
 
 	public static final ResourceLocation mo = new ResourceLocation("caerula_arbor_reunite", "geo/shield_of_honour.geo.json");
 	public static final ResourceLocation an = new ResourceLocation("caerula_arbor_reunite", "animations/shield_of_honour.animation.json");
-	public static final ResourceLocation tx = new ResourceLocation("caerula_arbor_reunite", "textures/entities/shield_of_honour.png");
+	public static final ResourceLocation tx = new ResourceLocation("caerula_arbor_reunite", "textures/entity/shield_of_honour.png");
 
 	@Override
 	public ResourceLocation getModelResource(ShieldOfHonourEntity entity) {

@@ -115,7 +115,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/chitin_pholem_helm.png";
+			return "caerula_arbor_reunite:textures/entity/chitin_pholem_helm.png";
 		}
 	}
 
@@ -176,7 +176,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/chitin_pholem.png";
+			return "caerula_arbor_reunite:textures/entity/chitin_pholem.png";
 		}
 	}
 
@@ -202,7 +202,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/chitin_pholem.png";
+			return "caerula_arbor_reunite:textures/entity/chitin_pholem.png";
 		}
 	}
 
@@ -234,7 +234,7 @@ public abstract class SealeatherChitinItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/chitin_pholem.png";
+			return "caerula_arbor_reunite:textures/entity/chitin_pholem.png";
 		}
 	}
 

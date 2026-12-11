@@ -46,31 +46,31 @@ public class RunvolutionSpawnBlockBlock extends Block {
 	@Override
 	public InteractionResult use(BlockState blockstate, Level world, BlockPos pos, Player entity, InteractionHand hand, BlockHitResult hit) {
 		super.use(blockstate, world, pos, entity, hand, hit);
-		int x = pos.getX();
-		int y = pos.getY();
-		int z = pos.getZ();
-		double hitX = hit.getLocation().x;
-		double hitY = hit.getLocation().y;
-		double hitZ = hit.getLocation().z;
-		Direction direction = hit.getDirection();
-        InteractionResult result = InteractionResult.PASS;
-        if (entity != null) {
-            boolean isDebug = false;
-            boolean independentCrossover = false;
-            isDebug = ((Entity) entity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.APOCALYPSE.get()) : false;
-            independentCrossover = CaerulaConfigsConfiguration.CROSSOVER.get();
-            if (!independentCrossover && !(ModList.get().isLoaded("bobsoriginiumdream") || isDebug)) {
-                if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
-                    _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.runvolution_spawn_block.unload_1").getString())), true);
-                CaerulaArborMod.queueServerWork(10, () -> {
-                    if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
-                        _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.runvolution_spawn_block.unload_2").getString())), true);
-                });
-                result = InteractionResult.FAIL;
-            } else if (independentCrossover && (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.WHIRL_EYE.get() || isDebug)
-                    || (ForgeRegistries.ITEMS.getKey(((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()).toString()).equals("bobsoriginiumdream:translationtie") || isDebug) {
-                ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
-                if ((Entity) entity instanceof ServerPlayer _player) {
+		return summon(world, pos.getX(), pos.getY(), pos.getZ(), entity);
+	}
+
+    public static InteractionResult summon(LevelAccessor world, double x, double y, double z, Entity entity) {
+        if (entity == null)
+            return InteractionResult.PASS;
+        boolean isDebug = false;
+        boolean independentCrossover = false;
+        isDebug = entity instanceof LivingEntity _entity && _entity.isHolding(CaerulaArborModItems.APOCALYPSE.get());
+        independentCrossover = CaerulaConfigsConfiguration.CROSSOVER.get();
+        if (!independentCrossover && !(ModList.get().isLoaded("bobsoriginiumdream") || isDebug)) {
+            if (entity instanceof Player _player && !_player.level().isClientSide())
+                _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.runvolution_spawn_block.unload_1").getString())), true);
+            CaerulaArborMod.queueServerWork(10, () -> {
+                if (entity instanceof Player _player && !_player.level().isClientSide())
+                    _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.runvolution_spawn_block.unload_2").getString())), true);
+            });
+            return InteractionResult.FAIL;
+        }
+        if ((entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.OPFOR_CLEARTEXT.get() || isDebug) {
+            if (independentCrossover && ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.WHIRL_EYE.get() || isDebug)
+                    || (ForgeRegistries.ITEMS.getKey((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem()).toString()).equals("bobsoriginiumdream:translationtie") || isDebug) {
+                (entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
+                (entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).shrink(1);
+                if (entity instanceof ServerPlayer _player) {
                     Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:spawn_runvolution"));
                     AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
                     if (!_ap.isDone()) {
@@ -79,24 +79,27 @@ public class RunvolutionSpawnBlockBlock extends Block {
                     }
                 }
                 world.setBlock(BlockPos.containing(x, y, z), Blocks.AIR.defaultBlockState(), 3);
-                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                if (world instanceof ServerLevel _level) {
                     Entity entityToSpawn = CaerulaArborModEntities.RUNVOLUTION.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
                     if (entityToSpawn != null) {
                         entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
                     }
                 }
-                result = InteractionResult.SUCCESS;
-            } else if (((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
-                    && ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
+                return InteractionResult.SUCCESS;
+            } else if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == ItemStack.EMPTY.getItem()) {
                 if (independentCrossover) {
-                    if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                    if (entity instanceof Player _player && !_player.level().isClientSide())
                         _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.runvolution_spawn_block.note_1").getString())), true);
                 } else {
-                    if ((Entity) entity instanceof Player _player && !_player.level().isClientSide())
+                    if (entity instanceof Player _player && !_player.level().isClientSide())
                         _player.displayClientMessage(Component.literal((Component.translatable("block.caerula_arbor_reunite.runvolution_spawn_block.note").getString())), true);
                 }
             }
+        } else {
+            if (entity instanceof Player _player && !_player.level().isClientSide())
+                _player.displayClientMessage(Component.literal((Component.translatable("item.caerula_arbor_reunite.opfor_cleartext.note").getString())), true);
         }
-        return result;
-	}
+        return InteractionResult.PASS;
+    }
+
 }

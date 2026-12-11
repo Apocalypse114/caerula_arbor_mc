@@ -40,11 +40,11 @@ public class TombstoneStultiferaRenderer extends MobRenderer<TombstoneStultifera
 
 	@Override
 	public ResourceLocation getTextureLocation(TombstoneStultiferaEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/tombstone_stultifera.png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/tombstone_stultifera.png");
 	}
 
 	private static ResourceLocation getVariantDisplay(TombstoneStultiferaEntity tomb){
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/tomb_variant_"+tomb.getEntityData().get(TombstoneStultiferaEntity.DATA_Varint)+".png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/tomb_variant_"+tomb.getEntityData().get(TombstoneStultiferaEntity.DATA_Varint)+".png");
 	}
 
 	private static final class AnimatedModel extends TombstoneStultiferaModel<TombstoneStultiferaEntity> {

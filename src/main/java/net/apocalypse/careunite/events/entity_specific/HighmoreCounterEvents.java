@@ -21,7 +21,7 @@ import net.minecraft.core.registries.Registries;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.entity.projectile.HighmoreShootEntity;
-import net.apocalypse.careunite.entity.HighmoreEntity;
+import net.apocalypse.careunite.entity.seaborn.HighmoreEntity;
 
 @Mod.EventBusSubscriber
 public class HighmoreCounterEvents {

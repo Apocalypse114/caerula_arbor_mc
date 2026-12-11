@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedIllusionerLayer extends GeoRenderLayer<OceanizedIllusionerEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/illusioner_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/illusioner_lit.png");
 
 	public OceanizedIllusionerLayer(GeoRenderer<OceanizedIllusionerEntity> entityRenderer) {
 		super(entityRenderer);

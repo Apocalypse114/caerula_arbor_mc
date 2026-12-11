@@ -11,7 +11,7 @@ import org.jetbrains.annotations.NotNull;
 
 @Mod.EventBusSubscriber(modid = CaerulaArborMod.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class RedirectMappings {
-    public static final String CA = "caerula_arbor";
+    public static final String CA = "caerula_arbor_reunite";
     @SubscribeEvent
     public static void onMappingMiss(MissingMappingsEvent event){
         event.getMappings(Registries.BLOCK, CA).forEach(

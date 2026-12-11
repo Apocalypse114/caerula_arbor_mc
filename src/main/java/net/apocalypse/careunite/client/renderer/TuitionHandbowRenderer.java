@@ -40,7 +40,7 @@ public class TuitionHandbowRenderer extends GeoEntityRenderer<TuitionHandbowEnti
 	}
 
 	public static class Layer extends GeoRenderLayer<TuitionHandbowEntity> {
-		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/tuition_handbow.png");
+		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/tuition_handbow.png");
 	
 		public Layer(GeoRenderer<TuitionHandbowEntity> entityRenderer) {
 			super(entityRenderer);

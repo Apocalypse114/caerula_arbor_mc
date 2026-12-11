@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class CreeperFishLayer extends GeoRenderLayer<CreeperFishEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/creeperlit.png");
-	private static final ResourceLocation LAYER_ARMOR = new ResourceLocation("caerula_arbor_reunite", "textures/entities/creeper_armor_red.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/creeperlit.png");
+	private static final ResourceLocation LAYER_ARMOR = new ResourceLocation("caerula_arbor_reunite", "textures/entity/creeper_armor_red.png");
 
 	public CreeperFishLayer(GeoRenderer<CreeperFishEntity> entityRenderer) {
 		super(entityRenderer);

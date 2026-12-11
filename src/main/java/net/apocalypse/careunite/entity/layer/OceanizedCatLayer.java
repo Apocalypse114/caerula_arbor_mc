@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedCatLayer extends GeoRenderLayer<OceanizedCatEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/cat_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/cat_lit.png");
 
 	public OceanizedCatLayer(GeoRenderer<OceanizedCatEntity> entityRenderer) {
 		super(entityRenderer);

@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class CarmenBulletRenderer extends EntityRenderer<CarmenBulletEntity> {
-    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/carmen_bullet.png");
+    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/carmen_bullet.png");
     private final FishbulletModel model;
 
     public CarmenBulletRenderer(EntityRendererProvider.Context context) {

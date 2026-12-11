@@ -20,8 +20,8 @@ import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 public class RaidSignRenderer extends MobRenderer<RaidSignEntity, RaidSignModel<RaidSignEntity>> {
-    private static final ResourceLocation MAIN = new ResourceLocation("caerula_arbor_reunite:textures/entities/raid_sign.png");
-    private static final ResourceLocation BEACON = new ResourceLocation("caerula_arbor_reunite:textures/entities/red_beacon.png");
+    private static final ResourceLocation MAIN = new ResourceLocation("caerula_arbor_reunite:textures/entity/raid_sign.png");
+    private static final ResourceLocation BEACON = new ResourceLocation("caerula_arbor_reunite:textures/entity/red_beacon.png");
     private static final float[] COLOR = new float[]{1, 1, 1};
 
     public RaidSignRenderer(EntityRendererProvider.Context context) {

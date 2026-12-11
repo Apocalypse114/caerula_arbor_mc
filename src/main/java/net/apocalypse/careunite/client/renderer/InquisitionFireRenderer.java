@@ -41,7 +41,7 @@ public class InquisitionFireRenderer extends GeoEntityRenderer<InquisitionFireEn
 	public static class Model extends GeoModel<InquisitionFireEntity> {
 		private static final ResourceLocation ANIM = new ResourceLocation("caerula_arbor_reunite", "animations/inquisition_fire.animation.json");
 		private static final ResourceLocation MODEL = new ResourceLocation("caerula_arbor_reunite", "geo/inquisition_fire.geo.json");
-		private static final ResourceLocation TEXTU = new ResourceLocation("caerula_arbor_reunite", "textures/entities/inquisition_fire.png");
+		private static final ResourceLocation TEXTU = new ResourceLocation("caerula_arbor_reunite", "textures/entity/inquisition_fire.png");
 		@Override
 		public ResourceLocation getAnimationResource(InquisitionFireEntity entity) {
 			return ANIM;
@@ -59,7 +59,7 @@ public class InquisitionFireRenderer extends GeoEntityRenderer<InquisitionFireEn
 	}
 
 	public static class Layer extends GeoRenderLayer<InquisitionFireEntity> {
-		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/inquisition_fire.png");
+		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/inquisition_fire.png");
 	
 		public Layer(GeoRenderer<InquisitionFireEntity> entityRenderer) {
 			super(entityRenderer);

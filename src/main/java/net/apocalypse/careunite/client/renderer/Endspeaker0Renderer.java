@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.entity.model.Endspeaker0Model;
-import net.apocalypse.careunite.entity.Endspeaker0Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker0Entity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

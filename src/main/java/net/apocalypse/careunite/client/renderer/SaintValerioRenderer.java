@@ -142,7 +142,7 @@ public class SaintValerioRenderer extends GeoEntityRenderer<SaintValerioEntity> 
 		return 0.0F;
 	}
 
-	private static final RenderType LINK = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entities/presaint_charge.png"));
+	private static final RenderType LINK = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entity/presaint_charge.png"));
 
 	public static void renderDirectedPrism(PoseStack poseStack, MultiBufferSource bufferSource,
                                            float dx, float dy, float dz, float y,

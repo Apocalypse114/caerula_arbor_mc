@@ -12,7 +12,7 @@ import software.bernie.geckolib.core.animation.AnimationState;
 public class AlchemyBaseModel extends GeoModel<AlchemyBaseEntity> {
 	public static final ResourceLocation anim = new ResourceLocation("caerula_arbor_reunite", "animations/alchemy_base.animation.json");
 	public static final ResourceLocation model0 = new ResourceLocation("caerula_arbor_reunite", "geo/alchemy_base.geo.json");
-	public static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite", "textures/entities/alchemy_base.png");
+	public static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite", "textures/entity/alchemy_base.png");
 
 	@Override
 	public ResourceLocation getAnimationResource(AlchemyBaseEntity entity) {

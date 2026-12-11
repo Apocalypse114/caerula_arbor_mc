@@ -8,7 +8,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.entity.Endspeaker1Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker1Entity;
 
 public class InitEndspeaker1Procedure {
 	public static void execute(LevelAccessor world, Entity entity) {

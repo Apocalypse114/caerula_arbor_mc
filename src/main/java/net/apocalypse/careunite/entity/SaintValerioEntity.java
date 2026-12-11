@@ -4,6 +4,8 @@ package net.apocalypse.careunite.entity;
 import com.susen36.babel.init.BabelAttributes;
 import com.susen36.babel.util.EPUtils;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
+import net.apocalypse.careunite.client.boss_bgm.BossWithBGM;
 import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -70,7 +72,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import java.util.Comparator;
 import java.util.List;
 
-public class SaintValerioEntity extends AlchemyCreation implements IMCRSyncable {
+public class SaintValerioEntity extends AlchemyCreation implements IMCRSyncable, BossWithBGM {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SaintValerioEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SaintValerioEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SaintValerioEntity.class, EntityDataSerializers.STRING);
@@ -464,6 +466,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
+		BossBgmHandler.fastBossBgmTick(this, this);
 		if (!isStunned()) {
             LevelAccessor world = this.level();
             double x = this.getX();
@@ -838,5 +841,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
         }
+	}
+
+	@Override
+	public SoundEvent getBgm() {
+		return CaerulaArborModSounds.BAPTISED_WITH_FIRE.get();
 	}
 }

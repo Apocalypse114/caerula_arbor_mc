@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class SuperBigCatLayer extends GeoRenderLayer<SuperBigCatEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/suprcat_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/suprcat_lit.png");
 
 	public SuperBigCatLayer(GeoRenderer<SuperBigCatEntity> entityRenderer) {
 		super(entityRenderer);

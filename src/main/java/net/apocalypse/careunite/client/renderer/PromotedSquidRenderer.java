@@ -40,7 +40,7 @@ public class PromotedSquidRenderer extends GeoEntityRenderer<PromotedSquidEntity
 	}
 
 	public static class SquidLayer extends GeoRenderLayer<PromotedSquidEntity> {
-		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/squid_lit.png");
+		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/squid_lit.png");
 	
 		public SquidLayer(GeoRenderer<PromotedSquidEntity> entityRenderer) {
 			super(entityRenderer);

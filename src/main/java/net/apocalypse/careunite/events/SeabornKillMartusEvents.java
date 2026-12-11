@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events;
 
-import net.apocalypse.careunite.entity.MartusEntity;
+import net.apocalypse.careunite.entity.seaborn.MartusEntity;
 import net.apocalypse.careunite.procedures.HurtMartusProcedure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;

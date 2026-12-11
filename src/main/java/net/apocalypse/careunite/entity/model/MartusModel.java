@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.MartusEntity;
+import net.apocalypse.careunite.entity.seaborn.MartusEntity;
 
 public class MartusModel extends GeoModel<MartusEntity> {
 	@Override
@@ -24,7 +24,7 @@ public class MartusModel extends GeoModel<MartusEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(MartusEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

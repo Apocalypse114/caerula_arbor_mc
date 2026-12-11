@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class NucleicMaleficentLayer extends GeoRenderLayer<NucleicMaleficentEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/maleficent_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/maleficent_lit.png");
 
 	public NucleicMaleficentLayer(GeoRenderer<NucleicMaleficentEntity> entityRenderer) {
 		super(entityRenderer);

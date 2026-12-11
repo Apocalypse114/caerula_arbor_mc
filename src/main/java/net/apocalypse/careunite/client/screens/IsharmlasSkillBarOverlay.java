@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import net.apocalypse.careunite.entity.IsharmlaEntity;
+import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;

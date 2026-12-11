@@ -18,8 +18,8 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.culling.Frustum;
 
 public class BeaconSignRenderer extends EntityRenderer<BeaconSignEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/beacon_sign.png");
-	private static final ResourceLocation nope = new ResourceLocation("caerula_arbor_reunite:textures/entities/white.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/beacon_sign.png");
+	private static final ResourceLocation nope = new ResourceLocation("caerula_arbor_reunite:textures/entity/white.png");
 
 	private final BeaconSignModel model;
 

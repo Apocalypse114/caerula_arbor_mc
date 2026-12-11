@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events.entity_specific;
 
-import net.apocalypse.careunite.entity.NetherseaSlimeEntity;
+import net.apocalypse.careunite.entity.seaborn.NetherseaSlimeEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

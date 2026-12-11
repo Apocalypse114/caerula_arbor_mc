@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class IberiaMonstrosityLayer extends GeoRenderLayer<IberiaMonstrosityEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/iberia_monstrosity_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/iberia_monstrosity_glowmask.png");
 
 	public IberiaMonstrosityLayer(GeoRenderer<IberiaMonstrosityEntity> entityRenderer) {
 		super(entityRenderer);

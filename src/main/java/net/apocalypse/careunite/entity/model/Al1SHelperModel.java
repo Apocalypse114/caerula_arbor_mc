@@ -19,7 +19,7 @@ public class Al1SHelperModel extends GeoModel<Al1SHelperEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(Al1SHelperEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

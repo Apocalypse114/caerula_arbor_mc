@@ -26,11 +26,11 @@ public class CaerulaConfigsConfiguration {
 	public static final ForgeConfigSpec.ConfigValue<List<? extends String>> N18_ENTRY;
 	public static final ForgeConfigSpec.ConfigValue<Double> MORTAR_HEALTH;
 	public static final ForgeConfigSpec.ConfigValue<Double> MORTAR_ATTACK;
-	public static final ForgeConfigSpec.ConfigValue<Boolean> SANITY_BAR_STYLE;
+	//public static final ForgeConfigSpec.ConfigValue<Boolean> SANITY_BAR_STYLE;
 	public static final ForgeConfigSpec.ConfigValue<Boolean> LIGHTS_NEAT_STYLE;
 	public static final ForgeConfigSpec.ConfigValue<Boolean> SANITY_PTC;
-	public static final ForgeConfigSpec.ConfigValue<Integer> X_OFFSET;
-	public static final ForgeConfigSpec.ConfigValue<Integer> Y_OFFSET;
+	//public static final ForgeConfigSpec.ConfigValue<Integer> X_OFFSET;
+	//public static final ForgeConfigSpec.ConfigValue<Integer> Y_OFFSET;
 	public static final ForgeConfigSpec.ConfigValue<Integer> X_OFFSET_LIGHT;
 	public static final ForgeConfigSpec.ConfigValue<Integer> Y_OFFSET_LIGHT;
 	public static final ForgeConfigSpec.ConfigValue<Integer> X_OFFSET_ATTR;
@@ -42,7 +42,7 @@ public class CaerulaConfigsConfiguration {
 	public static final ForgeConfigSpec.ConfigValue<Double> ALC_DY;
 	public static final ForgeConfigSpec.ConfigValue<Double> ALC_DX;
 	public static final ForgeConfigSpec.ConfigValue<Double> ALC_ALPHA;
-	public static final ForgeConfigSpec.ConfigValue<Double> LAYER_ALPHA;
+	//public static final ForgeConfigSpec.ConfigValue<Double> LAYER_ALPHA;
 	static {
 		BUILDER.push("foods");
 		LIGHTS_FOOD = BUILDER.comment("可用于恢复灯火的食物及其恢复量，“注册名, 最小恢复量/最大恢复量”，逗号后有1空格。").defineList("lights_revovery",
@@ -87,11 +87,11 @@ public class CaerulaConfigsConfiguration {
 		BUILDER.pop();
 
 		BUILDER.push("overlay");
-		SANITY_BAR_STYLE = BUILDER.comment("神经损伤显示采用条状，若关闭则为明日方舟中的圆环。").define("sanity_bar_style", true);
+		//SANITY_BAR_STYLE = BUILDER.comment("神经损伤显示采用条状，若关闭则为明日方舟中的圆环。").define("sanity_bar_style", true);
 		LIGHTS_NEAT_STYLE = BUILDER.comment("灯火显示采用简约风格，true代表开启。").define("lights_neat_style", false);
 		SANITY_PTC = BUILDER.comment("造成额外神经损伤时显示粒子效果。").define("sanity_particle", true);
-		X_OFFSET = BUILDER.comment("神经损伤条渲染x轴偏移。正数值为向右偏移").define("sanity_x_offset", 0);
-		Y_OFFSET = BUILDER.comment("神经损伤条渲染y轴偏移。正数值为向下偏移").define("sanity_y_offset", 0);
+		//X_OFFSET = BUILDER.comment("神经损伤条渲染x轴偏移。正数值为向右偏移").define("sanity_x_offset", 0);
+		//Y_OFFSET = BUILDER.comment("神经损伤条渲染y轴偏移。正数值为向下偏移").define("sanity_y_offset", 0);
 		X_OFFSET_LIGHT = BUILDER.comment("灯火渲染x轴偏移。正数值为向右偏移").define("lights_x_offset", 0);
 		Y_OFFSET_LIGHT = BUILDER.comment("灯火渲染y轴偏移。正数值为向下偏移").define("lights_y_offset", 0);
 		X_OFFSET_ATTR = BUILDER.comment("模组属性渲染x轴偏移。正数值为向右偏移").define("attr_x_offset", 0);
@@ -103,7 +103,7 @@ public class CaerulaConfigsConfiguration {
 		ALC_DY = BUILDER.comment("塑能基质可视化渲染纵向偏移").define("alchemy_render_dy", (double) 0);
 		ALC_DX = BUILDER.comment("塑能基质可视化渲染横向偏移").define("alchemy_render_dx", (double) 0);
 		ALC_ALPHA = BUILDER.comment("塑能基质可视化渲染透明度").define("alchemy_render_alpha", 0.85);
-		LAYER_ALPHA = BUILDER.comment("层序屏障可视化渲染透明度").define("layered_barrier_render_alpha", 0.85);
+		//LAYER_ALPHA = BUILDER.comment("层序屏障可视化渲染透明度").define("layered_barrier_render_alpha", 0.85);
 		BUILDER.pop();
 
 		SPEC = BUILDER.build();

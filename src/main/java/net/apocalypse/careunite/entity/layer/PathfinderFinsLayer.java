@@ -14,7 +14,7 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class PathfinderFinsLayer extends GeoRenderLayer<PathfinderFinsEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation(CaerulaArborMod.MODID, "textures/entities/pathfinder_fins_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation(CaerulaArborMod.MODID, "textures/entity/pathfinder_fins_glowmask.png");
 
 	public PathfinderFinsLayer(GeoRenderer<PathfinderFinsEntity> entityRenderer) {
 		super(entityRenderer);

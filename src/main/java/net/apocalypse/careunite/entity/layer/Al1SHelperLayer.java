@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class Al1SHelperLayer extends GeoRenderLayer<Al1SHelperEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/al1s_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/al1s_lit.png");
 
 	public Al1SHelperLayer(GeoRenderer<Al1SHelperEntity> entityRenderer) {
 		super(entityRenderer);

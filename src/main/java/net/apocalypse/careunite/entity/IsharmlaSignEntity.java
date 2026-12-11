@@ -1,6 +1,7 @@
 
 package net.apocalypse.careunite.entity;
 
+import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.network.NetworkHooks;

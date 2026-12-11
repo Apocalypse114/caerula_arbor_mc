@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class AbandonedShootRenderer extends EntityRenderer<AbandonedShootEntity> {
-    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/splashbullet.png");
+    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/splashbullet.png");
     private final FishbulletModel model;
 
     public AbandonedShootRenderer(EntityRendererProvider.Context context) {

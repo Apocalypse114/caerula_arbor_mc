@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.block;
 
-import net.apocalypse.careunite.entity.MartusEntity;
+import net.apocalypse.careunite.entity.seaborn.MartusEntity;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ShieldOfHonourLayer extends GeoRenderLayer<ShieldOfHonourEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/shield_of_honour_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/shield_of_honour_glowmask.png");
 
 	public ShieldOfHonourLayer(GeoRenderer<ShieldOfHonourEntity> entityRenderer) {
 		super(entityRenderer);

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class BishopFishLayer extends GeoRenderLayer<BishopFishEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/bishoplit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/bishoplit.png");
 
 	public BishopFishLayer(GeoRenderer<BishopFishEntity> entityRenderer) {
 		super(entityRenderer);

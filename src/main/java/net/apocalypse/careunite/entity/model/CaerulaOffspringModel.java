@@ -19,7 +19,7 @@ public class CaerulaOffspringModel extends GeoModel<CaerulaOffspringEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(CaerulaOffspringEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

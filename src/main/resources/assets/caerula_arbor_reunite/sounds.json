@@ -2625,5 +2625,50 @@
         "stream": false
       }
     ]
+  },
+  "stultifera": {
+    "subtitle": "subtitles.stultifera",
+    "sounds": [
+      {
+        "name": "caerula_arbor_reunite:stultifera",
+        "stream": true
+      }
+    ]
+  },
+  "baptised_with_fire": {
+    "subtitle": "subtitles.baptised_with_fire",
+    "sounds": [
+      {
+        "name": "caerula_arbor_reunite:baptised_with_fire",
+        "stream": true
+      }
+    ]
+  },
+  "ending_preamble": {
+    "subtitle": "subtitles.ending_preamble",
+    "sounds": [
+      {
+        "name": "caerula_arbor_reunite:ending_preamble",
+        "stream": true
+      }
+    ]
+  },
+  "roaring_silence": {
+    "subtitle": "subtitles.roaring_silence",
+    "sounds": [
+      {
+        "name": "caerula_arbor_reunite:roaring_silence",
+        "stream": true
+      }
+    ]
+  },
+  "unseen_dream": {
+    "subtitle": "subtitles.unseen_dream",
+    "sounds": [
+      {
+        "name": "caerula_arbor_reunite:unseen_dream",
+        "stream": true
+      }
+    ]
   }
 }

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ShakingBellLayer extends GeoRenderLayer<ShakingBellEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/shaking_bell_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/shaking_bell_glowmask.png");
 
 	public ShakingBellLayer(GeoRenderer<ShakingBellEntity> entityRenderer) {
 		super(entityRenderer);

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class UlpiansLayer extends GeoRenderLayer<UlpiansEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/ulpians_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/ulpians_lit.png");
 
 	public UlpiansLayer(GeoRenderer<UlpiansEntity> entityRenderer) {
 		super(entityRenderer);

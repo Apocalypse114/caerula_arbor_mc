@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedWolfLayer extends GeoRenderLayer<OceanizedWolfEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/wolf_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/wolf_lit.png");
 
 	public OceanizedWolfLayer(GeoRenderer<OceanizedWolfEntity> entityRenderer) {
 		super(entityRenderer);

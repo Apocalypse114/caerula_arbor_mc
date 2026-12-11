@@ -19,7 +19,7 @@ public class DepositerProkaryoteModel extends GeoModel<DepositerProkaryoteEntity
 
 	@Override
 	public ResourceLocation getTextureResource(DepositerProkaryoteEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

@@ -123,7 +123,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/batalion_armor.png";
+			return "caerula_arbor_reunite:textures/entity/batalion_armor.png";
 		}
 	}
 
@@ -149,7 +149,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/batalion_armor.png";
+			return "caerula_arbor_reunite:textures/entity/batalion_armor.png";
 		}
 	}
 
@@ -175,7 +175,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/batalion_armor.png";
+			return "caerula_arbor_reunite:textures/entity/batalion_armor.png";
 		}
 	}
 
@@ -201,7 +201,7 @@ public abstract class BatalionArmorItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/batalion_armor.png";
+			return "caerula_arbor_reunite:textures/entity/batalion_armor.png";
 		}
 	}
 }

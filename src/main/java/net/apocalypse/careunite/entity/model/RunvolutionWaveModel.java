@@ -19,7 +19,7 @@ public class RunvolutionWaveModel extends GeoModel<RunvolutionWaveEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(RunvolutionWaveEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

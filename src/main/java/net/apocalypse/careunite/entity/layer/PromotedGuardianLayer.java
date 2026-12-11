@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class PromotedGuardianLayer extends GeoRenderLayer<PromotedGuardianEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/guardian_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/guardian_lit.png");
 
 	public PromotedGuardianLayer(GeoRenderer<PromotedGuardianEntity> entityRenderer) {
 		super(entityRenderer);

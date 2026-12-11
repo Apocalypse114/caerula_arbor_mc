@@ -16,11 +16,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class SkadiCorruptedLayer extends GeoRenderLayer<SkadiCorruptedEntity> {
 	private static final ResourceLocation LAYER = new ResourceLocation(
-		"caerula_arbor_reunite", "textures/entities/skadi_corrupted_lit_0.png");
+		"caerula_arbor_reunite", "textures/entity/skadi_corrupted_lit_0.png");
 	private static final ResourceLocation LAYER_1 = new ResourceLocation(
-		"caerula_arbor_reunite", "textures/entities/skadi_corrupted_lit_1.png");
+		"caerula_arbor_reunite", "textures/entity/skadi_corrupted_lit_1.png");
 	private static final ResourceLocation LAYER_2 = new ResourceLocation(
-		"caerula_arbor_reunite", "textures/entities/skadi_corrupted_lit.png");
+		"caerula_arbor_reunite", "textures/entity/skadi_corrupted_lit.png");
 
 
 	public SkadiCorruptedLayer(GeoRenderer<SkadiCorruptedEntity> entityRenderer) {

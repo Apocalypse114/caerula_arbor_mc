@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ReaperPetLayer extends GeoRenderLayer<ReaperPetEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/fishpetlit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/fishpetlit.png");
 
 	public ReaperPetLayer(GeoRenderer<ReaperPetEntity> entityRenderer) {
 		super(entityRenderer);

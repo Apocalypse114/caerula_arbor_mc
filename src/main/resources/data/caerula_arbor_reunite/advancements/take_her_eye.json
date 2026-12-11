@@ -33,7 +33,10 @@
     }
   },
   "rewards": {
-    "experience": 32
+    "experience": 32,
+    "loot": [
+      "caerula_arbor_reunite:gameplay/record_warden"
+    ]
   },
   "parent": "caerula_arbor_reunite:forced_welcome"
 }

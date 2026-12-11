@@ -19,7 +19,7 @@ public class ChestFishModel extends GeoModel<ChestFishEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(ChestFishEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

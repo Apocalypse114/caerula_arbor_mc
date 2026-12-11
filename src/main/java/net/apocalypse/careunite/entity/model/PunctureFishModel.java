@@ -19,7 +19,7 @@ public class PunctureFishModel extends GeoModel<PunctureFishEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(PunctureFishEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

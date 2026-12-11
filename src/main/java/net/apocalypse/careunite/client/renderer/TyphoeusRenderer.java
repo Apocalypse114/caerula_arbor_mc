@@ -45,7 +45,7 @@ public class TyphoeusRenderer extends GeoEntityRenderer<TyphoeusEntity> {
 	}
 
 	public static class Layer extends GeoRenderLayer<TyphoeusEntity> {
-		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/archer_glowmask.png");
+		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/archer_glowmask.png");
 	
 		public Layer(GeoRenderer<TyphoeusEntity> entityRenderer) {
 			super(entityRenderer);

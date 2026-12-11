@@ -24,7 +24,7 @@ public class OceanizedIllusionerModel extends GeoModel<OceanizedIllusionerEntity
 
 	@Override
 	public ResourceLocation getTextureResource(OceanizedIllusionerEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

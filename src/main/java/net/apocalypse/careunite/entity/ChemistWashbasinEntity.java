@@ -62,17 +62,17 @@ public class ChemistWashbasinEntity extends AlchemyCreation implements IMCRSynca
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
 
-	private static final ResourceLocation TP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/chemist_washbasin.png");
-	private static final ResourceLocation T0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/chemist_washbasin_0.png");
-	private static final ResourceLocation T1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/chemist_washbasin_1.png");
-	private static final ResourceLocation T2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/chemist_washbasin_2.png");
-	private static final ResourceLocation T3 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/chemist_washbasin_3.png");
+	private static final ResourceLocation TP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/chemist_washbasin.png");
+	private static final ResourceLocation T0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/chemist_washbasin_0.png");
+	private static final ResourceLocation T1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/chemist_washbasin_1.png");
+	private static final ResourceLocation T2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/chemist_washbasin_2.png");
+	private static final ResourceLocation T3 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/chemist_washbasin_3.png");
 
-	private static final ResourceLocation LP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/basin_lit.png");
-	private static final ResourceLocation L0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/basin_lit_0.png");
-	private static final ResourceLocation L1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/basin_lit_1.png");
-	private static final ResourceLocation L2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/basin_lit_2.png");
-	private static final ResourceLocation L3 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/basin_lit_3.png");
+	private static final ResourceLocation LP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/basin_lit.png");
+	private static final ResourceLocation L0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/basin_lit_0.png");
+	private static final ResourceLocation L1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/basin_lit_1.png");
+	private static final ResourceLocation L2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/basin_lit_2.png");
+	private static final ResourceLocation L3 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/basin_lit_3.png");
 
 	public ChemistWashbasinEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.CHEMIST_WASHBASIN.get(), world);

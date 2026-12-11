@@ -3,6 +3,7 @@ package net.apocalypse.careunite.entity;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.core.IMCRSyncable;
+import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.minecraft.client.Minecraft;

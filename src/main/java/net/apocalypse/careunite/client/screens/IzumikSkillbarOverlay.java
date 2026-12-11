@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.client.screens;
 
-import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;

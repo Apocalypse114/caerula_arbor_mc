@@ -41,9 +41,9 @@ public class IsharmlaSignRenderer extends GeoEntityRenderer<IsharmlaSignEntity> 
 
 
 	public static class Model extends GeoModel<IsharmlaSignEntity> {
-		private static final ResourceLocation ANIM = new ResourceLocation("caerula_arbor", "animations/isharmla_sign.animation.json");
-		private static final ResourceLocation MODEL = new ResourceLocation("caerula_arbor", "geo/isharmla_sign.geo.json");
-		private static final ResourceLocation TEXTU = new ResourceLocation("caerula_arbor", "textures/entities/isharmla_sign.png");
+		private static final ResourceLocation ANIM = new ResourceLocation("caerula_arbor_reunite", "animations/isharmla_sign.animation.json");
+		private static final ResourceLocation MODEL = new ResourceLocation("caerula_arbor_reunite", "geo/isharmla_sign.geo.json");
+		private static final ResourceLocation TEXTU = new ResourceLocation("caerula_arbor_reunite", "textures/entity/isharmla_sign.png");
 		@Override
 		public ResourceLocation getAnimationResource(IsharmlaSignEntity entity) {
 			return ANIM;
@@ -71,7 +71,7 @@ public class IsharmlaSignRenderer extends GeoEntityRenderer<IsharmlaSignEntity> 
 	}
 
 	public static class Layer extends GeoRenderLayer<IsharmlaSignEntity> {
-		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor", "textures/entities/isharmla_sign.png");
+		private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/isharmla_sign.png");
 	
 		public Layer(GeoRenderer<IsharmlaSignEntity> entityRenderer) {
 			super(entityRenderer);

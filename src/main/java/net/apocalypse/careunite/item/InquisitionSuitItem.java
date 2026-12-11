@@ -128,7 +128,7 @@ public abstract class InquisitionSuitItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/inqusiition_suit.png";
+			return "caerula_arbor_reunite:textures/entity/inqusiition_suit.png";
 		}
 	}
 
@@ -153,7 +153,7 @@ public abstract class InquisitionSuitItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/inquisition_suit_leg.png";
+			return "caerula_arbor_reunite:textures/entity/inquisition_suit_leg.png";
 		}
 	}
 
@@ -182,7 +182,7 @@ public abstract class InquisitionSuitItem extends ArmorItem {
 
 		@Override
 		public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-			return "caerula_arbor_reunite:textures/entities/inqusiition_suit.png";
+			return "caerula_arbor_reunite:textures/entity/inqusiition_suit.png";
 		}
 	}
 }

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class LastKnightAndHorseLayer extends GeoRenderLayer<LastKnightAndHorseEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/last_knight_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/last_knight_lit.png");
 
 	public LastKnightAndHorseLayer(GeoRenderer<LastKnightAndHorseEntity> entityRenderer) {
 		super(entityRenderer);

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class UsherVaseLayer extends GeoRenderLayer<UsherVaseEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/usher_vase_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/usher_vase_glowmask.png");
 
 	public UsherVaseLayer(GeoRenderer<UsherVaseEntity> entityRenderer) {
 		super(entityRenderer);

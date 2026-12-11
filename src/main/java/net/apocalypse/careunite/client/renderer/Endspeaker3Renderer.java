@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.Endspeaker3Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker3Entity;
 import net.apocalypse.careunite.entity.model.Endspeaker3Model;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;

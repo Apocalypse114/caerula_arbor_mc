@@ -12,7 +12,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 
 import net.apocalypse.careunite.procedures.GetSlimeSizeProcedure;
 import net.apocalypse.careunite.entity.model.NetherseaSlimeModel;
-import net.apocalypse.careunite.entity.NetherseaSlimeEntity;
+import net.apocalypse.careunite.entity.seaborn.NetherseaSlimeEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;

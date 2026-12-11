@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events.entity_specific;
 
-import net.apocalypse.careunite.entity.Endspeaker3Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker3Entity;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

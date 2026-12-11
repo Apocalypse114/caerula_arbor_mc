@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class PregnantFishLayer extends GeoRenderLayer<PregnantFishEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/pregnantlit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/pregnantlit.png");
 
 	public PregnantFishLayer(GeoRenderer<PregnantFishEntity> entityRenderer) {
 		super(entityRenderer);

@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class ChitinTridentThrownRenderer extends EntityRenderer<ChitinTridentThrownEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/trident_chitin.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/trident_chitin.png");
 	private final ChitinTridentThrownModel model;
 
 	public ChitinTridentThrownRenderer(EntityRendererProvider.Context context) {

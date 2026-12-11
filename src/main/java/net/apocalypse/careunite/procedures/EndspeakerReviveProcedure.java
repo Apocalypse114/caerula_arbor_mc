@@ -2,9 +2,9 @@ package net.apocalypse.careunite.procedures;
 
 import net.minecraft.world.entity.Entity;
 
-import net.apocalypse.careunite.entity.Endspeaker2Entity;
-import net.apocalypse.careunite.entity.Endspeaker1Entity;
-import net.apocalypse.careunite.entity.Endspeaker0Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker2Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker1Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker0Entity;
 
 public class EndspeakerReviveProcedure {
 	public static void execute(Entity entity) {

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class LittleHelperLayer extends GeoRenderLayer<LittleHelperEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/little_helper_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/little_helper_lit.png");
 
 	public LittleHelperLayer(GeoRenderer<LittleHelperEntity> entityRenderer) {
 		super(entityRenderer);

@@ -36,7 +36,7 @@ public class VoyageLampRenderer extends GeoEntityRenderer<VoyageLampEntity> {
     }
 
     public static class Layer extends GeoRenderLayer<VoyageLampEntity> {
-        private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/vouyage_lamp_glowmask.png");
+        private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/vouyage_lamp_glowmask.png");
 
         public Layer(GeoRenderer<VoyageLampEntity> entityRenderer) {
             super(entityRenderer);

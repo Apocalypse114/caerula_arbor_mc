@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class TrailriteTridentThrownRenderer extends EntityRenderer<TrailriteTridentThrownEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/trident_trailrite.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/trident_trailrite.png");
 	private final TrailriteTridentModel model;
 
 	public TrailriteTridentThrownRenderer(EntityRendererProvider.Context context) {

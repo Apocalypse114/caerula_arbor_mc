@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ConfessionCenserLayer extends GeoRenderLayer<ConfessionCenserEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/censer_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/censer_lit.png");
 
 	public ConfessionCenserLayer(GeoRenderer<ConfessionCenserEntity> entityRenderer) {
 		super(entityRenderer);

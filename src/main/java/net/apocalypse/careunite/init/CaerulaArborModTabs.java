@@ -108,6 +108,7 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModBlocks.THIRST_CORAL.get().asItem());
 				tabData.accept(CaerulaArborModBlocks.ENDERINA_CORE.get().asItem());
 				tabData.accept(CaerulaArborModBlocks.RUNVOLUTION_SPAWN_BLOCK.get().asItem());
+				tabData.accept(CaerulaArborModBlocks.ACEEL_CORE.get().asItem());
 				tabData.accept(CaerulaArborModBlocks.SEA_TRAIL_SOLID.get().asItem());
 				tabData.accept(CaerulaArborModBlocks.TRAIL_PULSE.get().asItem());
 				tabData.accept(CaerulaArborModBlocks.SEA_TRAIL_BURNT_SOLID.get().asItem());
@@ -223,6 +224,8 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.MUTAGENISIS_CAPSULE.get());
 				tabData.accept(CaerulaArborModItems.OCEANIZE_CATALYST.get());
 				tabData.accept(CaerulaArborModItems.COLOURFULL_JELLY.get());
+				tabData.accept(CaerulaArborModItems.TULIP_MEDCINE.get());
+				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
 				tabData.accept(CaerulaArborModItems.NURTURE_GENE_SET.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_NORMAL.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_UPGRADED.get());
@@ -243,6 +246,7 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModBlocks.IBERIA_MACHINE_BLOCK.get().asItem());
 				tabData.accept(CaerulaArborModBlocks.IBERIA_CPU.get().asItem());
 				tabData.accept(CaerulaArborModItems.IBERIA_GEAR.get());
+				tabData.accept(CaerulaArborModItems.UNEXTINGUISHABLE_HEART_FIRE.get());
 				tabData.accept(CaerulaArborModItems.VENGETIDE_BOTTLE.get());
 				tabData.accept(CaerulaArborModItems.ITEM_BANNERTROPHY.get());
 				tabData.accept(CaerulaArborModItems.TRADER_BOX.get());
@@ -261,7 +265,6 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.LINEAGE_REVERSE_COMPOUND.get());
 				tabData.accept(CaerulaArborModItems.AEGIR_BOLT.get());
 				tabData.accept(CaerulaArborModItems.BEACON_CRYSTAL.get());
-				tabData.accept(CaerulaArborModItems.UNEXTINGUISHABLE_HEART_FIRE.get());
 			}).build());
 	public static final RegistryObject<CreativeModeTab> CAECULA_RELICS = REGISTRY.register("caecula_relics",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caecula_relics")).icon(() -> new ItemStack(CaerulaArborModItems.HAND_OF_BARREN.get())).displayItems((parameters, tabData) -> {
@@ -269,27 +272,11 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.RELIC_CURSED_GLOWBODY.get());
 				tabData.accept(CaerulaArborModItems.RELIC_CURSED_RESEARCH.get());
 				tabData.accept(CaerulaArborModItems.CAERULA_HEART.get());
-				//tabData.accept(CaerulaArborModItems.ROYAL_FATE.get());
-				//tabData.accept(CaerulaArborModItems.CRIMSON_TREATY.get());
-				tabData.accept(CaerulaArborModItems.HAND_OF_BARREN.get());
+                tabData.accept(CaerulaArborModItems.HAND_OF_BARREN.get());
 				tabData.accept(CaerulaArborModItems.PATHFINDER_FINS.get());
 				tabData.accept(CaerulaArborModItems.TULIP_MEDCINE.get());
 				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
-				//tabData.accept(CaerulaArborModItems.CANNED_CHERRY.get());
-				//tabData.accept(CaerulaArborModItems.COFFEE_CANDY.get());
-				//tabData.accept(CaerulaArborModItems.RAINBOW_CANDY.get());
-				//tabData.accept(CaerulaArborModItems.SOLO_MUSIC_BOX.get());
-				//tabData.accept(CaerulaArborModItems.ODD_FLUTE.get());
-				//tabData.accept(CaerulaArborModItems.REDSTONE_IRIS_FLOWER.get());
-				//tabData.accept(CaerulaArborModItems.RESCISSION.get());
-				//tabData.accept(CaerulaArborModItems.SCORE.get());
-				//tabData.accept(CaerulaArborModItems.OMNI_KEY.get());
-				//tabData.accept(CaerulaArborModItems.PIGLIN_DIARY.get());
-				//tabData.accept(CaerulaArborModItems.TOPONYM_TEXTOLOGY.get());
-				//tabData.accept(CaerulaArborModItems.KETTLE.get());
-				//tabData.accept(CaerulaArborModItems.PROOF_OF_LONGEVITY.get());
-				//tabData.accept(CaerulaArborModItems.SMELLY_HEMOSTATIC.get());
-			}).withTabsBefore(CAERULA_ITEMS.getId()).build());
+            }).withTabsBefore(CAERULA_ITEMS.getId()).build());
 	public static final RegistryObject<CreativeModeTab> CAERULA_LIVINGS = REGISTRY.register("caerula_livings",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caerula_livings")).icon(() -> new ItemStack(CaerulaArborModItems.BUCKET_FLOATER.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(CaerulaArborModItems.RUN_FISH_SPAWN_EGG.get());
@@ -323,7 +310,6 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.CHEMIST_WASHBASIN_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.SAINT_VALERIO_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.NOVICE_ALCHEMIST_SPAWN_EGG.get());
-				tabData.accept(CaerulaArborModItems.PATHFINDER_FINS_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.BONE_FISH_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.CHISELER_FISH_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.PREGNANT_FISH_SPAWN_EGG.get());
@@ -404,6 +390,7 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.CHIESLER_PET_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.CREEPER_PET_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.RUNVOLUTION_SPAWN_EGG.get());
+				tabData.accept(CaerulaArborModItems.OP_FOR_FIN_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.TIDUTANT_ROCK_SPIDER_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.TIDUTANT_EXCRESCENCE_SPAWN_EGG.get());
 				tabData.accept(CaerulaArborModItems.TIDERAGE_DIRESWINE_SPAWN_EGG.get());
@@ -664,6 +651,11 @@ public class CaerulaArborModTabs {
 			tabData.accept(CaerulaArborModItems.RECORD_ISHARMLA.get());
 			tabData.accept(CaerulaArborModItems.RECORD_ENDOSPORE.get());
 			tabData.accept(CaerulaArborModItems.RECORD_OCEANWISH.get());
+			tabData.accept(CaerulaArborModItems.RECORD_STULTIFERA.get());
+			tabData.accept(CaerulaArborModItems.RECORD_VALERIO.get());
+			tabData.accept(CaerulaArborModItems.RECORD_WARDEN.get());
+			tabData.accept(CaerulaArborModItems.RECORD_WITHER.get());
+			tabData.accept(CaerulaArborModItems.RECORD_ENDERINA.get());
 			tabData.accept(CaerulaArborModItems.BUCKET_RUNFISH.get());
 			tabData.accept(CaerulaArborModItems.BUCKET_SLIDER.get());
 			tabData.accept(CaerulaArborModItems.BUCKET_CHISELER.get());

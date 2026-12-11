@@ -131,20 +131,6 @@
               }
             }
           ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "caerula_arbor_reunite:bowl_seagrass",
-          "weight": 22,
-          "functions": [
-            {
-              "function": "set_count",
-              "count": {
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
         }
       ]
     }

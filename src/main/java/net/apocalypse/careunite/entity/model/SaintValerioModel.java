@@ -24,7 +24,7 @@ public class SaintValerioModel extends GeoModel<SaintValerioEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(SaintValerioEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

@@ -21,6 +21,9 @@
   },
   "rewards": {
     "experience": 32,
+    "loot": [
+      "caerula_arbor_reunite:gameplay/terminal_relics"
+    ],
     "recipes": [
       "caerula_arbor_reunite:smith_trident",
       "caerula_arbor_reunite:cream_smithed"

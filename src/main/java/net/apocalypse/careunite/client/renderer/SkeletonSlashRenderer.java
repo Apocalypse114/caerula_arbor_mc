@@ -21,7 +21,7 @@ public class SkeletonSlashRenderer extends MobRenderer<SkeletonSlashEntity, With
 	public SkeletonSlashRenderer(EntityRendererProvider.Context context) {
 		super(context, new WitherSlashModel<SkeletonSlashEntity>(context.bakeLayer(WitherSlashModel.LAYER_LOCATION)), 0.5f);
 		this.addLayer(new RenderLayer<SkeletonSlashEntity, WitherSlashModel<SkeletonSlashEntity>>(this) {
-			final ResourceLocation LAYER_TEXTURE = new ResourceLocation("caerula_arbor_reunite:textures/entities/skeleton_slash.png");
+			final ResourceLocation LAYER_TEXTURE = new ResourceLocation("caerula_arbor_reunite:textures/entity/skeleton_slash.png");
 
 			@Override
 			public void render(PoseStack poseStack, MultiBufferSource bufferSource, int light, SkeletonSlashEntity entity, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
@@ -37,6 +37,6 @@ public class SkeletonSlashRenderer extends MobRenderer<SkeletonSlashEntity, With
 
 	@Override
 	public ResourceLocation getTextureLocation(SkeletonSlashEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/skeleton_slash.png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/skeleton_slash.png");
 	}
 }

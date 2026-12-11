@@ -1,5 +1,6 @@
 {
   "display": {
+    "background": "caerula_arbor_reunite:textures/screens/alchemy_crafter_back.png",
     "icon": {
       "item": "caerula_arbor_reunite:alchemy_base_item"
     },
@@ -61,6 +62,5 @@
       "caerula_arbor_reunite:master_alchemist_leggings",
       "caerula_arbor_reunite:master_alchemist_boots"
     ]
-  },
-  "parent": "caerula_arbor_reunite:encounter_from_the_ocean"
+  }
 }

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class TombstoneLivingLayer extends GeoRenderLayer<TombstoneLivingEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/tombstone_living_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/tombstone_living_lit.png");
 
 	public TombstoneLivingLayer(GeoRenderer<TombstoneLivingEntity> entityRenderer) {
 		super(entityRenderer);

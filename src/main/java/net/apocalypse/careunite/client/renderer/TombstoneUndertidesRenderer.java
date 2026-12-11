@@ -42,11 +42,11 @@ LAYER_TEXTURE = new ResourceLocation(getVariantDisplay(entity));
 
 	@Override
 	public ResourceLocation getTextureLocation(TombstoneUndertidesEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/tombstone_undertides.png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/tombstone_undertides.png");
 	}
 
 	private static String getVariantDisplay(TombstoneUndertidesEntity tomb){
-		return "caerula_arbor_reunite:textures/entities/tomb_variant_"+tomb.getEntityData().get(TombstoneUndertidesEntity.DATA_Varint)+".png";
+		return "caerula_arbor_reunite:textures/entity/tomb_variant_"+tomb.getEntityData().get(TombstoneUndertidesEntity.DATA_Varint)+".png";
 	}
 
 	private static final class AnimatedModel extends TombstoneUndertidesModel<TombstoneUndertidesEntity> {

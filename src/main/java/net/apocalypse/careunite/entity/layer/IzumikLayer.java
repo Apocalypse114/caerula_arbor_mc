@@ -9,15 +9,15 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.util.Mth;
 
 public class IzumikLayer extends GeoRenderLayer<IzumikEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/izumik_lit.png");
-	private static final ResourceLocation LAYER_INV = new ResourceLocation("caerula_arbor_reunite:textures/entities/invulnerable_layer.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/izumik_lit.png");
+	private static final ResourceLocation LAYER_INV = new ResourceLocation("caerula_arbor_reunite:textures/entity/invulnerable_layer.png");
 	
 	public IzumikLayer(GeoRenderer<IzumikEntity> entityRenderer) {
 		super(entityRenderer);

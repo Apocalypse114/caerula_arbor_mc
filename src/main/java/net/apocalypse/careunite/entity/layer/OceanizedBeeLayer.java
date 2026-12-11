@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedBeeLayer extends GeoRenderLayer<OceanizedBeeEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/bee_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/bee_glowmask.png");
 
 	public OceanizedBeeLayer(GeoRenderer<OceanizedBeeEntity> entityRenderer) {
 		super(entityRenderer);

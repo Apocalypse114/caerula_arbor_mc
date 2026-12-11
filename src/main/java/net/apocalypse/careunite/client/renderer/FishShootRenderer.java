@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class FishShootRenderer extends EntityRenderer<FishShootEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/fishbullet.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/fishbullet.png");
 	private final FishbulletModel model;
 
 	public FishShootRenderer(EntityRendererProvider.Context context) {

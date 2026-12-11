@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class MonstrosityRocketRenderer extends EntityRenderer<MonstrosityRocketEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/monstrosity_rocket.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/monstrosity_rocket.png");
 	private final MonstrosityRocketModel model;
 
 	public MonstrosityRocketRenderer(EntityRendererProvider.Context context) {

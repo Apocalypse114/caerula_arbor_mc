@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 
 public class TypheousSignRenderer extends EntityRenderer<TypheousSignEntity> {
-    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/typheous_sign.png");
+    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/typheous_sign.png");
     private final TypheousSignModel model;
 
     public TypheousSignRenderer(EntityRendererProvider.Context context) {

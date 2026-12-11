@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class PromotedGlowSquidLayer extends GeoRenderLayer<PromotedGlowSquidEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/glow_squid_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/glow_squid_lit.png");
 
 	public PromotedGlowSquidLayer(GeoRenderer<PromotedGlowSquidEntity> entityRenderer) {
 		super(entityRenderer);

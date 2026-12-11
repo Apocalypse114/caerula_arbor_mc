@@ -17,7 +17,7 @@ public class TombstoneUndertideSmallRenderer extends MobRenderer<TombstoneUndert
 
 	@Override
 	public ResourceLocation getTextureLocation(TombstoneUndertideSmallEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/tombstone_undertides_small.png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/tombstone_undertides_small.png");
 	}
 
 	private static final class AnimatedModel extends TombstoneUndertidesSmallModel<TombstoneUndertideSmallEntity> {

@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events.entity_specific;
 
-import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

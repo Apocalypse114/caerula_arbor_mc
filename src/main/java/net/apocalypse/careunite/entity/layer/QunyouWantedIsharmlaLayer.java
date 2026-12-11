@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class QunyouWantedIsharmlaLayer extends GeoRenderLayer<QunyouWantedIsharmlaEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/isharmla_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/isharmla_lit.png");
 
 	public QunyouWantedIsharmlaLayer(GeoRenderer<QunyouWantedIsharmlaEntity> entityRenderer) {
 		super(entityRenderer);

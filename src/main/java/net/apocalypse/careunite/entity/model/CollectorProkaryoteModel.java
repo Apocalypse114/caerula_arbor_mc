@@ -19,7 +19,7 @@ public class CollectorProkaryoteModel extends GeoModel<CollectorProkaryoteEntity
 
 	@Override
 	public ResourceLocation getTextureResource(CollectorProkaryoteEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

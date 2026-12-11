@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.IsharmlaEntity;
+import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 import net.apocalypse.careunite.entity.layer.IsharmlaLayer;
 import net.apocalypse.careunite.entity.model.IsharmlaModel;
 import net.minecraft.client.renderer.LightTexture;

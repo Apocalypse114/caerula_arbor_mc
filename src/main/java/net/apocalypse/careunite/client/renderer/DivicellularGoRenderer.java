@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.DivicellularGoEntity;
+import net.apocalypse.careunite.entity.seaborn.DivicellularGoEntity;
 import net.apocalypse.careunite.entity.layer.DivicellularGoLayer;
 import net.apocalypse.careunite.entity.model.DivicellularGoModel;
 import net.minecraft.client.renderer.MultiBufferSource;

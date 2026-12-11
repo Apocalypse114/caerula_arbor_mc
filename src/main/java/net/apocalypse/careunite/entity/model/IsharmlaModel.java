@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.IsharmlaEntity;
+import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 
 public class IsharmlaModel extends GeoModel<IsharmlaEntity> {
 	@Override
@@ -24,7 +24,7 @@ public class IsharmlaModel extends GeoModel<IsharmlaEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(IsharmlaEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

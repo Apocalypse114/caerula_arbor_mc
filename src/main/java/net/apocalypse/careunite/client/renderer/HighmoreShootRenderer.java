@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class HighmoreShootRenderer extends EntityRenderer<HighmoreShootEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/highmore_spell.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/highmore_spell.png");
 	private final HighmoreShootModel model;
 
 	public HighmoreShootRenderer(EntityRendererProvider.Context context) {

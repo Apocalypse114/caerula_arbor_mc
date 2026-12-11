@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class RunvolutionLayer extends GeoRenderLayer<RunvolutionEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/runvolution_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/runvolution_lit.png");
 
 	public RunvolutionLayer(GeoRenderer<RunvolutionEntity> entityRenderer) {
 		super(entityRenderer);

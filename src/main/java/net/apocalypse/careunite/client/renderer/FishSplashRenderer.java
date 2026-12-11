@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class FishSplashRenderer extends EntityRenderer<FishSplashEntity> {
-    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/splashbullet.png");
+    private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/splashbullet.png");
     private final FishbulletModel model;
 
     public FishSplashRenderer(EntityRendererProvider.Context context) {

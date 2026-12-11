@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class CaerulaOffspringLayer extends GeoRenderLayer<CaerulaOffspringEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/caerula_offspring_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/caerula_offspring_lit.png");
 
 	public CaerulaOffspringLayer(GeoRenderer<CaerulaOffspringEntity> entityRenderer) {
 		super(entityRenderer);

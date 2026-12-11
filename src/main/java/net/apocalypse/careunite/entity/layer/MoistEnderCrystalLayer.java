@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class MoistEnderCrystalLayer extends GeoRenderLayer<MoistEnderCrystalEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/crystal_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/crystal_lit.png");
 
 	public MoistEnderCrystalLayer(GeoRenderer<MoistEnderCrystalEntity> entityRenderer) {
 		super(entityRenderer);

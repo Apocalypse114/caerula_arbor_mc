@@ -9,7 +9,7 @@ import software.bernie.geckolib.constant.DataTickets;
 import net.minecraft.util.Mth;
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.HighmoreEntity;
+import net.apocalypse.careunite.entity.seaborn.HighmoreEntity;
 
 public class HighmoreModel extends GeoModel<HighmoreEntity> {
 	@Override
@@ -24,7 +24,7 @@ public class HighmoreModel extends GeoModel<HighmoreEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(HighmoreEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

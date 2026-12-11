@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.HighmoreEntity;
+import net.apocalypse.careunite.entity.seaborn.HighmoreEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class HighmoreLayer extends GeoRenderLayer<HighmoreEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/highmorelit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/highmorelit.png");
 
 	public HighmoreLayer(GeoRenderer<HighmoreEntity> entityRenderer) {
 		super(entityRenderer);

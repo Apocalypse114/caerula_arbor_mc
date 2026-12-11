@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedSpiderLayer extends GeoRenderLayer<OceanizedSpiderEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/spider_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/spider_lit.png");
 
 	public OceanizedSpiderLayer(GeoRenderer<OceanizedSpiderEntity> entityRenderer) {
 		super(entityRenderer);

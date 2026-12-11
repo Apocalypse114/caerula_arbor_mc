@@ -12,7 +12,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 
 public class NetherseaBoatRenderer extends BoatRenderer {
 
-    public static final ResourceLocation BOAT = new ResourceLocation("caerula_arbor_reunite:textures/entities/nethersea_boat.png");
+    public static final ResourceLocation BOAT = new ResourceLocation("caerula_arbor_reunite:textures/entity/nethersea_boat.png");
     public Pair<ResourceLocation, ListModel<Boat>> BOAT_MODEL;
 
     public NetherseaBoatRenderer(EntityRendererProvider.Context context) {

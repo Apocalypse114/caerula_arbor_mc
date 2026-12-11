@@ -3,11 +3,11 @@ package net.apocalypse.careunite.entity.converted;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
+import net.apocalypse.careunite.client.boss_bgm.BossWithBGM;
+import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.entity.projectile.WitherShootPreEntity;
-import net.apocalypse.careunite.init.CaerulaArborModAttributes;
-import net.apocalypse.careunite.init.CaerulaArborModEntities;
-import net.apocalypse.careunite.init.CaerulaArborModItems;
-import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.*;
 import net.apocalypse.careunite.procedures.*;
 import net.apocalypse.careunite.utils.SpawnSpace;
 import net.minecraft.core.BlockPos;
@@ -81,7 +81,7 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 
-public class OceanizedWitherEntity extends Monster implements RangedAttackMob, GeoEntity {
+public class OceanizedWitherEntity extends Monster implements RangedAttackMob, IMCRSyncable, BossWithBGM {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedWitherEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedWitherEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedWitherEntity.class, EntityDataSerializers.STRING);
@@ -212,6 +212,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return this.canUse();
 			}
 		});
+	}
+
+	@Override
+	public SoundEvent getBgm() {
+		return CaerulaArborModSounds.ROARING_SILENCE.get();
 	}
 
 	public class RangedAttackGoal extends Goal {
@@ -490,6 +495,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
+		BossBgmHandler.fastBossBgmTick(this, this);
         LevelAccessor world = this.level();
         double x = this.getX();
         double y = this.getY();

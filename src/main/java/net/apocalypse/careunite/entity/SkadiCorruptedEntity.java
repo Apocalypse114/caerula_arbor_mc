@@ -3,6 +3,8 @@ package net.apocalypse.careunite.entity;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
+import net.apocalypse.careunite.client.boss_bgm.BossWithBGM;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.*;
 import net.apocalypse.careunite.procedures.CorruptedSpawnMobsProcedure;
@@ -72,7 +74,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-public class SkadiCorruptedEntity extends Monster implements IMCRSyncable {
+public class SkadiCorruptedEntity extends Monster implements IMCRSyncable, BossWithBGM {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SkadiCorruptedEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SkadiCorruptedEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SkadiCorruptedEntity.class, EntityDataSerializers.STRING);
@@ -320,6 +322,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
+		BossBgmHandler.fastBossBgmTick(this, this);
 		LevelAccessor world = this.level();
 		double x = this.getX();
 		double y = this.getY();
@@ -869,5 +872,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
 			}
 		}
+	}
+
+	@Override
+	public SoundEvent getBgm() {
+		return CaerulaArborModSounds.UNDERTIDES.get();
 	}
 }

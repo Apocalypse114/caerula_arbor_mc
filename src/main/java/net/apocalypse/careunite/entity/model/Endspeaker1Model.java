@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.Endspeaker1Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker1Entity;
 
 public class Endspeaker1Model extends GeoModel<Endspeaker1Entity> {
 	@Override
@@ -19,7 +19,7 @@ public class Endspeaker1Model extends GeoModel<Endspeaker1Entity> {
 
 	@Override
 	public ResourceLocation getTextureResource(Endspeaker1Entity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

@@ -19,7 +19,7 @@ public class ThirsterModel extends GeoModel<ThirsterEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(ThirsterEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

@@ -2,9 +2,12 @@
 package net.apocalypse.careunite.entity.converted;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
+import net.apocalypse.careunite.client.boss_bgm.BossWithBGM;
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.apocalypse.careunite.procedures.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
@@ -65,7 +68,7 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
-public class OceanizedWardenisEntity extends Monster implements IMCRSyncable {
+public class OceanizedWardenisEntity extends Monster implements IMCRSyncable, BossWithBGM {
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.STRING);
@@ -438,6 +441,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
         }
+		BossBgmHandler.fastBossBgmTick(this, this);
         this.refreshDimensions();
 	}
 
@@ -608,5 +612,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (entity == null)
 			return false;
 		return (entity instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(OceanizedWardenisEntity.DATA_duration) : 0) <= 0;
+	}
+
+	@Override
+	public SoundEvent getBgm() {
+		return CaerulaArborModSounds.UNSEEN_DREAM.get();
 	}
 }

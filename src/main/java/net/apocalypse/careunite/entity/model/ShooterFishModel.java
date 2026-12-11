@@ -24,7 +24,7 @@ public class ShooterFishModel extends GeoModel<ShooterFishEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(ShooterFishEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

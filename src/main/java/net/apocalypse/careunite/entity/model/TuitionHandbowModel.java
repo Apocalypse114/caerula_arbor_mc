@@ -24,7 +24,7 @@ public class TuitionHandbowModel extends GeoModel<TuitionHandbowEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(TuitionHandbowEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

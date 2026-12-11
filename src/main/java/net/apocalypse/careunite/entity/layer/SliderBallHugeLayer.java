@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class SliderBallHugeLayer extends GeoRenderLayer<SliderBallHugeEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/ball_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/ball_lit.png");
 
 	public SliderBallHugeLayer(GeoRenderer<SliderBallHugeEntity> entityRenderer) {
 		super(entityRenderer);

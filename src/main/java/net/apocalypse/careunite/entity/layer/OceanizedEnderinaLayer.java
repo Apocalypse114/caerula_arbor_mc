@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.util.Mth;
 
 public class OceanizedEnderinaLayer extends GeoRenderLayer<OceanizedEnderinaEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/enderina_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/enderina_lit.png");
 	private static final ResourceLocation LAYER_SKY = new ResourceLocation("caerula_arbor_reunite:textures/screens/enderina_style.png");
 
 	public OceanizedEnderinaLayer(GeoRenderer<OceanizedEnderinaEntity> entityRenderer) {

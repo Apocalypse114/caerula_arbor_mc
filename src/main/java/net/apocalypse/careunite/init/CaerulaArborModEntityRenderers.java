@@ -217,6 +217,10 @@ public class CaerulaArborModEntityRenderers {
 		event.registerEntityRenderer(CaerulaArborModEntities.UNQUENCHABLE_FIRE.get(), UnquenchableFireRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.INQUISITION_FIRE.get(), InquisitionFireRenderer::new);
 		event.registerEntityRenderer(CaerulaArborModEntities.ISHARMLA_SIGN.get(), IsharmlaSignRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.OP_FOR_FIN.get(), OpForFinRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.OPFOR_LIGHTNING.get(), OpforLightningRenderer::new);
+		event.registerEntityRenderer(CaerulaArborModEntities.OPFO_FIN_SHADOW.get(), OpfoFinShadowRenderer::new);
+
 
 	}
 }

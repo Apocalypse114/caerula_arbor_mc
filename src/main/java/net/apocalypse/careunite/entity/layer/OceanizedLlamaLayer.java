@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedLlamaLayer extends GeoRenderLayer<OceanizedLlamaEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/llama_lit.png");
-	private static final ResourceLocation SPARK = new ResourceLocation("caerula_arbor_reunite", "textures/entities/spark_layer.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/llama_lit.png");
+	private static final ResourceLocation SPARK = new ResourceLocation("caerula_arbor_reunite", "textures/entity/spark_layer.png");
 
 	public OceanizedLlamaLayer(GeoRenderer<OceanizedLlamaEntity> entityRenderer) {
 		super(entityRenderer);

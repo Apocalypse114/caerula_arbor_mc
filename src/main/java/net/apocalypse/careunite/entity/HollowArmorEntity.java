@@ -75,23 +75,23 @@ public class HollowArmorEntity extends AlchemyCreation implements IMCRSyncable {
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
 
-	private static final ResourceLocation TP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_armor.png");
-	private static final ResourceLocation T0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_armor_0.png");
-	private static final ResourceLocation T1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_armor_1.png");
-	private static final ResourceLocation T2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_armor_2.png");
-	private static final ResourceLocation T3 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_armor_3.png");
+	private static final ResourceLocation TP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_armor.png");
+	private static final ResourceLocation T0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_armor_0.png");
+	private static final ResourceLocation T1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_armor_1.png");
+	private static final ResourceLocation T2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_armor_2.png");
+	private static final ResourceLocation T3 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_armor_3.png");
 
-	private static final ResourceLocation TNP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_net_armor.png");
-	private static final ResourceLocation TN0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_net_armor_0.png");
-	private static final ResourceLocation TN1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_net_armor_1.png");
-	private static final ResourceLocation TN2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_net_armor_2.png");
-	private static final ResourceLocation TN3 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollow_net_armor_3.png");
+	private static final ResourceLocation TNP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_net_armor.png");
+	private static final ResourceLocation TN0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_net_armor_0.png");
+	private static final ResourceLocation TN1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_net_armor_1.png");
+	private static final ResourceLocation TN2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_net_armor_2.png");
+	private static final ResourceLocation TN3 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollow_net_armor_3.png");
 
-	private static final ResourceLocation LP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollowarmor_lit.png");
-	private static final ResourceLocation L0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollowarmor_lit_0.png");
-	private static final ResourceLocation L1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollowarmor_lit_1.png");
-	private static final ResourceLocation L2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollowarmor_lit_2.png");
-	private static final ResourceLocation L3 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollowarmor_lit_3.png");
+	private static final ResourceLocation LP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollowarmor_lit.png");
+	private static final ResourceLocation L0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollowarmor_lit_0.png");
+	private static final ResourceLocation L1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollowarmor_lit_1.png");
+	private static final ResourceLocation L2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollowarmor_lit_2.png");
+	private static final ResourceLocation L3 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollowarmor_lit_3.png");
 
 	public HollowArmorEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.HOLLOW_ARMOR.get(), world);

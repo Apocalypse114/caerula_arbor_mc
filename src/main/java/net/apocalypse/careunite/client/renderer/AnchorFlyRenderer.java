@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class AnchorFlyRenderer extends EntityRenderer<AnchorFlyEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/weapon_anchor_fly.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/weapon_anchor_fly.png");
 	private final AnchorFlyModel model;
 
 	public AnchorFlyRenderer(EntityRendererProvider.Context context) {

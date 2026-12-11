@@ -24,7 +24,7 @@ public class ComplexChitinGolemModel extends GeoModel<ComplexChitinGolemEntity> 
 
 	@Override
 	public ResourceLocation getTextureResource(ComplexChitinGolemEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

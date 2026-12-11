@@ -24,7 +24,7 @@ public class OceannizedWitheriaModel extends GeoModel<OceannizedWitheriaEntity> 
 
 	@Override
 	public ResourceLocation getTextureResource(OceannizedWitheriaEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

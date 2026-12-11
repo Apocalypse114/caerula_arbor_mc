@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class TellerShotRenderer extends EntityRenderer<TellerShotEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/tellertexture.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/tellertexture.png");
 	private final FleeFishModel model;
 
 	public TellerShotRenderer(EntityRendererProvider.Context context) {

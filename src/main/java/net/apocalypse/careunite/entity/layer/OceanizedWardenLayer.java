@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedWardenLayer extends GeoRenderLayer<OceanizedWardenEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/warden_lit.png");
-	private static final ResourceLocation LAYER_INV = new ResourceLocation("caerula_arbor_reunite:textures/entities/warden_layer.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/warden_lit.png");
+	private static final ResourceLocation LAYER_INV = new ResourceLocation("caerula_arbor_reunite:textures/entity/warden_layer.png");
 
 	public OceanizedWardenLayer(GeoRenderer<OceanizedWardenEntity> entityRenderer) {
 		super(entityRenderer);

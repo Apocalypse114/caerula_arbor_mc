@@ -19,7 +19,7 @@ public class ReaperPetModel extends GeoModel<ReaperPetEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(ReaperPetEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

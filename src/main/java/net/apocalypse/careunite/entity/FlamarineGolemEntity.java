@@ -605,7 +605,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
                 for (int index0 = 0; index0 < 4; index0++) {
                     if (!world.isClientSide() && world.getServer() != null) {
-                        for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(new ResourceLocation("caerula_arbor_reunite:entities/flamarine_statue"))
+                        for (ItemStack itemstackiterator : world.getServer().getLootData().getLootTable(new ResourceLocation("caerula_arbor_reunite:entity/flamarine_statue"))
                                 .getRandomItems(new LootParams.Builder((ServerLevel) world).create(LootContextParamSets.EMPTY))) {
                             if (world instanceof ServerLevel _level) {
                                 ItemEntity entityToSpawn = new ItemEntity(_level, x, (y + 1), z, itemstackiterator);

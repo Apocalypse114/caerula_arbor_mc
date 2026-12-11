@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class IshmaelLayer extends GeoRenderLayer<IshmaelEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/ishmael_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/ishmael_lit.png");
 
 	public IshmaelLayer(GeoRenderer<IshmaelEntity> entityRenderer) {
 		super(entityRenderer);

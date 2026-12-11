@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class NoviceAlchemistLayer extends GeoRenderLayer<NoviceAlchemistEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/novice_alchemist_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/novice_alchemist_lit.png");
 
 	public NoviceAlchemistLayer(GeoRenderer<NoviceAlchemistEntity> entityRenderer) {
 		super(entityRenderer);

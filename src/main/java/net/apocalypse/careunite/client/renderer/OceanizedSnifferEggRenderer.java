@@ -17,7 +17,7 @@ public class OceanizedSnifferEggRenderer extends MobRenderer<OceanizedSnifferEgg
 
 	@Override
 	public ResourceLocation getTextureLocation(OceanizedSnifferEggEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/oceanized_sniffer_egg.png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/oceanized_sniffer_egg.png");
 	}
 
 	private static final class AnimatedModel extends OceanizedSnifferEggModel<OceanizedSnifferEggEntity> {

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class PenalBatallionCrossbowmanLayer extends GeoRenderLayer<PenalBatallionCrossbowmanEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/crossbowman_glowmask.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/crossbowman_glowmask.png");
 
 	public PenalBatallionCrossbowmanLayer(GeoRenderer<PenalBatallionCrossbowmanEntity> entityRenderer) {
 		super(entityRenderer);

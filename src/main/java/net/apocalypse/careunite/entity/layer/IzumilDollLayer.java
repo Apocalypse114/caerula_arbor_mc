@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class IzumilDollLayer extends GeoRenderLayer<IzumilDollEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/izumik_doll_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/izumik_doll_lit.png");
 
 	public IzumilDollLayer(GeoRenderer<IzumilDollEntity> entityRenderer) {
 		super(entityRenderer);

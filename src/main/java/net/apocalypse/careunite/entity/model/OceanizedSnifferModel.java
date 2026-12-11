@@ -24,7 +24,7 @@ public class OceanizedSnifferModel extends GeoModel<OceanizedSnifferEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(OceanizedSnifferEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

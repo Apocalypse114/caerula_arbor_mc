@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.NautilusHeadhunterEntity;
+import net.apocalypse.careunite.entity.seaborn.NautilusHeadhunterEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class NautilusHeadhunterLayer extends GeoRenderLayer<NautilusHeadhunterEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/nautilus_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/nautilus_lit.png");
 
 	public NautilusHeadhunterLayer(GeoRenderer<NautilusHeadhunterEntity> entityRenderer) {
 		super(entityRenderer);

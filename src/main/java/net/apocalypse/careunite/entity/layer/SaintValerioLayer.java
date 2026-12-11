@@ -16,12 +16,12 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 public class SaintValerioLayer extends GeoRenderLayer<SaintValerioEntity> {
 	private static final ResourceLocation[] LAYERS = new ResourceLocation[]{
-		new ResourceLocation("caerula_arbor_reunite", "textures/entities/saint_warrerio_glow_0.png"),
-		new ResourceLocation("caerula_arbor_reunite", "textures/entities/saint_warrerio_glow_1.png"),
-		new ResourceLocation("caerula_arbor_reunite", "textures/entities/saint_warrerio_glow_2.png"),
-		new ResourceLocation("caerula_arbor_reunite", "textures/entities/saint_warrerio_glow_3.png"),
-		new ResourceLocation("caerula_arbor_reunite", "textures/entities/saint_warrerio_glow_4.png"),
-		new ResourceLocation("caerula_arbor_reunite", "textures/entities/saint_warrerio_glow_5.png"),
+		new ResourceLocation("caerula_arbor_reunite", "textures/entity/saint_warrerio_glow_0.png"),
+		new ResourceLocation("caerula_arbor_reunite", "textures/entity/saint_warrerio_glow_1.png"),
+		new ResourceLocation("caerula_arbor_reunite", "textures/entity/saint_warrerio_glow_2.png"),
+		new ResourceLocation("caerula_arbor_reunite", "textures/entity/saint_warrerio_glow_3.png"),
+		new ResourceLocation("caerula_arbor_reunite", "textures/entity/saint_warrerio_glow_4.png"),
+		new ResourceLocation("caerula_arbor_reunite", "textures/entity/saint_warrerio_glow_5.png"),
 	};
 
 	public SaintValerioLayer(GeoRenderer<SaintValerioEntity> entityRenderer) {

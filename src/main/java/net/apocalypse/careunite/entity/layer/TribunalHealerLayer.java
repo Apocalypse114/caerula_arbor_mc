@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class TribunalHealerLayer extends GeoRenderLayer<TribunalHealerEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/healer_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/healer_lit.png");
 
 	public TribunalHealerLayer(GeoRenderer<TribunalHealerEntity> entityRenderer) {
 		super(entityRenderer);

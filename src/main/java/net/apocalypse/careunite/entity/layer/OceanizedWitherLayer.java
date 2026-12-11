@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedWitherLayer extends GeoRenderLayer<OceanizedWitherEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/wither_lit.png");
-	private static final ResourceLocation LAYER_ARMOR = new ResourceLocation("caerula_arbor_reunite", "textures/entities/wither_armor.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/wither_lit.png");
+	private static final ResourceLocation LAYER_ARMOR = new ResourceLocation("caerula_arbor_reunite", "textures/entity/wither_armor.png");
 
 	public OceanizedWitherLayer(GeoRenderer<OceanizedWitherEntity> entityRenderer) {
 		super(entityRenderer);

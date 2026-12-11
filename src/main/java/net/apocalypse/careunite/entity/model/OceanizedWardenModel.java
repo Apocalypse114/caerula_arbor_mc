@@ -24,7 +24,7 @@ public class OceanizedWardenModel extends GeoModel<OceanizedWardenEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(OceanizedWardenEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

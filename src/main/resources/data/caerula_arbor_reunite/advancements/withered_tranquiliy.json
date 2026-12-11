@@ -34,6 +34,9 @@
   },
   "rewards": {
     "experience": 32,
+    "loot": [
+      "caerula_arbor_reunite:gameplay/record_wither"
+    ],
     "recipes": [
       "caerula_arbor_reunite:craft_trailrite",
       "caerula_arbor_reunite:assemble_trailrite",

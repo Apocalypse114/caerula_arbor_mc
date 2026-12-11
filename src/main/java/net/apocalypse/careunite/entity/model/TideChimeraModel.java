@@ -24,7 +24,7 @@ public class TideChimeraModel extends GeoModel<TideChimeraEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(TideChimeraEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

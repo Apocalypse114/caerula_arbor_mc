@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class CorrectionalPhalanxyInfantryLayer extends GeoRenderLayer<CorrectionalPhalanxyInfantryEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/vanguard_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/vanguard_lit.png");
 
 	public CorrectionalPhalanxyInfantryLayer(GeoRenderer<CorrectionalPhalanxyInfantryEntity> entityRenderer) {
 		super(entityRenderer);

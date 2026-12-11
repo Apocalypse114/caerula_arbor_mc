@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.NautilusHeadhunterEntity;
+import net.apocalypse.careunite.entity.seaborn.NautilusHeadhunterEntity;
 
 public class NautilusHeadhunterModel extends GeoModel<NautilusHeadhunterEntity> {
 	@Override
@@ -19,7 +19,7 @@ public class NautilusHeadhunterModel extends GeoModel<NautilusHeadhunterEntity> 
 
 	@Override
 	public ResourceLocation getTextureResource(NautilusHeadhunterEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

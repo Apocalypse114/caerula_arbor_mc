@@ -8,6 +8,8 @@ import net.apocalypse.careunite.entity.projectile.AbandonedShootEntity;
 import net.apocalypse.careunite.entity.projectile.FakerggShootEntity;
 import net.apocalypse.careunite.entity.projectile.FishShootEntity;
 import net.apocalypse.careunite.entity.projectile.FleefishBulletEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.MegaChestEntity;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;

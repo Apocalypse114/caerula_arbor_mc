@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class TideChimeraLayer extends GeoRenderLayer<TideChimeraEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/genral_seaborn_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/genral_seaborn_lit.png");
 
 	public TideChimeraLayer(GeoRenderer<TideChimeraEntity> entityRenderer) {
 		super(entityRenderer);

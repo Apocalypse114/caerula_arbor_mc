@@ -65,8 +65,8 @@ public class ValerioTombBlock extends Block implements SimpleWaterloggedBlock, A
 	@Override
 	public void appendHoverText(ItemStack itemstack, BlockGetter level, List<Component> list, TooltipFlag flag) {
 		super.appendHoverText(itemstack, level, list, flag);
-		list.add(Component.translatable("block.caerula_arbor.valerio_tomb.note"));
-		//list.add(Component.translatable("block.caerula_arbor.atone_hollow_armor.nnn"));
+		list.add(Component.translatable("block.caerula_arbor_reunite.valerio_tomb.note"));
+		//list.add(Component.translatable("block.caerula_arbor_reunite.atone_hollow_armor.nnn"));
 	}
 
 	@Override

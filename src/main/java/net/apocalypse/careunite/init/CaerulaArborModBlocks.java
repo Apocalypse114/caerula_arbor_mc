@@ -186,6 +186,7 @@ public class CaerulaArborModBlocks {
 	public static final RegistryObject<Block> MAGNICIFENT_ART_BASIN = REGISTRY.register("magnicifent_art_basin", MagnicifentArtBasinBlock::new);
 	public static final RegistryObject<Block> INQUISITION_TOMB = REGISTRY.register("inquisition_tomb", InquisitionTombBlock::new);
 	public static final RegistryObject<Block> VALERIO_TOMB = REGISTRY.register("valerio_tomb", ValerioTombBlock::new);
+	public static final RegistryObject<Block> ACEEL_CORE = REGISTRY.register("aceel_core", AceelCoreBlock::new);
 
 	// Start of user code block custom blocks
 	// End of user code block custom blocks

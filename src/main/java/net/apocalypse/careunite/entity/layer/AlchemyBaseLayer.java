@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class AlchemyBaseLayer extends GeoRenderLayer<AlchemyBaseEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/alchemy_base_lit.png");
-	private static final ResourceLocation LAYER1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/alchemy_base_breath.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/alchemy_base_lit.png");
+	private static final ResourceLocation LAYER1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/alchemy_base_breath.png");
 
 	public AlchemyBaseLayer(GeoRenderer<AlchemyBaseEntity> entityRenderer) {
 		super(entityRenderer);

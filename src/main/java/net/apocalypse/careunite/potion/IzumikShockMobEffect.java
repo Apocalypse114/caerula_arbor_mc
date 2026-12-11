@@ -1,7 +1,7 @@
 
 package net.apocalypse.careunite.potion;
 
-import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;

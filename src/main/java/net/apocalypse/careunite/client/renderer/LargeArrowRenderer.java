@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class LargeArrowRenderer extends EntityRenderer<LargeArrowEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/large_arrow.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/large_arrow.png");
 	private final LargeArrowModel model;
 
 	public LargeArrowRenderer(EntityRendererProvider.Context context) {

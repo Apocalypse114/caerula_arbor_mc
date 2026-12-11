@@ -19,7 +19,7 @@ public class BoneFishModel extends GeoModel<BoneFishEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(BoneFishEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

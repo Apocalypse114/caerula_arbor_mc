@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class IsharmlaTearLayer extends GeoRenderLayer<IsharmlaTearEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/isharmla_tear_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/isharmla_tear_lit.png");
 
 	public IsharmlaTearLayer(GeoRenderer<IsharmlaTearEntity> entityRenderer) {
 		super(entityRenderer);

@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 
 public class HollowArmorLayer extends GeoRenderLayer<HollowArmorEntity> {
-	//private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/hollowarmor_lit.png");
+	//private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/hollowarmor_lit.png");
 
 	public HollowArmorLayer(GeoRenderer<HollowArmorEntity> entityRenderer) {
 		super(entityRenderer);

@@ -32,5 +32,11 @@
       }
     }
   },
+  "rewards": {
+    "experience": 0,
+    "recipes": [
+      "caerula_arbor_reunite:valerio_sword"
+    ]
+  },
   "parent": "caerula_arbor_reunite:memory_of_fishes"
 }

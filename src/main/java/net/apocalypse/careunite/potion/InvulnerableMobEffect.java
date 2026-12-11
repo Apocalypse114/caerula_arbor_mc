@@ -2,7 +2,7 @@
 package net.apocalypse.careunite.potion;
 
 import com.susen36.babel.init.BabelAttributes;
-import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
 import net.apocalypse.careunite.init.CaerulaArborModParticleTypes;
 import net.apocalypse.careunite.procedures.RecogEndspeakerProcedure;
 import net.minecraft.server.level.ServerLevel;

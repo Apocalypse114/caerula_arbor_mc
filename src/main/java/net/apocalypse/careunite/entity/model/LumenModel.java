@@ -24,7 +24,7 @@ public class LumenModel extends GeoModel<LumenEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(LumenEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

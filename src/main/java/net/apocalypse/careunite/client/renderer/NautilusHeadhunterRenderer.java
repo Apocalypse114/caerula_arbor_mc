@@ -2,7 +2,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.NautilusHeadhunterEntity;
+import net.apocalypse.careunite.entity.seaborn.NautilusHeadhunterEntity;
 import net.apocalypse.careunite.entity.layer.NautilusHeadhunterLayer;
 import net.apocalypse.careunite.entity.model.NautilusHeadhunterModel;
 import net.minecraft.client.renderer.MultiBufferSource;

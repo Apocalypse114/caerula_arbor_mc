@@ -24,7 +24,7 @@ public class OceanizedEndermanModel extends GeoModel<OceanizedEndermanEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(OceanizedEndermanEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

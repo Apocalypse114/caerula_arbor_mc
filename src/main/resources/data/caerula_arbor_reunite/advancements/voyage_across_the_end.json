@@ -34,6 +34,9 @@
   },
   "rewards": {
     "experience": 0,
+    "loot": [
+      "caerula_arbor_reunite:gameplay/record_enderina"
+    ],
     "recipes": [
       "caerula_arbor_reunite:craft_wand"
     ]

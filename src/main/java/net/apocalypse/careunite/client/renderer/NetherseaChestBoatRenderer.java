@@ -16,7 +16,7 @@ import net.minecraft.client.model.ChestBoatModel;
 
 public class NetherseaChestBoatRenderer extends BoatRenderer {
 	public Pair<ResourceLocation, ListModel<Boat>> BOAT_MODEL;
-	public static final ResourceLocation BOAT = new ResourceLocation("caerula_arbor_reunite:textures/entities/nethersea_chest_boat.png");
+	public static final ResourceLocation BOAT = new ResourceLocation("caerula_arbor_reunite:textures/entity/nethersea_chest_boat.png");
 	
 	public NetherseaChestBoatRenderer(EntityRendererProvider.Context context) {
 		super(context, true);

@@ -30,7 +30,7 @@ public class ThirsterRenderer extends GeoEntityRenderer<ThirsterEntity> {
 		this.shadowRadius = 1f;
 	}
 
-	private static final RenderType TYPE = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entities/white.png"));
+	private static final RenderType TYPE = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entity/white.png"));
 
 	@Override
 	public RenderType getRenderType(ThirsterEntity animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {

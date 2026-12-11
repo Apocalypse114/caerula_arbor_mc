@@ -24,7 +24,7 @@ public class OceanizedPigModel extends GeoModel<OceanizedPigEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(OceanizedPigEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

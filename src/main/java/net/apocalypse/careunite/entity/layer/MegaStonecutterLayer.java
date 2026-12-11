@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class MegaStonecutterLayer extends GeoRenderLayer<MegaStonecutterEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/mega_stonecutter_chain.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/mega_stonecutter_chain.png");
 
 	public MegaStonecutterLayer(GeoRenderer<MegaStonecutterEntity> entityRenderer) {
 		super(entityRenderer);

@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.IzumikEntity;
+import net.apocalypse.careunite.entity.seaborn.IzumikEntity;
 import net.apocalypse.careunite.entity.layer.IzumikLayer;
 import net.apocalypse.careunite.entity.model.IzumikModel;
 import net.minecraft.client.renderer.LightTexture;
@@ -135,9 +135,9 @@ public class IzumikRenderer extends GeoEntityRenderer<IzumikEntity> {
 		return f1 + (f2 - f1) * p;
 	}
 
-	private static final RenderType FRAME = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entities/white.png"));
+	private static final RenderType FRAME = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entity/white.png"));
 
-	private static final RenderType DODE = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entities/white_noise.png"));
+	private static final RenderType DODE = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entity/white_noise.png"));
 
 	public static void renderFrame(
         PoseStack poseStack,

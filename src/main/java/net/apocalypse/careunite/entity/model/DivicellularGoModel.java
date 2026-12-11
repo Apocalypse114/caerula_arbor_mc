@@ -4,7 +4,7 @@ import software.bernie.geckolib.model.GeoModel;
 
 import net.minecraft.resources.ResourceLocation;
 
-import net.apocalypse.careunite.entity.DivicellularGoEntity;
+import net.apocalypse.careunite.entity.seaborn.DivicellularGoEntity;
 
 public class DivicellularGoModel extends GeoModel<DivicellularGoEntity> {
 	@Override
@@ -19,7 +19,7 @@ public class DivicellularGoModel extends GeoModel<DivicellularGoEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(DivicellularGoEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

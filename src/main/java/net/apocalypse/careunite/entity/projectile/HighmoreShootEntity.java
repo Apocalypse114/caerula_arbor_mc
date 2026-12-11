@@ -2,7 +2,7 @@
 package net.apocalypse.careunite.entity.projectile;
 
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.entity.HighmoreEntity;
+import net.apocalypse.careunite.entity.seaborn.HighmoreEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.procedures.BulletParticleProcedure;
 import net.minecraft.core.registries.Registries;

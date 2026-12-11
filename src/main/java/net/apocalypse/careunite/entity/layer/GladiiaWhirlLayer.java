@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class GladiiaWhirlLayer extends GeoRenderLayer<GladiiaWhirlEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/gladiia_whirl_deepened.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/gladiia_whirl_deepened.png");
 
 	public GladiiaWhirlLayer(GeoRenderer<GladiiaWhirlEntity> entityRenderer) {
 		super(entityRenderer);

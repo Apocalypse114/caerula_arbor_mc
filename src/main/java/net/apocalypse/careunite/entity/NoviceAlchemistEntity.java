@@ -90,8 +90,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		setPersistenceRequired();
 	}
 
-	public static final ResourceLocation norm = new ResourceLocation("caerula_arbor_reunite", "textures/entities/novice_alchemist.png");
-	public static final ResourceLocation blu = new ResourceLocation("caerula_arbor_reunite", "textures/entities/novice_alchemist_blue.png");
+	public static final ResourceLocation norm = new ResourceLocation("caerula_arbor_reunite", "textures/entity/novice_alchemist.png");
+	public static final ResourceLocation blu = new ResourceLocation("caerula_arbor_reunite", "textures/entity/novice_alchemist_blue.png");
 
 	@Override
 	protected void defineSynchedData() {

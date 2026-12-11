@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedEvokerLayer extends GeoRenderLayer<OceanizedEvokerEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/evoker_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/evoker_lit.png");
 
 	public OceanizedEvokerLayer(GeoRenderer<OceanizedEvokerEntity> entityRenderer) {
 		super(entityRenderer);

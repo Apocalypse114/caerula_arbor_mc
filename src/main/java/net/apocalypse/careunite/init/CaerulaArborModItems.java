@@ -12,6 +12,7 @@ import net.apocalypse.careunite.item.collectible.cursed.BishopsResearchItem;
 import net.apocalypse.careunite.item.collectible.cursed.CaerulaAnimusItem;
 import net.apocalypse.careunite.item.collectible.cursed.EmergencyLightItem;
 import net.apocalypse.careunite.item.collectible.cursed.LuminousCorpseItem;
+import net.apocalypse.careunite.item.musicdisc.*;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -28,6 +29,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+@SuppressWarnings({"unused", "DataFlowIssue"})
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class CaerulaArborModItems {
 	public static final DeferredRegister<Item> REGISTRY = DeferredRegister.create(ForgeRegistries.ITEMS, CaerulaArborMod.MODID);
@@ -36,59 +38,23 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> EMERGENCY_LIGHT = block(CaerulaArborModBlocks.EMERGENCY_LIGHT);
 	public static final RegistryObject<Item> RELIC_CURSED_GLOWBODY = REGISTRY.register("relic_cursed_glowbody", LuminousCorpseItem::new);
 	public static final RegistryObject<Item> RELIC_CURSED_RESEARCH = REGISTRY.register("relic_cursed_research", BishopsResearchItem::new);
-	//public static final RegistryObject<Item> RELIC_CROWN = REGISTRY.register("relic_crown", RelicCROWNItem::new);
-	//public static final RegistryObject<Item> KINGS_ARMOUR = REGISTRY.register("kings_armour", KingsArmourItem::new);
-//	public static final RegistryObject<Item> KINGS_ARMOR = block(CaerulaArborModBlocks.KINGS_ARMOR);
-//	public static final RegistryObject<Item> BLOCK_CROWN = block(CaerulaArborModBlocks.BLOCK_CROWN);
-//	//public static final RegistryObject<Item> KINGS_SPEAR = REGISTRY.register("kings_spear", KingsSpearItem::new);
-//	public static final RegistryObject<Item> BLOCK_SPEAR = block(CaerulaArborModBlocks.BLOCK_SPEAR);
-//	//public static final RegistryObject<Item> KINGS_EXTENSION = REGISTRY.register("kings_extension", KingsExtensionItem::new);
-//	public static final RegistryObject<Item> BLOCK_EXTENSION = block(CaerulaArborModBlocks.BLOCK_EXTENSION);
-//	//public static final RegistryObject<Item> KINGS_CRYSTAL = REGISTRY.register("kings_crystal", KingsCrystalItem::new);
-//	public static final RegistryObject<Item> BLOCK_CRYSTAL = block(CaerulaArborModBlocks.BLOCK_CRYSTAL);
 	public static final RegistryObject<Item> REDSTONE_INGOT = REGISTRY.register("redstone_ingot", RedstoneIngotItem::new);
 	public static final RegistryObject<Item> THE_SPEAR = REGISTRY.register("the_spear", TheSpearItem::new);
 	public static final RegistryObject<Item> WEARABLE_CHEST_CHESTPLATE = REGISTRY.register("wearable_chest_chestplate", WearableChestItem.Chestplate::new);
 	public static final RegistryObject<WearableCrownItem> WEARABLE_CROWN_HELMET = REGISTRY.register("wearable_crown_helmet", () -> new WearableCrownItem(ArmorItem.Type.HELMET, new Item.Properties().fireResistant()));
-//	public static final RegistryObject<Item> HAND_OF_THORNS = REGISTRY.register("hand_of_thorns", HandOfThornsItem::new);
-//	public static final RegistryObject<Item> HAND_OF_STRANGLE = REGISTRY.register("hand_of_strangle", HandOfStrangleItem::new);
-//	public static final RegistryObject<Item> HAND_OF_FERTILIY = REGISTRY.register("hand_of_fertiliy", HandOfFertiliyItem::new);
-//	public static final RegistryObject<Item> HAND_OF_SPEED = REGISTRY.register("hand_of_speed", HandOfSpeedItem::new);
-	public static final RegistryObject<Item> HAND_OF_BARREN = CABabelCollectibles.HAND_OF_BARREN;
+public static final RegistryObject<Item> HAND_OF_BARREN = CABabelCollectibles.HAND_OF_BARREN;
 	public static final RegistryObject<Item> PATHFINDER_FINS = CABabelCollectibles.PATHFINDER_FINS;
 	public static final RegistryObject<Item> FLUORE_BERRIES = REGISTRY.register("fluore_berries", FluoreBerriesItem::new);
 	public static final RegistryObject<Item> RADIANT_BERRIES = REGISTRY.register("radiant_berries", RadiantBerriesItem::new);
-	//public static final RegistryObject<Item> HAND_OF_SPOTLESS = REGISTRY.register("hand_of_spotless", HandOfSwipeItem::new);
-	//public static final RegistryObject<Item> ARCHFIENDS_ARTIFACT = REGISTRY.register("archfiends_artifact", ArchfiendsArtifactItem::new);
-	//public static final RegistryObject<Item> HAND_OF_FIREWORK = REGISTRY.register("hand_of_firework", HandOfFireworkItem::new);
-	//public static final RegistryObject<Item> ARCHFIENDS_FLAG = REGISTRY.register("archfiends_flag", ArchfiendsFlagItem::new);
-	//public static final RegistryObject<Item> HAND_OF_ENGRAVE = REGISTRY.register("hand_of_engrave", HandOfEngraveItem::new);
-	//public static final RegistryObject<Item> ARCHFIENDS_BED = REGISTRY.register("archfiends_bed", ArchfiendsBedItem::new);
-	//public static final RegistryObject<Item> SURVIVOR_CONTRACT = REGISTRY.register("survivor_contract", SurvivorContractItem::new);
-	//public static final RegistryObject<Item> ROYAL_FATE = REGISTRY.register("royal_fate", RoyalFateItem::new);
-	//public static final RegistryObject<Item> BLOCK_FATE = block(CaerulaArborModBlocks.BLOCK_FATE);
-	//public static final RegistryObject<Item> CRIMSON_TREATY = REGISTRY.register("crimson_treaty", CrimsonTreatyItem::new);
-	//public static final RegistryObject<Item> MEAT_CAN = REGISTRY.register("meat_can", MeatCanItem::new);
 	public static final RegistryObject<Item> EMPTY_CAN = REGISTRY.register("empty_can", EmptyCanItem::new);
-	//public static final RegistryObject<Item> BOWL_SEAGRASS = REGISTRY.register("bowl_seagrass", BowlSeagrassItem::new);
-	//public static final RegistryObject<Item> GOLDEN_STORM = REGISTRY.register("golden_storm", GoldenStormItem::new);
 	public static final RegistryObject<Item> PAPER_BAG = REGISTRY.register("paper_bag", PaperBagItem::new);
 	//public static final RegistryObject<Item> COFFEE_CANDY = REGISTRY.register("coffee_candy", CoffeeCandyItem::new);
 	public static final RegistryObject<Item> CAFFEINE = REGISTRY.register("caffeine", CaffeineItem::new);
-	//public static final RegistryObject<Item> CANNED_CHERRY = REGISTRY.register("canned_cherry", CannedCherryItem::new);
-	//public static final RegistryObject<Item> BERRY_CAN = block(CaerulaArborModBlocks.BERRY_CAN);
-	//public static final RegistryObject<Item> RAINBOW_CANDY = REGISTRY.register("rainbow_candy", RainbowCandyItem::new);
-	//public static final RegistryObject<Item> AROMATIC_COFFEE = REGISTRY.register("aromatic_coffee", AromaticCoffeeItem::new);
-	//public static final RegistryObject<Item> SOLO_MUSIC_BOX = REGISTRY.register("solo_music_box", SoloMusicBoxItem::new);
 	public static final RegistryObject<Item> MUSIC_BOX_FIXED = REGISTRY.register("music_box_fixed", MusicBoxFixedItem::new);
 	public static final RegistryObject<Item> REDSTONE_IRIS = block(CaerulaArborModBlocks.REDSTONE_IRIS);
 	//public static final RegistryObject<Item> REDSTONE_IRIS_FLOWER = REGISTRY.register("redstone_iris_flower", RedstoneIrisFlowerItem::new);
 	public static final RegistryObject<Item> REDSTONEIRIS_SEEDING = block(CaerulaArborModBlocks.REDSTONEIRIS_SEEDING);
-	//public static final RegistryObject<Item> ODD_FLUTE = REGISTRY.register("odd_flute", OddFluteItem::new);
-	//public static final RegistryObject<Item> VOYAGE_OF_GOLD = REGISTRY.register("voyage_of_gold", VoyageOfGoldItem::new);
 	public static final RegistryObject<Item> THERMOGRAPH = REGISTRY.register("thermograph", ThermographItem::new);
-	//public static final RegistryObject<Item> PIGLIN_DIARY = REGISTRY.register("piglin_diary", PiglinDiaryItem::new);
-	//public static final RegistryObject<Item> TOPONYM_TEXTOLOGY = REGISTRY.register("toponym_textology", ToponymTextologyItem::new);
 	public static final RegistryObject<Item> RUN_FISH_SPAWN_EGG = REGISTRY.register("run_fish_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.RUN_FISH, -16777012, -3355444, new Item.Properties()));
 	public static final RegistryObject<Item> SLIDER_FISH_SPAWN_EGG = REGISTRY.register("slider_fish_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.SLIDER_FISH, -13421569, -3355444, new Item.Properties()));
 	public static final RegistryObject<Item> SUPER_SLIDER_SPAWN_EGG = REGISTRY.register("super_slider_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.SUPER_SLIDER, -1, -1, new Item.Properties()));
@@ -133,8 +99,6 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> HOE_OCEAN_CRYSTAL = REGISTRY.register("hoe_ocean_crystal", OceanthornHoeItem::new);
 	public static final RegistryObject<Item> CUTIN_STICK = REGISTRY.register("cutin_stick", CutinStickItem::new);
 	public static final RegistryObject<Item> PREDATOR_ABYSSAL_SPAWN_EGG = REGISTRY.register("predator_abyssal_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.PREDATOR_ABYSSAL, -16777063, -2056595, new Item.Properties()));
-	//public static final RegistryObject<Item> KETTLE = REGISTRY.register("kettle", KettleItem::new);
-	//public static final RegistryObject<Item> BLOCK_KETTLE = block(CaerulaArborModBlocks.BLOCK_KETTLE);
 	public static final RegistryObject<Item> INSTANT_NOODLE = REGISTRY.register("instant_noodle", InstantNoodleItem::new);
 	public static final RegistryObject<Item> CANNED_NOODLE = REGISTRY.register("canned_noodle", CannedNoodleItem::new);
 	public static final RegistryObject<Item> CANNED_BOILED_WATER = REGISTRY.register("canned_boiled_water", CannedBoiledWaterItem::new);
@@ -150,15 +114,6 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> OCEAN_FARMLAND = block(CaerulaArborModBlocks.OCEAN_FARMLAND);
 	public static final RegistryObject<Item> PHLOEM_BOW = REGISTRY.register("phloem_bow", PhloemBowItem::new);
 	public static final RegistryObject<Item> LEGENDARY_SPEAR = REGISTRY.register("legendary_spear", LegendarySpearItem::new);
-	//public static final RegistryObject<Item> ALLAY_SCULPTURE = REGISTRY.register("allay_sculpture", AlleySculptureItem::new);
-	//public static final RegistryObject<Item> ALLAY_BLOCK = block(CaerulaArborModBlocks.ALLAY_BLOCK);
-	//public static final RegistryObject<Item> BAT_BED = REGISTRY.register("bat_bed", BatBedItem::new);
-	//public static final RegistryObject<Item> BLOCK_BATBED = block(CaerulaArborModBlocks.BLOCK_BATBED);
-	//public static final RegistryObject<Item> BATBED_UPPER = block(CaerulaArborModBlocks.BATBED_UPPER);
-	//public static final RegistryObject<Item> PROOF_OF_LONGEVITY = REGISTRY.register("proof_of_longevity", ProofOfLongevityItem::new);
-	//public static final RegistryObject<Item> OMNI_KEY = REGISTRY.register("omni_key", OmniKeyItem::new);
-	//public static final RegistryObject<Item> SCORE = REGISTRY.register("score", ScoreItem::new);
-	//public static final RegistryObject<Item> RESCISSION = REGISTRY.register("rescission", RescissionItem::new);
 	public static final RegistryObject<Item> LANGUAGE_KEY = REGISTRY.register("language_key", LanguageKeyItem::new);
 	public static final RegistryObject<Item> TRAIL_CAKE = block(CaerulaArborModBlocks.TRAIL_CAKE);
 	public static final RegistryObject<Item> TRAIL_CAKE_PIECE = REGISTRY.register("trail_cake_piece", TrailCakePieceItem::new);
@@ -173,8 +128,6 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> OCEAN_MACHINE = REGISTRY.register("ocean_machine", OceanMachineItem::new);
 	public static final RegistryObject<Item> OCEAN_CRYSTAL_BLOCK = block(CaerulaArborModBlocks.OCEAN_CRYSTAL_BLOCK);
 	public static final RegistryObject<Item> COMPLEX_CHITIN_BLOCK = block(CaerulaArborModBlocks.COMPLEX_CHITIN_BLOCK);
-	//public static final RegistryObject<Item> GUARDIAN_STARE = REGISTRY.register("guardian_stare", GuardianStareItem::new);
-	//public static final RegistryObject<Item> HAND_SWORD = REGISTRY.register("hand_sword", HandSwordItem::new);
 	public static final RegistryObject<Item> TIDE_OBSERVATION = block(CaerulaArborModBlocks.TIDE_OBSERVATION);
 	public static final RegistryObject<Item> SAMPLE_SUBSISTING = REGISTRY.register("sample_subsisting", SampleSubsistingItem::new);
 	public static final RegistryObject<Item> SAMPLE_GROW = REGISTRY.register("sample_grow", SampleGrowItem::new);
@@ -797,6 +750,17 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> VALERIO_TOMB = block(CaerulaArborModBlocks.VALERIO_TOMB);
 	public static final RegistryObject<Item> VALERIO_SWORD = REGISTRY.register("valerio_sword", ValerioSwordItem::new);
 	public static final RegistryObject<Item> UNEXTINGUISHABLE_HEART_FIRE = REGISTRY.register("unextinguishable_heart_fire", UnextinguishableHeartFireItem::new);
+	public static final RegistryObject<Item> RECORD_STULTIFERA = REGISTRY.register("record_stultifera", RecordStultiferaItem::new);
+	public static final RegistryObject<Item> RECORD_VALERIO = REGISTRY.register("record_valerio", RecordValerioItem::new);
+	public static final RegistryObject<Item> OP_FOR_FIN_SPAWN_EGG = REGISTRY.register("op_for_fin_spawn_egg", () -> new ForgeSpawnEggItem(CaerulaArborModEntities.OP_FOR_FIN, -1, -1, new Item.Properties()));
+	public static final RegistryObject<Item> OPFOR_KEY = REGISTRY.register("opfor_key", OpforKeyItem::new);
+	public static final RegistryObject<Item> OPFOR_CIPHERTEXT = REGISTRY.register("opfor_ciphertext", OpforCiphertextItem::new);
+	public static final RegistryObject<Item> OPFOR_CLEARTEXT = REGISTRY.register("opfor_cleartext", OpforCleartextItem::new);
+	public static final RegistryObject<Item> RECORD_ENDERINA = REGISTRY.register("record_enderina", RecordEnderinaItem::new);
+	public static final RegistryObject<Item> RECORD_WITHER = REGISTRY.register("record_wither", RecordWitherItem::new);
+	public static final RegistryObject<Item> RECORD_WARDEN = REGISTRY.register("record_warden", RecordWardenItem::new);
+	public static final RegistryObject<Item> ACEEL_CORE = block(CaerulaArborModBlocks.ACEEL_CORE);
+	public static final RegistryObject<Item> OPFOR_BACKUP = REGISTRY.register("opfor_backup", OpforBackupItem::new);
 
 
 	// Start of user code block custom items

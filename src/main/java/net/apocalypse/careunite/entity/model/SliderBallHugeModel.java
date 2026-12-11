@@ -23,7 +23,7 @@ public class SliderBallHugeModel extends GeoModel<SliderBallHugeEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(SliderBallHugeEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class BeeStingerRenderer extends EntityRenderer<BeeStingerEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/bee_stinger.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/bee_stinger.png");
 	private final BeeStingerModel model;
 
 	public BeeStingerRenderer(EntityRendererProvider.Context context) {

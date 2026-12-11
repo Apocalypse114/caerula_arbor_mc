@@ -19,7 +19,7 @@ public class TidutantExcrescenceModel extends GeoModel<TidutantExcrescenceEntity
 
 	@Override
 	public ResourceLocation getTextureResource(TidutantExcrescenceEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 }

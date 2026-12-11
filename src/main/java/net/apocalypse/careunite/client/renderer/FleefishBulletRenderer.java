@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class FleefishBulletRenderer extends EntityRenderer<FleefishBulletEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/fleefishbullet.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/fleefishbullet.png");
 	private final FleeFishModel model;
 
 	public FleefishBulletRenderer(EntityRendererProvider.Context context) {

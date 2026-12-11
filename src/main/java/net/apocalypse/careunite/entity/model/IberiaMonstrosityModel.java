@@ -22,7 +22,7 @@ public class IberiaMonstrosityModel extends GeoModel<IberiaMonstrosityEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(IberiaMonstrosityEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 //	@Override

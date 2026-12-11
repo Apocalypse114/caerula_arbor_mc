@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.HighmoreEntity;
+import net.apocalypse.careunite.entity.seaborn.HighmoreEntity;
 import net.apocalypse.careunite.entity.layer.HighmoreLayer;
 import net.apocalypse.careunite.entity.model.HighmoreModel;
 import net.minecraft.client.renderer.MultiBufferSource;

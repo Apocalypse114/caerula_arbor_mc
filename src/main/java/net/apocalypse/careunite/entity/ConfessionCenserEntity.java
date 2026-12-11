@@ -71,15 +71,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public boolean reversed;
 
-	private static final ResourceLocation TP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/cofession_censer.png");
-	private static final ResourceLocation T0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/cofession_censer_0.png");
-	private static final ResourceLocation T1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/cofession_censer_1.png");
-	private static final ResourceLocation T2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/cofession_censer_2.png");
+	private static final ResourceLocation TP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/cofession_censer.png");
+	private static final ResourceLocation T0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/cofession_censer_0.png");
+	private static final ResourceLocation T1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/cofession_censer_1.png");
+	private static final ResourceLocation T2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/cofession_censer_2.png");
 
-	private static final ResourceLocation LP = new ResourceLocation("caerula_arbor_reunite", "textures/entities/censer_lit.png");
-	private static final ResourceLocation L0 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/censer_lit_0.png");
-	private static final ResourceLocation L1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/censer_lit_1.png");
-	private static final ResourceLocation L2 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/censer_lit_2.png");
+	private static final ResourceLocation LP = new ResourceLocation("caerula_arbor_reunite", "textures/entity/censer_lit.png");
+	private static final ResourceLocation L0 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/censer_lit_0.png");
+	private static final ResourceLocation L1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/censer_lit_1.png");
+	private static final ResourceLocation L2 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/censer_lit_2.png");
 
 	public ConfessionCenserEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.CONFESSION_CENSER.get(), world);

@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class YirahelBeaconLayer extends GeoRenderLayer<YirahelBeaconEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/beacon_glowmask.png");
-	private static final ResourceLocation ARMOR = new ResourceLocation("caerula_arbor_reunite", "textures/entities/beacon_layer.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/beacon_glowmask.png");
+	private static final ResourceLocation ARMOR = new ResourceLocation("caerula_arbor_reunite", "textures/entity/beacon_layer.png");
 
 	public YirahelBeaconLayer(GeoRenderer<YirahelBeaconEntity> entityRenderer) {
 		super(entityRenderer);

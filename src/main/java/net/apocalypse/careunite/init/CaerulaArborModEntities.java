@@ -11,15 +11,14 @@ import net.apocalypse.careunite.entity.projectile.*;
 import net.apocalypse.careunite.entity.seaborn.*;
 import net.apocalypse.careunite.entity.technical.BeaconSelectorEntity;
 import net.apocalypse.careunite.entity.technical.BeaconSignEntity;
+import net.apocalypse.careunite.entity.technical.OpfoFinShadowEntity;
+import net.apocalypse.careunite.entity.technical.OpforLightningEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedArchonEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedImmortalEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.animal.WaterAnimal;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -139,7 +138,7 @@ public class CaerulaArborModEntities {
 
 					.sized(0.6f, 1.3f));
 	public static final RegistryObject<EntityType<PathfinderFinsEntity>> PATHFINDER_FINS = register("pathfinder_fins",
-			EntityType.Builder.<PathfinderFinsEntity>of(PathfinderFinsEntity::new, MobCategory.WATER_AMBIENT).sized(0.85F, 0.4675F).clientTrackingRange(8));
+			EntityType.Builder.of(PathfinderFinsEntity::new, MobCategory.WATER_AMBIENT).sized(0.85F, 0.4675F).clientTrackingRange(8));
 	public static final RegistryObject<EntityType<BishopFishEntity>> BISHOP_FISH = register("bishop_fish",
 			EntityType.Builder.<BishopFishEntity>of(BishopFishEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(18).setUpdateInterval(3).setCustomClientFactory(BishopFishEntity::new)
 
@@ -750,10 +749,19 @@ public class CaerulaArborModEntities {
 			EntityType.Builder.<IsharmlaSignEntity>of(IsharmlaSignEntity::new, MobCategory.MISC).setCustomClientFactory(IsharmlaSignEntity::new).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
 
 
+	public static final RegistryObject<EntityType<OpForFinEntity>> OP_FOR_FIN = register("op_for_fin",
+			EntityType.Builder.<OpForFinEntity>of(OpForFinEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(3).setCustomClientFactory(OpForFinEntity::new).fireImmune().sized(1.8f, 2f));
+	public static final RegistryObject<EntityType<OpforLightningEntity>> OPFOR_LIGHTNING = register("opfor_lightning",
+			EntityType.Builder.<OpforLightningEntity>of(OpforLightningEntity::new, MobCategory.MISC).setCustomClientFactory(OpforLightningEntity::new).setShouldReceiveVelocityUpdates(true).setTrackingRange(64).setUpdateInterval(1).sized(0.5f, 0.5f));
+	public static final RegistryObject<EntityType<OpfoFinShadowEntity>> OPFO_FIN_SHADOW = register("opfo_fin_shadow",
+			EntityType.Builder.<OpfoFinShadowEntity>of(OpfoFinShadowEntity::new, MobCategory.MONSTER).setShouldReceiveVelocityUpdates(true).setTrackingRange(8).setUpdateInterval(3).setCustomClientFactory(OpfoFinShadowEntity::new)
+
+					.sized(0.75f, 2f));
+
 	// Start of user code block custom entities
 	// End of user code block custom entities
 	private static <T extends Entity> RegistryObject<EntityType<T>> register(String registryname, EntityType.Builder<T> entityTypeBuilder) {
-		return REGISTRY.register(registryname, () -> entityTypeBuilder.build(registryname));
+		return REGISTRY.register(registryname, () -> (EntityType<T>) entityTypeBuilder.build(registryname));
 	}
 
 	@SubscribeEvent
@@ -783,14 +791,12 @@ public class CaerulaArborModEntities {
 			RouteFractalEntity.init();
 			FirstTellerEntity.init();
 			ReaperPetEntity.init();
-			SpawnPlacements.register(PATHFINDER_FINS.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WaterAnimal::checkSurfaceWaterAnimalSpawnRules);
 			BishopFishEntity.init();
 			TidelinkedBishopEntity.init();
 			SonsEntity.init();
 			FloaterProkaryoteEntity.init();
 			ChitinGolemEntity.init();
 			TidelinkedImmortalEntity.init();
-			TidelinkedArchonEntity.init();
 			MegaChestEntity.init();
 			ApostleProkaryoteEntity.init();
 			HighmoreEntity.init();
@@ -933,6 +939,8 @@ public class CaerulaArborModEntities {
 			YirahelBeaconEntity.init();
 			SaintValerioEntity.init();
 			UnquenchableFireEntity.init();
+			OpForFinEntity.init();
+			OpfoFinShadowEntity.init();
 		});
 	}
 
@@ -962,7 +970,6 @@ public class CaerulaArborModEntities {
 		event.put(ROUTE_FRACTAL.get(), RouteFractalEntity.createAttributes().build());
 		event.put(FIRST_TO_TALK.get(), FirstTellerEntity.createAttributes().build());
 		event.put(REAPER_PET.get(), ReaperPetEntity.createAttributes().build());
-		event.put(PATHFINDER_FINS.get(), PathfinderFinsEntity.createAttributes().build());
 		event.put(BISHOP_FISH.get(), BishopFishEntity.createAttributes().build());
 		event.put(TIDELINKED_BISHOP.get(), TidelinkedBishopEntity.createAttributes().build());
 		event.put(SONS.get(), SonsEntity.createAttributes().build());
@@ -1112,5 +1119,7 @@ public class CaerulaArborModEntities {
 		event.put(YIRAHEL_BEACON.get(), YirahelBeaconEntity.createAttributes().build());
 		event.put(SAINT_VALERIO.get(), SaintValerioEntity.createAttributes().build());
 		event.put(UNQUENCHABLE_FIRE.get(), UnquenchableFireEntity.createAttributes().build());
+		event.put(OP_FOR_FIN.get(), OpForFinEntity.createAttributes().build());
+		event.put(OPFO_FIN_SHADOW.get(), OpfoFinShadowEntity.createAttributes().build());
 	}
 }

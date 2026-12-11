@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class TheAbandonedLayer extends GeoRenderLayer<TheAbandonedEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/abandoned_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/abandoned_lit.png");
 
 	public TheAbandonedLayer(GeoRenderer<TheAbandonedEntity> entityRenderer) {
 		super(entityRenderer);

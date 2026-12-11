@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.IsharmlaEntity;
+import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class IsharmlaLayer extends GeoRenderLayer<IsharmlaEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/isharmla_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/isharmla_lit.png");
 
 	public IsharmlaLayer(GeoRenderer<IsharmlaEntity> entityRenderer) {
 		super(entityRenderer);

@@ -4,6 +4,7 @@ package net.apocalypse.careunite.potion;
 import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.entity.*;
 import net.apocalypse.careunite.entity.converted.OceanizedEndermanEntity;
+import net.apocalypse.careunite.entity.seaborn.MartusEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
 import net.apocalypse.careunite.procedures.IsSameTeamProcedure;
 import net.minecraft.client.gui.GuiGraphics;

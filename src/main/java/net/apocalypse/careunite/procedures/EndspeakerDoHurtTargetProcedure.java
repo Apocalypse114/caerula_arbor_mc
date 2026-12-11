@@ -1,8 +1,8 @@
 package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.entity.Endspeaker2Entity;
-import net.apocalypse.careunite.entity.Endspeaker3Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker2Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker3Entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

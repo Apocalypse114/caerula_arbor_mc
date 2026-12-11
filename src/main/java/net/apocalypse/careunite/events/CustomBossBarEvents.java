@@ -57,6 +57,7 @@ public class CustomBossBarEvents {
     public static final ResourceLocation BEACON= new ResourceLocation("caerula_arbor_reunite:textures/screens/beacon_bossbar.png");
     public static final ResourceLocation VALERIO= new ResourceLocation("caerula_arbor_reunite:textures/screens/saint_valerio_bossbar.png");
     public static final ResourceLocation VALERIO_1= new ResourceLocation("caerula_arbor_reunite:textures/screens/saint_valerio_bossbar_1.png");
+    public static final ResourceLocation FIN = new ResourceLocation("caerula_arbor_reunite:textures/screens/opfor_fin_bossbar.png");
     public static final ResourceLocation WITHER_STYLE = new ResourceLocation("caerula_arbor_reunite:textures/screens/wither_bossstyle.png");
     public static final ResourceLocation WARDEN_STYLE = new ResourceLocation("caerula_arbor_reunite:textures/screens/warden_bossstyle.png");
     public static final ResourceLocation ENDERINA_STYLE = new ResourceLocation("caerula_arbor_reunite:textures/screens/enderina_style.png");
@@ -91,6 +92,7 @@ public class CustomBossBarEvents {
     public static final BossBarRenderContext CONTEXT_BEACON = BossBarRenderContext.of(BEACON).frame(184,17).bar(180,5,2,6).offset(-8, 7);
     public static final BossBarRenderContext CONTEXT_VALERIO = BossBarRenderContext.of(VALERIO).frame(182,24).bar(180,3,1,5).offset(-8, 5).color(0xaebac6);
     public static final BossBarRenderContext CONTEXT_VALERIO_1 = BossBarRenderContext.of(VALERIO_1).frame(182,24).bar(180,3,1,5).offset(-8, 5).color(0xcdd5dc);
+    public static final BossBarRenderContext CONTEXT_FIN = BossBarRenderContext.of(FIN).frame(194,19).bar(180,6,7,6).offset(-3, -8);
 
 	public static final Map<BossEvent, Integer> CYCLE_MAP = new HashMap<>();
 
@@ -173,6 +175,7 @@ public class CustomBossBarEvents {
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.runvolution",CONTEXT_RUNVOLUTION));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.gunmu",CONTEXT_GUNMU));
         INDEX.add(Pair.of("entity.caerula_arbor_reunite.yirahel_beacon", CONTEXT_BEACON));
+        INDEX.add(Pair.of("entity.caerula_arbor_reunite.op_for_fin", CONTEXT_FIN));
     }
 
     @Nullable

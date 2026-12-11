@@ -14,7 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public class FakerggShootRenderer extends EntityRenderer<FakerggShootEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/fakebullet.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/fakebullet.png");
 	private final FakebulletModel model;
 
 	public FakerggShootRenderer(EntityRendererProvider.Context context) {

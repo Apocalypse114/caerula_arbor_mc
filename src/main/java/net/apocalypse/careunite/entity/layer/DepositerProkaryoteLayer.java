@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class DepositerProkaryoteLayer extends GeoRenderLayer<DepositerProkaryoteEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/deposit_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/deposit_lit.png");
 
 	public DepositerProkaryoteLayer(GeoRenderer<DepositerProkaryoteEntity> entityRenderer) {
 		super(entityRenderer);

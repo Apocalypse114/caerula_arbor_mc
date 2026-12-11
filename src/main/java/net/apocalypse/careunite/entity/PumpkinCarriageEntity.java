@@ -72,11 +72,11 @@ public class PumpkinCarriageEntity extends AlchemyCreation implements IMCRSyncab
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
 
-	private static final ResourceLocation T = new ResourceLocation("caerula_arbor_reunite", "textures/entities/pumpkin_carriage.png");
-	private static final ResourceLocation TN = new ResourceLocation("caerula_arbor_reunite", "textures/entities/pumpkin_carriage_nethersea.png");
+	private static final ResourceLocation T = new ResourceLocation("caerula_arbor_reunite", "textures/entity/pumpkin_carriage.png");
+	private static final ResourceLocation TN = new ResourceLocation("caerula_arbor_reunite", "textures/entity/pumpkin_carriage_nethersea.png");
 
-	private static final ResourceLocation L = new ResourceLocation("caerula_arbor_reunite", "textures/entities/pumpkin_glowmask.png");
-	private static final ResourceLocation LN = new ResourceLocation("caerula_arbor_reunite", "textures/entities/pumpkin_glowmask_nethersea.png");
+	private static final ResourceLocation L = new ResourceLocation("caerula_arbor_reunite", "textures/entity/pumpkin_glowmask.png");
+	private static final ResourceLocation LN = new ResourceLocation("caerula_arbor_reunite", "textures/entity/pumpkin_glowmask_nethersea.png");
 
 	public PumpkinCarriageEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.PUMPKIN_CARRIAGE.get(), world);

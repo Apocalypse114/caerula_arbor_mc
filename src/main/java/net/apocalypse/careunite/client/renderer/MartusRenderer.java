@@ -3,7 +3,7 @@ package net.apocalypse.careunite.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.apocalypse.careunite.entity.MartusEntity;
+import net.apocalypse.careunite.entity.seaborn.MartusEntity;
 import net.apocalypse.careunite.entity.layer.MartusLayer;
 import net.apocalypse.careunite.entity.model.MartusModel;
 import net.minecraft.client.renderer.LightTexture;
@@ -26,7 +26,7 @@ public class MartusRenderer extends GeoEntityRenderer<MartusEntity> {
 		this.addRenderLayer(new MartusLayer(this));
 	}
 
-	private static final RenderType LINK = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entities/martus_link.png"));
+	private static final RenderType LINK = RenderType.entityTranslucentEmissive(new ResourceLocation("caerula_arbor_reunite:textures/entity/martus_link.png"));
 
 	@Override
 	public void render(

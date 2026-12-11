@@ -24,7 +24,7 @@ public class OceanizedPolarBearModel extends GeoModel<OceanizedPolarBearEntity> 
 
 	@Override
 	public ResourceLocation getTextureResource(OceanizedPolarBearEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

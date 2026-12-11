@@ -16,7 +16,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ElectShootRenderer extends EntityRenderer<ElectShootEntity> {
-	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entities/elec_shoot.png");
+	private static final ResourceLocation texture = new ResourceLocation("caerula_arbor_reunite:textures/entity/elec_shoot.png");
 	private final FleeFishModel model;
 
 	public ElectShootRenderer(EntityRendererProvider.Context context) {

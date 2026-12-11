@@ -34,6 +34,9 @@
   },
   "rewards": {
     "experience": 0,
+    "loot": [
+      "caerula_arbor_reunite:gameplay/table_of_hands"
+    ],
     "recipes": [
       "caerula_arbor_reunite:craft_crystal_sword",
       "caerula_arbor_reunite:craft_cryst_pick",

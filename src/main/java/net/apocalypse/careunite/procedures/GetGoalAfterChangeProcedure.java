@@ -2,6 +2,10 @@ package net.apocalypse.careunite.procedures;
 
 import net.apocalypse.careunite.entity.*;
 import net.apocalypse.careunite.entity.converted.*;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker0Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker1Entity;
+import net.apocalypse.careunite.entity.seaborn.Endspeaker2Entity;
+import net.apocalypse.careunite.entity.seaborn.MartusEntity;
 import net.apocalypse.careunite.entity.tidelinked.AbstractTidelinkedEntity;
 import net.apocalypse.careunite.entity.tidelinked.TidelinkedBishopEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;

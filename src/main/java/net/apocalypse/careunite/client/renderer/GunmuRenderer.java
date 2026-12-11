@@ -18,7 +18,7 @@ public class GunmuRenderer extends HumanoidMobRenderer<GunmuEntity, HumanoidMode
 
 	@Override
 	public ResourceLocation getTextureLocation(GunmuEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite:textures/entities/white.png");
+		return new ResourceLocation("caerula_arbor_reunite:textures/entity/white.png");
 	}
 
 	@Override

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class ComplexChitinGolemLayer extends GeoRenderLayer<ComplexChitinGolemEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/complex_chitin_golem_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/complex_chitin_golem_lit.png");
 
 	public ComplexChitinGolemLayer(GeoRenderer<ComplexChitinGolemEntity> entityRenderer) {
 		super(entityRenderer);

@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedPillagerLayer extends GeoRenderLayer<OceanizedPillagerEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/pillager_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/pillager_lit.png");
 
 	public OceanizedPillagerLayer(GeoRenderer<OceanizedPillagerEntity> entityRenderer) {
 		super(entityRenderer);

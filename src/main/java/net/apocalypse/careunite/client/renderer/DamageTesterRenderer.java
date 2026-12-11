@@ -16,6 +16,6 @@ public class DamageTesterRenderer extends HumanoidMobRenderer<DamageTesterEntity
 
     @Override
     public ResourceLocation getTextureLocation(DamageTesterEntity entity) {
-        return new ResourceLocation("caerula_arbor_reunite:textures/entities/limitless.png");
+        return new ResourceLocation("caerula_arbor_reunite:textures/entity/limitless.png");
     }
 }

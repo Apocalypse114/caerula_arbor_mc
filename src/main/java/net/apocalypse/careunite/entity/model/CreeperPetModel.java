@@ -24,7 +24,7 @@ public class CreeperPetModel extends GeoModel<CreeperPetEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(CreeperPetEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

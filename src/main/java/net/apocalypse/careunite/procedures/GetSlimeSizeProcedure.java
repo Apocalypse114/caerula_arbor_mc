@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.procedures;
 
-import net.apocalypse.careunite.entity.NetherseaSlimeEntity;
+import net.apocalypse.careunite.entity.seaborn.NetherseaSlimeEntity;
 import net.minecraft.world.entity.Entity;
 
 public class GetSlimeSizeProcedure {

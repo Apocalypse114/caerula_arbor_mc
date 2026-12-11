@@ -9,13 +9,13 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.MultiBufferSource;
 
-import net.apocalypse.careunite.entity.DivicellularGoEntity;
+import net.apocalypse.careunite.entity.seaborn.DivicellularGoEntity;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class DivicellularGoLayer extends GeoRenderLayer<DivicellularGoEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/accmulit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/accmulit.png");
 
 	public DivicellularGoLayer(GeoRenderer<DivicellularGoEntity> entityRenderer) {
 		super(entityRenderer);

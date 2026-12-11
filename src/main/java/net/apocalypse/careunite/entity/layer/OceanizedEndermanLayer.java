@@ -15,8 +15,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 public class OceanizedEndermanLayer extends GeoRenderLayer<OceanizedEndermanEntity> {
-	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entities/enderman_lit.png");
-	private static final ResourceLocation LAYER_1 = new ResourceLocation("caerula_arbor_reunite", "textures/entities/enderman_creeper_lit.png");
+	private static final ResourceLocation LAYER = new ResourceLocation("caerula_arbor_reunite", "textures/entity/enderman_lit.png");
+	private static final ResourceLocation LAYER_1 = new ResourceLocation("caerula_arbor_reunite", "textures/entity/enderman_creeper_lit.png");
 
 	public OceanizedEndermanLayer(GeoRenderer<OceanizedEndermanEntity> entityRenderer) {
 		super(entityRenderer);

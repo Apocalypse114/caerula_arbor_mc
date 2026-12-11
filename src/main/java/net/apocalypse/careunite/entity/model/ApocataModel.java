@@ -24,7 +24,7 @@ public class ApocataModel extends GeoModel<ApocataEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(ApocataEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override

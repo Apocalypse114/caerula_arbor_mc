@@ -26,7 +26,7 @@ public class PromotedGuardianModel extends GeoModel<PromotedGuardianEntity> {
 
 	@Override
 	public ResourceLocation getTextureResource(PromotedGuardianEntity entity) {
-		return new ResourceLocation("caerula_arbor_reunite", "textures/entities/" + entity.getTexture() + ".png");
+		return new ResourceLocation("caerula_arbor_reunite", "textures/entity/" + entity.getTexture() + ".png");
 	}
 
 	@Override
