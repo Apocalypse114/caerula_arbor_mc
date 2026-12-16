@@ -120,7 +120,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "caerula_arbor_reunite:meat_can",
+          "name": "minecraft:porkchop",
           "weight": 15,
           "functions": [
             {

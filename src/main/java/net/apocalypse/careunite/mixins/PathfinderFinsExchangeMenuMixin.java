@@ -14,8 +14,8 @@ import java.util.Map;
 
 @Mixin(value = CannotMenu.class, remap = false)
 public abstract class PathfinderFinsExchangeMenuMixin {
-    @Redirect(method = "lostAndFoundExchange", at = @At(value = "INVOKE", target = "Ljava/util/Map;values()Ljava/util/Collection;"), require = 1)
-    private Collection<RegistryObject<Item>> excludeFinsFromExchange(Map<ResourceLocation, RegistryObject<Item>> registry) {
-        return PathfinderFinsPools.withoutFins(registry.values());
-    }
+//    @Redirect(method = "lo", at = @At(value = "INVOKE", target = "Ljava/util/Map;values()Ljava/util/Collection;"), require = 1)
+//    private Collection<RegistryObject<Item>> excludeFinsFromExchange(Map<ResourceLocation, RegistryObject<Item>> registry) {
+//        return PathfinderFinsPools.withoutFins(registry.values());
+//    }
 }

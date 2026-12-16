@@ -1,5 +1,6 @@
 package net.apocalypse.careunite.world.inventory;
 
+import com.susen36.babel.collectible.LostAndFound;
 import com.susen36.babel.menu.CannotMenu;
 import net.apocalypse.careunite.init.CaerulaArborModMenus;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,14 +20,10 @@ public class CoinOfTradeMenu extends CannotMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
-        boolean exchanged = false;
-        if (player instanceof ServerPlayer serverPlayer && serverPlayer.containerMenu == this
-                && !player.isSpectator() && stillValid(player) && buttonId >= LOST_AND_FOUND_ID && buttonId != ATTACK_BUTTON_ID) {
-            exchanged = super.clickMenuButton(player, buttonId);
-            if (exchanged && serverPlayer.containerMenu == this) {
-                serverPlayer.closeContainer();
-            }
+        if (player instanceof ServerPlayer serverPlayer) {
+            LostAndFound.open(serverPlayer);
+            return true;
         }
-        return exchanged;
+        return false;
     }
 }

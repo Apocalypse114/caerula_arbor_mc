@@ -341,7 +341,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "caerula_arbor_reunite:rainbow_candy",
+          "name": "minecraft:apple",
           "weight": 15,
           "functions": [
             {

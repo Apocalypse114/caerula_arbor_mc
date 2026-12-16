@@ -1121,5 +1121,6 @@ public class CaerulaArborModEntities {
 		event.put(UNQUENCHABLE_FIRE.get(), UnquenchableFireEntity.createAttributes().build());
 		event.put(OP_FOR_FIN.get(), OpForFinEntity.createAttributes().build());
 		event.put(OPFO_FIN_SHADOW.get(), OpfoFinShadowEntity.createAttributes().build());
+		event.put(PATHFINDER_FINS.get(), PathfinderFinsEntity.createAttributes().build());
 	}
 }

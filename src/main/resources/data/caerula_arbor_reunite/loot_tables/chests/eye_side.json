@@ -9,7 +9,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "caerula_arbor_reunite:score",
+          "name": "minecraft:paper",
           "weight": 33,
           "functions": [
             {

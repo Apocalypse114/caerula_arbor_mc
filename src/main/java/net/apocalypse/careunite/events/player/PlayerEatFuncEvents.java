@@ -21,24 +21,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 @Mod.EventBusSubscriber
 public class PlayerEatFuncEvents {
-	@SubscribeEvent
-	public static void onUseItemFinish(LivingEntityUseItemEvent.Finish event) {
-		if (event != null && event.getEntity() != null) {
-			ItemStack used = event.getItem();
-			execute(event.getEntity(), used);
-			if (event.getEntity() instanceof ServerPlayer player && !player.getAbilities().instabuild
-					&& (used.is(CaerulaArborModItems.TULIP_MEDCINE.get()) || used.is(CaerulaArborModItems.OIL_AND_CREAM.get()))) {
-				ItemStack result = event.getResultStack();
-				ItemStack material = new ItemStack(used.is(CaerulaArborModItems.TULIP_MEDCINE.get())
-						? CaerulaArborModItems.OCEAN_PHLOEM.get() : CaerulaArborModItems.EMPTY_CAN.get());
-				if (result.isEmpty()) {
-					event.setResultStack(material);
-				} else if (result.is(used.getItem()) && result.getCount() < used.getCount()) {
-					player.getInventory().placeItemBackInInventory(material);
-				}
-			}
-		}
-	}
 
     public static double convert(String s) {
 		try {

@@ -9,6 +9,8 @@
   "screen.ca_reunite.ok": "Confirm",
   "screen.ca_reunite.ok_no_show": "Confirm and don't show again",
 
+  "entity.caerula_arbor_reunite.tidelinked_arcon": "",
+
   "jei.caerula_arbor_reunite.desc_gene_sample": "Kill seaborns may drop. The stronger the seaborn, the better it drop.",
   "block.caerula_arbor_reunite.enderina_core": "Complete Set for Preamble",
   "item.caerula_arbor_reunite.dragon_wand": "Dragon Wand of Preamble",

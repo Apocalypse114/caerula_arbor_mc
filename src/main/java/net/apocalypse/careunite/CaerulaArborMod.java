@@ -1,5 +1,6 @@
 package net.apocalypse.careunite;
 
+import net.apocalypse.careunite.compat.babel.CABabelCollectibles;
 import net.apocalypse.careunite.init.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
@@ -35,6 +36,7 @@ public class CaerulaArborMod {
 		// End of user code block mod constructor
 		MinecraftForge.EVENT_BUS.register(this);
 		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+		CABabelCollectibles.register(bus);
 		CaerulaArborModSounds.REGISTRY.register(bus);
 		CaerulaArborModBlocks.REGISTRY.register(bus);
 		CaerulaArborModBlockEntities.REGISTRY.register(bus);

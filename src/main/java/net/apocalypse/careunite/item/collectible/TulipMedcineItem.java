@@ -20,7 +20,8 @@ import net.minecraft.world.level.Level;
 
 public class TulipMedcineItem extends CollectibleItem {
     public TulipMedcineItem() {
-        super(new Properties().stacksTo(64).food(new FoodProperties.Builder().nutrition(3).saturationMod(2F).alwaysEat().build()),
+        super(new Properties().stacksTo(64)
+                        .food(new FoodProperties.Builder().nutrition(3).saturationMod(2F).alwaysEat().build()),
                 60, false, CollectibleTiers.RARE, new Levels(0, 1, 0),
                 CollectibleActivation.builder().particle(ParticleTypes.CLOUD, 32).particleYOffset(0.75).particleSpeed(0.15).autoUseOnGain(false).build());
     }

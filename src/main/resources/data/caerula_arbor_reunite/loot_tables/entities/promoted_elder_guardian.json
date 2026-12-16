@@ -100,7 +100,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "caerula_arbor_reunite:guardian_stare",
+          "name": "minecraft:prismarine_shard",
           "weight": 49,
           "functions": [
             {

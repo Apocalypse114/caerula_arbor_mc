@@ -5,11 +5,13 @@
 package net.apocalypse.careunite.init;
 
 import net.apocalypse.careunite.CaerulaArborMod;
+import net.apocalypse.careunite.compat.babel.CABabelCollectibles;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -224,8 +226,8 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.MUTAGENISIS_CAPSULE.get());
 				tabData.accept(CaerulaArborModItems.OCEANIZE_CATALYST.get());
 				tabData.accept(CaerulaArborModItems.COLOURFULL_JELLY.get());
-				tabData.accept(CaerulaArborModItems.TULIP_MEDCINE.get());
-				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
+//				tabData.accept(CABabelCollectibles.TULIP_MEDCINE.get());
+//				tabData.accept(CABabelCollectibles.OIL_AND_CREAM.get());
 				tabData.accept(CaerulaArborModItems.NURTURE_GENE_SET.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_NORMAL.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_UPGRADED.get());
@@ -267,15 +269,16 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.BEACON_CRYSTAL.get());
 			}).build());
 	public static final RegistryObject<CreativeModeTab> CAECULA_RELICS = REGISTRY.register("caecula_relics",
-			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caecula_relics")).icon(() -> new ItemStack(CaerulaArborModItems.HAND_OF_BARREN.get())).displayItems((parameters, tabData) -> {
+			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caecula_relics"))
+					.icon(() -> new ItemStack(CaerulaArborModItems.CAERULA_HEART.get())).displayItems((parameters, tabData) -> {
 				tabData.accept(CaerulaArborModItems.RELIC_CURSE_EMELIGHT.get());
 				tabData.accept(CaerulaArborModItems.RELIC_CURSED_GLOWBODY.get());
 				tabData.accept(CaerulaArborModItems.RELIC_CURSED_RESEARCH.get());
 				tabData.accept(CaerulaArborModItems.CAERULA_HEART.get());
-                tabData.accept(CaerulaArborModItems.HAND_OF_BARREN.get());
-				tabData.accept(CaerulaArborModItems.PATHFINDER_FINS.get());
-				tabData.accept(CaerulaArborModItems.TULIP_MEDCINE.get());
-				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
+//                tabData.accept(new ItemStack(CABabelCollectibles.HAND_OF_BARREN.get(),1));
+//				tabData.accept(new ItemStack(CABabelCollectibles.PATHFINDER_FINS.get(), 1));
+//				tabData.accept(new ItemStack(CABabelCollectibles.TULIP_MEDCINE.get(),1));
+//				tabData.accept(new ItemStack(CABabelCollectibles.OIL_AND_CREAM.get(),1));
             }).withTabsBefore(CAERULA_ITEMS.getId()).build());
 	public static final RegistryObject<CreativeModeTab> CAERULA_LIVINGS = REGISTRY.register("caerula_livings",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caerula_livings")).icon(() -> new ItemStack(CaerulaArborModItems.BUCKET_FLOATER.get())).displayItems((parameters, tabData) -> {
