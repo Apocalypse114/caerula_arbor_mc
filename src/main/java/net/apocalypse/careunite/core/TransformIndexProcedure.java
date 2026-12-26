@@ -1,36 +1,20 @@
-package net.apocalypse.careunite.procedures;
+package net.apocalypse.careunite.core;
 
 
+import net.apocalypse.careunite.procedures.EmrelySyncTeamProcedure;
+import net.apocalypse.careunite.procedures.GetSeabornAroundProcedure;
+import net.apocalypse.careunite.procedures.SummonRandomSeabornProcedure;
+import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.monster.piglin.Piglin;
+import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraftforge.registries.ForgeRegistries;
 
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.monster.warden.Warden;
-import net.minecraft.world.entity.monster.piglin.PiglinBrute;
-import net.minecraft.world.entity.monster.piglin.Piglin;
-import net.minecraft.world.entity.monster.Witch;
-import net.minecraft.world.entity.monster.Vindicator;
-import net.minecraft.world.entity.monster.Spider;
-import net.minecraft.world.entity.monster.Silverfish;
-import net.minecraft.world.entity.monster.Shulker;
-import net.minecraft.world.entity.monster.Ravager;
-import net.minecraft.world.entity.monster.Pillager;
-import net.minecraft.world.entity.monster.Evoker;
-import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.CaveSpider;
-import net.minecraft.world.entity.animal.horse.Horse;
-import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.entity.animal.Sheep;
-import net.minecraft.world.entity.animal.Rabbit;
-import net.minecraft.world.entity.animal.PolarBear;
-import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.Ocelot;
-import net.minecraft.world.entity.animal.MushroomCow;
-import net.minecraft.world.entity.animal.Fox;
-import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.animal.Chicken;
-import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.monster.*;
+import net.minecraft.world.entity.animal.*;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.MobSpawnType;
@@ -49,7 +33,7 @@ import net.apocalypse.careunite.init.CaerulaArborModGameRules;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.entity.TribunalHealerEntity;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
-import net.apocalypse.careunite.core.Seaborn;
+
 import java.util.function.Predicate;
 import java.util.Set;
 import com.mojang.datafixers.util.Pair;
@@ -67,44 +51,48 @@ import net.minecraft.world.entity.Mob;
 
 public class TransformIndexProcedure {
 
-	public static final TagKey<EntityType<?>> NO_TRANSFORM = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:cannot_transform"));
+	public static final TagKey<EntityType<?>> NO_TRANSFORM = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor:cannot_transform"));
 	public static final TagKey<EntityType<?>> BOSSES = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge:bosses"));
-	public static final TagKey<EntityType<?>> HUMAN = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:homo_sapiens"));
-	
+	public static final TagKey<EntityType<?>> HUMAN = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor:homo_sapiens"));
+
 	private static final Set<Pair<Predicate<LivingEntity>, EntityType<?>>> INDEX = new HashSet<>();
 	private static final Map<EntityType<?>, Float> PERCENTAGE_MAP = new HashMap<>();
 	private static final Map<EntityType<?>, EntityType<?>> CACHE = new HashMap<>();
 
-    public static void addTransformIndex(Predicate<LivingEntity> predicate, EntityType<?> result, float percentage){
-        INDEX.add(Pair.of(predicate, result));
-        PERCENTAGE_MAP.put(result, percentage);
-    }
+	public static void addTransformIndex(Predicate<LivingEntity> predicate, EntityType<?> result, float percentage){
+		INDEX.add(Pair.of(predicate, result));
+		PERCENTAGE_MAP.put(result, percentage);
+	}
 
-    public static EntityType<?> tryExecute(LivingEntity entityIn){
-        Predicate<LivingEntity> p;
-        EntityType<?> t = null;
-        if (CACHE.containsKey(entityIn.getType())) return CACHE.get(entityIn.getType());
-        for (Pair<Predicate<LivingEntity>, EntityType<?>> pair: INDEX){
-            p = pair.getFirst();
-            t = pair.getSecond();
-            if (p.test(entityIn)) {
-            	if (t == CaerulaArborModEntities.OCEANIZED_WARDEN.get() && entityIn.getRandom().nextFloat() < 0.02) return CaerulaArborModEntities.OCEANIZED_WARDENIS.get();
-            	return pair.getSecond();
-            }
-        }
-        return null;
-    }
+	public static EntityType<?> tryExecute(LivingEntity entityIn){
+		Predicate<LivingEntity> p;
+		EntityType<?> t = null;
+		if (CACHE.containsKey(entityIn.getType())) return CACHE.get(entityIn.getType());
+		for (Pair<Predicate<LivingEntity>, EntityType<?>> pair: INDEX){
+			p = pair.getFirst();
+			t = pair.getSecond();
+			if (p.test(entityIn)) {
+				if (t == CaerulaArborModEntities.OCEANIZED_WARDEN.get() && entityIn.getRandom().nextFloat() < 0.02) return CaerulaArborModEntities.OCEANIZED_WARDENIS.get();
+				return pair.getSecond();
+			}
+		}
+		return null;
+	}
 
-    public static float getPossibility(EntityType<?> type){
-    	if (PERCENTAGE_MAP.containsKey(type)) return PERCENTAGE_MAP.get(type);
-    	return 0;
-    }
+	public static float getPossibility(EntityType<?> type){
+		if (PERCENTAGE_MAP.containsKey(type)) return PERCENTAGE_MAP.get(type);
+		return 0;
+	}
 
-    public static boolean shouldLog(){
+	public static boolean shouldLog(){
 		return CaerulaConfigsConfiguration.DEBUG.get();
 	}
 
-	public static boolean execute(LevelAccessor world, double x, double y, double z, Entity entity) {
+	public static boolean execute(LevelAccessor world, double x, double y, double z, Entity entity){
+		return execute(world, x, y, z, entity, null);
+	}
+
+	public static boolean execute(LevelAccessor world, double x, double y, double z, Entity entity, Entity source) {
 		if (INDEX.isEmpty()) putDefaultIndex();
 		
 		if (entity == null) return false;
@@ -134,19 +122,22 @@ public class TransformIndexProcedure {
 						entityToSpawn.setYHeadRot(entity.getYRot());
 						entityToSpawn.setXRot(entity.getXRot());
 						if (entityToSpawn instanceof Seaborn seaborn){
-							if(shouldLog()) CaerulaArborMod.LOGGER.info("Recording converted seaborn: {} from ", 
-								entityToSpawn.getDisplayName().getString(), 
-								entity.getDisplayName().getString());
+							if(shouldLog()) CaerulaArborMod.LOGGER.info("Recording converted seaborn: {} from {}",
+									entityToSpawn.getDisplayName().getString(),
+									entity.getDisplayName().getString());
 							seaborn.setOriginalEntity(living);
+							seaborn.doOnConversion(living);
 							liv.setPersistenceRequired();
+						}
+						if (source != null){
+							EmrelySyncTeamProcedure.execute(source, entityToSpawn);
 						}
 					}
 					_level.playSound(null, entity.blockPosition(), SoundEvents.ZOMBIE_CONVERTED_TO_DROWNED, SoundSource.HOSTILE, 1, 1);
 					_level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 0.2), z, 2, 0.1, 0.1, 0.1, 0.15);
 					return true;
 				}
-			}
- else if (world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.EXTERNAL_OCEANIZATION)){
+			} else if (world.getLevelData().getGameRules().getBoolean(CaerulaArborModGameRules.EXTERNAL_OCEANIZATION)){
 				if (f < 0.25f) {
 					float rate = 0.15f;
 					double h = CaerulaConfigsConfiguration.OCEANIZE_HEALTH.get();

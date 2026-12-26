@@ -14,7 +14,7 @@ public final class PathfinderFinsPools {
 
     public static List<RegistryObject<Item>> withoutFins(Collection<RegistryObject<Item>> entries) {
         List<RegistryObject<Item>> eligible = new ArrayList<>(entries);
-        eligible.removeIf(entry -> entry.get() == CABabelCollectibles.PATHFINDER_FINS.get());
+        //eligible.removeIf(entry -> entry.get() == CABabelCollectibles.PATHFINDER_FINS.get());
         return eligible;
     }
 }

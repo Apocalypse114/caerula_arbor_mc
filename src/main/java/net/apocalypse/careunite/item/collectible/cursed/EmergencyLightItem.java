@@ -4,6 +4,7 @@ import com.susen36.babel.collectible.CollectibleActivation;
 import com.susen36.babel.collectible.CollectibleItem;
 import com.susen36.babel.collectible.CollectibleTiers;
 import com.susen36.babel.collectible.Collectibles;
+import com.susen36.babel.item.RoyalFateItem;
 import net.apocalypse.careunite.block.EmergencyLightBlock;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.procedures.ReducePlayerLightsProcedure;

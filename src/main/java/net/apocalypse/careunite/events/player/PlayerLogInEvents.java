@@ -43,17 +43,8 @@ public class PlayerLogInEvents {
 				}
 				if ((!world.isClientSide() && world.getServer() != null && ((ServerLifecycleHooks.getCurrentServer().getDefaultGameType()) == (GameType.SURVIVAL)))
 						|| (!world.isClientSide() && world.getServer() != null && ((ServerLifecycleHooks.getCurrentServer().getDefaultGameType()) == (GameType.ADVENTURE)))) {
-					nowLvl = (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES));
-					if (nowLvl >= 12) {
-						notice = Component.translatable("gameplay.caerula_arbor_reunite.n_warn_12").getString();
-					} else if (nowLvl >= 6) {
-						notice = Component.translatable("gameplay.caerula_arbor_reunite.n_warn_6").getString();
-					}
-					if (!(notice).isEmpty()) {
-						if (entity instanceof Player _player && !_player.level().isClientSide())
-							_player.displayClientMessage(Component.literal(notice), false);
-					}
-				} else {
+					nowLvl = 0;
+                } else {
                     boolean _setval = false;
                     entity.getCapability(CaerulaArborModVariables.PLAYER_VARIABLES_CAPABILITY, null).ifPresent(capability -> {
                         capability.show_stats = _setval;

@@ -5,13 +5,11 @@
 package net.apocalypse.careunite.init;
 
 import net.apocalypse.careunite.CaerulaArborMod;
-import net.apocalypse.careunite.compat.babel.CABabelCollectibles;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -226,8 +224,8 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.MUTAGENISIS_CAPSULE.get());
 				tabData.accept(CaerulaArborModItems.OCEANIZE_CATALYST.get());
 				tabData.accept(CaerulaArborModItems.COLOURFULL_JELLY.get());
-//				tabData.accept(CABabelCollectibles.TULIP_MEDCINE.get());
-//				tabData.accept(CABabelCollectibles.OIL_AND_CREAM.get());
+				tabData.accept(CaerulaArborModItems.TULIP_MEDICINE.get());
+				tabData.accept(CaerulaArborModItems.OIL_AND_CREAM.get());
 				tabData.accept(CaerulaArborModItems.NURTURE_GENE_SET.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_NORMAL.get());
 				tabData.accept(CaerulaArborModItems.GENE_SAMPLE_UPGRADED.get());
@@ -267,6 +265,10 @@ public class CaerulaArborModTabs {
 				tabData.accept(CaerulaArborModItems.LINEAGE_REVERSE_COMPOUND.get());
 				tabData.accept(CaerulaArborModItems.AEGIR_BOLT.get());
 				tabData.accept(CaerulaArborModItems.BEACON_CRYSTAL.get());
+				tabData.accept(CaerulaArborModItems.OPFOR_CLEARTEXT.get());
+				tabData.accept(CaerulaArborModItems.OPFOR_KEY.get());
+				tabData.accept(CaerulaArborModItems.OPFOR_CIPHERTEXT.get());
+				tabData.accept(CaerulaArborModItems.OPFOR_BACKUP.get());
 			}).build());
 	public static final RegistryObject<CreativeModeTab> CAECULA_RELICS = REGISTRY.register("caecula_relics",
 			() -> CreativeModeTab.builder().title(Component.translatable("item_group.caerula_arbor_reunite.caecula_relics"))

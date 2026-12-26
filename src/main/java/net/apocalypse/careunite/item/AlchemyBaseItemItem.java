@@ -25,6 +25,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.fml.DistExecutor;
 
 import java.util.List;
 
@@ -55,8 +58,15 @@ public class AlchemyBaseItemItem extends Item {
 		return InteractionResultHolder.pass(entity.getItemInHand(hand));
 	}
 
-	public static boolean shouldEat(){
-		return IsAlchemistSuitProcedure.execute(Minecraft.getInstance().player);
+	public static boolean shouldEat() {
+		return DistExecutor.unsafeRunForDist(() -> ClientWrapper::shouldEatClient, () -> () -> false);
+	}
+
+	@OnlyIn(Dist.CLIENT)
+	public static class ClientWrapper {
+		public static boolean shouldEatClient() {
+			return IsAlchemistSuitProcedure.execute(Minecraft.getInstance().player);
+		}
 	}
 
 	@Override

@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.events.general;
 
-import net.apocalypse.careunite.procedures.TransformIndexProcedure;
+import net.apocalypse.careunite.core.TransformIndexProcedure;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.Event;

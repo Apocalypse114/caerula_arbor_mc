@@ -73,7 +73,7 @@ public class TidelinkedBishopEntity extends Monster implements RangedAttackMob, 
 	private long lastSwing;
 	private final boolean variant;
 	public String animationprocedure = "empty";
-public void setAnimationProcedure(String an) {animationprocedure = an;}
+	public void setAnimationProcedure(String an) {animationprocedure = an;}
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.GREEN, ServerBossEvent.BossBarOverlay.NOTCHED_6);
 
 	public TidelinkedBishopEntity(PlayMessages.SpawnEntity packet, Level world) {
@@ -99,6 +99,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.entityData.define(ANIMATION, "undefined");
 		this.entityData.define(TEXTURE, "tidelinked_bishop");
 		this.entityData.define(DATA_skillp, 160);
+		entityData.define(REV_T, 0);
 	}
 
 	public void setTexture(String texture) {
@@ -325,6 +326,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.baseTick();
 		TideBiDeathProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
 		this.refreshDimensions();
+		int revT = entityData.get(REV_T);
+		if (revT > 0) entityData.set(REV_T, revT - 1);
 	}
 
 	@Override
@@ -367,6 +370,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public static void init() {
 	}
 
+	public static final EntityDataAccessor<Integer> REV_T = SynchedEntityData.defineId(TidelinkedBishopEntity.class, EntityDataSerializers.INT);
+
 	public static AttributeSupplier.Builder createAttributes() {
 		AttributeSupplier.Builder builder = Mob.createMobAttributes();
 		builder = builder.add(Attributes.MOVEMENT_SPEED, 0.18);
@@ -382,11 +387,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.tidelinked_bishop.die"));
 		}
-		if (this.isShiftKeyDown()) {
+		if (this.entityData.get(REV_T) > 0) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidelinked_bishop.die_loop"));
 		}
 		if (this.animationprocedure.equals("empty")) {
-			
+
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.1F && event.getLimbSwingAmount() < 0.1F))
 					&& !this.isSprinting()) {
 				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tidelinked_bishop.move"));

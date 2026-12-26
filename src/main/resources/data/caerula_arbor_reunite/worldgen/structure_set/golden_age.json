@@ -13,6 +13,10 @@
       "weight": 8
     },
     {
+      "structure": "caerula_arbor_reunite:opfor_submarine",
+      "weight": 7
+    },
+    {
       "structure": "caerula_arbor_reunite:aegir_lab",
       "weight": 10
     }

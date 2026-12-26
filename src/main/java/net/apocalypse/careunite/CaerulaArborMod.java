@@ -2,6 +2,7 @@ package net.apocalypse.careunite;
 
 import net.apocalypse.careunite.compat.babel.CABabelCollectibles;
 import net.apocalypse.careunite.init.*;
+import net.apocalypse.careunite.item.FruitJellyItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
@@ -37,6 +38,7 @@ public class CaerulaArborMod {
 		MinecraftForge.EVENT_BUS.register(this);
 		IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 		CABabelCollectibles.register(bus);
+		CABabelCollectibles.REGISTRY.register(bus);
 		CaerulaArborModSounds.REGISTRY.register(bus);
 		CaerulaArborModBlocks.REGISTRY.register(bus);
 		CaerulaArborModBlockEntities.REGISTRY.register(bus);
@@ -48,7 +50,6 @@ public class CaerulaArborMod {
 		CaerulaArborModPotions.REGISTRY.register(bus);
 		CaerulaArborModPaintings.REGISTRY.register(bus);
 		CaerulaArborModParticleTypes.REGISTRY.register(bus);
-		//CaerulaArborModVillagerProfessions.PROFESSIONS.register(bus);
 		CaerulaArborModMenus.REGISTRY.register(bus);
 		CaerulaArborModAttributes.REGISTRY.register(bus);
 		// Start of user code block mod init

@@ -2,7 +2,7 @@ package net.apocalypse.careunite.events.entity_specific;
 
 import net.apocalypse.careunite.init.CaerulaArborModItems;
 import net.apocalypse.careunite.procedures.DeductPlayerSanityProcedure;
-import net.apocalypse.careunite.procedures.TransformIndexProcedure;
+import net.apocalypse.careunite.core.TransformIndexProcedure;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;

@@ -148,11 +148,6 @@ public class CaerulaRecordGUIScreen extends AbstractContainerScreen<CaerulaRecor
 			guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_lightsdim"), 100, -29, -13159, false);
 		if (LightIsCeasedProcedure.execute(entity))
 			guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_lightstranquil"), 100, -29, -26215, false);
-        if ((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES)) > 0)
-            guiGraphics.drawString(this.font,
-
-                    Component.translatable("key.surging_waves").getString() + "·" + Math.round((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES))), -4, -13, -10040065, false);
-		guiGraphics.drawString(this.font, Component.translatable("gui.caerula_arbor_reunite.caerula_record_gui.label_cognize_symbol_space"), 108, 147, -986119, false);
 	}
 
 	@Override

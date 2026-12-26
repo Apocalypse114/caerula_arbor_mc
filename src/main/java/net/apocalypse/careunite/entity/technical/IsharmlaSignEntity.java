@@ -1,5 +1,5 @@
 
-package net.apocalypse.careunite.entity;
+package net.apocalypse.careunite.entity.technical;
 
 import net.apocalypse.careunite.entity.seaborn.IsharmlaEntity;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;

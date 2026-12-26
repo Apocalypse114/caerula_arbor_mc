@@ -2,14 +2,12 @@ package net.apocalypse.careunite.core;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
 import java.util.function.Consumer;
-import net.minecraft.world.entity.Pose;
 
 public interface Seaborn {
 	enum Type{
@@ -82,6 +80,13 @@ public interface Seaborn {
             }
         }
         return false;
+    }
+
+    default void doOnConversion(LivingEntity prev){
+        if (prev instanceof TamableAnimal prevAnimal && this instanceof TamableAnimal meAnimal){
+            LivingEntity player = prevAnimal.getOwner();
+            if (player instanceof Player p) meAnimal.tame(p);
+        }
     }
 
     static boolean revertToOriginal(Seaborn seaborn, Consumer<Entity> postRevert){

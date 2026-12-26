@@ -126,16 +126,16 @@ SummonAFellowProcedure.execute(entity);
                 }
             }
         }
-        if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bypasses_surging_waves")))
-                && (isSeaborn || !(extendN18).equals("off") && ((extendN18).equals("on") || (extendN18).equals("animal_only") && entity instanceof Animal || (extendN18).equals("exclude_monster") && !(entity instanceof Monster)
-                        || (extendN18).equals("monster_only") && entity instanceof Monster || (extendN18).equals("exclude_animal") && !(entity instanceof Animal)))) {
-            n = GetN18BonusProcedure.execute(world, Math.min((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES)), 18));
-            if (n > 1) {
-                health_index = n * health_index;
-                attack_index = n * attack_index;
-                armor_index = n * armor_index;
-            }
-        }
+//        if (!entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:bypasses_surging_waves")))
+//                && (isSeaborn || !(extendN18).equals("off") && ((extendN18).equals("on") || (extendN18).equals("animal_only") && entity instanceof Animal || (extendN18).equals("exclude_monster") && !(entity instanceof Monster)
+//                        || (extendN18).equals("monster_only") && entity instanceof Monster || (extendN18).equals("exclude_animal") && !(entity instanceof Animal)))) {
+//            n = GetN18BonusProcedure.execute(world, Math.min((world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.SURGING_WAVES)), 18));
+//            if (n > 1) {
+//                health_index = n * health_index;
+//                attack_index = n * attack_index;
+//                armor_index = n * armor_index;
+//            }
+//        }
         percentage = ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
         if (health_index > 1) {
             if ((Entity) entity instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(Attributes.MAX_HEALTH))

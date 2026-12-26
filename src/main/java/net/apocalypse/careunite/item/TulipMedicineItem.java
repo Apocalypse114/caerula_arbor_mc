@@ -1,29 +1,49 @@
-package net.apocalypse.careunite.item.collectible;
+package net.apocalypse.careunite.item;
 
-import com.susen36.babel.collectible.CollectibleActivation;
-import com.susen36.babel.collectible.CollectibleItem;
-import com.susen36.babel.collectible.CollectibleTiers;
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.PlayerRejections;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public class TulipMedcineItem extends CollectibleItem {
-    public TulipMedcineItem() {
+import java.util.List;
+
+public class TulipMedicineItem extends Item {
+    public TulipMedicineItem() {
         super(new Properties().stacksTo(64)
-                        .food(new FoodProperties.Builder().nutrition(3).saturationMod(2F).alwaysEat().build()),
-                60, false, CollectibleTiers.RARE, new Levels(0, 1, 0),
-                CollectibleActivation.builder().particle(ParticleTypes.CLOUD, 32).particleYOffset(0.75).particleSpeed(0.15).autoUseOnGain(false).build());
+                        .food(new FoodProperties.Builder().nutrition(3)
+                                .saturationMod(2F).alwaysEat().build()));
+
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack pStack, Level pLevel, LivingEntity pLivingEntity) {
+        onEffectStarted(pLivingEntity);
+        return super.finishUsingItem(pStack, pLevel, pLivingEntity);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack pStack, @Nullable Level pLevel, List<Component> pTooltipComponents, TooltipFlag pIsAdvanced) {
+        super.appendHoverText(pStack, pLevel, pTooltipComponents, pIsAdvanced);
+        pTooltipComponents.add(Component.translatable("item.caerula_arbor_reunite.tulip_medicine.description_0"));
+        pTooltipComponents.add(Component.translatable("item.caerula_arbor_reunite.tulip_medicine.description_1"));
+    }
+
+    @Override
+    public int getUseDuration(ItemStack pStack) {
+        return 40;
     }
 
     @Override
@@ -31,10 +51,8 @@ public class TulipMedcineItem extends CollectibleItem {
         return UseAnim.EAT;
     }
 
-    @Override
-    public void onEffectStarted(ItemStack stack, Level level, Player player) {
+    public void onEffectStarted(LivingEntity player) {
         if (player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.eat(level, stack.copy());
             PlayerRejections.clear(serverPlayer);
             serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 400, 2));
             serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 400, 1));

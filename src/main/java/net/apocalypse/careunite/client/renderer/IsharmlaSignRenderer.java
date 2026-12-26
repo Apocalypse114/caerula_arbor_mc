@@ -1,6 +1,6 @@
 package net.apocalypse.careunite.client.renderer;
 
-import net.apocalypse.careunite.entity.IsharmlaSignEntity;
+import net.apocalypse.careunite.entity.technical.IsharmlaSignEntity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

@@ -6,8 +6,9 @@ package net.apocalypse.careunite.init;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.block.display.*;
-import net.apocalypse.careunite.compat.babel.CABabelCollectibles;
 import net.apocalypse.careunite.item.*;
+import net.apocalypse.careunite.item.OilAndCreamItem;
+import net.apocalypse.careunite.item.TulipMedicineItem;
 import net.apocalypse.careunite.item.collectible.cursed.BishopsResearchItem;
 import net.apocalypse.careunite.item.collectible.cursed.CaerulaAnimusItem;
 import net.apocalypse.careunite.item.collectible.cursed.EmergencyLightItem;
@@ -757,10 +758,11 @@ public class CaerulaArborModItems {
 	public static final RegistryObject<Item> RECORD_WARDEN = REGISTRY.register("record_warden", RecordWardenItem::new);
 	public static final RegistryObject<Item> ACEEL_CORE = block(CaerulaArborModBlocks.ACEEL_CORE);
 	public static final RegistryObject<Item> OPFOR_BACKUP = REGISTRY.register("opfor_backup", OpforBackupItem::new);
+	public static final RegistryObject<Item> PATHFINDER_FINS = REGISTRY.register("pathfinder_fins", PathfinderFinsItem::new);
+	public static final RegistryObject<Item> HAND_OF_BARREN = REGISTRY.register("hand_of_barren", HandOfBarrenItem::new);
+	public static final RegistryObject<Item> TULIP_MEDICINE = REGISTRY.register("tulip_medicine", TulipMedicineItem::new);
+	public static final RegistryObject<Item> OIL_AND_CREAM = REGISTRY.register("oil_cream", OilAndCreamItem::new);
 
-
-	// Start of user code block custom items
-	// End of user code block custom items
 	private static RegistryObject<Item> block(RegistryObject<Block> block) {
 		return REGISTRY.register(block.getId().getPath(), () -> new BlockItem(block.get(), new Item.Properties()));
 	}

@@ -14,7 +14,6 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -27,6 +26,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -38,6 +38,7 @@ import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.WanderingTrader;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.entity.projectile.LlamaSpit;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -45,7 +46,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -65,10 +66,7 @@ public class OceanizedLlamaEntity extends Monster implements RangedAttackMob, Ge
 	public static final EntityDataAccessor<Boolean> DATA_CHARGED = SynchedEntityData.defineId(OceanizedLlamaEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<Integer> DATA_POUR_P = SynchedEntityData.defineId(OceanizedLlamaEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	private boolean swinging;
-	private boolean lastloop;
-	private long lastSwing;
-	public String animationprocedure = "empty";
+    public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public int bonus = 0;
 	public boolean fromTrader = false;
@@ -108,62 +106,46 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public Packet<ClientGamePacketListener> getAddEntityPacket() {
+	public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, WanderingTrader.class, true, false));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, WanderingTrader.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
 		this.targetSelector.addGoal(7, new HurtByTargetGoal(this));
 		this.goalSelector.addGoal(8, new FollowMobGoal(this, 1, 16f, 12f));
 		this.goalSelector.addGoal(9, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
-				double x = OceanizedLlamaEntity.this.getX();
-				double y = OceanizedLlamaEntity.this.getY();
-				double z = OceanizedLlamaEntity.this.getZ();
-				Entity entity = OceanizedLlamaEntity.this;
-				Level world = OceanizedLlamaEntity.this.level();
-				return super.canUse() && llamaSKilling(entity);
+                OceanizedLlamaEntity entity = OceanizedLlamaEntity.this;
+                return super.canUse() && llamaSKilling(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = OceanizedLlamaEntity.this.getX();
-				double y = OceanizedLlamaEntity.this.getY();
-				double z = OceanizedLlamaEntity.this.getZ();
-				Entity entity = OceanizedLlamaEntity.this;
-				Level world = OceanizedLlamaEntity.this.level();
-				return super.canContinueToUse() && llamaSKilling(entity);
+                OceanizedLlamaEntity entity = OceanizedLlamaEntity.this;
+                return super.canContinueToUse() && llamaSKilling(entity);
 			}
 		});
 		this.goalSelector.addGoal(10, new RandomLookAroundGoal(this) {
 			@Override
 			public boolean canUse() {
-				double x = OceanizedLlamaEntity.this.getX();
-				double y = OceanizedLlamaEntity.this.getY();
-				double z = OceanizedLlamaEntity.this.getZ();
-				Entity entity = OceanizedLlamaEntity.this;
-				Level world = OceanizedLlamaEntity.this.level();
-				return super.canUse() && llamaSKilling(entity);
+               OceanizedLlamaEntity entity = OceanizedLlamaEntity.this;
+                return super.canUse() && llamaSKilling(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = OceanizedLlamaEntity.this.getX();
-				double y = OceanizedLlamaEntity.this.getY();
-				double z = OceanizedLlamaEntity.this.getZ();
-				Entity entity = OceanizedLlamaEntity.this;
-				Level world = OceanizedLlamaEntity.this.level();
-				return super.canContinueToUse() && llamaSKilling(entity);
+                OceanizedLlamaEntity entity = OceanizedLlamaEntity.this;
+                return super.canContinueToUse() && llamaSKilling(entity);
 			}
 		});
 		this.goalSelector.addGoal(11, new FloatGoal(this));
@@ -175,7 +157,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -265,7 +247,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public MobType getMobType() {
+	public @NotNull MobType getMobType() {
 		return MobType.UNDEFINED;
 	}
 
@@ -276,37 +258,36 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.ambient"));
+		return SoundEvents.LLAMA_AMBIENT;
 	}
 
 	@Override
-	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.step")), 0.15f, 1);
+	public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
+		this.playSound(SoundEvents.LLAMA_STEP, 0.15f, 1);
 	}
 
 	@Override
-	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.hurt"));
+	public @NotNull SoundEvent getHurtSound(@NotNull DamageSource ds) {
+		return SoundEvents.LLAMA_HURT;
 	}
 
 	@Override
-	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.death"));
+	public @NotNull SoundEvent getDeathSound() {
+		return SoundEvents.LLAMA_DEATH;
 	}
 
 	@Override
-	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
+	public void thunderHit(@NotNull ServerLevel serverWorld, @NotNull LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-        if (!((Entity) this instanceof OceanizedLlamaEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_CHARGED))) {
-            if ((Entity) this instanceof OceanizedLlamaEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_CHARGED, true);
-            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 200, 4, false, false));
-            if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                _livingEntity4.getAttribute(Attributes.MAX_HEALTH)
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity3.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.6));
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+        if (this.getEntityData().get(DATA_CHARGED)) {
+            this.getEntityData().set(DATA_CHARGED, true);
+            if (!level().isClientSide())
+                this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.REGENERATION_PERCLY.get(), 200, 4, false, false));
+			AttributeInstance instance = this.getAttribute(Attributes.MAX_HEALTH);
+			if (instance != null) {
+               instance.setBaseValue(instance.getBaseValue() * 1.6);
+            }
+            this.setHealth(this.getMaxHealth());
         }
     }
 
@@ -318,24 +299,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
+	public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor world, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
+        LivingEntity _livingEntity4 = this;
+        if (_livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
             _livingEntity4.getAttribute(Attributes.MAX_HEALTH)
-                    .setBaseValue(((int) (((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity0.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0)
-                            * Math.min(2, Math.max(Mth.nextDouble(RandomSource.create(), 0.85, 2.25), 1)))));
-        if ((Entity) this instanceof LivingEntity _entity)
-            _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-        if ((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
+                    .setBaseValue((int) ((_livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity4.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0)
+                            * Math.min(2, Math.max(Mth.nextDouble(RandomSource.create(), 0.85, 2.25), 1))));
+        }
+        LivingEntity _entity = this;
+        _entity.setHealth(_entity.getMaxHealth());
+        LivingEntity _livingEntity8 = this;
+        if (_livingEntity8.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())) {
             _livingEntity8.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                            ? _livingEntity7.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                            : 0) + 20));
+                    .setBaseValue((_livingEntity8.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                            ? _livingEntity8.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+                            : 0) + 20);
+        }
         return retval;
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag compound) {
+	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.addAdditionalSaveData(compound);
 		compound.putString("Texture", this.getTexture());
 		compound.putBoolean("DataCHARGED", this.entityData.get(DATA_CHARGED));
@@ -345,7 +330,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag compound) {
+	public void readAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.readAdditionalSaveData(compound);
 		if (compound.contains("Texture"))
 			this.setTexture(compound.getString("Texture"));
@@ -385,13 +370,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (sklP == 60) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.angry")), SoundSource.HOSTILE, 2, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.LLAMA_ANGRY, SoundSource.HOSTILE, 2, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.llama.angry")), SoundSource.HOSTILE, 2, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.LLAMA_ANGRY, SoundSource.HOSTILE, 2, 1, false);
                         }
                     }
                 }
-                Mob _mobEnt = (Mob) this;
+                Mob _mobEnt = this;
                 eee = _mobEnt.getTarget();
                 if (!(eee == null)) {
                     lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((eee.getX()), (eee.getY()), (eee.getZ())));
@@ -407,12 +392,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public EntityDimensions getDimensions(Pose p_33597_) {
+	public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
 		return super.getDimensions(p_33597_).scale((float) 1);
 	}
 
 	@Override
-	public void performRangedAttack(LivingEntity target, float flval) {
+	public void performRangedAttack(@NotNull LivingEntity target, float flval) {
 		this.lookAt(target, 15, 15);
 		int rep = Mth.nextInt(this.random, 1, 3) + bonus;
 		for (int i = 0; i< rep; i++) llamaSpit(this);
@@ -503,38 +488,60 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return this.entityData.get(DATA_CHARGED);
 	}
 
-	private static boolean llamaSKilling(Entity entity) {
+	private static boolean llamaSKilling(OceanizedLlamaEntity entity) {
 		if (entity == null)
 			return false;
-		return (entity instanceof OceanizedLlamaEntity _datEntI ? _datEntI.getEntityData().get(OceanizedLlamaEntity.DATA_POUR_P) : 0) <= 0;
+		return (entity.getEntityData().get(OceanizedLlamaEntity.DATA_POUR_P) <= 0);
 	}
 
-	private static void llamaSpit(Entity entity) {
+	private static void llamaSpit(OceanizedLlamaEntity entity) {
 		if (entity == null)
 			return;
 		entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(),
 				SoundEvents.LLAMA_SPIT, SoundSource.HOSTILE, 1.0F, 
 				0.9F + entity.level().getRandom().nextFloat() * 0.2F);
-		if (entity instanceof OceanizedLlamaEntity _datEntL0 && _datEntL0.getEntityData().get(OceanizedLlamaEntity.DATA_CHARGED)) {
-			Level projectileLevel = entity.level();
-			if (!projectileLevel.isClientSide()) {
-                AbstractArrow entityToSpawn = new ElectShootEntity(CaerulaArborModEntities.ELECT_SHOOT.get(), projectileLevel);
-                entityToSpawn.setPos(
-                        _datEntL0.getX() -
-                                (double) (_datEntL0.getBbWidth() + 1.0F) * 0.5D * (double) Mth.sin(_datEntL0.yBodyRot * ((float) Math.PI / 180F)),
-                        _datEntL0.getEyeY() - (double) 0.1F,
-                        _datEntL0.getZ() +
-                                (double) (_datEntL0.getBbWidth() + 1.0F) * 0.5D * (double) Mth.cos(_datEntL0.yBodyRot * ((float) Math.PI / 180F)));
-                entityToSpawn.setOwner(_datEntL0);
-                entityToSpawn.setBaseDamage(4);
-                entityToSpawn.setKnockback(0);
-                entityToSpawn.setSilent(true);
-                entityToSpawn.setPierceLevel((byte) 4);
-                entityToSpawn.shoot(_datEntL0.getLookAngle().x, _datEntL0.getLookAngle().y + 0.15, _datEntL0.getLookAngle().z, 2, 15f);
-                projectileLevel.addFreshEntity(entityToSpawn);
-            }
+		if (entity.getEntityData().get(OceanizedLlamaEntity.DATA_CHARGED)) {
+			llamaSpitElect(entity);
 		} else {
-			llamaSpit(entity);
+			llamaSpitNormal(entity);
+		}
+	}
+
+	public static void llamaSpitNormal(OceanizedLlamaEntity pSpitter){
+		LlamaSpit llamaspit = new LlamaSpit(EntityType.LLAMA_SPIT, pSpitter.level());
+		llamaspit.setPos(
+				pSpitter.getX() -
+						(double)(pSpitter.getBbWidth() + 1.0F) * 0.5D * (double)Mth.sin(pSpitter.yBodyRot * ((float)Math.PI / 180F)),
+				pSpitter.getEyeY() - (double)0.1F,
+				pSpitter.getZ() +
+						(double)(pSpitter.getBbWidth() + 1.0F) * 0.5D * (double)Mth.cos(pSpitter.yBodyRot * ((float)Math.PI / 180F)));
+		llamaspit.setOwner(pSpitter);
+		Vec3 look = pSpitter.getLookAngle();
+		double d0 = look.x;
+		double d1 = look.y;
+		double d2 = look.z;
+		double d3 = Math.sqrt(d0 * d0 + d2 * d2) * (double)0.2F;
+		llamaspit.shoot(d0, d1 + d3, d2, 1.5F, 10.0F);
+		pSpitter.level().addFreshEntity(llamaspit);
+	}
+
+	public static void llamaSpitElect(OceanizedLlamaEntity entity) {
+		Level projectileLevel = entity.level();
+		if (!projectileLevel.isClientSide()) {
+			AbstractArrow entityToSpawn = new ElectShootEntity(CaerulaArborModEntities.ELECT_SHOOT.get(), projectileLevel);
+			entityToSpawn.setPos(
+					entity.getX() -
+							(double) (entity.getBbWidth() + 1.0F) * 0.5D * (double) Mth.sin(entity.yBodyRot * ((float) Math.PI / 180F)),
+					entity.getEyeY() - (double) 0.1F,
+					entity.getZ() +
+							(double) (entity.getBbWidth() + 1.0F) * 0.5D * (double) Mth.cos(entity.yBodyRot * ((float) Math.PI / 180F)));
+			entityToSpawn.setOwner(entity);
+			entityToSpawn.setBaseDamage(4);
+			entityToSpawn.setKnockback(0);
+			entityToSpawn.setSilent(true);
+			entityToSpawn.setPierceLevel((byte) 4);
+			entityToSpawn.shoot(entity.getLookAngle().x, entity.getLookAngle().y + 0.15, entity.getLookAngle().z, 2, 15f);
+			projectileLevel.addFreshEntity(entityToSpawn);
 		}
 	}
 }

@@ -65,6 +65,8 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
+	public static final EntityDataAccessor<Integer> REV_T = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
+
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
 	private boolean lastloop;
@@ -90,6 +92,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		this.entityData.define(TEXTURE, getEntityPath());
 		this.entityData.define(DATA_skillp, 100);
 		this.entityData.define(DATA_duration, 0);
+		this.entityData.define(REV_T, 0);
 	}
 
 	public void setTexture(String texture) {
@@ -322,6 +325,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 	public void die(DamageSource source) {
 		if(!OnTindelinkedDeathProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this))
 			super.die(source);
+		else this.entityData.set(REV_T, 200);
 	}
 
 	@Override
@@ -348,6 +352,8 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		super.baseTick();
 		TideBiDeathProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);
 		this.refreshDimensions();
+		int revT = entityData.get(REV_T);
+		if (revT > 0) entityData.set(REV_T, revT - 1);
 	}
 
 	@Override
@@ -378,11 +384,11 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	public PlayState movementPredicate(AnimationState event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay(anim("die")));
 		}
-		if (this.isShiftKeyDown()) {
+		if (this.entityData.get(REV_T) > 0) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop(anim("die_loop")));
 		}
 		if (this.animationprocedure.equals("empty")) {
@@ -396,7 +402,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
+	public PlayState attackingPredicate(AnimationState event) {
 		double d1 = this.getX() - this.xOld;
 		double d0 = this.getZ() - this.zOld;
 		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
@@ -416,7 +422,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	public PlayState procedurePredicate(AnimationState event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

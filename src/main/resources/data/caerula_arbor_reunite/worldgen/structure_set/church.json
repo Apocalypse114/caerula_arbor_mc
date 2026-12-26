@@ -39,6 +39,10 @@
     {
       "structure": "caerula_arbor_reunite:sea_nest",
       "weight": 1
+    },
+    {
+      "structure": "caerula_arbor_reunite:alchemy_school",
+      "weight": 1
     }
   ],
   "placement": {

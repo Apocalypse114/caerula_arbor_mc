@@ -4,7 +4,7 @@ package net.apocalypse.careunite.entity.seaborn;
 import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
 import net.apocalypse.careunite.client.boss_bgm.BossWithBGM;
 import net.apocalypse.careunite.entity.GladiiaWhirlEntity;
-import net.apocalypse.careunite.entity.IsharmlaSignEntity;
+import net.apocalypse.careunite.entity.technical.IsharmlaSignEntity;
 import net.apocalypse.careunite.entity.IsharmlaTearEntity;
 import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import com.susen36.babel.init.BabelAttributes;
@@ -988,12 +988,12 @@ isharmlaDroppedAttack(world, entityiterator.getX(), entityiterator.getY(), entit
                     for (int index0 = 0; index0 < 120; index0++) {
                         if (world instanceof ServerLevel _level1)
                             _level1.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + (10 - timedloopiterator) * Math.sin(Math.toRadians(3 * index0))), (y + 0.125),
-                                    (z + (10 - timedloopiterator) * Math.cos(Math.toRadians(3 * index0))), 2, 0.05, 0.05, 0.05, 0.1);
+                                    (z + (10 - timedloopiterator) * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);
                         if (world instanceof ServerLevel _level1)
                             _level1.sendParticles(ParticleTypes.END_ROD, (x + (10 - timedloopiterator) * Math.sin(Math.toRadians(3 * index0))), (y + 0.125), (z + (10 - timedloopiterator) * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);
                         if (world instanceof ServerLevel _level1)
                             _level1.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + (10 - timedloopiterator) * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))),
-                                    2, 0.05, 0.05, 0.05, 0.1);
+                                    1, 0.05, 0.05, 0.05, 0.1);
                         if (world instanceof ServerLevel _level1)
                             _level1.sendParticles(ParticleTypes.END_ROD, (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + (10 - timedloopiterator) * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);
                     }
@@ -1053,11 +1053,11 @@ isharmlaDroppedAttack(world, entityiterator.getX(), entityiterator.getY(), entit
                     for (int index0 = 0; index0 < 120; index0++) {
                         if (world instanceof ServerLevel _level)
                             _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + timedloopiterator * Math.sin(Math.toRadians(3 * index0))), (y + 0.125),
-                                    (z + timedloopiterator * Math.cos(Math.toRadians(3 * index0))), 2, 0.05, 0.05, 0.05, 0.1);
+                                    (z + timedloopiterator * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);
                         if (world instanceof ServerLevel _level)
                             _level.sendParticles(ParticleTypes.END_ROD, (x + timedloopiterator * Math.sin(Math.toRadians(3 * index0))), (y + 0.125), (z + timedloopiterator * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);
                         if (world instanceof ServerLevel _level)
-                            _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + timedloopiterator * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 2,
+                            _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + timedloopiterator * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 1,
                                     0.05, 0.05, 0.05, 0.1);
                         if (world instanceof ServerLevel _level)
                             _level.sendParticles(ParticleTypes.END_ROD, (x + 2 * Math.sin(Math.toRadians(3 * index0))), (y + timedloopiterator * 0.5), (z + 2 * Math.cos(Math.toRadians(3 * index0))), 1, 0.05, 0.05, 0.05, 0.1);

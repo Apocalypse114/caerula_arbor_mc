@@ -1,7 +1,7 @@
 package net.apocalypse.careunite.events;
 
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
-import net.apocalypse.careunite.procedures.TransformIndexProcedure;
+import net.apocalypse.careunite.core.TransformIndexProcedure;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
