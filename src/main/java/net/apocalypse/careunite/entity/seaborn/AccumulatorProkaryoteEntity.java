@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -58,14 +59,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class AccumulatorProkaryoteEntity extends Monster implements IMCRSyncable {
+public class AccumulatorProkaryoteEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(AccumulatorProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(AccumulatorProkaryoteEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AccumulatorProkaryoteEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Boolean> DATA_split = SynchedEntityData.defineId(AccumulatorProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -207,15 +207,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.baseTick();
         LevelAccessor world = this.level();
         if (isAlive() && tickCount % 10 == 0) {
-            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5 && (Entity) this instanceof AccumulatorProkaryoteEntity _datEntL4
-                    && _datEntL4.getEntityData().get(DATA_split)) {
-                if (this instanceof AccumulatorProkaryoteEntity) {
-                    ((AccumulatorProkaryoteEntity) this).setAnimation("animation.accumulator.split");
-                }
-                _datEntL4.setHealth((float) (_datEntL4.getMaxHealth() * 0.5));
-                if ((Entity) this instanceof AccumulatorProkaryoteEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_split, false);
-                if (!_datEntL4.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
+            if ((this.getHealth()) <= (this.getMaxHealth()) * 0.5
+                    && this.getEntityData().get(DATA_split)) {
+                this.setAnimation("animation.accumulator.split");
+                this.setHealth((float) (this.getMaxHealth() * 0.5));
+                this.getEntityData().set(DATA_split, false);
+                if (!this.hasEffect(CaerulaArborModMobEffects.MUTE.get())) {
                     CaerulaArborMod.queueServerWork(10, () -> {
                         if (world instanceof ServerLevel _level){
                             BlockPos pos = blockPosition();
@@ -298,7 +295,7 @@ pos, MobSpawnType.MOB_SUMMONED);
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			boolean inWater = this.isInWaterOrBubble();
 			if (event.isMoving())
@@ -312,10 +309,7 @@ pos, MobSpawnType.MOB_SUMMONED);
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -333,7 +327,7 @@ pos, MobSpawnType.MOB_SUMMONED);
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

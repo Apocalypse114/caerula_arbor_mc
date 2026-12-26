@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -54,7 +55,6 @@ public class RocinanteEntity extends Animal implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(RocinanteEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -95,12 +95,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean canBeCollidedWith() {
-		Entity entity = this;
-		Level world = entity.level();
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-        return entity !=null && entity.isAlive();
+		Level world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+        return this.isAlive();
 	}
 
 	@Override
@@ -147,22 +146,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.horse.ambient"));
+		return SoundEvents.HORSE_AMBIENT;
 	}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.horse.step")), 0.15f, 1);
+		this.playSound(SoundEvents.HORSE_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.horse.hurt"));
+		return SoundEvents.HORSE_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.horse.death"));
+		return SoundEvents.HORSE_DEATH;
 	}
 
 	@Override
@@ -211,7 +210,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (GetSpeedProcedure.execute(this) > 0) {
                     if (yRot > 15 || yRot < -15) {
                         setDeltaMovement(new Vec3((getDeltaMovement().x()),
-                                (((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
+                                ((this.getAttribute(Attributes.MOVEMENT_SPEED) != null ? this.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
                                         * Math.sin(Math.toRadians(yRot))),
                                 (getDeltaMovement().z())));
                     } else {
@@ -300,7 +299,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isVehicle()) {
 				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.rocinante.move"));
@@ -318,7 +317,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -338,7 +337,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(RocinanteEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

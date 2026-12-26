@@ -35,6 +35,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -75,7 +76,6 @@ public class FirstTellerEntity extends Monster implements RangedAttackMob, GeoEn
 	public static final EntityDataAccessor<Integer> DATA_sklp = SynchedEntityData.defineId(FirstTellerEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -118,13 +118,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Illusioner.class, true, true));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Pillager.class, true, true));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Vindicator.class, true, true));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Witch.class, true, true));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Piglin.class, true, true));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, true));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, true));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, true));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Pillager.class, true, true));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, true));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Witch.class, true, true));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Piglin.class, true, true));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, true));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, true));
 		this.goalSelector.addGoal(9, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(10, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(11, new FloatGoal(this));
@@ -136,7 +136,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -259,15 +259,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(15);
-        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 200, 0, false, false));
-        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-            _livingEntity3.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                            ? _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                            : 0) + 16));
+        AttributeInstance a = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+        if (a != null) a.setBaseValue(15);
+        if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 200, 0, false, false));
+        AttributeInstance sanity = this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get());
+        if (sanity != null) sanity.setBaseValue(sanity.getBaseValue() + 16);
         return retval;
 	}
 
@@ -297,32 +293,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity enemy = null;
         double sklp = 0;
         if (isAlive()) {
-            sklp = (Entity) this instanceof FirstTellerEntity _datEntI ? _datEntI.getEntityData().get(DATA_sklp) : 0;
-            if ((Entity) this instanceof FirstTellerEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_sklp, (int) (sklp + 1));
+            sklp = this.getEntityData().get(DATA_sklp);
+            this.getEntityData().set(DATA_sklp, (int) (sklp + 1));
             if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4 && sklp < 0) {
-                if ((Entity) this instanceof FirstTellerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_sklp, (int) (sklp + 1));
+                this.getEntityData().set(DATA_sklp, (int) (sklp + 1));
             }
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            enemy = this.getTarget();
             if (!(enemy == null) && enemy.isAlive()) {
                 if (sklp >= 400) {
                     if (!world.isClientSide() && distanceTo(enemy) <= 8) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:firstteller_skill")), SoundSource.HOSTILE, (float) 2.4, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.FIRSTTELLER_SKILL.get(), SoundSource.HOSTILE, (float) 2.4, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:firstteller_skill")), SoundSource.HOSTILE, (float) 2.4, 1, false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.FIRSTTELLER_SKILL.get(), SoundSource.HOSTILE, (float) 2.4, 1, false);
                             }
                         }
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 65, 0, false, false));
-                        if (this instanceof FirstTellerEntity) {
-                            ((FirstTellerEntity) this).setAnimation("animation.firstspeak.skill");
-                        }
-                        if ((Entity) this instanceof FirstTellerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_sklp, -60);
+                        this.setAnimation("animation.firstspeak.skill");
+                        this.getEntityData().set(DATA_sklp, -60);
                     }
                 } else if (sklp < 0 && sklp >= -50) {
                     if (sklp % 10 == 0) {
@@ -353,10 +344,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             if (!(world.getDifficulty() == Difficulty.PEACEFUL)) {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x1, y1, z1), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:firetteller_skill_attack")), SoundSource.NEUTRAL, 3,
+                                        _level.playSound(null, BlockPos.containing(x1, y1, z1), CaerulaArborModSounds.FIRETTELLER_SKILL_ATTACK.get(), SoundSource.NEUTRAL, 3,
                                                 (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
                                     } else {
-                                        _level.playLocalSound(x1, y1, z1, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:firetteller_skill_attack")), SoundSource.NEUTRAL, 3, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
+                                        _level.playLocalSound(x1, y1, z1, CaerulaArborModSounds.FIRETTELLER_SKILL_ATTACK.get(), SoundSource.NEUTRAL, 3, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
                                     }
                                 }
                                 enemy1 = this;
@@ -384,7 +375,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                                 entityToSpawn.setPierceLevel(piercing);
                                                 return entityToSpawn;
                                             }
-                                        }.getArrow(projectileLevel, (Entity) this, (float) (ayk * 0.6), 0, (byte) 1);
+                                        }.getArrow(projectileLevel, this, (float) (ayk * 0.6), 0, (byte) 1);
                                         _entityToSpawn.setPos(x1, (y1 + 8), z1);
                                         _entityToSpawn.shoot((Mth.nextDouble(RandomSource.create(), -0.125, 0.125)), (-1), (Mth.nextDouble(RandomSource.create(), -0.125, 0.125)), 1, 5);
                                         projectileLevel.addFreshEntity(_entityToSpawn);
@@ -438,7 +429,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -453,10 +444,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -473,7 +461,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -493,7 +481,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 30) {
+		if (this.deathTime >= 30) {
 			this.remove(FirstTellerEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

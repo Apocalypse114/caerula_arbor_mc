@@ -115,7 +115,7 @@ public class ComplexChitinTridentThrownEntity extends AbstractArrow {
           double x = this.getX();
           double y = this.getY();
           double z = this.getZ();
-          Entity entity1 = (Entity) this instanceof AbstractArrow arrow ? arrow.getOwner() : null;
+          Entity entity1 = this.getOwner();
           if (entity1 != null) {
               if (world instanceof ServerLevel _level)
                   _level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, y, z, 2, 0.1, 0.1, 0.1, 0.1);//if (immediatesourceentity.tickCount % 2 != 0) return;

@@ -1,9 +1,11 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -46,10 +48,7 @@ public class ApocataEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ApocataEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(ApocataEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-	private boolean swinging;
-	private boolean lastloop;
-	private long lastSwing;
-	public String animationprocedure = "empty";
+    public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public ApocataEntity(PlayMessages.SpawnEntity packet, Level world) {
@@ -94,22 +93,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.goalSelector.addGoal(1, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
-				double x = ApocataEntity.this.getX();
-				double y = ApocataEntity.this.getY();
-				double z = ApocataEntity.this.getZ();
-				Entity entity = ApocataEntity.this;
-				Level world = ApocataEntity.this.level();
-				return super.canUse() && isApocataDurative(entity);
+                Entity entity = ApocataEntity.this;
+                return super.canUse() && isApocataDurative(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = ApocataEntity.this.getX();
-				double y = ApocataEntity.this.getY();
-				double z = ApocataEntity.this.getZ();
-				Entity entity = ApocataEntity.this;
-				Level world = ApocataEntity.this.level();
-				return super.canContinueToUse() && isApocataDurative(entity);
+                Entity entity = ApocataEntity.this;
+                return super.canContinueToUse() && isApocataDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(2, new FollowMobGoal(this, 1, (float) 24, (float) 16));
@@ -132,12 +123,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
@@ -154,9 +145,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (!world.isClientSide()) {
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_die")), SoundSource.NEUTRAL, 4, (float) 1.5);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.APOCATA_DIE.get(), SoundSource.NEUTRAL, 4, (float) 1.5);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_die")), SoundSource.NEUTRAL, 4, (float) 1.5, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.APOCATA_DIE.get(), SoundSource.NEUTRAL, 4, (float) 1.5, false);
                 }
             }
         }
@@ -191,35 +182,30 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public InteractionResult mobInteract(Player sourceentity, InteractionHand hand) {
-		ItemStack itemstack = sourceentity.getItemInHand(hand);
-		InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
-		super.mobInteract(sourceentity, hand);
+        sourceentity.getItemInHand(hand);
+        super.mobInteract(sourceentity, hand);
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
-        if ((entity instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0) > 0) {
+        if (this.getEntityData().get(DATA_duration) > 0) {
             return InteractionResult.PASS;
         }
         if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
                 && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
-            if (entity instanceof ApocataEntity) {
-                ((ApocataEntity) entity).setAnimation("animation.apocata.tap");
-            }
+            this.setAnimation("animation.apocata.tap");
             if (!world.isClientSide()) {
                 if ((LevelAccessor) world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_interact")), SoundSource.NEUTRAL, 3, (float) 1.5);
+                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.APOCATA_INTERACT.get(), SoundSource.NEUTRAL, 3, (float) 1.5);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:apocata_interact")), SoundSource.NEUTRAL, 3, (float) 1.5, false);
+                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.APOCATA_INTERACT.get(), SoundSource.NEUTRAL, 3, (float) 1.5, false);
                     }
                 }
             }
-            if (entity instanceof ApocataEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_duration, 20);
+            this.getEntityData().set(DATA_duration, 20);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -229,10 +215,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         double dura = 0;
-        dura = (Entity) this instanceof ApocataEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+        dura = this.getEntityData().get(DATA_duration);
         if (dura > 0) {
-            if ((Entity) this instanceof ApocataEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+            this.getEntityData().set(DATA_duration, (int) (dura - 1));
         }
         this.refreshDimensions();
 	}
@@ -262,7 +247,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -282,7 +267,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -302,7 +287,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 40) {
+		if (this.deathTime >= 40) {
 			this.remove(ApocataEntity.RemovalReason.KILLED);
 			this.dropExperience();
             LevelAccessor world = this.level();

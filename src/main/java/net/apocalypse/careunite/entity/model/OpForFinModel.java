@@ -29,7 +29,7 @@ public class OpForFinModel extends GeoModel<OpForFinEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(OpForFinEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OpForFinEntity animatable, long instanceId, AnimationState<OpForFinEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("shield");
 		if (head != null) {
 			head.setHidden(!animatable.hasShield());

@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -55,13 +57,12 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class CollectorProkaryoteEntity extends Monster implements IMCRSyncable {
+public class CollectorProkaryoteEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(CollectorProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(CollectorProkaryoteEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CollectorProkaryoteEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -163,17 +164,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.salmon.ambient"));
+		return SoundEvents.SALMON_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.salmon.hurt"));
+		return SoundEvents.SALMON_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.salmon.death"));
+		return SoundEvents.SALMON_DEATH;
 	}
 
 	@Override
@@ -195,7 +196,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             return;
         ItemStack mainHandItem = ItemStack.EMPTY;
         if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-            mainHandItem = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
+            mainHandItem = (this.getMainHandItem()).copy();
             if (mainHandItem.getItem() instanceof AxeItem || mainHandItem.is(ItemTags.create(new ResourceLocation("minecraft:swords"))) || mainHandItem.getItem() instanceof SwordItem
                     || mainHandItem.is(ItemTags.create(new ResourceLocation("minecraft:axes")))) {
                 if (Math.random() < 0.33) {
@@ -239,9 +240,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-		return ContainFishProcedure.execute(entity, sourceentity);
+		return ContainFishProcedure.execute(this, sourceentity);
 	}
 
 	@Override
@@ -290,17 +290,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.collector.idle"));
 		}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -317,7 +314,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -337,7 +334,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(CollectorProkaryoteEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

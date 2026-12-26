@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.entity.converted.OceanizedEnderinaEntity;
@@ -62,7 +64,6 @@ public class MoistEnderCrystalEntity extends PathfinderMob implements IMCRSyncab
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(MoistEnderCrystalEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -140,12 +141,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.glass.hit"));
+		return SoundEvents.GLASS_HIT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.glass.break"));
+		return SoundEvents.GLASS_BREAK;
 	}
 
 	@Override
@@ -259,7 +260,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.moist_crystal.die"));
@@ -271,7 +272,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -291,7 +292,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(MoistEnderCrystalEntity.RemovalReason.KILLED);
 			this.dropExperience();
             LevelAccessor world = this.level();
@@ -305,16 +306,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_crystal_explode")), SoundSource.NEUTRAL, 3, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CASTER_CRYSTAL_EXPLODE.get(), SoundSource.NEUTRAL, 3, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_crystal_explode")), SoundSource.NEUTRAL, 3, 1, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.CASTER_CRYSTAL_EXPLODE.get(), SoundSource.NEUTRAL, 3, 1, false);
                 }
             }
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.EXPLOSION, x, (y + 0.5), z, 4, 0.5, 0.5, 0.5, 0.1);
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(CaerulaArborModParticleTypes.EDERMAN_PTC.get(), x, (y + 0.5), z, 32, 1, 1, 1, 0.18);
-            d = (Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+            d = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
             if (d > 0) {
 final Vec3 _center = new Vec3(x, y, z);
 List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();

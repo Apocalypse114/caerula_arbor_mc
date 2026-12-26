@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.core.EnemyTargets;
 import com.susen36.babel.init.BabelAttributes;
@@ -63,7 +65,6 @@ public class SpecterDollEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SpecterDollEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -119,12 +120,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_hit"));
+		return CaerulaArborModSounds.SPECTER_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_die"));
+		return CaerulaArborModSounds.SPECTER_DOLL_DIE.get();
 	}
 
 	@Override
@@ -142,21 +143,24 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if ((LevelAccessor) world instanceof Level _level) {
+        if (world instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_ambient")), SoundSource.NEUTRAL, 3, 1);
+                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.SPECTER_DOLL_AMBIENT.get(), SoundSource.NEUTRAL, 3, 1);
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:specter_doll_ambient")), SoundSource.NEUTRAL, 3, 1, false);
+                _level.playLocalSound(x, y, z, CaerulaArborModSounds.SPECTER_DOLL_AMBIENT.get(), SoundSource.NEUTRAL, 3, 1, false);
             }
         }
-        if ((LevelAccessor) world instanceof ServerLevel _level)
+        if (world instanceof ServerLevel _level)
             _level.sendParticles(CaerulaArborModParticleTypes.SPECTER_GLITTER.get(), x, (y + 0.75), z, 64, 0.75, 0.75, 0.75, 0.1);
-        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(50);
-        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-            _livingEntity3.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.33);
-        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
-            _livingEntity4.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(18);
+        AttributeInstance a = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+if (a != null)
+    a.setBaseValue(50);
+        AttributeInstance a1 = this.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get());
+if (a1 != null)
+    a1.setBaseValue(0.33);
+        AttributeInstance a2 = this.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get());
+if (a2 != null)
+    a2.setBaseValue(18);
         return retval;
 	}
 
@@ -185,16 +189,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             HealFromGladiiaProcedure.execute(world, x, y, z, this);
             setDeltaMovement(new Vec3(0, (getDeltaMovement().y()), 0));
             tickCount1 = tickCount;
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.0005));
+                            this.setHealth((float) (this.getHealth() + this.getMaxHealth() * 0.0005));
             if (tickCount1 > 20 && tickCount1 < 200) {
                 if (tickCount1 % 20 == 0) {
                     Entity enemy = null;
                     double damage = 0;
                     double r = 0;
-                    enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    enemy = this.getTarget();
                     r = 6;
-                    damage = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.8;
+                    damage = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.8;
                     final Vec3 _center = new Vec3(x, y, z);
                     List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                     for (Entity entityiterator : _entfound) {
@@ -219,8 +222,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         if (result <= r && EnemyTargets.forIrene(entityiterator, this)) {
                             invulnerableTime = 0;
                             entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this), (float) damage);
-                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
+                            if (!this.level().isClientSide())
+                                this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 2));
                         }
                     }
                 }
@@ -297,7 +300,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.specter_doll.die"));
@@ -309,7 +312,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

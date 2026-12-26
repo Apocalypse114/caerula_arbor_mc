@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -60,7 +62,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 
-public class OceanizedChickenEntity extends Monster implements IMCRSyncable {
+public class OceanizedChickenEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedChickenEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedChickenEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedChickenEntity.class, EntityDataSerializers.STRING);
@@ -71,7 +78,6 @@ public class OceanizedChickenEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_EGG_RATE = SynchedEntityData.defineId(OceanizedChickenEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -224,12 +230,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.hurt"));
+		return SoundEvents.CHICKEN_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.death"));
+		return SoundEvents.CHICKEN_DEATH;
 	}
 
 	@Override
@@ -253,10 +259,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_GROW_TIME, 10000 - Mth.nextInt(RandomSource.create(), 0, 6000));
-        if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, 1200 + Mth.nextInt(RandomSource.create(), -100, 100));
+        this.getEntityData().set(DATA_GROW_TIME, 10000 - Mth.nextInt(RandomSource.create(), 0, 6000));
+        this.getEntityData().set(DATA_LAY_COOLDOWN, 1200 + Mth.nextInt(RandomSource.create(), -100, 100));
         return retval;
 	}
 
@@ -296,7 +300,6 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
         if (new Object() {
             public boolean checkGamemode(Entity _ent) {
@@ -309,12 +312,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
         }.checkGamemode((Entity) sourceentity)) {
             if (((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.NETHERSEA_CHICKEN_EGG.get()) : false) {
-                if (entity instanceof OceanizedChickenEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_IS_CHILD)) {
-                    if (entity instanceof OceanizedChickenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_GROW_TIME, 1);
+                if (this.getEntityData().get(DATA_IS_CHILD)) {
+                    this.getEntityData().set(DATA_GROW_TIME, 1);
                 } else {
-                    if (entity instanceof OceanizedChickenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, 1);
+                    this.getEntityData().set(DATA_LAY_COOLDOWN, 1);
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -329,37 +330,29 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double lay = 0;
         double grow = 0;
         boolean is_child = false;
-        is_child = (Entity) this instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_IS_CHILD);
+        is_child = this.getEntityData().get(DATA_IS_CHILD);
         if (is_child) {
-            if ((Entity) this instanceof OceanizedChickenEntity animatable)
-                animatable.setTexture("oceanized_chicken_child");
-            grow = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_GROW_TIME) : 0;
+            this.setTexture("oceanized_chicken_child");
+            grow = this.getEntityData().get(DATA_GROW_TIME);
             if (grow > 0) {
-                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_GROW_TIME, (int) (grow - 1));
+                this.getEntityData().set(DATA_GROW_TIME, (int) (grow - 1));
             } else {
-                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_IS_CHILD, false);
+                this.getEntityData().set(DATA_IS_CHILD, false);
             }
         } else {
-            if ((Entity) this instanceof OceanizedChickenEntity animatable)
-                animatable.setTexture("oceanized_chicken_adult");
-            lay = (Entity) this instanceof OceanizedChickenEntity _datEntI ? _datEntI.getEntityData().get(DATA_LAY_COOLDOWN) : 0;
+            this.setTexture("oceanized_chicken_adult");
+            lay = this.getEntityData().get(DATA_LAY_COOLDOWN);
             if (lay > 0) {
-                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, (int) (lay - 1));
+                this.getEntityData().set(DATA_LAY_COOLDOWN, (int) (lay - 1));
             } else {
-                if ((Entity) this instanceof OceanizedChickenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_LAY_COOLDOWN, Mth.nextInt(RandomSource.create(), 2400, 4800));
-                if (this instanceof OceanizedChickenEntity) {
-                    ((OceanizedChickenEntity) this).setAnimation("animation.oceanized_chicken.lay");
-                }
+                this.getEntityData().set(DATA_LAY_COOLDOWN, Mth.nextInt(RandomSource.create(), 2400, 4800));
+                this.setAnimation("animation.oceanized_chicken.lay");
                 CaerulaArborMod.queueServerWork(5, () -> {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1);
+                            _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), SoundEvents.CHICKEN_EGG, SoundSource.NEUTRAL, 1, 1);
                         } else {
-                            _level.playLocalSound((getX()), (getY()), (getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.chicken.egg")), SoundSource.NEUTRAL, 1, 1, false);
+                            _level.playLocalSound((getX()), (getY()), (getZ()), SoundEvents.CHICKEN_EGG, SoundSource.NEUTRAL, 1, 1, false);
                         }
                     }
                     if (world instanceof ServerLevel _level) {
@@ -376,15 +369,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public EntityDimensions getDimensions(Pose p_33597_) {
-		Entity entity = this;
 		Level world = this.level();
 		double x = this.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
+		double y = this.getY();
+		double z = this.getZ();
         double result = 1;
-        if (entity == null) {
-            result = 0;
-        } else if (entity instanceof OceanizedChickenEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_IS_CHILD)) {
+        if (this.getEntityData().get(DATA_IS_CHILD)) {
             result = 0.5;
         }
         return super.getDimensions(p_33597_).scale((float) result);
@@ -418,17 +408,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.oceanized_chicken.idle"));
 		}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -445,7 +432,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -465,7 +452,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedChickenEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

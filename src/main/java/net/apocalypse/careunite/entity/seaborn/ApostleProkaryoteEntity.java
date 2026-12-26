@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -61,14 +62,13 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class ApostleProkaryoteEntity extends Monster implements IMCRSyncable {
+public class ApostleProkaryoteEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ApostleProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ApostleProkaryoteEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ApostleProkaryoteEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Boolean> DATA_shelled = SynchedEntityData.defineId(ApostleProkaryoteEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -202,7 +202,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         boolean found = false;
         double perc = 0;
         if (isAlive()) {
-            if (!((Entity) this instanceof ApostleProkaryoteEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_shelled))) {
+            if (!(this.getEntityData().get(DATA_shelled))) {
                 for (int dx = -2; dx <= 2; dx++) {
                     for (int dy = -2; dy <= 3; dy++) {
                         for (int dz = -2; dz <= 2; dz++) {
@@ -222,42 +222,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
                 if (found) {
-                    perc = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+                    perc = (this.getHealth()) / (this.getMaxHealth());
                     if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting >= 4) {
-                        if ((Entity) this instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                            _livingEntity12.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
-                                    (((Entity) this instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity11.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 2.2));
-                        if ((Entity) this instanceof LivingEntity _livingEntity14 && _livingEntity14.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                            _livingEntity14.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-                                    (((Entity) this instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.8));
+                        if (this.getAttribute(Attributes.MAX_HEALTH) != null)
+                            this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
+                                    ((this.getAttribute(Attributes.MAX_HEALTH) != null ? this.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 2.2));
+                        if (this.getAttribute(Attributes.ATTACK_DAMAGE) != null)
+                            this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                    ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.8));
                     } else {
-                        if ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                            _livingEntity16.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
-                                    (((Entity) this instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity15.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.6));
-                        if ((Entity) this instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                            _livingEntity18.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
-                                    (((Entity) this instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.4));
+                        if (this.getAttribute(Attributes.MAX_HEALTH) != null)
+                            this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
+                                    ((this.getAttribute(Attributes.MAX_HEALTH) != null ? this.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 1.6));
+                        if (this.getAttribute(Attributes.ATTACK_DAMAGE) != null)
+                            this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(
+                                    ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * 1.4));
                     }
-                    if ((Entity) this instanceof LivingEntity _entity)
-                        _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * perc));
-                    if ((Entity) this instanceof ApostleProkaryoteEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_shelled, true);
-                    if (this instanceof ApostleProkaryoteEntity) {
-                        ((ApostleProkaryoteEntity) this).setAnimation("animation.apostle.skill");
-                    }
+                    this.setHealth((float) ((this.getMaxHealth()) * perc));
+                    this.getEntityData().set(DATA_shelled, true);
+                    this.setAnimation("animation.apostle.skill");
                     CaerulaArborMod.queueServerWork(17, () -> {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.armor.equip_leather")), SoundSource.HOSTILE, 1, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.HOSTILE, 1, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.armor.equip_leather")), SoundSource.HOSTILE, 1, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.HOSTILE, 1, 1, false);
                             }
                         }
                     });
                 }
             } else {
-                if ((Entity) this instanceof ApostleProkaryoteEntity animatable)
-                    animatable.setTexture("apostle");
+                this.setTexture("apostle");
             }
         }
         this.refreshDimensions();
@@ -286,7 +281,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 2.8) {
                         pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                     }
                 }
             });
@@ -334,7 +329,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		boolean inWater = this.isInWaterOrBubble();
 		if (this.isDeadOrDying()) {
 			if(inWater) return event.setAndContinue(RawAnimation.begin().thenPlay("animation.apostle.die"));
@@ -352,10 +347,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -372,7 +364,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

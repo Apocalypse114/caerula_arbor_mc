@@ -64,7 +64,6 @@ public class PenalBatallionCrossbowmanEntity extends TamableAnimal implements Ra
 	public static final EntityDataAccessor<Integer> DATA_SKILLP = SynchedEntityData.defineId(PenalBatallionCrossbowmanEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -106,7 +105,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.goalSelector.addGoal(2, new RandomStrollGoal(this, 1));
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
@@ -119,7 +118,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -219,12 +218,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
@@ -249,9 +248,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-		return TameCorrectionalProcedure.execute(world, x, y, z, entity, sourceentity);
+		return TameCorrectionalProcedure.execute(world, x, y, z, this, sourceentity);
 	}
 
 	@Override
@@ -262,20 +260,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp = 0;
         double less = 0;
         if (isAlive()) {
-            sklp = (Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILLP) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp = this.getEntityData().get(DATA_SKILLP);
+            enemy = this.getTarget();
             if (sklp > -300) {
                 if (sklp > 0) {
-                    LivingEntity _entity = (LivingEntity) this;
+                    LivingEntity _entity = this;
                     if (!_entity.level().isClientSide())
                         _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
                 }
-                if ((Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
+                                    this.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
             } else {
                 if (!(enemy == null) && enemy.isAlive()) {
-                    if ((Entity) this instanceof PenalBatallionCrossbowmanEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILLP, 150);
+                                            this.getEntityData().set(DATA_SKILLP, 150);
                 }
             }
             if (tickCount % 40 == 10) {
@@ -293,10 +289,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
                 if (less > 0) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 40, (int) (less * 10 - 1), false, false));
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 40, (int) (less * 2 - 1), false, false));
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_MISS_RATE.get(), 40, (int) (less * 10 - 1), false, false));
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 40, (int) (less * 2 - 1), false, false));
                 }
             }
         }
@@ -360,7 +356,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -377,10 +373,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -398,7 +391,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

@@ -70,7 +70,6 @@ public class HollowArmorEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_DURATION = SynchedEntityData.defineId(HollowArmorEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -276,13 +275,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (pEntity == null)
                     return;
                 double damage = 0;
-                damage = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                damage = this.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:hollow_armor_hit")), SoundSource.NEUTRAL, (float) 1.5,
+                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.HOLLOW_ARMOR_HIT.get(), SoundSource.NEUTRAL, (float) 1.5,
                                 (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:hollow_armor_hit")), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.HOLLOW_ARMOR_HIT.get(), SoundSource.NEUTRAL, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                     }
                 }
                 final Vec3 _center = new Vec3(x, y, z);
@@ -360,25 +359,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double base = 0;
         if (!world.isClientSide()) {
             base = GetBaseHeldProcedure.execute(this, false, 0);
-            if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+            this.getEntityData().set(DATA_BASE_HELD, (int) base);
         }
         if (isAlive()) {
             if (base > 0) {
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 5, (int) (base - 1), false, false));
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 5, (int) (base - 1), false, false));
             }
-            dura = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            dura = this.getEntityData().get(DATA_DURATION);
             if (dura > 0) {
-                if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
             }
-            sklp = (Entity) this instanceof HollowArmorEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp = this.getEntityData().get(DATA_SKILL_P);
+            enemy = this.getTarget();
             if (sklp > -400) {
                 if (sklp > 0) {
                     if (sklp % 5 == 2) {
-                        LivingEntity _livingEntity8 = (LivingEntity) this;
+                        LivingEntity _livingEntity8 = this;
                         atk = _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
                         double damage = 0;
                         double r = 0;
@@ -400,20 +397,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1,
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.NEUTRAL, 1,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                _level.playLocalSound(x, y, z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                             }
                         }
                     }
                 }
-                if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+                this.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
             } else {
                 if (!(enemy == null) && enemy.isAlive() && base > 4 && distanceTo(enemy) <= 5.5) {
-                    if ((Entity) this instanceof HollowArmorEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
+                    this.getEntityData().set(DATA_SKILL_P, 140);
                 }
             }
         }
@@ -477,7 +472,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -493,7 +488,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		double d1 = this.getX() - this.xOld;
 		double d0 = this.getZ() - this.zOld;
 		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
@@ -513,7 +508,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

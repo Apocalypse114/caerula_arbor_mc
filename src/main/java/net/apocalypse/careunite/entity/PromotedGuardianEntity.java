@@ -140,9 +140,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, false, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, false, false));
 		this.targetSelector.addGoal(3, new RunFishEntity.AttackPlayerGoal(this));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Squid.class, false, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Squid.class, false, false));
 		this.goalSelector.addGoal(5, new RandomStrollGoal(this, 1, 20) {
 			@Override
 			protected Vec3 getPosition() {
@@ -162,7 +162,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -346,27 +346,26 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double damage;
         double eye;
         if (isAlive()) {
-            lockT = (Entity) this instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_LOCK_TICK) : 0;
+            lockT = this.getEntityData().get(DATA_LOCK_TICK);
             if (lockT > 0) {
-                if ((Entity) this instanceof PromotedGuardianEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_LOCK_TICK, (int) (lockT - 1));
-                Mob _mobEnt = (Mob) this;
+                                    this.getEntityData().set(DATA_LOCK_TICK, (int) (lockT - 1));
+                Mob _mobEnt = this;
                 enemy = _mobEnt.getTarget();
                 if (!(enemy == null) && enemy.isAlive()) {
                     lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                     if (lockT == 29) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, 2,
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.GUARDIAN_ATTACK, SoundSource.HOSTILE, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.attack")), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
+                                _level.playLocalSound(x, y, z, SoundEvents.GUARDIAN_ATTACK, SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.85, 1.15), false);
                             }
                         }
                     }
                     if (lockT <= 20 && lockT % 2 == 1) {
-                        eye = (Entity) this instanceof PromotedGuardianEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXTRA_EYE) : 0;
-                        LivingEntity _livingEntity13 = (LivingEntity) this;
+                        eye = this.getEntityData().get(DATA_EXTRA_EYE);
+                        LivingEntity _livingEntity13 = this;
                         damage = (_livingEntity13.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity13.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + eye * 0.4);
                         if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 6, 9, false, false));
@@ -429,7 +428,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -441,7 +440,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -462,7 +461,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void tickDeath() {
 		++this.deathTime;
 		this.setNoGravity(false);
-		if (this.deathTime == 30) {
+		if (this.deathTime >= 30) {
 			this.remove(PromotedGuardianEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

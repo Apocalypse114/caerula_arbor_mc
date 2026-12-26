@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.network.PlayMessages;
@@ -73,12 +74,12 @@ public class TombstoneUndertidesEntity extends PathfinderMob {
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_death"));
+		return CaerulaArborModSounds.SEABORN_DEATH.get();
 	}
 
 	@Override

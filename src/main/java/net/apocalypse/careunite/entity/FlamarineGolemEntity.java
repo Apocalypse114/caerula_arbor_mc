@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -33,6 +34,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
@@ -79,7 +81,6 @@ public class FlamarineGolemEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_addition = SynchedEntityData.defineId(FlamarineGolemEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -153,7 +154,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 		});
 		this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Player.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, true, false));
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
@@ -189,17 +190,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.step")), 0.15f, 1);
+		this.playSound(SoundEvents.IRON_GOLEM_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.hurt"));
+		return SoundEvents.IRON_GOLEM_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.death"));
+		return SoundEvents.IRON_GOLEM_DEATH;
 	}
 
 	@Override
@@ -209,10 +210,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (sourceentity != null) {
             double sklp = 0;
             if (isAlive()) {
-                sklp = (Entity) this instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP1) : 0;
+                sklp = this.getEntityData().get(DATA_skillP1);
                 if (sklp > 0) {
-                    if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillP1, (int) (sklp - 1));
+                    this.getEntityData().set(DATA_skillP1, (int) (sklp - 1));
                 }
             }
             if (!(sourceentity instanceof FlamarineGolemEntity || sourceentity instanceof FlamarineStatueEntity)) {
@@ -259,13 +259,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 5.75) {
                         pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:golem_attack"))), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE).getValue()));
                         ShieldBreakProcedure.execute(world, this.getX(), this.getY(), this.getZ(), pEntity, 120);
                     }
                 }
             });
-            if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_duration, 35);
+            this.getEntityData().set(DATA_duration, 35);
         }
         return true;
 	}
@@ -273,17 +272,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(5);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(15);
-        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
-            _livingEntity2.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).setBaseValue(60);
-        if (this instanceof FlamarineGolemEntity) {
-            ((FlamarineGolemEntity) this).setAnimation("animation.flamarine_golem.start");
-        }
-        if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_duration, 60);
+        AttributeInstance a = this.getAttribute(BabelAttributes.DEFENSE.get());
+        if (a != null) a.setBaseValue(5);
+        AttributeInstance a1 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+        if (a1 != null) a1.setBaseValue(15);
+        AttributeInstance a2 = this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get());
+        if (a2 != null) a2.setBaseValue(60);
+        this.setAnimation("animation.flamarine_golem.start");
+        this.getEntityData().set(DATA_duration, 60);
         return retval;
 	}
 
@@ -323,36 +319,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp1 = 0;
         double sklp2 = 0;
         double dura = 0;
-        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0) == 46) {
+        if (this.deathTime == 46) {
             if (!world.isClientSide()) {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.hit_ground")), SoundSource.HOSTILE, 2, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.TRIDENT_HIT_GROUND, SoundSource.HOSTILE, 2, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.hit_ground")), SoundSource.HOSTILE, 2, 1, false);
+                        _level.playLocalSound(x, y, z, SoundEvents.TRIDENT_HIT_GROUND, SoundSource.HOSTILE, 2, 1, false);
                     }
                 }
             }
         }
         if (isAlive()) {
-            sklp1 = (Entity) this instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP1) : 0;
-            sklp2 = (Entity) this instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP2) : 0;
-            dura = (Entity) this instanceof FlamarineGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = this.getEntityData().get(DATA_skillP1);
+            sklp2 = this.getEntityData().get(DATA_skillP2);
+            dura = this.getEntityData().get(DATA_duration);
+            enemy = this.getTarget();
             if (dura > 0) {
-                if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             if (sklp1 <= 0 && dura <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 6) {
-                        if (this instanceof FlamarineGolemEntity) {
-                            ((FlamarineGolemEntity) this).setAnimation("animation.flamarine_golem.heavy");
-                        }
-                        if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillP1, 11);
-                        if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 40);
+                        this.setAnimation("animation.flamarine_golem.heavy");
+                        this.getEntityData().set(DATA_skillP1, 11);
+                        this.getEntityData().set(DATA_duration, 40);
                         dura = 40;
                         CaerulaArborMod.queueServerWork(20, () -> {
                             if (isAlive()) {
@@ -361,14 +352,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 double r = 0;
                                 double h = 0;
                                 double d = 0;
-                                enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                enemy1 = this.getTarget();
                                 r = 6;
-                                damage = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                damage = this.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.anvil.land")), SoundSource.HOSTILE, 1, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.anvil.land")), SoundSource.HOSTILE, 1, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 1, 1, false);
                                     }
                                 }
                                 final Vec3 _center = new Vec3(x, y, z);
@@ -407,19 +398,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             if (sklp2 > 0) {
-                if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillP2, (int) (sklp2 - 1));
+                this.getEntityData().set(DATA_skillP2, (int) (sklp2 - 1));
             } else if (dura <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 5) {
-                        if (this instanceof FlamarineGolemEntity) {
-                            ((FlamarineGolemEntity) this).setAnimation("animation.flamarine_golem.combo");
-                        }
-                        if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillP2, 380);
-                        if ((Entity) this instanceof FlamarineGolemEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 60);
-                        LivingEntity _entity = (LivingEntity) this;
+                        this.setAnimation("animation.flamarine_golem.combo");
+                        this.getEntityData().set(DATA_skillP2, 380);
+                        this.getEntityData().set(DATA_duration, 60);
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 9, false, false));
                         dura = 40;
@@ -473,9 +459,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         if (once) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.NEUTRAL, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.NEUTRAL, 1, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.NEUTRAL, 1, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.NEUTRAL, 1, 1, false);
                                 }
                             }
                         }
@@ -528,7 +514,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.flamarine_golem.die"));
 			}
@@ -550,7 +536,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		double d1 = this.getX() - this.xOld;
 		double d0 = this.getZ() - this.zOld;
 		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
@@ -570,7 +556,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -590,7 +576,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 60) {
+		if (this.deathTime >= 60) {
 			this.remove(FlamarineGolemEntity.RemovalReason.KILLED);
 			this.dropExperience();
             LevelAccessor world = this.level();
@@ -657,9 +643,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		damage = (entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate;
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
-				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.hit")), SoundSource.HOSTILE, 1, 1);
+				_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.TRIDENT_HIT, SoundSource.HOSTILE, 1, 1);
 			} else {
-				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.trident.hit")), SoundSource.HOSTILE, 1, 1, false);
+				_level.playLocalSound(x, y, z, SoundEvents.TRIDENT_HIT, SoundSource.HOSTILE, 1, 1, false);
 			}
 		}
 		if (!(enemy == null)) {

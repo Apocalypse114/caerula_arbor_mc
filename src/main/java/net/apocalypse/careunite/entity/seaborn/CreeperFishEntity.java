@@ -1,5 +1,8 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.procedures.RangedSanityAttackProcedure;
@@ -62,7 +65,7 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LightningBolt;
 
-public class CreeperFishEntity extends Monster implements IMCRSyncable {
+public class CreeperFishEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(CreeperFishEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(CreeperFishEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(CreeperFishEntity.class, EntityDataSerializers.STRING);
@@ -70,7 +73,6 @@ public class CreeperFishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> DATA_CHARGED = SynchedEntityData.defineId(CreeperFishEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -132,7 +134,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return 1;
 			}
 		});
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Cat.class, false, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Cat.class, false, false));
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this).setAlertOthers());
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(5, new MoveBackToVillageGoal(this, 0.6, false));
@@ -151,17 +153,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.tropical_fish.ambient"));
+		return SoundEvents.TROPICAL_FISH_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.hurt"));
+		return SoundEvents.CREEPER_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_death"));
+		return CaerulaArborModSounds.SEABORN_DEATH.get();
 	}
 
 	@Override
@@ -200,24 +202,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
-		Level world = this.level();
-        if (entity == null)
-            return InteractionResult.PASS;
+		LevelAccessor world = this.level();
         if (itemstack.getItem() == Items.FLINT_AND_STEEL) {
-            if ((LevelAccessor) world instanceof Level _level) {
+            if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.primed")), SoundSource.HOSTILE, 2, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.CREEPER_PRIMED, SoundSource.HOSTILE, 2, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.primed")), SoundSource.HOSTILE, 2, 1, false);
+                    _level.playLocalSound(x, y, z, SoundEvents.CREEPER_PRIMED, SoundSource.HOSTILE, 2, 1, false);
                 }
             }
-            if (entity instanceof CreeperFishEntity) {
-                ((CreeperFishEntity) entity).setAnimation("animation.explosivefish.jump");
-            }
+            this.setAnimation("animation.explosivefish.jump");
             new Object() {
                 void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
-                    RangedSanityAttackProcedure.execute(world, x, y, z, entity);
+                    RangedSanityAttackProcedure.execute(world, x, y, z, CreeperFishEntity.this);
                     final int tick2 = ticks;
                     CaerulaArborMod.queueServerWork(tick2, () -> {
                         if (timedlooptotal > timedloopiterator + 1) {
@@ -262,7 +259,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && !this.isVehicle() && !this.isAggressive() && !this.isSprinting()) {
 				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.explosivefish.move"));
@@ -287,10 +284,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -307,7 +301,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -327,7 +321,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(CreeperFishEntity.RemovalReason.KILLED);
 			this.dropExperience();
 			FishDropTombProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);

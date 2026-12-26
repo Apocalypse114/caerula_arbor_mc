@@ -28,7 +28,7 @@ public class OceanizedVindicatorModel extends GeoModel<OceanizedVindicatorEntity
 	}
 
 	@Override
-	public void setCustomAnimations(OceanizedVindicatorEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanizedVindicatorEntity animatable, long instanceId, AnimationState<OceanizedVindicatorEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

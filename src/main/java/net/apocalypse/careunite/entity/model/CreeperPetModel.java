@@ -28,7 +28,7 @@ public class CreeperPetModel extends GeoModel<CreeperPetEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(CreeperPetEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(CreeperPetEntity animatable, long instanceId, AnimationState<CreeperPetEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

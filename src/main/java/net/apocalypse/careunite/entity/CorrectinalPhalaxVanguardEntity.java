@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -58,7 +59,6 @@ public class CorrectinalPhalaxVanguardEntity extends TamableAnimal implements IM
 	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(CorrectinalPhalaxVanguardEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -106,7 +106,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return 12.25;
 			}
 		});
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(5, new OpenDoorGoal(this, false));
@@ -127,12 +127,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
@@ -159,9 +159,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-		return TameCorrectionalProcedure.execute(world, x, y, z, entity, sourceentity);
+		return TameCorrectionalProcedure.execute(world, x, y, z, this, sourceentity);
 	}
 
 	@Override
@@ -174,19 +173,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp1 = 0;
         Entity enemy = null;
         if (isAlive()) {
-            sklp1 = (Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            sklp1 = this.getEntityData().get(DATA_skillp);
             if (sklp1 > 0) {
-                if ((Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
+                this.getEntityData().set(DATA_skillp, (int) (sklp1 - 1));
             } else {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                enemy = this.getTarget();
                 if (!(enemy == null)) {
                     if (distanceTo(enemy) <= 5 && enemy.isAlive()) {
-                        if ((Entity) this instanceof CorrectinalPhalaxVanguardEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 300);
-                        if (this instanceof CorrectinalPhalaxVanguardEntity) {
-                            ((CorrectinalPhalaxVanguardEntity) this).setAnimation("animation.correctional_phalanx _vanguard.swing");
-                        }
+                        this.getEntityData().set(DATA_skillp, 300);
+                        this.setAnimation("animation.correctional_phalanx _vanguard.swing");
                         lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                         CaerulaArborMod.queueServerWork(11, () -> {
                             if (isAlive()) {
@@ -252,7 +247,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -267,10 +262,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -287,7 +279,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

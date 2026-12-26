@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.EnemyTargets;
@@ -73,7 +74,12 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-public class OceanizedSnifferEntity extends Monster implements IMCRSyncable {
+public class OceanizedSnifferEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedSnifferEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedSnifferEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedSnifferEntity.class, EntityDataSerializers.STRING);
@@ -84,7 +90,6 @@ public class OceanizedSnifferEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_phase = SynchedEntityData.defineId(OceanizedSnifferEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -280,12 +285,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (pEntity != null) {
             CaerulaArborMod.queueServerWork(14, () -> {
                 pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                        (float) ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)));
             });
-            if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_duration, ((Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0) + 25);
-            if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_skillp1, ((Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0) + 1);
+            this.getEntityData().set(DATA_duration, (this.getEntityData().get(DATA_duration)) + 25);
+            this.getEntityData().set(DATA_skillp1, (this.getEntityData().get(DATA_skillp1)) + 1);
         }
         return true;
 	}
@@ -352,65 +355,58 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double P = 0;
         double perc = 0;
         if (isAlive()) {
-            sklp1 = (Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-            sklp2 = (Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-            dura = (Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-            dTime = (Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_dig_time) : 0;
-            P = (Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
+            sklp1 = this.getEntityData().get(DATA_skillp1);
+            sklp2 = this.getEntityData().get(DATA_skillp2);
+            dura = this.getEntityData().get(DATA_duration);
+            dTime = this.getEntityData().get(DATA_dig_time);
+            P = this.getEntityData().get(DATA_phase);
             perc = GetHealthPercProcedure.execute(this);
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            enemy = this.getTarget();
             if (perc <= 0.671 && P == 0) {
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_phase, 1);
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp1, 9);
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 36, 0, false, false));
+                this.getEntityData().set(DATA_phase, 1);
+                this.getEntityData().set(DATA_skillp1, 9);
+                if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 36, 0, false, false));
                 P = 1;
                 snifferCallAnimals(world, x, y, z, this);
             } else if (perc <= 0.331 && P == 1) {
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_phase, 2);
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp2, 0);
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp1, 9);
-                LivingEntity _entity = (LivingEntity) this;
+                this.getEntityData().set(DATA_phase, 2);
+                this.getEntityData().set(DATA_skillp2, 0);
+                this.getEntityData().set(DATA_skillp1, 9);
+                LivingEntity _entity = this;
                 if (!_entity.level().isClientSide())
                     _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 60, 0, false, false));
                 P = 2;
                 snifferCallAnimals(world, x, y, z, this);
             }
             if (dura > 0) {
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             if (dTime > 0) {
                 if (dTime == 45 || dTime == 42 || dTime == 35 || dTime == 32) {
                     snifferDigParticle(world, x, y, z);
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.digging")), SoundSource.HOSTILE, (float) 1.5,
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_DIGGING, SoundSource.HOSTILE, (float) 1.5,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.95, 1.05));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.digging")), SoundSource.HOSTILE, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.95, 1.05), false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_DIGGING, SoundSource.HOSTILE, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.95, 1.05), false);
                         }
                     }
                 } else if (dTime == 25 || dTime == 22) {
                     snifferDigParticle(world, x, y, z);
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.digging_stop")), SoundSource.HOSTILE, (float) 1.75, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_DIGGING_STOP, SoundSource.HOSTILE, (float) 1.75, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.digging_stop")), SoundSource.HOSTILE, (float) 1.75, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_DIGGING_STOP, SoundSource.HOSTILE, (float) 1.75, 1, false);
                         }
                     }
                 } else if (dTime == 20) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.drop_seed")), SoundSource.HOSTILE, (float) 1.25, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_DROP_SEED, SoundSource.HOSTILE, (float) 1.25, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.drop_seed")), SoundSource.HOSTILE, (float) 1.25, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_DROP_SEED, SoundSource.HOSTILE, (float) 1.25, 1, false);
                         }
                     }
                     double res = 0;
@@ -419,7 +415,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     ItemStack result = ItemStack.EMPTY;
                     String tag = "";
                     res = Mth.nextInt(RandomSource.create(), 0, 2);
-                    atk = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                    atk = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
                     final Vec3 _center = new Vec3(x, y, z);
                     List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                     for (Entity entityiterator : _entfound) {
@@ -479,33 +475,28 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 } else if (dTime == 55 || dTime == 48) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.sniffing")), SoundSource.HOSTILE, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_SNIFFING, SoundSource.HOSTILE, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.sniffing")), SoundSource.HOSTILE, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_SNIFFING, SoundSource.HOSTILE, 1, 1, false);
                         }
                     }
                 }
                 setDeltaMovement(new Vec3(0, 0, 0));
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_dig_time, (int) (dTime - 1));
+                this.getEntityData().set(DATA_dig_time, (int) (dTime - 1));
             }
             if (sklp1 >= 3 && dura <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 18) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.happy")), SoundSource.HOSTILE, (float) 1.5, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_HAPPY, SoundSource.HOSTILE, (float) 1.5, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.happy")), SoundSource.HOSTILE, (float) 1.5, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_HAPPY, SoundSource.HOSTILE, (float) 1.5, 1, false);
                             }
                         }
-                        if (this instanceof OceanizedSnifferEntity) {
-                            ((OceanizedSnifferEntity) this).setAnimation("animation.oceanized_sniffer.hatch");
-                        }
-                        if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp1, 0);
-                        if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 36);
+                        this.setAnimation("animation.oceanized_sniffer.hatch");
+                        this.getEntityData().set(DATA_skillp1, 0);
+                        this.getEntityData().set(DATA_duration, 36);
                         dura = 36;
                         CaerulaArborMod.queueServerWork(25, () -> {
                             if (isAlive()) {
@@ -516,20 +507,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 double ddd = 0;
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x1, y1, z1), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.pointed_dripstone.land")), SoundSource.HOSTILE, 3, 1);
+                                        _level.playSound(null, BlockPos.containing(x1, y1, z1), SoundEvents.POINTED_DRIPSTONE_LAND, SoundSource.HOSTILE, 3, 1);
                                     } else {
-                                        _level.playLocalSound(x1, y1, z1, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.pointed_dripstone.land")), SoundSource.HOSTILE, 3, 1, false);
+                                        _level.playLocalSound(x1, y1, z1, SoundEvents.POINTED_DRIPSTONE_LAND, SoundSource.HOSTILE, 3, 1, false);
                                     }
                                 }
-                                ddd = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                                enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                ddd = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
+                                enemy1 = this.getTarget();
                                 snifferDigParticle(world, x1, y1, z1);
                                 final Vec3 _center = new Vec3(x1, y1, z1);
-                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                for (Entity entityiterator : _entfound) {
-                                    if (!(entityiterator instanceof LivingEntity)) {
-                                        continue;
-                                    }
+                                List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                for (LivingEntity entityiterator : _entfound) {
                                     if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
                                         if (!(entityiterator == enemy1)) {
                                             continue;
@@ -569,11 +557,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                                 new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
                                                 (float) (ddd * 1.5));
                                         entityiterator.push(0, 0.45, 0);
-                                        if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 30, 0, false, false));
+                                        if (!entityiterator.level().isClientSide())
+                                            entityiterator.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 30, 0, false, false));
                                     }
                                 }
-                                ddd = ((Entity) this instanceof OceanizedSnifferEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) + 1;
+                                ddd = (this.getEntityData().get(DATA_phase)) + 1;
                                 for (int index0 = 0; index0 < (int) ddd; index0++) {
 double r = Mth.nextDouble(RandomSource.create(), 0, 6.283);
 if (world instanceof ServerLevel _level) {
@@ -594,45 +582,38 @@ EmrelySyncTeamProcedure.execute(this, entityToSpawn);
                 if (sklp2 == 100) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.sniffing")), SoundSource.HOSTILE, (float) 1.5, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_SNIFFING, SoundSource.HOSTILE, (float) 1.5, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.sniffing")), SoundSource.HOSTILE, (float) 1.5, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_SNIFFING, SoundSource.HOSTILE, (float) 1.5, 1, false);
                         }
                     }
                 }
                 if (sklp2 == 40) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.scenting")), SoundSource.HOSTILE, (float) 1.5, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_SCENTING, SoundSource.HOSTILE, (float) 1.5, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.scenting")), SoundSource.HOSTILE, (float) 1.5, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_SCENTING, SoundSource.HOSTILE, (float) 1.5, 1, false);
                         }
                     }
                 }
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                this.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
             } else if (dura <= 0) {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.searching")), SoundSource.HOSTILE, (float) 1.5, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_SEARCHING, SoundSource.HOSTILE, (float) 1.5, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.sniffer.searching")), SoundSource.HOSTILE, (float) 1.5, 1, false);
+                        _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_SEARCHING, SoundSource.HOSTILE, (float) 1.5, 1, false);
                     }
                 }
-                if (this instanceof OceanizedSnifferEntity) {
-                    ((OceanizedSnifferEntity) this).setAnimation("animation.oceanized_sniffer.dig");
-                }
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_dig_time, 60);
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, 60);
+                this.setAnimation("animation.oceanized_sniffer.dig");
+                this.getEntityData().set(DATA_dig_time, 60);
+                this.getEntityData().set(DATA_duration, 60);
                 dura = 90;
-                if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp2, 400);
+                this.getEntityData().set(DATA_skillp2, 400);
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 24) {
-                        if ((Entity) this instanceof OceanizedSnifferEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp2, 300);
+                        this.getEntityData().set(DATA_skillp2, 300);
                     }
                 }
             }
@@ -692,7 +673,7 @@ EmrelySyncTeamProcedure.execute(this, entityToSpawn);
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.oceanized_sniffer.die"));
 		}
@@ -709,10 +690,7 @@ EmrelySyncTeamProcedure.execute(this, entityToSpawn);
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -729,7 +707,7 @@ EmrelySyncTeamProcedure.execute(this, entityToSpawn);
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -749,7 +727,7 @@ EmrelySyncTeamProcedure.execute(this, entityToSpawn);
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 30) {
+		if (this.deathTime >= 30) {
 			this.remove(OceanizedSnifferEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

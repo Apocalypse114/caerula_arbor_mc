@@ -28,7 +28,7 @@ public class Endspeaker3Model extends GeoModel<Endspeaker3Entity> {
 	}
 
 	@Override
-	public void setCustomAnimations(Endspeaker3Entity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(Endspeaker3Entity animatable, long instanceId, AnimationState<Endspeaker3Entity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

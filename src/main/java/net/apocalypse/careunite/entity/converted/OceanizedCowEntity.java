@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
@@ -78,7 +80,12 @@ import net.apocalypse.careunite.init.CaerulaArborModEntities;
 
 import javax.annotation.Nullable;
 
-public class OceanizedCowEntity extends Monster implements IMCRSyncable {
+public class OceanizedCowEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedCowEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedCowEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedCowEntity.class, EntityDataSerializers.STRING);
@@ -86,7 +93,6 @@ public class OceanizedCowEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_milk_cooldown = SynchedEntityData.defineId(OceanizedCowEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -135,16 +141,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return 3.61;
 			}
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.goalSelector.addGoal(13, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(14, new FloatGoal(this));
 		this.goalSelector.addGoal(15, new RandomLookAroundGoal(this));
@@ -157,17 +163,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.ambient"));
+		return SoundEvents.COW_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.hurt"));
+		return SoundEvents.COW_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.death"));
+		return SoundEvents.COW_DEATH;
 	}
 
 	@Override
@@ -204,24 +210,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
-        if ((((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(Items.SHEARS) : false) && entity instanceof OceanizedCowEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_skill)) {
-            if (entity instanceof OceanizedCowEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_skill, false);
-            if (entity instanceof OceanizedCowEntity animatable)
-                animatable.setTexture("oceanzied_cow_trailless");
-            if ((LevelAccessor) world instanceof Level _level) {
-                if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.mooshroom.shear")), SoundSource.PLAYERS, 1, 1);
+        if ((((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(Items.SHEARS) : false) && this.getEntityData().get(DATA_skill)) {
+            this.getEntityData().set(DATA_skill, false);
+            this.setTexture("oceanzied_cow_trailless");
+                if (!world.isClientSide()) {
+                    world.playSound(null, BlockPos.containing(x, y, z), SoundEvents.MOOSHROOM_SHEAR, SoundSource.PLAYERS, 1, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.mooshroom.shear")), SoundSource.PLAYERS, 1, 1, false);
+                    world.playLocalSound(x, y, z, SoundEvents.MOOSHROOM_SHEAR, SoundSource.PLAYERS, 1, 1, false);
                 }
-            }
             for (int index0 = 0; index0 < Mth.nextInt(RandomSource.create(), 3, 5); index0++) {
-                if ((LevelAccessor) world instanceof ServerLevel _level) {
+                if (world instanceof ServerLevel _level) {
                     ItemEntity entityToSpawn = new ItemEntity(_level, x, (y + 0.65), z, new ItemStack(CaerulaArborModBlocks.TRAIL_MUSHROOM.get()));
                     entityToSpawn.setPickUpDelay(10);
                     _level.addFreshEntity(entityToSpawn);
@@ -229,22 +230,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             return InteractionResult.SUCCESS;
         } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.BUCKET
-                && (entity instanceof OceanizedCowEntity _datEntI ? _datEntI.getEntityData().get(DATA_milk_cooldown) : 0) <= 0) {
+                && this.getEntityData().get(DATA_milk_cooldown) <= 0) {
             ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
             if ((Entity) sourceentity instanceof Player _player) {
                 ItemStack _setstack = new ItemStack(CaerulaArborModItems.NETHERSEA_MILK.get()).copy();
                 _setstack.setCount(1);
                 ItemHandlerHelper.giveItemToPlayer(_player, _setstack);
             }
-            if (entity instanceof OceanizedCowEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_milk_cooldown, Mth.nextInt(RandomSource.create(), 1200, 2400));
-            if ((LevelAccessor) world instanceof Level _level) {
-                if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.milk")), SoundSource.PLAYERS, 1, 1);
+            this.getEntityData().set(DATA_milk_cooldown, Mth.nextInt(RandomSource.create(), 1200, 2400));
+                if (!world.isClientSide()) {
+                    world.playSound(null, BlockPos.containing(x, y, z), SoundEvents.COW_MILK, SoundSource.PLAYERS, 1, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.cow.milk")), SoundSource.PLAYERS, 1, 1, false);
+                    world.playLocalSound(x, y, z, SoundEvents.COW_MILK, SoundSource.PLAYERS, 1, 1, false);
                 }
-            }
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -255,17 +253,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.baseTick();
         LevelAccessor world = this.level();
         double milk = 0;
-        if (!((Entity) this instanceof LivingEntity _livEnt0 && _livEnt0.hasEffect(CaerulaArborModMobEffects.MUTE.get())) && (Entity) this instanceof OceanizedCowEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_skill)
+        if (!this.hasEffect(CaerulaArborModMobEffects.MUTE.get()) && this.getEntityData().get(DATA_skill)
                 && ModGriefSettingsProcedure.execute(world)) {
-            if (!_datEntL1.hasEffect(CaerulaArborModMobEffects.COW_BUFF.get())) {
-                if (!_datEntL1.level().isClientSide())
-                    _datEntL1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COW_BUFF.get(), 20, 0, false, false));
+            if (!this.hasEffect(CaerulaArborModMobEffects.COW_BUFF.get())) {
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COW_BUFF.get(), 20, 0, false, false));
             }
         }
-        milk = (Entity) this instanceof OceanizedCowEntity _datEntI ? _datEntI.getEntityData().get(DATA_milk_cooldown) : 0;
+        milk = this.getEntityData().get(DATA_milk_cooldown);
         if (milk > 0) {
-            if ((Entity) this instanceof OceanizedCowEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_milk_cooldown, (int) (milk - 1));
+            this.getEntityData().set(DATA_milk_cooldown, (int) (milk - 1));
         }
         this.refreshDimensions();
 	}
@@ -290,7 +287,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -304,7 +301,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -324,7 +321,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedCowEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

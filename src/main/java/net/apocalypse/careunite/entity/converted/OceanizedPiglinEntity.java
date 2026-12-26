@@ -1,5 +1,9 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.apocalypse.careunite.core.Seaborn;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -56,14 +60,18 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
+public class OceanizedPiglinEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedPiglinEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedPiglinEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedPiglinEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_ability = SynchedEntityData.defineId(OceanizedPiglinEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 
@@ -112,19 +120,19 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
 				return 5.76;
 			}
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Hoglin.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, WitherSkeleton.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, WitherBoss.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(13, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(14, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(15, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Hoglin.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, WitherSkeleton.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, WitherBoss.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(13, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(14, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(15, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.goalSelector.addGoal(17, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(18, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(19, new FloatGoal(this));
@@ -137,22 +145,22 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:piglin_ambient"));
+		return CaerulaArborModSounds.PIGLIN_AMBIENT.get();
 	}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.piglin.step")), 0.15f, 1);
+		this.playSound(SoundEvents.PIGLIN_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:piglin_hurt"));
+		return CaerulaArborModSounds.PIGLIN_HURT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:piglin_death"));
+		return CaerulaArborModSounds.PIGLIN_DEATH.get();
 	}
 
 	@Override
@@ -205,29 +213,22 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
         if (entity == null)
             return;
         double ablty = 0;
-        ablty = (Entity) this instanceof OceanizedPiglinEntity _datEntI ? _datEntI.getEntityData().get(DATA_ability) : 0;
+        ablty = this.getEntityData().get(DATA_ability);
         if (ablty < 5) {
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE)
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) + 3));
-            if ((Entity) this instanceof OceanizedPiglinEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_ability, (int) (ablty + 1));
+            AttributeInstance _attr1 = this.getAttribute(Attributes.ATTACK_DAMAGE); if (_attr1 != null) _attr1.setBaseValue((((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)) + 3));
+            this.getEntityData().set(DATA_ability, (int) (ablty + 1));
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.LAVA, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.1);
         }
-        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.15));
+        if (this.getHealth() < this.getMaxHealth()) {
+            this.setHealth((float) (this.getHealth() + this.getMaxHealth() * 0.15));
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, (y + 0.75), z, 32, 0.75, 0.75, 0.75, 0.1);
         }
         if (entity instanceof Hoglin) {
             if (Math.random() < 0.1) {
-                if (this instanceof OceanizedPiglinEntity) {
-                    ((OceanizedPiglinEntity) this).setAnimation("animation.oceanized_piglin.celebrate");
-                }
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 55, 9, false, false));
+                this.setAnimation("animation.oceanized_piglin.celebrate");
+                if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 55, 9, false, false));
             }
         }
     }
@@ -258,7 +259,7 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -273,10 +274,7 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -293,7 +291,7 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -313,7 +311,7 @@ public class OceanizedPiglinEntity extends Monster implements IMCRSyncable {
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedPiglinEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

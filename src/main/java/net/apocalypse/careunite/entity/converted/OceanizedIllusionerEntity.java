@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.ShotOceanArrowEntity;
@@ -67,7 +69,12 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 
-public class OceanizedIllusionerEntity extends Monster implements RangedAttackMob, GeoEntity {
+public class OceanizedIllusionerEntity extends Monster implements RangedAttackMob, GeoEntity , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedIllusionerEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedIllusionerEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedIllusionerEntity.class, EntityDataSerializers.STRING);
@@ -76,7 +83,6 @@ public class OceanizedIllusionerEntity extends Monster implements RangedAttackMo
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(OceanizedIllusionerEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -123,16 +129,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, true));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, SnowGolem.class, true, true));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Villager.class, true, true));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Illusioner.class, true, true));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Pillager.class, true, true));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Vindicator.class, true, true));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Witch.class, true, true));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Piglin.class, true, true));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, true));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, true));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, true));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, true));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Villager.class, true, true));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, true));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Pillager.class, true, true));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, true));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Witch.class, true, true));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Piglin.class, true, true));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, true));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, true));
 		this.targetSelector.addGoal(12, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(14, new OpenDoorGoal(this, false));
 		this.goalSelector.addGoal(15, new OpenDoorGoal(this, true));
@@ -187,7 +193,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -290,17 +296,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.ambient"));
+		return SoundEvents.ILLUSIONER_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.hurt"));
+		return SoundEvents.ILLUSIONER_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.death"));
+		return SoundEvents.ILLUSIONER_DEATH;
 	}
 
 	@Override
@@ -323,16 +329,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (illusion != null) {
                     if (illusion.isAlive()) {
                         teleportTo((illusion.getX()), (illusion.getY()), (illusion.getZ()));
-                        if ((Entity) this instanceof ServerPlayer _serverPlayer)
-                            _serverPlayer.connection.teleport((illusion.getX()), (illusion.getY()), (illusion.getZ()), getYRot(), getXRot());
                         Entity _ent = illusion;
                         _ent.teleportTo(x, y, z);
                         if (!world.isClientSide()) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.HOSTILE, 1, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.mirror_move")), SoundSource.HOSTILE, 1, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.ILLUSIONER_MIRROR_MOVE, SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
                         }
@@ -352,7 +356,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((LevelAccessor) world instanceof ServerLevel _level) {
+        if (world instanceof ServerLevel _level) {
             Entity entityToSpawn = CaerulaArborModEntities.OCEANIZED_RAVAGER.get().spawn(_level, BlockPos.containing(this.getX(), this.getY(), this.getZ()), MobSpawnType.MOB_SUMMONED);
             if (entityToSpawn != null) {
                 entityToSpawn.setYRot(world.getRandom().nextFloat() * 360F);
@@ -401,31 +405,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp1 = 0;
         double sklp2 = 0;
         double dura = 0;
-        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-            if ((Entity) this instanceof OceanizedIllusionerEntity animatable)
-                animatable.setTexture("oceanized_illusioner_broken");
+        if (this.getHealth() < this.getMaxHealth() * 0.5) {
+            this.setTexture("oceanized_illusioner_broken");
         }
         if (!isAlive()) {
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(MobEffects.INVISIBILITY);
+            this.removeEffect(MobEffects.INVISIBILITY);
         } else {
-            sklp1 = (Entity) this instanceof OceanizedIllusionerEntity _datEntI ? _datEntI.getEntityData().get(DATA_spellP) : 0;
-            sklp2 = (Entity) this instanceof OceanizedIllusionerEntity _datEntI ? _datEntI.getEntityData().get(DATA_mirrorP) : 0;
-            dura = (Entity) this instanceof OceanizedIllusionerEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = this.getEntityData().get(DATA_spellP);
+            sklp2 = this.getEntityData().get(DATA_mirrorP);
+            dura = this.getEntityData().get(DATA_duration);
+            enemy = this.getTarget();
             if (dura > 0) {
-                if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             if (sklp1 > 0) {
-                if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_spellP, (int) (sklp1 - 1));
+                this.getEntityData().set(DATA_spellP, (int) (sklp1 - 1));
                 if (sklp1 == 100) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.prepare_blindness")), SoundSource.HOSTILE, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.HOSTILE, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.prepare_blindness")), SoundSource.HOSTILE, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.ILLUSIONER_PREPARE_BLINDNESS, SoundSource.HOSTILE, 1, 1, false);
                         }
                     }
                 }
@@ -434,39 +434,32 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     if (distanceTo(enemy) <= 12) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.cast_spell")), SoundSource.HOSTILE, 1, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.HOSTILE, 1, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.cast_spell")), SoundSource.HOSTILE, 1, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.HOSTILE, 1, 1, false);
                             }
                         }
-                        if (this instanceof OceanizedIllusionerEntity) {
-                            ((OceanizedIllusionerEntity) this).setAnimation("animation.oceanized_illusioner.cast");
-                        }
+                        this.setAnimation("animation.oceanized_illusioner.cast");
                         if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 400, 0));
                         if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get(), 200, 1));
-                        if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_spellP, 180);
-                        if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 15);
+                        this.getEntityData().set(DATA_spellP, 180);
+                        this.getEntityData().set(DATA_duration, 15);
                         dura = 15;
                     }
                 }
             }
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get());
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(MobEffects.BLINDNESS);
+            this.removeEffect(CaerulaArborModMobEffects.DEDUCT_ONE_SANITY.get());
+            this.removeEffect(MobEffects.BLINDNESS);
             if (sklp2 > 0) {
-                if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_mirrorP, (int) (sklp2 - 1));
+                this.getEntityData().set(DATA_mirrorP, (int) (sklp2 - 1));
                 if (sklp2 == 100) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.prepare_mirror")), SoundSource.HOSTILE, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.prepare_mirror")), SoundSource.HOSTILE, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 1, 1, false);
                         }
                     }
                 }
@@ -475,14 +468,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     if (getIllusionNum(world, x, y, z) < 8 && GetSeabornNumProcedure.execute(world, x, y, z) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.cast_spell")), SoundSource.HOSTILE, 1, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.HOSTILE, 1, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.illusioner.cast_spell")), SoundSource.HOSTILE, 1, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.HOSTILE, 1, 1, false);
                             }
                         }
-                        if (this instanceof OceanizedIllusionerEntity) {
-                            this.setAnimation("animation.oceanized_illusioner.fission");
-                        }
+                        this.setAnimation("animation.oceanized_illusioner.fission");
 						if (world instanceof ServerLevel _level) {
 							int[][] directions = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
 							for (int[] direction : directions) {
@@ -508,10 +499,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                     this.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 2400, 0));
                             }
                         });
-                        if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_mirrorP, 340);
-                        if ((Entity) this instanceof OceanizedIllusionerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 20);
+                        this.getEntityData().set(DATA_mirrorP, 340);
+                        this.getEntityData().set(DATA_duration, 20);
                     }
                 }
             }
@@ -584,7 +573,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isAttacking() && event.isMoving()) {
 				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.oceanized_illusioner.aggre_move"));
@@ -601,10 +590,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -621,7 +607,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

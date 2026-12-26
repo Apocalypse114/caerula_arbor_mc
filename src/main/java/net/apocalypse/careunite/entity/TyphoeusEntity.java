@@ -77,7 +77,6 @@ public class TyphoeusEntity extends TamableAnimal implements RangedAttackMob, Ge
 	public static final EntityDataAccessor<Integer> DATA_AFLOAT_SHOOT_LEFT = SynchedEntityData.defineId(TyphoeusEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -125,7 +124,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
@@ -192,7 +191,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -341,17 +340,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
-        if (!entity.isAlive()) {
+        if (!this.isAlive()) {
 			return InteractionResult.PASS;
 		}
         if (((Entity) sourceentity instanceof LivingEntity _entity) ? _entity.isHolding(CaerulaArborModItems.PERSONNEL_TRANSPORTER.get()) : false) {
             return InteractionResult.PASS;
         }
-        if (EmployWildInquisitionProcedure.execute(world, x, y, z, entity, sourceentity, new ItemStack(CaerulaArborModItems.TREATY_DIAMOND.get()))) {
+        if (EmployWildInquisitionProcedure.execute(world, x, y, z, this, sourceentity, new ItemStack(CaerulaArborModItems.TREATY_DIAMOND.get()))) {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -373,65 +371,51 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity enemy = null;
         boolean canAttack = false;
         if (isAlive()) {
-            dura = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-            skill1t = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_AFLOAT_T) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            dura = this.getEntityData().get(DATA_DURATION);
+            skill1t = this.getEntityData().get(DATA_AFLOAT_T);
+            enemy = this.getTarget();
             canAttack = !(enemy == null) && enemy.isAlive();
             if (dura > 0) {
-                if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                                    this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
             }
             if (skill1t > 0) {
                 if (skill1t > 66) {
-                    afloatShotLeft = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_AFLOAT_SHOOT_LEFT) : 0;
+                    afloatShotLeft = this.getEntityData().get(DATA_AFLOAT_SHOOT_LEFT);
                     if (afloatShotLeft <= 0) {
-                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_AFLOAT_T, 40);
-                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 40);
+                                                    this.getEntityData().set(DATA_AFLOAT_T, 40);
+                                                    this.getEntityData().set(DATA_DURATION, 40);
                         dura = 30;
                     }
                 } else {
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_AFLOAT_T, (int) (skill1t - 1));
+                                            this.getEntityData().set(DATA_AFLOAT_T, (int) (skill1t - 1));
                     if (skill1t == 10) {
-                        if (this instanceof TyphoeusEntity) {
-                            ((TyphoeusEntity) this).setAnimation("quit_afloat");
-                        }
-                        LivingEntity _livingEntity12 = (LivingEntity) this;
+                        this.setAnimation("quit_afloat");
+                        LivingEntity _livingEntity12 = this;
                         if (_livingEntity12.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
                             _livingEntity12.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(0);
                     }
                 }
             } else {
-                skill1cooldown = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN_1) : 0;
+                skill1cooldown = this.getEntityData().get(DATA_SKILL_COOLDOWN_1);
                 if (skill1cooldown > 0) {
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_1, (int) (skill1cooldown - 1));
+                                            this.getEntityData().set(DATA_SKILL_COOLDOWN_1, (int) (skill1cooldown - 1));
                 } else if (dura <= 0 && canAttack) {
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_AFLOAT_T, 99);
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_AFLOAT_SHOOT_LEFT, 5);
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, 30);
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_1, 300);
+                                            this.getEntityData().set(DATA_AFLOAT_T, 99);
+                                            this.getEntityData().set(DATA_AFLOAT_SHOOT_LEFT, 5);
+                                            this.getEntityData().set(DATA_DURATION, 30);
+                                            this.getEntityData().set(DATA_SKILL_COOLDOWN_1, 300);
                     dura = 30;
                     skill1t = 30;
-                    LivingEntity _livingEntity19 = (LivingEntity) this;
+                    LivingEntity _livingEntity19 = this;
                     if (_livingEntity19.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
                         _livingEntity19.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(60);
-                    if (this instanceof TyphoeusEntity) {
-                        ((TyphoeusEntity) this).setAnimation("to_afloat");
-                    }
+                    this.setAnimation("to_afloat");
                 }
             }
-            skill2t = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_T) : 0;
+            skill2t = this.getEntityData().get(DATA_SKILL_T);
             if (skill2t > 0) {
-                if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILL_T, (int) (skill2t - 1));
-                LivingEntity _entity = (LivingEntity) this;
+                                    this.getEntityData().set(DATA_SKILL_T, (int) (skill2t - 1));
+                LivingEntity _entity = this;
                 if (!_entity.level().isClientSide())
                     _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
                 if (skill2t == 39) {
@@ -445,20 +429,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (skill2t == 32) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_post")), SoundSource.NEUTRAL, 2,
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.TYPHEOUS_SKILL_POST.get(), SoundSource.NEUTRAL, 2,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_post")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.TYPHEOUS_SKILL_POST.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                         }
                     }
                 }
                 if (skill2t == 12) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_shoot")), SoundSource.NEUTRAL, 2,
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.TYPHEOUS_SKILL_SHOOT.get(), SoundSource.NEUTRAL, 2,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:typheous_skill_shoot")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.TYPHEOUS_SKILL_SHOOT.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                         }
                     }
                 }
@@ -478,19 +462,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     typhoeusDoSkillShoot(world, enemy, this, -3, -3);
                 }
             } else {
-                skill2cooldown = (Entity) this instanceof TyphoeusEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN_2) : 0;
+                skill2cooldown = this.getEntityData().get(DATA_SKILL_COOLDOWN_2);
                 if (skill2cooldown > 0) {
                     if (skill1t <= 0) {
-                        if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_2, (int) (skill2cooldown - 1));
+                                                    this.getEntityData().set(DATA_SKILL_COOLDOWN_2, (int) (skill2cooldown - 1));
                     }
                 } else if (skill1t <= 0 && dura <= 0 && canAttack) {
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_T, 40);
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, 40);
-                    if ((Entity) this instanceof TyphoeusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN_2, 360);
+                                            this.getEntityData().set(DATA_SKILL_T, 40);
+                                            this.getEntityData().set(DATA_DURATION, 40);
+                                            this.getEntityData().set(DATA_SKILL_COOLDOWN_2, 360);
                     dura = 40;
                 }
             }
@@ -598,7 +578,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
     	super.pushEntities();
     }
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -614,10 +594,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -635,7 +612,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

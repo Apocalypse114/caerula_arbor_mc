@@ -28,7 +28,7 @@ public class OceanizedLlamaModel extends GeoModel<OceanizedLlamaEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(OceanizedLlamaEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanizedLlamaEntity animatable, long instanceId, AnimationState<OceanizedLlamaEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("Head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

@@ -52,7 +52,6 @@ public class VoyageLampEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(VoyageLampEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -207,7 +206,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		super.setStunned(st);
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isStunned()) return event.setAndContinue(RawAnimation.begin().thenLoop("as_item"));
 			return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
@@ -217,7 +216,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -58,7 +59,6 @@ public class GladiiaWhirlEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(GladiiaWhirlEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -114,14 +114,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
         }.compareDistOf(x, y, z)).findFirst().orElse(null);
         if (!(gladiia == null)) {
-            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
-                LivingEntity _livingEntity2 = (LivingEntity) gladiia;
-                _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE)
-                        .setBaseValue(_livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
-            }
+            LivingEntity _livingEntity2 = (LivingEntity) gladiia;
+            this.getAttribute(Attributes.ATTACK_DAMAGE)
+                    .setBaseValue(_livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
         }
-        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(ForgeMod.ENTITY_GRAVITY.get()))
-            _livingEntity4.getAttribute(ForgeMod.ENTITY_GRAVITY.get()).setBaseValue(0);
+        AttributeInstance a = this.getAttribute(ForgeMod.ENTITY_GRAVITY.get());
+        if (a != null) a.setBaseValue(0);
         return retval;
 	}
 
@@ -157,7 +155,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 discard();
         }
         if (!(t >= 111)) {
-            damage = ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.9;
+            damage = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.9;
             {
                 final Vec3 _center = new Vec3(x, y, z);
                 List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(18 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -223,9 +221,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (!world.isClientSide()) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_skill_rim")), SoundSource.NEUTRAL, 3, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.GLADIIA_SKILL_RIM.get(), SoundSource.NEUTRAL, 3, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:gladiia_skill_rim")), SoundSource.NEUTRAL, 3, 1, false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.GLADIIA_SKILL_RIM.get(), SoundSource.NEUTRAL, 3, 1, false);
                         }
                     }
                 }
@@ -363,7 +361,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.gladiia_whirl.idle"));
 		}
@@ -372,7 +370,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -392,7 +390,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 1) {
+		if (this.deathTime >= 1) {
 			this.remove(GladiiaWhirlEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

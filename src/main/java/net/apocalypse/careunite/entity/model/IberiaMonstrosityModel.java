@@ -26,7 +26,7 @@ public class IberiaMonstrosityModel extends GeoModel<IberiaMonstrosityEntity> {
 	}
 
 //	@Override
-//	public void setCustomAnimations(IberiaMonstrosityEntity animatable, long instanceId, AnimationState animationState) {
+//	public void setCustomAnimations(IberiaMonstrosityEntity animatable, long instanceId, AnimationState<IberiaMonstrosityEntity> animationState) {
 //		CoreGeoBone gun = getAnimationProcessor().getBone("gun_tunnel");
 //		if (gun != null) {
 //			animatable.setGunPos(gun.getPivotX(), gun.getPivotY(), gun.getPivotZ());

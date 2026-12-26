@@ -25,7 +25,7 @@ public class UnquenchableFireModel extends GeoModel<UnquenchableFireEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(UnquenchableFireEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(UnquenchableFireEntity animatable, long instanceId, AnimationState<UnquenchableFireEntity> animationState) {
 		CoreGeoBone sss = getAnimationProcessor().getBone("sign");
 		CoreGeoBone lll = getAnimationProcessor().getBone("lines");
 		if (sss != null) {

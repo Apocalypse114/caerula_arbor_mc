@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -50,14 +52,13 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class NetherseaSlimeEntity extends Monster implements IMCRSyncable {
+public class NetherseaSlimeEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(NetherseaSlimeEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(NetherseaSlimeEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(NetherseaSlimeEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_SIZE = SynchedEntityData.defineId(NetherseaSlimeEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -119,17 +120,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.jump_small")), 0.15f, 1);
+		this.playSound(SoundEvents.SLIME_JUMP_SMALL, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.hurt"));
+		return SoundEvents.SLIME_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.death"));
+		return SoundEvents.SLIME_DEATH;
 	}
 
 	@Override
@@ -140,9 +141,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double z = this.getZ();
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
-				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.squish")), SoundSource.HOSTILE, 1, 1);
+				_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1, 1);
 			} else {
-				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.squish")), SoundSource.HOSTILE, 1, 1, false);
+				_level.playLocalSound(x, y, z, SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1, 1, false);
 			}
 		}
 		return super.causeFallDamage(l, d, source);
@@ -179,25 +180,25 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		CompoundTag tag = this.getPersistentData();
 		if(!tag.getBoolean("Resized")){
             double size = 0;
-            size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
+            size = this.getEntityData().get(DATA_SIZE);
             if (size > 1) {
-                LivingEntity _livingEntity2 = (LivingEntity) this;
+                LivingEntity _livingEntity2 = this;
                 if (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH)) {
                     _livingEntity2.getAttribute(Attributes.MAX_HEALTH).setBaseValue(
                             (_livingEntity2.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity2.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * Math.pow(size, 2));
                 }
-                LivingEntity _livingEntity4 = (LivingEntity) this;
+                LivingEntity _livingEntity4 = this;
                 if (_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
                     _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE)
                             .setBaseValue((_livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) * size);
                 }
-                LivingEntity _livingEntity5 = (LivingEntity) this;
+                LivingEntity _livingEntity5 = this;
                 if (_livingEntity5.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED))
                     _livingEntity5.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((0.2 + 0.025 * Math.max(size, 4)));
-                LivingEntity _livingEntity6 = (LivingEntity) this;
+                LivingEntity _livingEntity6 = this;
                 if (_livingEntity6.getAttributes().hasAttribute(Attributes.KNOCKBACK_RESISTANCE))
                     _livingEntity6.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue((size * 0.2));
-                LivingEntity _entity = (LivingEntity) this;
+                LivingEntity _entity = this;
                 _entity.setHealth(_entity.getMaxHealth());
             }
             tag.putBoolean("Resized", true);
@@ -207,12 +208,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public EntityDimensions getDimensions(Pose p_33597_) {
-		Entity entity = this;
 		Level world = this.level();
 		double x = this.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-		return super.getDimensions(p_33597_).scale((float) GetSlimeSizeProcedure.execute(entity));
+		double y = this.getY();
+		double z = this.getZ();
+		return super.getDimensions(p_33597_).scale((float) GetSlimeSizeProcedure.execute(this));
 	}
 
 	public static void init() {
@@ -229,7 +229,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.05F && event.getLimbSwingAmount() < 0.05F))
 
@@ -246,7 +246,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -273,7 +273,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double x = this.getX();
             double y = this.getY();
             double z = this.getZ();
-            int size = (Entity) this instanceof NetherseaSlimeEntity _datEntI ? _datEntI.getEntityData().get(DATA_SIZE) : 0;
+            int size = this.getEntityData().get(DATA_SIZE);
             if (size > 1) {
                 size = (int) (size * 0.5);
                 Vec3 pos = new Vec3(x, y, z);

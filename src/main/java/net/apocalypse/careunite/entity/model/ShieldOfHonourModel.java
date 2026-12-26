@@ -29,7 +29,7 @@ public class ShieldOfHonourModel extends GeoModel<ShieldOfHonourEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(ShieldOfHonourEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(ShieldOfHonourEntity animatable, long instanceId, AnimationState<ShieldOfHonourEntity> animationState) {
 		CoreGeoBone s1 = getAnimationProcessor().getBone("surface");
 		CoreGeoBone s2 = getAnimationProcessor().getBone("surface_mirror");
 		CoreGeoBone c1 = getAnimationProcessor().getBone("center");

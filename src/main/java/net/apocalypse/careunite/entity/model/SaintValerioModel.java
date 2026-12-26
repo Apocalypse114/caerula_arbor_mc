@@ -28,7 +28,7 @@ public class SaintValerioModel extends GeoModel<SaintValerioEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(SaintValerioEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(SaintValerioEntity animatable, long instanceId, AnimationState<SaintValerioEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

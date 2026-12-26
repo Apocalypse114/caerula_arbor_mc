@@ -26,7 +26,7 @@ public class AegirMortarModel extends GeoModel<AegirMortarEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(AegirMortarEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(AegirMortarEntity animatable, long instanceId, AnimationState<AegirMortarEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("rotation");
 		if (head != null) {
 			head.setRotY(animatable.getGunYRot() * Mth.DEG_TO_RAD);

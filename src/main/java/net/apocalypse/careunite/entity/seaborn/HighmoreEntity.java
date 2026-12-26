@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
@@ -81,7 +82,7 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 
-public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSyncable, BossWithBGM {
+public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSyncable, BossWithBGM , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(HighmoreEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(HighmoreEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(HighmoreEntity.class, EntityDataSerializers.STRING);
@@ -90,7 +91,6 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
 	public static final EntityDataAccessor<Integer> DATA_skillp2 = SynchedEntityData.defineId(HighmoreEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 	public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -162,16 +162,16 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                 return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
             }
 		});
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.targetSelector.addGoal(12, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(14, new RandomStrollGoal(this, 0.5, 20) {
 			@Override
@@ -354,9 +354,7 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this instanceof HighmoreEntity) {
-            ((HighmoreEntity) this).setAnimation("animation.highmore.start");
-        }
+        this.setAnimation("animation.highmore.start");
         return retval;
 	}
 
@@ -395,17 +393,17 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
         double sklp1 = 0;
         double sklp2 = 0;
         Entity eennnee = null;
-        if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 0) {
+        if ((this.getEntityData().get(DATA_phase)) == 0) {
             range = 7;
-        } else if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 1) {
+        } else if ((this.getEntityData().get(DATA_phase)) == 1) {
             range = 11;
             lvl = 1;
         } else {
             range = 17;
             lvl = 2;
         }
-        sklp1 = (Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-        sklp2 = (Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+        sklp1 = this.getEntityData().get(DATA_skillp1);
+        sklp2 = this.getEntityData().get(DATA_skillp2);
         if (isAlive()) {
             LivingEntity _livEnt5 = this;
             if (!_livEnt5.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())) {
@@ -451,17 +449,15 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                 }
                 final Mob _mobEnt = this;
                 eennnee = _mobEnt.getTarget();
-                if (sklp1 <= 0 && !((Entity) this instanceof LivingEntity _livEnt19 && _livEnt19.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
+                if (sklp1 <= 0 && !(this.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
                     if (!(null == eennnee) && eennnee.isAlive()) {
-                        if (this instanceof HighmoreEntity) {
-                            ((HighmoreEntity) this).setAnimation("animation.highmore.skill");
-                        }
+                        this.setAnimation("animation.highmore.skill");
                         if (!world.isClientSide()) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:highmore_preamble")), SoundSource.HOSTILE, 4, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.HIGHMORE_PREAMBLE.get(), SoundSource.HOSTILE, 4, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:highmore_preamble")), SoundSource.HOSTILE, 4, 1, false);
+                                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.HIGHMORE_PREAMBLE.get(), SoundSource.HOSTILE, 4, 1, false);
                                 }
                             }
                         }
@@ -471,28 +467,23 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                                     highmoreMutltiShoot(world, x, y, z, this, _mobEnt.getTarget(), 3);
                                 }
                             });
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp1, 200);
+                            this.getEntityData().set(DATA_skillp1, 200);
                         } else {
                             CaerulaArborMod.queueServerWork(15, () -> {
                                 if (!(null == (Entity) _mobEnt.getTarget())) {
                                     highmoreMutltiShoot(world, x, y, z, this, (Entity) _mobEnt.getTarget(), 5);
                                 }
                             });
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp1, 140);
+                            this.getEntityData().set(DATA_skillp1, 140);
                         }
                     }
                 } else {
-                    if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                    this.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
                 }
                 if (sklp2 <= 0) {
                     if (!(null == eennnee) && eennnee.isAlive()) {
-                        if (this instanceof HighmoreEntity) {
-                            this.setAnimation("animation.highmore.charge");
-                        }
-                        LivingEntity _entity = (LivingEntity) this;
+                        this.setAnimation("animation.highmore.charge");
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 80, 0, false, false));
                         if (!_entity.level().isClientSide())
@@ -557,8 +548,8 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                                         void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                                             entityiterator.hurt(
                                                     new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:highmore_attack"))), HighmoreEntity.this),
-                                                    (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
-                                                            * (3.5 + ((Entity) HighmoreEntity.this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0))));
+                                                    (float) ((HighmoreEntity.this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? HighmoreEntity.this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                            * (3.5 + (HighmoreEntity.this.getEntityData().get(DATA_phase)))));
                                             final int tick2 = ticks;
                                             CaerulaArborMod.queueServerWork(tick2, () -> {
                                                 if (timedlooptotal > timedloopiterator + 1) {
@@ -566,9 +557,9 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                                                 }
                                             });
                                         }
-                                    }.timedLoop(0, (int) (2 + ((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0)), 1);
-                                    if ((Entity) this instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
-                                        _entity1.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 0));
+                                    }.timedLoop(0, (int) (2 + (this.getEntityData().get(DATA_phase))), 1);
+                                    if (!this.level().isClientSide())
+                                        this.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 0));
                                 }
                             }
                             for (int index0 = 0; index0 < 120; index0++) {
@@ -589,7 +580,7 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                                                     return entityToSpawn;
                                                 }
                                             }.getArrow(projectileLevel, (Entity) HighmoreEntity.this,
-                                                    (float) (((Entity) HighmoreEntity.this instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3.3), 0);
+                                                    (float) ((HighmoreEntity.this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? HighmoreEntity.this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3.3), 0);
                                             _entityToSpawn.setPos(x, (y + 0.75), z);
                                             _entityToSpawn.shoot(Math.sin(30 * index1), 0, Math.cos(30 * index1), 1, 0);
                                             projectileLevel.addFreshEntity(_entityToSpawn);
@@ -602,25 +593,20 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
                                         }
                                     });
                                 }
-                            }.timedLoop(0, (int) (1 + ((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0)), 3);
+                            }.timedLoop(0, (int) (1 + (this.getEntityData().get(DATA_phase))), 3);
                         });
                         if (lvl == 0) {
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 680);
+                            this.getEntityData().set(DATA_skillp2, 680);
                         } else if (lvl == 1) {
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 600);
+                            this.getEntityData().set(DATA_skillp2, 600);
                         } else {
-                            if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp2, 520);
+                            this.getEntityData().set(DATA_skillp2, 520);
                         }
                     }
                 } else {
-                    if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
-                    if (((Entity) this instanceof HighmoreEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
-                        if ((Entity) this instanceof HighmoreEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                    this.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                    if ((this.getEntityData().get(DATA_phase)) >= 2) {
+                        this.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
                     }
                 }
             }
@@ -690,7 +676,7 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F)) && this.onGround()) {
 				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.highmore.move"));
@@ -706,10 +692,7 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -726,7 +709,7 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -746,7 +729,7 @@ public class HighmoreEntity extends Monster implements RangedAttackMob, IMCRSync
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 30) {
+		if (this.deathTime >= 30) {
 			this.remove(HighmoreEntity.RemovalReason.KILLED);
 			this.dropExperience();
         }

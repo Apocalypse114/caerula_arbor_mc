@@ -30,7 +30,7 @@ public class AlchemyBaseModel extends GeoModel<AlchemyBaseEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(AlchemyBaseEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(AlchemyBaseEntity animatable, long instanceId, AnimationState<AlchemyBaseEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("triangleAxis");
 		if (head != null) {
 			head.setRotZ(((animatable.tickCount + animationState.getPartialTick()) * 3) % 360 * Mth.DEG_TO_RAD);

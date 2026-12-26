@@ -28,7 +28,7 @@ public class OceanizedHoglinModel extends GeoModel<OceanizedHoglinEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(OceanizedHoglinEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanizedHoglinEntity animatable, long instanceId, AnimationState<OceanizedHoglinEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

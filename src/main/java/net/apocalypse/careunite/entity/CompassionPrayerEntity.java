@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.core.EnemyTargets;
@@ -72,7 +73,6 @@ public class CompassionPrayerEntity extends Monster implements RangedAttackMob, 
 	public static final EntityDataAccessor<Integer> DATA_REVIVE_TICK = SynchedEntityData.defineId(CompassionPrayerEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -121,9 +121,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double x = CompassionPrayerEntity.this.getX();
 				double y = CompassionPrayerEntity.this.getY();
 				double z = CompassionPrayerEntity.this.getZ();
-				Entity entity = CompassionPrayerEntity.this;
+				
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				return super.canUse() && !CompassionPrayerEntity.this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			}
 
 			@Override
@@ -131,21 +131,21 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double x = CompassionPrayerEntity.this.getX();
 				double y = CompassionPrayerEntity.this.getY();
 				double z = CompassionPrayerEntity.this.getZ();
-				Entity entity = CompassionPrayerEntity.this;
+				
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				return super.canContinueToUse() && !CompassionPrayerEntity.this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			}
 		});
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.targetSelector.addGoal(12, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(13, new RandomStrollGoal(this, 0.8) {
 			@Override
@@ -153,9 +153,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double x = CompassionPrayerEntity.this.getX();
 				double y = CompassionPrayerEntity.this.getY();
 				double z = CompassionPrayerEntity.this.getZ();
-				Entity entity = CompassionPrayerEntity.this;
+				
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				return super.canUse() && !CompassionPrayerEntity.this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			}
 
 			@Override
@@ -163,9 +163,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double x = CompassionPrayerEntity.this.getX();
 				double y = CompassionPrayerEntity.this.getY();
 				double z = CompassionPrayerEntity.this.getZ();
-				Entity entity = CompassionPrayerEntity.this;
+				
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				return super.canContinueToUse() && !CompassionPrayerEntity.this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			}
 		});
 		this.goalSelector.addGoal(14, new RandomLookAroundGoal(this) {
@@ -174,9 +174,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double x = CompassionPrayerEntity.this.getX();
 				double y = CompassionPrayerEntity.this.getY();
 				double z = CompassionPrayerEntity.this.getZ();
-				Entity entity = CompassionPrayerEntity.this;
+				
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				return super.canUse() && !CompassionPrayerEntity.this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			}
 
 			@Override
@@ -184,9 +184,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				double x = CompassionPrayerEntity.this.getX();
 				double y = CompassionPrayerEntity.this.getY();
 				double z = CompassionPrayerEntity.this.getZ();
-				Entity entity = CompassionPrayerEntity.this;
+				
 				Level world = CompassionPrayerEntity.this.level();
-				return super.canContinueToUse() && !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				return super.canContinueToUse() && !CompassionPrayerEntity.this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			}
 		});
 		this.goalSelector.addGoal(15, new FloatGoal(this));
@@ -198,7 +198,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -234,8 +234,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			LivingEntity livingentity = this.mob.getTarget();
 			if (livingentity != null && livingentity.isAlive()) {
 				this.target = livingentity;
-				Entity entity = CompassionPrayerEntity.this;
-				return !(entity instanceof LivingEntity livingEntity && livingEntity.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()));
+				
+				return !this.mob.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get());
 			} else {
 				return false;
 			}
@@ -300,12 +300,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_death"));
+		return CaerulaArborModSounds.SEABORN_DEATH.get();
 	}
 
 	@Override
@@ -346,11 +346,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double perc = 0;
         double d = 0;
         if (isAlive()) {
-            dura = (Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_REVIVE_TICK) : 0;
+            dura = this.getEntityData().get(DATA_REVIVE_TICK);
             if (dura > 0) {
                 if (dura <= 100) {
-                    if ((Entity) this instanceof CompassionPrayerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_PHASE, 1);
+                                            this.getEntityData().set(DATA_PHASE, 1);
                 }
                 if (dura == 198) {
                     final Vec3 _center = new Vec3(x, y, z);
@@ -366,16 +365,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     }
                 }
-                if ((Entity) this instanceof CompassionPrayerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_REVIVE_TICK, (int) (dura - 1));
+                                    this.getEntityData().set(DATA_REVIVE_TICK, (int) (dura - 1));
                 setShiftKeyDown(true);
             } else {
                 setShiftKeyDown(false);
             }
-            P = (Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0;
+            P = this.getEntityData().get(DATA_PHASE);
             if (P == 0) {
-                if ((Entity) this instanceof CompassionPrayerEntity animatable)
-                    animatable.setTexture("compassion_prayer");
+                                    this.setTexture("compassion_prayer");
                 if (tickCount % 10 == 0) {
                     final Vec3 _center = new Vec3(x, y, z);
                     List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(32 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -401,9 +398,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
             } else {
-                if ((Entity) this instanceof CompassionPrayerEntity animatable)
-                    animatable.setTexture("compassion_prayer_a");
-                LivingEntity _livingEntity17 = (LivingEntity) this;
+                                    this.setTexture("compassion_prayer_a");
+                LivingEntity _livingEntity17 = this;
                 d = _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
                 if (tickCount % 20 == 0) {
                     final Vec3 _center = new Vec3(x, y, z);
@@ -443,10 +439,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             LevelAccessor world = this.level();
             double count = 0;
             double atk = 0;
-            if (((Entity) this instanceof CompassionPrayerEntity _datEntI ? _datEntI.getEntityData().get(DATA_PHASE) : 0) > 0) {
+            if (this.getEntityData().get(DATA_PHASE) > 0) {
                 return;
             }
-            atk = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+            atk = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
             final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
             for (Entity entityiterator : _entfound) {
@@ -487,7 +483,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.compassion_prayer.die"));
 		}
@@ -506,10 +502,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -526,7 +519,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -546,7 +539,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(CompassionPrayerEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

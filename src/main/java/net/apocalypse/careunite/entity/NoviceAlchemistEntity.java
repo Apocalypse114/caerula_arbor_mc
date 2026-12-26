@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
@@ -73,7 +74,6 @@ public class NoviceAlchemistEntity extends Monster implements RangedAttackMob, G
 	public static final EntityDataAccessor<Integer> DATA_DURATION = SynchedEntityData.defineId(NoviceAlchemistEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -125,7 +125,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, SnowGolem.class, false, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, SnowGolem.class, false, false));
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
@@ -155,7 +155,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -266,10 +266,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
-        if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetL)
-            _datEntSetL.getEntityData().set(DATA_IS_BLUE, true);
+        if (!this.level().isClientSide())
+            this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 200, 0));
+        this.getEntityData().set(DATA_IS_BLUE, true);
     }
 
 	@Override
@@ -316,13 +315,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
         if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.BANNED_ITEM.get()) {
-            if (entity instanceof NoviceAlchemistEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_IS_BLUE, (!(entity instanceof NoviceAlchemistEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_IS_BLUE))));
+            this.getEntityData().set(DATA_IS_BLUE, (!(this.getEntityData().get(DATA_IS_BLUE))));
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -338,10 +335,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp = 0;
         double dura = 0;
         if (isAlive()) {
-            sklp = (Entity) this instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
+            sklp = this.getEntityData().get(DATA_SKILL_P);
             if (sklp > 0) {
-                if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+                this.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
             } else {
                 if (tickCount % 5 == 0) {
                     boolean result = false;
@@ -349,7 +345,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         final Vec3 _center = new Vec3(x, y, z);
                         List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
                                 new AABB(_center, _center).inflate(48 / 2d), e -> {
-                                    if ((Entity) this instanceof NoviceAlchemistEntity nov && nov.getEntityData().get(DATA_IS_BLUE))
+                                    if (this.getEntityData().get(DATA_IS_BLUE))
                                         return e.canInject();
 
                                     return e.shouldTryAbsorb();
@@ -365,20 +361,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     }
                     if (result) {
-                        if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 400);
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 9, false, false));
-                        if (this instanceof NoviceAlchemistEntity) {
-                            ((NoviceAlchemistEntity) this).setAnimation("skill");
-                        }
+                        this.getEntityData().set(DATA_SKILL_P, 400);
+                        if (!this.level().isClientSide())
+                            this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 9, false, false));
+                        this.setAnimation("skill");
                         CaerulaArborMod.queueServerWork(22, () -> {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.NEUTRAL, 1,
+                                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.NOTICE.get(), SoundSource.NEUTRAL, 1,
                                             (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:notice")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.NOTICE.get(), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                                 }
                             }
                             if (world.isClientSide()) return;
@@ -386,7 +379,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             final Vec3 _center = new Vec3(x, y, z);
                             List<AlchemyCreation> _entfound = world.getEntitiesOfClass(AlchemyCreation.class,
                                     new AABB(_center, _center).inflate(48 / 2d), e -> {
-                                        if ((Entity) this instanceof NoviceAlchemistEntity nov && nov.getEntityData().get(DATA_IS_BLUE))
+                                        if (this.getEntityData().get(DATA_IS_BLUE))
                                             return e.canInject();
 
                                         return e.shouldTryAbsorb();
@@ -411,10 +404,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
             }
-            dura = (Entity) this instanceof NoviceAlchemistEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            dura = this.getEntityData().get(DATA_DURATION);
             if (dura > 0) {
-                if ((Entity) this instanceof NoviceAlchemistEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
             }
         }
         this.refreshDimensions();
@@ -443,7 +435,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -458,7 +450,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		double d1 = this.getX() - this.xOld;
 		double d0 = this.getZ() - this.zOld;
 		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
@@ -478,7 +470,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -498,7 +490,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(NoviceAlchemistEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

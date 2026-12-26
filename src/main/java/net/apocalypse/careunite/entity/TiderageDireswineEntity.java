@@ -35,13 +35,11 @@ import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.registries.ForgeRegistries;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -60,7 +58,6 @@ public class TiderageDireswineEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_RUN_BONUS = SynchedEntityData.defineId(TiderageDireswineEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -142,7 +139,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if (source.is(DamageTypes.FALL))
- amount *= 0.5f;
+ 			amount *= 0.5f;
 		return super.hurt(source, amount);
 	}
 
@@ -151,41 +148,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public boolean doHurtTarget(Entity pEntity){
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 15) return false;
 		lastAttackTick = this.tickCount;
-        LevelAccessor world = this.level();
-        if (pEntity != null) {
-            CaerulaArborMod.queueServerWork(11, () -> {
-                if (isAlive()) {
-                    if (distanceTo(pEntity) <= 3) {
-                        pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                (float) (((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
-                                        * (1 + 0.5 * ((Entity) this instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0))));
-                        pEntity.push(0, 0.5, 0);
-                        if (world instanceof Level _level) {
-                            if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.attack")), SoundSource.HOSTILE, 1,
+        CaerulaArborMod.queueServerWork(11, () -> {
+            if (isAlive()) {
+                if (distanceTo(pEntity) <= 3) {
+                    pEntity.hurt(new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                            (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                    * (1 + 0.5 * this.getEntityData().get(DATA_RUN_BONUS))));
+                    pEntity.push(0, 0.5, 0);
+                    this.level().playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), SoundEvents.HOGLIN_ATTACK, SoundSource.HOSTILE, 1,
+                                    (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                    if (this.getEntityData().get(DATA_RUN_BONUS) > 5) {
+                        this.level().playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), SoundEvents.HOGLIN_ANGRY, SoundSource.HOSTILE, 1,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
-                            } else {
-                                _level.playLocalSound((pEntity.getX()), (pEntity.getY()), (pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.attack")), SoundSource.HOSTILE, 1,
-                                        (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
-                            }
-                        }
-                        if ((pEntity instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0) > 5) {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.angry")), SoundSource.HOSTILE, 1,
-                                            (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
-                                } else {
-                                    _level.playLocalSound((pEntity.getX()), (pEntity.getY()), (pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.angry")), SoundSource.HOSTILE, 1,
-                                            (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
-                                }
-                            }
-                        }
                     }
-                    if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_RUN_BONUS, 0);
                 }
-            });
-        }
+                this.getEntityData().set(DATA_RUN_BONUS, 0);
+            }
+        });
         return true;
 	}
 
@@ -208,33 +187,30 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void baseTick() {
 		super.baseTick();
-        LevelAccessor world = this.level();
-        double bonus = 0;
-        Entity tgt = null;
-        bonus = (Entity) this instanceof TiderageDireswineEntity _datEntI ? _datEntI.getEntityData().get(DATA_RUN_BONUS) : 0;
-        tgt = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        double bonus = this.getEntityData().get(DATA_RUN_BONUS);
+        Entity tgt = this.getTarget();
         if (!(tgt == null) && tgt.isAlive() && GetSpeedProcedure.execute(this) > 0.1) {
             if (bonus < 8 && tickCount % 10 == 5) {
-                if (!world.isClientSide()
-                        && ((Entity) this instanceof LivingEntity _livEnt6 && _livEnt6.hasEffect(CaerulaArborModMobEffects.DIZZY.get()) || (Entity) this instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.FROZEN.get())
-                        || (Entity) this instanceof LivingEntity _livEnt8 && _livEnt8.hasEffect(CaerulaArborModMobEffects.TRAPPED.get()) || (Entity) this instanceof LivingEntity _livEnt9 && _livEnt9.hasEffect(MobEffects.SLOW_FALLING)
-                        || ((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? _livEnt.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() : 0) >= 2)) {
-                    if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_RUN_BONUS, 0);
+                if (!this.level().isClientSide()
+                        && (this.hasEffect(CaerulaArborModMobEffects.DIZZY.get())
+						|| this.hasEffect(CaerulaArborModMobEffects.FROZEN.get())
+                        || this.hasEffect(CaerulaArborModMobEffects.TRAPPED.get())
+						|| this.hasEffect(MobEffects.SLOW_FALLING)
+                        || (this.hasEffect(MobEffects.MOVEMENT_SLOWDOWN) ? this.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() : 0) >= 2)) {
+					this.getEntityData().set(DATA_RUN_BONUS, 0);
                 } else {
-                    if ((Entity) this instanceof TiderageDireswineEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_RUN_BONUS, (int) (bonus + 1));
+					this.getEntityData().set(DATA_RUN_BONUS, (int) (bonus + 1));
                 }
             }
             if (tickCount % 2 == 1) {
-                Entity enemy = null;
-                double d = 0;
-                String uuid1 = "";
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                d = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + 0.15 * bonus);
+                Entity enemy;
+                double d;
+                String uuid1;
+                enemy = this.getTarget();
+                d = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * (1 + 0.15 * bonus);
                 uuid1 = getStringUUID();
                 final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
-                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2.5 * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                List<Entity> _entfound = this.level().getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2.5 * 2) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                 for (Entity entityiterator : _entfound) {
                     if (entityiterator == this) {
                         continue;
@@ -254,7 +230,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         continue;
                     }
                     if (distanceTo(entityiterator) <= 2.5) {
-                        entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
+                        entityiterator.hurt(new DamageSource(this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
                                 (float) d);
                         entityiterator.push(0, 0.64, 0);
                         entityiterator.getPersistentData().putString("caerula_lastHurtByDireswine", uuid1);
@@ -284,7 +260,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.1F && event.getLimbSwingAmount() < 0.1F))
 
@@ -299,10 +275,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -319,7 +292,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

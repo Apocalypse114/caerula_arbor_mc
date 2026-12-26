@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -65,7 +67,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class ScreamChestFishEntity extends Monster implements IMCRSyncable {
+public class ScreamChestFishEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(ScreamChestFishEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(ScreamChestFishEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(ScreamChestFishEntity.class, EntityDataSerializers.STRING);
@@ -73,7 +75,6 @@ public class ScreamChestFishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_SCREAM_TICK = SynchedEntityData.defineId(ScreamChestFishEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -200,12 +201,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.armor_stand.hit"));
+		return SoundEvents.ARMOR_STAND_HIT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.armor_stand.break"));
+		return SoundEvents.ARMOR_STAND_BREAK;
 	}
 
 	@Override
@@ -240,7 +241,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (sourceentity == null)
             return;
         ItemStack mainHandItem = ItemStack.EMPTY;
-        if (((Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0) > 0) {
+        if ((this.getEntityData().get(DATA_SCREAM_TICK)) > 0) {
             if (sourceentity instanceof ServerPlayer _player) {
                 Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:i_scream"));
                 AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
@@ -288,8 +289,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             _entity.yBodyRotO = _entity.getYRot();
             _entity.yHeadRotO = _entity.getYRot();
         }
-        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(25);
+        if (this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null)
+            this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(25);
         return retval;
 	}
 
@@ -320,9 +321,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-		return screamChestStart(world, x, y, z, entity);
+		return screamChestStart(world, x, y, z, this);
 	}
 
 	@Override
@@ -336,24 +336,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double d = 0;
         double angle = 0;
         double t = 0;
-        if (!((Entity) this instanceof ScreamChestFishEntity _datEntL0 && _datEntL0.getEntityData().get(DATA_release))) {
+        if (!(this.getEntityData().get(DATA_release))) {
             setShiftKeyDown(true);
-            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 8, false, false));
+            if (!this.level().isClientSide())
+                this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 8, false, false));
         } else {
             if (isAlive()) {
                 setShiftKeyDown(false);
-                scream = (Entity) this instanceof ScreamChestFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_SCREAM_TICK) : 0;
+                scream = this.getEntityData().get(DATA_SCREAM_TICK);
                 if (scream > 0) {
-                    if ((Entity) this instanceof ScreamChestFishEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SCREAM_TICK, (int) (scream - 1));
+                    this.getEntityData().set(DATA_SCREAM_TICK, (int) (scream - 1));
                     t = tickCount;
                     if (scream % 10 == 0) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 1, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sculk_shrieker.shriek")), SoundSource.HOSTILE, 1, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.HOSTILE, 1, 1, false);
                             }
                         }
                     }
@@ -366,7 +365,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     for (Entity entityiterator : world.getEntities(this, new AABB((x - 5), (y - 2), (z - 5), (x + 5), (y + 3), (z + 5)))) {
                         if ((entityiterator != null ? distanceTo(entityiterator) : -1) <= 5) {
                             if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                if (!(entityiterator == (Entity) _datEntL0.getTarget())) {
+                                if (!(entityiterator == this.getTarget())) {
                                     continue;
                                 }
                             }
@@ -374,8 +373,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 continue;
                             }
                             DeductPlayerSanityProcedure.execute(entityiterator, 0.25);
-                            if (!_datEntL0.level().isClientSide())
-                                _datEntL0.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1));
+                            if (!this.level().isClientSide())
+                                this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 1));
                         }
                     }
                 }
@@ -403,7 +402,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.scream_chest_fish.die"));
 		}
@@ -422,10 +421,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -442,7 +438,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -462,7 +458,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 15) {
+		if (this.deathTime >= 15) {
 			this.remove(ScreamChestFishEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}
@@ -502,9 +498,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
-					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.chest.open")), SoundSource.HOSTILE, 1, 1);
+					_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.CHEST_OPEN, SoundSource.HOSTILE, 1, 1);
 				} else {
-					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.chest.open")), SoundSource.HOSTILE, 1, 1, false);
+					_level.playLocalSound(x, y, z, SoundEvents.CHEST_OPEN, SoundSource.HOSTILE, 1, 1, false);
 				}
 			}
 			entity.setShiftKeyDown(false);

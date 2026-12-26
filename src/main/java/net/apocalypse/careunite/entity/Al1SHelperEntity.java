@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import software.bernie.geckolib.util.GeckoLibUtil;
 import software.bernie.geckolib.core.object.PlayState;
@@ -64,7 +66,6 @@ public class Al1SHelperEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_durability = SynchedEntityData.defineId(Al1SHelperEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -126,12 +127,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:clean_bot_move")), 0.15f, 1);
+		this.playSound(CaerulaArborModSounds.CLEAN_BOT_MOVE.get(), 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.armor_stand.hit"));
+		return SoundEvents.ARMOR_STAND_HIT;
 	}
 
 	@Override
@@ -195,9 +196,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-		return RecycleLittleHelperProcedure.execute(world, x, y, z, entity, sourceentity);
+		return RecycleLittleHelperProcedure.execute(world, x, y, z, this, sourceentity);
 	}
 
 	@Override
@@ -261,7 +261,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isVehicle() && event.isMoving()) {
 				return event.setAndContinue(RawAnimation.begin().thenLoop("animation.little_helper.move"));
@@ -273,7 +273,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -293,7 +293,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 5) {
+		if (this.deathTime >= 5) {
 			this.remove(Al1SHelperEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
@@ -31,6 +33,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.damagesource.DamageSource;
@@ -77,7 +80,6 @@ public class AegirMortarEntity extends Mob implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_FIRE_MODE = SynchedEntityData.defineId(AegirMortarEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -154,12 +156,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.armor_stand.hit"));
+		return SoundEvents.ARMOR_STAND_HIT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.armor_stand.break"));
+		return SoundEvents.ARMOR_STAND_BREAK;
 	}
 
 	@Override
@@ -183,22 +185,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-            _livingEntity1.getAttribute(Attributes.MAX_HEALTH).setBaseValue(CaerulaConfigsConfiguration.MORTAR_HEALTH.get());
-        if ((Entity) this instanceof LivingEntity _entity)
-            _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
-        if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-            _livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(CaerulaConfigsConfiguration.MORTAR_ATTACK.get());
+        AttributeInstance a1 = this.getAttribute(Attributes.MAX_HEALTH);
+        if (a1 != null) a1.setBaseValue(CaerulaConfigsConfiguration.MORTAR_HEALTH.get());
+        this.setHealth(this.getMaxHealth());
+        AttributeInstance a2 = this.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (a2 != null) a2.setBaseValue(CaerulaConfigsConfiguration.MORTAR_ATTACK.get());
         if (world1 instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_deploy")), SoundSource.BLOCKS, 2, 1);
+                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MORTAR_DEPLOY.get(), SoundSource.BLOCKS, 2, 1);
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_deploy")), SoundSource.BLOCKS, 2, 1, false);
+                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MORTAR_DEPLOY.get(), SoundSource.BLOCKS, 2, 1, false);
             }
         }
-        if (this instanceof AegirMortarEntity) {
-            ((AegirMortarEntity) this).setAnimation("animation.aegir_mortar.start");
-        }
+        this.setAnimation("animation.aegir_mortar.start");
         return retval;
 	}
 
@@ -270,20 +269,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         itemSize = mainHandItem.getCount();
         info = Component.translatable("entity.caerula_arbor_reunite.aegir_mortar.fill").getString();
         if (mainHandItem.getItem() == Items.GUNPOWDER) {
-            ammoCommon = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_COMMON_AMMO) : 0;
+            ammoCommon = this.getEntityData().get(DATA_COMMON_AMMO);
             if (sourceentity.isShiftKeyDown()) {
                 for (int index0 = 0; index0 < (int) itemSize; index0++) {
                     if (ammoCommon < 999 && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Items.GUNPOWDER) {
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_COMMON_AMMO, (int) (ammoCommon + 1));
+                        this.getEntityData().set(DATA_COMMON_AMMO, (int) (ammoCommon + 1));
                         ammoCommon = ammoCommon + 1;
                         ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                     }
                 }
             } else {
                 if (ammoCommon < 999) {
-                    if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_COMMON_AMMO, (int) (ammoCommon + 1));
+                    this.getEntityData().set(DATA_COMMON_AMMO, (int) (ammoCommon + 1));
                     ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                 }
             }
@@ -293,27 +290,25 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 _player.displayClientMessage(Component.literal(info), true);
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_weaponsmith")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.VILLAGER_WORK_WEAPONSMITH, SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_weaponsmith")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                    _level.playLocalSound(x, y, z, SoundEvents.VILLAGER_WORK_WEAPONSMITH, SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                 }
             }
             return InteractionResult.SUCCESS;
         } else if (mainHandItem.getItem() == CaerulaArborModItems.TRAIL_POWDER_CORE.get()) {
-            ammoSuper = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_SUPER_AMMO) : 0;
+            ammoSuper = this.getEntityData().get(DATA_SUPER_AMMO);
             if (sourceentity.isShiftKeyDown()) {
                 for (int index1 = 0; index1 < (int) itemSize; index1++) {
                     if (ammoSuper < 72 && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.TRAIL_POWDER_CORE.get()) {
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SUPER_AMMO, (int) (ammoSuper + 1));
+                        this.getEntityData().set(DATA_SUPER_AMMO, (int) (ammoSuper + 1));
                         ammoSuper = ammoSuper + 1;
                         ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                     }
                 }
             } else {
                 if (ammoSuper < 72) {
-                    if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SUPER_AMMO, (int) (ammoSuper + 1));
+                    this.getEntityData().set(DATA_SUPER_AMMO, (int) (ammoSuper + 1));
                     ammoSuper = ammoSuper + 1;
                     ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                 }
@@ -324,41 +319,37 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 _player.displayClientMessage(Component.literal(info), true);
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_weaponsmith")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.VILLAGER_WORK_WEAPONSMITH, SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_weaponsmith")), SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                    _level.playLocalSound(x, y, z, SoundEvents.VILLAGER_WORK_WEAPONSMITH, SoundSource.BLOCKS, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                 }
             }
             return InteractionResult.SUCCESS;
         } else if (mainHandItem.getItem() == Items.IRON_INGOT || mainHandItem.getItem() == Items.COPPER_INGOT) {
-            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+            if (this.getHealth() < this.getMaxHealth()) {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1, false);
+                        _level.playLocalSound(x, y, z, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1, false);
                     }
                 }
-                double amount = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.25;
-                if((Entity) this instanceof LivingEntity living){
-                    living.heal((float) amount);
-                }
+                double amount = this.getMaxHealth() * 0.25;
+                this.heal((float) amount);
                 ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                 return InteractionResult.SUCCESS;
             }
         } else if (mainHandItem.getItem() == CaerulaArborModItems.AEGIR_MORTAR_GUNPOWDER_BOX.get()) {
-            ammoCommon = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_COMMON_AMMO) : 0;
-            ammoSuper = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_SUPER_AMMO) : 0;
-            if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_COMMON_AMMO, (int) Math.min(ammoSuper + mainHandItem.getOrCreateTag().getDouble("gunpowder"), 999));
-            if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_SUPER_AMMO, (int) Math.min(ammoSuper + mainHandItem.getOrCreateTag().getDouble("core"), 72));
+            ammoCommon = this.getEntityData().get(DATA_COMMON_AMMO);
+            ammoSuper = this.getEntityData().get(DATA_SUPER_AMMO);
+            this.getEntityData().set(DATA_COMMON_AMMO, (int) Math.min(ammoSuper + mainHandItem.getOrCreateTag().getDouble("gunpowder"), 999));
+            this.getEntityData().set(DATA_SUPER_AMMO, (int) Math.min(ammoSuper + mainHandItem.getOrCreateTag().getDouble("core"), 72));
             ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_weaponsmith")), SoundSource.BLOCKS, 1, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.VILLAGER_WORK_WEAPONSMITH, SoundSource.BLOCKS, 1, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_weaponsmith")), SoundSource.BLOCKS, 1, 1, false);
+                    _level.playLocalSound(x, y, z, SoundEvents.VILLAGER_WORK_WEAPONSMITH, SoundSource.BLOCKS, 1, 1, false);
                 }
             }
             return InteractionResult.SUCCESS;
@@ -366,9 +357,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             if (sourceentity.isShiftKeyDown()) {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.BLOCKS, 1, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.BLOCKS, 1, 1, false);
+                        _level.playLocalSound(x, y, z, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1, 1, false);
                     }
                 }
                 mortarOutputGunpowder(world, x, y, z, this);
@@ -378,40 +369,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
         } else if (mainHandItem.getItem() == ItemStack.EMPTY.getItem()) {
             if (sourceentity.isShiftKeyDown()) {
-                if (((Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_OPEN_TICK) : 0) <= 0
-                        && ((Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_CLOSE_TICK) : 0) <= 0
-                        && ((Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_START_TICK) : 0) <= 0) {
-                    toWorking = (Entity) this instanceof AegirMortarEntity _datEntL68 && _datEntL68.getEntityData().get(DATA_WORKING);
-                    if ((Entity) this instanceof AegirMortarEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_WORKING, (!toWorking));
-                    if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_FIRE_COOLDOWN, 30);
+                if ((this.getEntityData().get(DATA_OPEN_TICK)) <= 0
+                        && (this.getEntityData().get(DATA_CLOSE_TICK)) <= 0
+                        && (this.getEntityData().get(DATA_START_TICK)) <= 0) {
+                    toWorking = this.getEntityData().get(DATA_WORKING);
+                    this.getEntityData().set(DATA_WORKING, (!toWorking));
+                    this.getEntityData().set(DATA_FIRE_COOLDOWN, 30);
                     if (toWorking) {
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_CLOSE_TICK, 30);
-                        if (this instanceof AegirMortarEntity) {
-                            ((AegirMortarEntity) this).setAnimation("animation.aegir_mortar.idle_to_sleep");
-                        }
+                        this.getEntityData().set(DATA_CLOSE_TICK, 30);
+                        this.setAnimation("animation.aegir_mortar.idle_to_sleep");
                     } else {
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_OPEN_TICK, 30);
-                        if (this instanceof AegirMortarEntity) {
-                            ((AegirMortarEntity) this).setAnimation("animation.aegir_mortar.sleep_to_idle");
-                        }
+                        this.getEntityData().set(DATA_OPEN_TICK, 30);
+                        this.setAnimation("animation.aegir_mortar.sleep_to_idle");
                     }
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_toolsmith")), SoundSource.BLOCKS, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.VILLAGER_WORK_TOOLSMITH, SoundSource.BLOCKS, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_toolsmith")), SoundSource.BLOCKS, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.VILLAGER_WORK_TOOLSMITH, SoundSource.BLOCKS, 1, 1, false);
                         }
                     }
                     return InteractionResult.SUCCESS;
                 }
             } else {
-                fMode = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_FIRE_MODE) : 0;
-                if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_FIRE_MODE, (int) ((fMode + 1) % 3));
+                fMode = this.getEntityData().get(DATA_FIRE_MODE);
+                this.getEntityData().set(DATA_FIRE_MODE, (int) ((fMode + 1) % 3));
                 fMode = (fMode + 1) % 3;
                 if (fMode == 0) {
                     info = Component.translatable("entity.caerula_arbor_reunite.aegir_mortar.switch_0").getString();
@@ -424,29 +406,25 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     _player.displayClientMessage(Component.literal(info), true);
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_toolsmith")), SoundSource.BLOCKS, 1, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.VILLAGER_WORK_TOOLSMITH, SoundSource.BLOCKS, 1, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.villager.work_toolsmith")), SoundSource.BLOCKS, 1, 1, false);
+                        _level.playLocalSound(x, y, z, SoundEvents.VILLAGER_WORK_TOOLSMITH, SoundSource.BLOCKS, 1, 1, false);
                     }
                 }
                 return InteractionResult.SUCCESS;
             }
         } else {
             if (mainHandItem.getItem() == Items.AMETHYST_SHARD) {
-                if ((Entity) this instanceof AegirMortarEntity animatable)
-                    animatable.setTexture("aegir_mortar104");
+                this.setTexture("aegir_mortar104");
                 return InteractionResult.SUCCESS;
             } else if (mainHandItem.getItem() == Items.WHEAT_SEEDS) {
-                if ((Entity) this instanceof AegirMortarEntity animatable)
-                    animatable.setTexture("aegir_mortar1000");
+                this.setTexture("aegir_mortar1000");
                 return InteractionResult.SUCCESS;
             } else if (mainHandItem.getItem() == Items.WHITE_DYE) {
-                if ((Entity) this instanceof AegirMortarEntity animatable)
-                    animatable.setTexture("aegir_mortar");
+                this.setTexture("aegir_mortar");
                 return InteractionResult.SUCCESS;
             } else if (mainHandItem.getItem() == Blocks.TNT.asItem()) {
-                if ((Entity) this instanceof AegirMortarEntity animatable)
-                    animatable.setTexture("aegir_mortar_ew");
+                this.setTexture("aegir_mortar_ew");
                 return InteractionResult.SUCCESS;
             }
         }
@@ -485,33 +463,29 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             _entity.yHeadRotO = _entity.getYRot();
         }
         setDeltaMovement(new Vec3(0, 0, 0));
-        opt = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_OPEN_TICK) : 0;
-        clst = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_CLOSE_TICK) : 0;
-        stdt = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_START_TICK) : 0;
-        cooldown = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_FIRE_COOLDOWN) : 0;
-        auto_mode = (Entity) this instanceof AegirMortarEntity _datEntL6 && _datEntL6.getEntityData().get(DATA_AUTO);
-        working = (Entity) this instanceof AegirMortarEntity _datEntL7 && _datEntL7.getEntityData().get(DATA_WORKING);
+        opt = this.getEntityData().get(DATA_OPEN_TICK);
+        clst = this.getEntityData().get(DATA_CLOSE_TICK);
+        stdt = this.getEntityData().get(DATA_START_TICK);
+        cooldown = this.getEntityData().get(DATA_FIRE_COOLDOWN);
+        auto_mode = this.getEntityData().get(DATA_AUTO);
+        working = this.getEntityData().get(DATA_WORKING);
         if (opt > 0) {
-            if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_OPEN_TICK, (int) (opt - 1));
+            this.getEntityData().set(DATA_OPEN_TICK, (int) (opt - 1));
         }
         if (clst > 0) {
-            if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_CLOSE_TICK, (int) (clst - 1));
+            this.getEntityData().set(DATA_CLOSE_TICK, (int) (clst - 1));
         }
         if (stdt > 0) {
-            if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_START_TICK, (int) (stdt - 1));
+            this.getEntityData().set(DATA_START_TICK, (int) (stdt - 1));
         }
         if (cooldown > 0) {
-            if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_FIRE_COOLDOWN, (int) (cooldown - 1));
+            this.getEntityData().set(DATA_FIRE_COOLDOWN, (int) (cooldown - 1));
         }
         if (working && auto_mode) {
             if (cooldown <= 0) {
-                firemode = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_FIRE_MODE) : 0;
-                gunpowder = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_COMMON_AMMO) : 0;
-                core = (Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_SUPER_AMMO) : 0;
+                firemode = this.getEntityData().get(DATA_FIRE_MODE);
+                gunpowder = this.getEntityData().get(DATA_COMMON_AMMO);
+                core = this.getEntityData().get(DATA_SUPER_AMMO);
                 if (firemode == 0) {
                     gunpowder_exhaustion = 3;
                 } else if (firemode == 1) {
@@ -555,17 +529,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         target = target1;
                     }
                     if (target == null) {
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_FIRE_COOLDOWN, 20);
+                        this.getEntityData().set(DATA_FIRE_COOLDOWN, 20);
                     } else if (target.getY() >= y - 4 || world.canSeeSkyFromBelowWater(BlockPos.containing(target.getX(), target.getY(), target.getZ()))) {
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI) {
+                        {
                             double result1 = 0;
                             if (target != null) {
                                 double dx = target.getX() - getX();
                                 double dz = target.getZ() - getZ();
                                 result1 = (Mth.atan2(dz, dx) * (180F / Math.PI)) - 90D;
                             }
-                            _datEntSetI.getEntityData().set(DATA_TARGET_ANGLE, (int) result1);
+                            this.getEntityData().set(DATA_TARGET_ANGLE, (int) result1);
                         }
                         double tX = target.getX();
                         double tY = target.getY();
@@ -576,9 +549,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         double commonCost = 0;
                         double superCost = 0;
                         double cooldown1 = 0;
-                        if (this instanceof AegirMortarEntity) {
-                            ((AegirMortarEntity) this).setAnimation("animation.aegir_mortar.fire");
-                        }
+                        this.setAnimation("animation.aegir_mortar.fire");
                         x1 = getX();
                         y1 = getY();
                         z1 = getZ();
@@ -603,10 +574,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         if (firemode == 0) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x1, y1, z1), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_shoot_0")), SoundSource.BLOCKS, (float) 1.5,
+                                    _level.playSound(null, BlockPos.containing(x1, y1, z1), CaerulaArborModSounds.MORTAR_SHOOT_0.get(), SoundSource.BLOCKS, (float) 1.5,
                                             (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                                 } else {
-                                    _level.playLocalSound(x1, y1, z1, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_shoot_0")), SoundSource.BLOCKS, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                    _level.playLocalSound(x1, y1, z1, CaerulaArborModSounds.MORTAR_SHOOT_0.get(), SoundSource.BLOCKS, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                                 }
                             }
                             commonCost = 3;
@@ -614,10 +585,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         } else if (firemode == 1) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x1, y1, z1), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_shoot_1")), SoundSource.BLOCKS, (float) 1.5,
+                                    _level.playSound(null, BlockPos.containing(x1, y1, z1), CaerulaArborModSounds.MORTAR_SHOOT_1.get(), SoundSource.BLOCKS, (float) 1.5,
                                             (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                                 } else {
-                                    _level.playLocalSound(x1, y1, z1, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_shoot_1")), SoundSource.BLOCKS, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                    _level.playLocalSound(x1, y1, z1, CaerulaArborModSounds.MORTAR_SHOOT_1.get(), SoundSource.BLOCKS, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                                 }
                             }
                             commonCost = 9;
@@ -625,10 +596,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         } else if (firemode == 2) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x1, y1, z1), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_shoot_2")), SoundSource.BLOCKS, (float) 1.5,
+                                    _level.playSound(null, BlockPos.containing(x1, y1, z1), CaerulaArborModSounds.MORTAR_SHOOT_2.get(), SoundSource.BLOCKS, (float) 1.5,
                                             (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                                 } else {
-                                    _level.playLocalSound(x1, y1, z1, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mortar_shoot_2")), SoundSource.BLOCKS, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                    _level.playLocalSound(x1, y1, z1, CaerulaArborModSounds.MORTAR_SHOOT_2.get(), SoundSource.BLOCKS, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                                 }
                             }
                             commonCost = 12;
@@ -664,12 +635,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 }
                             });
                         });
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_COMMON_AMMO, (int) (((Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_COMMON_AMMO) : 0) - commonCost));
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SUPER_AMMO, (int) (((Entity) this instanceof AegirMortarEntity _datEntI ? _datEntI.getEntityData().get(DATA_SUPER_AMMO) : 0) - superCost));
-                        if ((Entity) this instanceof AegirMortarEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_FIRE_COOLDOWN, (int) cooldown1);
+                        this.getEntityData().set(DATA_COMMON_AMMO, (int) ((this.getEntityData().get(DATA_COMMON_AMMO)) - commonCost));
+                        this.getEntityData().set(DATA_SUPER_AMMO, (int) ((this.getEntityData().get(DATA_SUPER_AMMO)) - superCost));
+                        this.getEntityData().set(DATA_FIRE_COOLDOWN, (int) cooldown1);
                     }
                 }
             }
@@ -736,7 +704,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		//if (this.entityData.get(DATA_START_TICK) > 0){
 		//	return event.setAndContinue(RawAnimation.begin().thenPlay("animation.aegir_mortar.start"));
 		//} else if (this.entityData.get(DATA_OPEN_TICK) > 0){
@@ -755,7 +723,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -775,7 +743,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 5) {
+		if (this.deathTime >= 5) {
 			this.remove(AegirMortarEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

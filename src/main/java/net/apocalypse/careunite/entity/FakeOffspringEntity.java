@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
@@ -77,7 +78,6 @@ public class FakeOffspringEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_dz = SynchedEntityData.defineId(FakeOffspringEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -126,16 +126,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return this.mob.getBbWidth() * this.mob.getBbWidth() + entity.getBbWidth();
 			}
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, false, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, false, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, false, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, false, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, false, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Vindicator.class, false, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Witch.class, false, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Piglin.class, false, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, PiglinBrute.class, false, false));
-		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, false, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, false, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, false, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, false, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, false, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, false, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Vindicator.class, false, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Witch.class, false, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Piglin.class, false, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, false, false));
+		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, false, false));
 		this.targetSelector.addGoal(13, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(14, new LeapAtTargetGoal(this, (float) 0.2));
 	}
@@ -147,17 +147,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.parrot.imitate.slime"));
+		return SoundEvents.PARROT_IMITATE_SLIME;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.hurt"));
+		return SoundEvents.SLIME_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.slime.death"));
+		return SoundEvents.SLIME_DEATH;
 	}
 
 	@Override
@@ -172,10 +172,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_dx, Mth.nextInt(RandomSource.create(), -50, 50));
-        if ((Entity) this instanceof FakeOffspringEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_dz, Mth.nextInt(RandomSource.create(), -50, 50));
+                    this.getEntityData().set(DATA_dx, Mth.nextInt(RandomSource.create(), -50, 50));
+                    this.getEntityData().set(DATA_dz, Mth.nextInt(RandomSource.create(), -50, 50));
         return retval;
 	}
 
@@ -205,12 +203,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity obj = null;
         double ToHurt = 0;
         double amplifi = 0;
-        if ((Entity) this instanceof Mob _mobEnt0 && _mobEnt0.isAggressive()) {
-            obj = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+        if (this.isAggressive()) {
+            obj = this.getTarget();
             if (!(obj == null)) {
                 if (distanceTo(obj) <= 4) {
-                    teleportTo((obj.getX() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dx) : 0) * 0.01), (obj.getY()),
-                            (obj.getZ() + obj.getBbWidth() * ((Entity) this instanceof FakeOffspringEntity _datEntI ? _datEntI.getEntityData().get(DATA_dz) : 0) * 0.01));
+                    teleportTo((obj.getX() + obj.getBbWidth() * this.getEntityData().get(DATA_dx) * 0.01), (obj.getY()),
+                            (obj.getZ() + obj.getBbWidth() * this.getEntityData().get(DATA_dz) * 0.01));
                 }
             }
         }
@@ -219,10 +217,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             if (tickCount >= 320) {
                 amplifi = 10;
             }
-            ToHurt = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.125 * amplifi;
-            if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > ToHurt) {
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) - ToHurt));
+            ToHurt = this.getMaxHealth() * 0.125 * amplifi;
+            if (this.getHealth() > ToHurt) {
+                                    this.setHealth((float) (this.getHealth() - ToHurt));
             } else {
                 hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:oceankiller_damage")))), 99999);
             }
@@ -261,7 +258,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.fakeegg.die"));
@@ -271,10 +268,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -291,7 +285,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -311,7 +305,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(FakeOffspringEntity.RemovalReason.KILLED);
 			this.dropExperience();
             LevelAccessor world = this.level();

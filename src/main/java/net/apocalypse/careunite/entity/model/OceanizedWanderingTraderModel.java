@@ -28,7 +28,7 @@ public class OceanizedWanderingTraderModel extends GeoModel<OceanizedWanderingTr
 	}
 
 	@Override
-	public void setCustomAnimations(OceanizedWanderingTraderEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanizedWanderingTraderEntity animatable, long instanceId, AnimationState<OceanizedWanderingTraderEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

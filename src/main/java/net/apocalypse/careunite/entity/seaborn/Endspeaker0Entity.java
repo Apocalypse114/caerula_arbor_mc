@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -47,7 +49,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class Endspeaker0Entity extends Monster implements IMCRSyncable {
+public class Endspeaker0Entity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(Endspeaker0Entity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(Endspeaker0Entity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(Endspeaker0Entity.class, EntityDataSerializers.STRING);
@@ -55,7 +57,6 @@ public class Endspeaker0Entity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_EvolveTime = SynchedEntityData.defineId(Endspeaker0Entity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -177,12 +178,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
@@ -215,9 +216,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this instanceof Endspeaker0Entity) {
-            ((Endspeaker0Entity) this).setAnimation("animation.endspeaker_0.start");
-        }
+        this.setAnimation("animation.endspeaker_0.start");
         return retval;
 	}
 
@@ -250,19 +249,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double gap = 0;
 		double evo = 0;
 		if (isAlive()) {
-			evo = (Entity) this instanceof Endspeaker0Entity _datEntI ? _datEntI.getEntityData().get(DATA_EvolveTime) : 0;
+			evo = this.getEntityData().get(DATA_EvolveTime);
 			if (evo > 0) {
-				if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
-					_datEntSetL.getEntityData().set(DATA_isEvolving, true);
-				LivingEntity _entity = (LivingEntity) this;
+				this.getEntityData().set(DATA_isEvolving, true);
+				LivingEntity _entity = this;
 				_entity.setHealth((float) Math.max(Math.round(_entity.getMaxHealth() * (300 - evo) * 0.0033333), 1));
-				LivingEntity _livEnt5 = (LivingEntity) this;
+				LivingEntity _livEnt5 = this;
 				if (!_livEnt5.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
 					if (!_entity.level().isClientSide())
 						_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
 				}
 				if (evo <= 260) {
-					LivingEntity _livEnt7 = (LivingEntity) this;
+					LivingEntity _livEnt7 = this;
 					if (!_livEnt7.hasEffect(MobEffects.INVISIBILITY)) {
 						if (!_entity.level().isClientSide())
 							_entity.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 300, 0, false, false));
@@ -273,14 +271,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 					if (!level().isClientSide())
 						discard();
 				}
-				if ((Entity) this instanceof Endspeaker0Entity _datEntSetI)
-					_datEntSetI.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
+				this.getEntityData().set(DATA_EvolveTime, (int) (evo - 1));
 			} else {
-				if ((Entity) this instanceof Endspeaker0Entity _datEntSetL)
-					_datEntSetL.getEntityData().set(DATA_isEvolving, false);
+				this.getEntityData().set(DATA_isEvolving, false);
 			}
 			gap = 600;
-			if ((Entity) this instanceof Endspeaker0Entity _datEntL12 && _datEntL12.getEntityData().get(DATA_isEvolving)) {
+			if (this.getEntityData().get(DATA_isEvolving)) {
 				gap = 100;
 			}
 			if (tickCount % gap == 33 && GetSeabornNumProcedure.execute(world, x, y, z) < 32) {
@@ -331,7 +327,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -348,7 +344,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -368,7 +364,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 35) {
+		if (this.deathTime >= 35) {
 			this.remove(Endspeaker0Entity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

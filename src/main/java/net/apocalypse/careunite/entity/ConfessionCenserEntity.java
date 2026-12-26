@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
@@ -64,7 +65,6 @@ public class ConfessionCenserEntity extends AlchemyCreation implements RangedAtt
 	public static final EntityDataAccessor<Integer> DATA_SKILL_P = SynchedEntityData.defineId(ConfessionCenserEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -204,7 +204,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return true;
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -339,15 +339,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double sklp = 0;
             double atk = 0;
             if (isAlive()) {
-                sklp = (Entity) this instanceof ConfessionCenserEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                sklp = this.getEntityData().get(DATA_SKILL_P);
+                enemy = this.getTarget();
                 if (sklp > -20) {
                     if (sklp > 0) {
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
                         if (sklp % 20 == 10) {
-                            LivingEntity _livingEntity4 = (LivingEntity) this;
+                            LivingEntity _livingEntity4 = this;
                             atk = _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
                             double amount = 2 * atk;
                             new Object() {
@@ -390,20 +390,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             }
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:censer_skill")), SoundSource.NEUTRAL, 1,
+                                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CENSER_SKILL.get(), SoundSource.NEUTRAL, 1,
                                             (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:censer_skill")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.CENSER_SKILL.get(), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                                 }
                             }
                         }
                     }
-                    if ((Entity) this instanceof ConfessionCenserEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
+                                            this.getEntityData().set(DATA_SKILL_P, (int) (sklp - 1));
                 } else {
                     if (!(enemy == null) && enemy.isAlive() && GetBaseHeldProcedure.execute(this, false, 0) > 0 && distanceTo(enemy) <= 18) {
-                        if ((Entity) this instanceof ConfessionCenserEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 160);
+                                                    this.getEntityData().set(DATA_SKILL_P, 160);
                         GetBaseHeldProcedure.execute(this, true, -1);
                     }
                 }
@@ -448,7 +446,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -464,10 +462,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -484,7 +479,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

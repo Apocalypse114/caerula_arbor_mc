@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.ShotOceanArrowEntity;
@@ -55,14 +56,18 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 
-public class OceanizedPillagerEntity extends Monster implements RangedAttackMob, GeoEntity {
+public class OceanizedPillagerEntity extends Monster implements RangedAttackMob, GeoEntity , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedPillagerEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedPillagerEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedPillagerEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(OceanizedPillagerEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -105,16 +110,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, true));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, SnowGolem.class, true, true));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Villager.class, true, true));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Illusioner.class, true, true));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Pillager.class, true, true));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Vindicator.class, true, true));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Witch.class, true, true));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Piglin.class, true, true));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, true));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, true));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, true));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, true));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Villager.class, true, true));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, true));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Pillager.class, true, true));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, true));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Witch.class, true, true));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Piglin.class, true, true));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, true));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, true));
 		this.targetSelector.addGoal(12, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(14, new OpenDoorGoal(this, false));
 		this.goalSelector.addGoal(15, new OpenDoorGoal(this, true));
@@ -129,7 +134,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -224,17 +229,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.pillager.ambient"));
+		return SoundEvents.PILLAGER_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.pillager.hurt"));
+		return SoundEvents.PILLAGER_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.pillager.death"));
+		return SoundEvents.PILLAGER_DEATH;
 	}
 
 	@Override
@@ -270,30 +275,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp = 0;
         Entity enemy = null;
         if (isAlive()) {
-            sklp = (Entity) this instanceof OceanizedPillagerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
+            sklp = this.getEntityData().get(DATA_skillp);
             if (sklp <= 0) {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                enemy = this.getTarget();
                 if (!(enemy == null) && enemy.isAlive()) {
-                    LivingEntity _liveEnt = (LivingEntity) this;
+                    LivingEntity _liveEnt = this;
                     if (_liveEnt.hasLineOfSight(enemy) && distanceTo(enemy) <= 12) {
-                        if (this instanceof OceanizedPillagerEntity) {
-                            ((OceanizedPillagerEntity) this).setAnimation("animation.oceanized_pillager.pour");
-                        }
-                        if ((Entity) this instanceof OceanizedPillagerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                        this.setAnimation("animation.oceanized_pillager.pour");
+                        this.getEntityData().set(DATA_skillp, 300);
                         new Object() {
                             void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                                 Entity enemy1 = null;
-                                enemy1 = (Entity) OceanizedPillagerEntity.this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                enemy1 = OceanizedPillagerEntity.this.getTarget();
                                 if (!(enemy1 == null)) {
                                     lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy1.getX()), (enemy1.getY() + enemy1.getBbHeight()), (enemy1.getZ())));
                                 }
                                 if (isAlive()) {
                                     if (world instanceof Level _level) {
                                         if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.crossbow.shoot")), SoundSource.HOSTILE, 1, 1);
+                                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1, 1);
                                         } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.crossbow.shoot")), SoundSource.HOSTILE, 1, 1, false);
+                                            _level.playLocalSound(x, y, z, SoundEvents.CROSSBOW_SHOOT, SoundSource.HOSTILE, 1, 1, false);
                                         }
                                     }
                                     Entity _shootFrom = OceanizedPillagerEntity.this;
@@ -311,7 +313,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                                 return entityToSpawn;
                                             }
                                         }.getArrow(projectileLevel, (Entity) OceanizedPillagerEntity.this,
-                                                (float) ((Entity) OceanizedPillagerEntity.this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0), 0, (byte) 1);
+                                                (float) ((OceanizedPillagerEntity.this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? OceanizedPillagerEntity.this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)), 0, (byte) 1);
                                         _entityToSpawn.setPos(_shootFrom.getX(), _shootFrom.getEyeY() - 0.1, _shootFrom.getZ());
                                         _entityToSpawn.shoot(_shootFrom.getLookAngle().x, _shootFrom.getLookAngle().y, _shootFrom.getLookAngle().z, 2, 5);
                                         projectileLevel.addFreshEntity(_entityToSpawn);
@@ -328,8 +330,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
             } else {
-                if ((Entity) this instanceof OceanizedPillagerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                this.getEntityData().set(DATA_skillp, (int) (sklp - 1));
             }
             RaiderRideRavagerProcedure.execute(world, x, y, z, this);
         }
@@ -367,7 +368,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -379,10 +380,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -399,7 +397,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -419,7 +417,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedPillagerEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

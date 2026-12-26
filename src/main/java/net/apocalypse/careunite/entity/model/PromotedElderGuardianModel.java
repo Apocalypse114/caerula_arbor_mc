@@ -28,7 +28,7 @@ public class PromotedElderGuardianModel extends GeoModel<PromotedElderGuardianEn
 	}
 
 	@Override
-	public void setCustomAnimations(PromotedElderGuardianEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(PromotedElderGuardianEntity animatable, long instanceId, AnimationState<PromotedElderGuardianEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("eye");
 		CoreGeoBone headTotal = getAnimationProcessor().getBone("headAxis");
 		if (head != null && headTotal != null) {

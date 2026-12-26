@@ -56,7 +56,6 @@ public class SliderBallEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Float> DATA_ROTATION = SynchedEntityData.defineId(SliderBallEntity.class, EntityDataSerializers.FLOAT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public Entity mostRecentAttaker;
 	public String animationprocedure = "empty";
@@ -210,7 +209,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.slider_ball.idle"));
 		}
@@ -219,7 +218,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -239,7 +238,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 5) {
+		if (this.deathTime >= 5) {
 			this.remove(SliderBallEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

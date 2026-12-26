@@ -26,7 +26,7 @@ public class TidelinkedImmortalModel extends GeoModel<TidelinkedImmortalEntity> 
 	}
 
 	@Override
-	public void setCustomAnimations(TidelinkedImmortalEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(TidelinkedImmortalEntity animatable, long instanceId, AnimationState<TidelinkedImmortalEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("Head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

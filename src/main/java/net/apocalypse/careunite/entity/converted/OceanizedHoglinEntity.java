@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -17,6 +18,7 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -25,6 +27,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -54,14 +57,18 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class OceanizedHoglinEntity extends Monster implements IMCRSyncable {
+public class OceanizedHoglinEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Boolean> DATA_isNetherite = SynchedEntityData.defineId(OceanizedHoglinEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -110,8 +117,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 		});
 		this.targetSelector.addGoal(2, new HurtByTargetGoal(this).setAlertOthers());
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
 		//this.goalSelector.addGoal(5, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.CRIMSON_TREATY.get()), false));
 		this.goalSelector.addGoal(6, new TemptGoal(this, 1, Ingredient.of(Blocks.CRIMSON_FUNGUS.asItem()), false));
 		this.goalSelector.addGoal(7, new TemptGoal(this, 1, Ingredient.of(Blocks.WARPED_FUNGUS.asItem()), true));
@@ -132,22 +139,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.ambient"));
+		return SoundEvents.HOGLIN_AMBIENT;
 	}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.step")), 0.15f, 1);
+		this.playSound(SoundEvents.HOGLIN_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.hurt"));
+		return SoundEvents.HOGLIN_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.hoglin.death"));
+		return SoundEvents.HOGLIN_DEATH;
 	}
 
 	@Override
@@ -171,7 +178,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         if (pEntity instanceof OceanizedHoglinEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_isNetherite)) {
                             pEntity.hurt(
                                     new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                    (float) (((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5
+                                    (float) (((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)) * 0.5
                                             * Mth.nextInt(RandomSource.create(), 2, 7)));
                             if (Math.random() <= 0.65) {
                                 if (!_datEntL2.level().isClientSide())
@@ -183,7 +190,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         } else {
                             pEntity.hurt(
                                     new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                    (float) (((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity10.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.5
+                                    (float) (((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)) * 0.5
                                             * Mth.nextInt(RandomSource.create(), 2, 6)));
                             if (Math.random() <= 0.5) {
                                 if (pEntity instanceof LivingEntity _entity && !_entity.level().isClientSide())
@@ -214,16 +221,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-            _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(8);
+        AttributeInstance _attr1 = this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()); if (_attr1 != null) _attr1.setBaseValue(8);
         if (Math.random() <= 0.15) {
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE)
-                        .setBaseValue((1.25 * ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0)));
-            if ((Entity) this instanceof OceanizedHoglinEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_isNetherite, true);
-            if ((Entity) this instanceof OceanizedHoglinEntity animatable)
-                animatable.setTexture("oceanized_hoglin_netherite");
+			AttributeInstance instance = this.getAttribute(Attributes.ATTACK_DAMAGE);
+            if (instance != null)
+				instance.setBaseValue(1.25 * instance.getBaseValue());
+            this.getEntityData().set(DATA_isNetherite, true);
+            this.setTexture("oceanized_hoglin_netherite");
         }
         return retval;
 	}
@@ -256,17 +260,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (isVehicle() && isAlive()) {
             passenger = getControllingPassenger();
             if (!(passenger == null) && passenger.isAlive()) {
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 2, false, false));
-                myH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
+                if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20, 2, false, false));
+                myH = this.getHealth();
                 hisH = passenger instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1;
-                myMaxH = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
+                myMaxH = this.getMaxHealth();
                 hisMaxH = passenger instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1;
                 if (hisMaxH <= myMaxH && hisH > 0) {
                     perc = (myH + hisH) / (myMaxH + hisMaxH);
                     if (hisMaxH * perc > hisH) {
-                        if ((Entity) this instanceof LivingEntity _entity)
-                            _entity.setHealth((float) (myMaxH * perc));
+                        this.setHealth((float) (myMaxH * perc));
                         if (passenger instanceof LivingEntity _entity)
                             _entity.setHealth((float) (hisMaxH * perc));
                     }
@@ -295,7 +297,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (event.isMoving() && this.isVehicle()) return event.setAndContinue(RawAnimation.begin().thenLoop("run"));
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.1F && event.getLimbSwingAmount() < 0.1F))
@@ -313,10 +315,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -333,7 +332,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

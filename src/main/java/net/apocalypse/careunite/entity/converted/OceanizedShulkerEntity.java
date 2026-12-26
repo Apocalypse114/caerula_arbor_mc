@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.apocalypse.careunite.core.Seaborn;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModItems;
@@ -74,7 +76,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ShulkerBullet;
 
-public class OceanizedShulkerEntity extends Monster implements IMCRSyncable {
+public class OceanizedShulkerEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedShulkerEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedShulkerEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedShulkerEntity.class, EntityDataSerializers.STRING);
@@ -85,7 +92,6 @@ public class OceanizedShulkerEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(OceanizedShulkerEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -130,12 +136,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public boolean canBeCollidedWith() {
-		Entity entity = this;
-		Level world = entity.level();
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-        return entity !=null && entity.isAlive();
+		Level world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+        return this.isAlive();
 	}
 
 	@Override
@@ -269,9 +274,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (((Entity) this instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(DATA_VARIANT) : 0) == 0) {
-            if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_VARIANT, Mth.nextInt(RandomSource.create(), 0, 1));
+        if ((this.getEntityData().get(DATA_VARIANT)) == 0) {
+            this.getEntityData().set(DATA_VARIANT, Mth.nextInt(RandomSource.create(), 0, 1));
         }
         return retval;
 	}
@@ -285,41 +289,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double y = this.getY();
         double z = this.getZ();
         if (player != null) {
-            if (((Entity) this instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(DATA_VARIANT) : 0) < 2) {
+            if ((this.getEntityData().get(DATA_VARIANT)) < 2) {
                 if (((Entity) player instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == CaerulaArborModItems.COMPLEX_CHITIN.get()) {
-                    if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_VARIANT, 2);
-                    if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                        _livingEntity5.getAttribute(Attributes.MAX_HEALTH)
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity4.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 2));
-                    if ((Entity) this instanceof LivingEntity _livingEntity7 && _livingEntity7.getAttributes().hasAttribute(Attributes.ARMOR))
-                        _livingEntity7.getAttribute(Attributes.ARMOR)
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity6.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 1.5));
-                    if ((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                        _livingEntity9.getAttribute(BabelAttributes.DEFENSE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                        ? _livingEntity8.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                        : 0) + 5));
-                    if ((Entity) this instanceof LivingEntity _livingEntity11 && _livingEntity11.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                        _livingEntity11.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                        ? _livingEntity10.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                                        : 0) + 35));
-                    if ((Entity) this instanceof LivingEntity _livingEntity13 && _livingEntity13.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
-                        _livingEntity13.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity12 && _livingEntity12.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
-                                        ? _livingEntity12.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).getBaseValue()
-                                        : 0) + 35));
+                    this.getEntityData().set(DATA_VARIANT, 2);
+                    AttributeInstance _attr1 = this.getAttribute(Attributes.MAX_HEALTH); if (_attr1 != null) _attr1.setBaseValue((((this.getAttribute(Attributes.MAX_HEALTH) != null ? this.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0)) * 2));
+                    AttributeInstance _attr2 = this.getAttribute(Attributes.ARMOR); if (_attr2 != null) _attr2.setBaseValue((((this.getAttribute(Attributes.ARMOR) != null ? this.getAttribute(Attributes.ARMOR).getBaseValue() : 0)) * 1.5));
+                    AttributeInstance _attr3 = this.getAttribute(BabelAttributes.DEFENSE.get()); if (_attr3 != null) _attr3.setBaseValue((((this.getAttribute(BabelAttributes.DEFENSE.get()) != null ? this.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue() : 0)) + 5));
+                    AttributeInstance _attr4 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()); if (_attr4 != null) _attr4.setBaseValue((((this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null ? this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue() : 0)) + 35));
+                    AttributeInstance _attr5 = this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()); if (_attr5 != null) _attr5.setBaseValue((((this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()) != null ? this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).getBaseValue() : 0)) + 35));
                     ((Entity) player instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.HOSTILE, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SMITHING_TABLE_USE, SoundSource.HOSTILE, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.HOSTILE, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SMITHING_TABLE_USE, SoundSource.HOSTILE, 1, 1, false);
                         }
                     }
-                    if ((Entity) this instanceof LivingEntity _entity)
-                        _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+                    this.setHealth(this.getMaxHealth());
                     if ((Entity) player instanceof ServerPlayer _player) {
                         Advancement _adv = _player.server.getAdvancements().getAdvancement(new ResourceLocation("caerula_arbor_reunite:construction"));
                         AdvancementProgress _ap = _player.getAdvancements().getOrStartProgress(_adv);
@@ -330,37 +316,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                     ths = InteractionResult.SUCCESS;
                 } else if (((Entity) player instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.BEDROCK.asItem()) {
-                    if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_VARIANT, 3);
-                    if ((Entity) this instanceof LivingEntity _livingEntity25 && _livingEntity25.getAttributes().hasAttribute(Attributes.MAX_HEALTH))
-                        _livingEntity25.getAttribute(Attributes.MAX_HEALTH)
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity24 && _livingEntity24.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _livingEntity24.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0) * 18));
-                    if ((Entity) this instanceof LivingEntity _livingEntity27 && _livingEntity27.getAttributes().hasAttribute(Attributes.ARMOR))
-                        _livingEntity27.getAttribute(Attributes.ARMOR)
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity26 && _livingEntity26.getAttributes().hasAttribute(Attributes.ARMOR) ? _livingEntity26.getAttribute(Attributes.ARMOR).getBaseValue() : 0) * 10));
-                    if ((Entity) this instanceof LivingEntity _livingEntity29 && _livingEntity29.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                        _livingEntity29.getAttribute(BabelAttributes.DEFENSE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity28 && _livingEntity28.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                        ? _livingEntity28.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                        : 0) + 32767));
-                    if ((Entity) this instanceof LivingEntity _livingEntity31 && _livingEntity31.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-                        _livingEntity31.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity30 && _livingEntity30.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                                        ? _livingEntity30.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                                        : 0) + 100));
-                    if ((Entity) this instanceof LivingEntity _livingEntity33 && _livingEntity33.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()))
-                        _livingEntity33.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
-                                .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity32 && _livingEntity32.getAttributes().hasAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get())
-                                        ? _livingEntity32.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).getBaseValue()
-                                        : 0) + 100));
+                    this.getEntityData().set(DATA_VARIANT, 3);
+                    AttributeInstance _attr6 = this.getAttribute(Attributes.MAX_HEALTH); if (_attr6 != null) _attr6.setBaseValue((((this.getAttribute(Attributes.MAX_HEALTH) != null ? this.getAttribute(Attributes.MAX_HEALTH).getBaseValue() : 0)) * 18));
+                    AttributeInstance _attr7 = this.getAttribute(Attributes.ARMOR); if (_attr7 != null) _attr7.setBaseValue((((this.getAttribute(Attributes.ARMOR) != null ? this.getAttribute(Attributes.ARMOR).getBaseValue() : 0)) * 10));
+                    AttributeInstance _attr8 = this.getAttribute(BabelAttributes.DEFENSE.get()); if (_attr8 != null) _attr8.setBaseValue((((this.getAttribute(BabelAttributes.DEFENSE.get()) != null ? this.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue() : 0)) + 32767));
+                    AttributeInstance _attr9 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()); if (_attr9 != null) _attr9.setBaseValue((((this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null ? this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue() : 0)) + 100));
+                    AttributeInstance _attr10 = this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()); if (_attr10 != null) _attr10.setBaseValue((((this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()) != null ? this.getAttribute(BabelAttributes.ELEMENTAL_RESISTANCE.get()).getBaseValue() : 0)) + 100));
                     ((Entity) player instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
-                    if ((Entity) this instanceof LivingEntity _entity)
-                        _entity.setHealth((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+                    this.setHealth(this.getMaxHealth());
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.HOSTILE, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SMITHING_TABLE_USE, SoundSource.HOSTILE, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.HOSTILE, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.SMITHING_TABLE_USE, SoundSource.HOSTILE, 1, 1, false);
                         }
                     }
                     ths = InteractionResult.SUCCESS;
@@ -422,36 +390,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 setYHeadRot(getYRot());
                 yRotO = getYRot();
                 xRotO = getXRot();
-                if ((Entity) this instanceof LivingEntity _entity) {
-                    _entity.yBodyRotO = _entity.getYRot();
-                    _entity.yHeadRotO = _entity.getYRot();
+                {
+                    this.yBodyRotO = this.getYRot();
+                    this.yHeadRotO = this.getYRot();
                 }
             }
-            variant = (Entity) this instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(DATA_VARIANT) : 0;
+            variant = this.getEntityData().get(DATA_VARIANT);
             if (variant == 1) {
-                if ((Entity) this instanceof OceanizedShulkerEntity animatable)
-                    animatable.setTexture("oceanized_shulker_white");
+                this.setTexture("oceanized_shulker_white");
             } else if (variant == 2) {
-                if ((Entity) this instanceof OceanizedShulkerEntity animatable)
-                    animatable.setTexture("oceanized_shulker_complex");
+                this.setTexture("oceanized_shulker_complex");
             } else if (variant == 3) {
-                if ((Entity) this instanceof OceanizedShulkerEntity animatable)
-                    animatable.setTexture("oceanized_shulker_bedrock");
+                this.setTexture("oceanized_shulker_bedrock");
             } else {
-                if ((Entity) this instanceof OceanizedShulkerEntity animatable)
-                    animatable.setTexture("oceanized_shulker");
+                this.setTexture("oceanized_shulker");
             }
-            curDIreName = (Entity) this instanceof OceanizedShulkerEntity _datEntS ? _datEntS.getEntityData().get(DATA_DIRECTION) : "";
+            curDIreName = this.getEntityData().get(DATA_DIRECTION);
             dire = Direction.byName(curDIreName);
-            peekTime = (Entity) this instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(DATA_PEEK_TIME) : 0;
-            shootDelay = (Entity) this instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(DATA_SHOOT_DELAY) : 0;
-            isAttached = !((Entity) this instanceof OceanizedShulkerEntity _datEntL11 && _datEntL11.getEntityData().get(DATA_WALKING));
+            peekTime = this.getEntityData().get(DATA_PEEK_TIME);
+            shootDelay = this.getEntityData().get(DATA_SHOOT_DELAY);
+            isAttached = !(this.getEntityData().get(DATA_WALKING));
             if (isAttached) {
                 if (!canShulkerStay(world, x, y, z, curDire)) {
                     dire = getShulkerDirection(world, x, y, z);
                     if (!(dire == null)) {
-                        if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetS)
-                            _datEntSetS.getEntityData().set(DATA_DIRECTION, dire.toString());
+                        this.getEntityData().set(DATA_DIRECTION, dire.toString());
                     } else {
 							double dx = 0;
 							double dy = 0;
@@ -468,17 +431,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 								if (!(tDIre == null)) {
 									if (world instanceof Level _level) {
 										if (!_level.isClientSide()) {
-											_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.teleport")), SoundSource.HOSTILE, 1, 1);
+											_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SHULKER_TELEPORT, SoundSource.HOSTILE, 1, 1);
 										} else {
-											_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.teleport")), SoundSource.HOSTILE, 1, 1, false);
+											_level.playLocalSound(x, y, z, SoundEvents.SHULKER_TELEPORT, SoundSource.HOSTILE, 1, 1, false);
 										}
 									}
 									Entity _ent = this;
 									_ent.teleportTo((x + dx), (y + dy), (z + dz));
 									if (_ent instanceof ServerPlayer _serverPlayer)
 										_serverPlayer.connection.teleport((x + dx), (y + dy), (z + dz), _ent.getYRot(), _ent.getXRot());
-									if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetS)
-										_datEntSetS.getEntityData().set(DATA_DIRECTION, tDIre.toString());
+									this.getEntityData().set(DATA_DIRECTION, tDIre.toString());
 									break;
 								}
 							}
@@ -488,92 +450,72 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (!world.isClientSide()) {
                     if (peekTime <= 0) {
                         if (Math.random() < 0.01) {
-                            if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_PEEK_TIME, Mth.nextInt(RandomSource.create(), 60, 160));
+                            this.getEntityData().set(DATA_PEEK_TIME, Mth.nextInt(RandomSource.create(), 60, 160));
                             if (Math.random() < 0.5) {
-                                if (this instanceof OceanizedShulkerEntity) {
-                                    ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.open1");
-                                }
+                                this.setAnimation("animation.oceanized_shulker.open1");
                             } else {
-                                if (this instanceof OceanizedShulkerEntity) {
-                                    ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.open2");
-                                }
+                                this.setAnimation("animation.oceanized_shulker.open2");
                             }
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.open")), SoundSource.HOSTILE, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SHULKER_OPEN, SoundSource.HOSTILE, 1, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.open")), SoundSource.HOSTILE, 1, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.SHULKER_OPEN, SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
                         }
                     } else {
                         if (peekTime <= 1) {
                             if (Math.random() < 0.5) {
-                                if (this instanceof OceanizedShulkerEntity) {
-                                    ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.close1");
-                                }
+                                this.setAnimation("animation.oceanized_shulker.close1");
                             } else {
-                                if (this instanceof OceanizedShulkerEntity) {
-                                    ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.close2");
-                                }
+                                this.setAnimation("animation.oceanized_shulker.close2");
                             }
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.close")), SoundSource.HOSTILE, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SHULKER_CLOSE, SoundSource.HOSTILE, 1, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.close")), SoundSource.HOSTILE, 1, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.SHULKER_CLOSE, SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
                         }
                     }
                 }
             } else {
-                if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetS)
-                    _datEntSetS.getEntityData().set(DATA_DIRECTION, "up");
+                this.getEntityData().set(DATA_DIRECTION, "up");
             }
             if (peekTime <= 0) {
                 if (variant == 2) {
-                    LivingEntity _entity = (LivingEntity) this;
+                    LivingEntity _entity = this;
                     if (!_entity.level().isClientSide())
                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SHULKER_BUFF.get(), 5, 2, false, false));
                 } else if (variant == 3) {
-                    LivingEntity _entity = (LivingEntity) this;
+                    LivingEntity _entity = this;
                     if (!_entity.level().isClientSide())
                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SHULKER_BUFF.get(), 5, 9, false, false));
                 } else {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SHULKER_BUFF.get(), 5, 0, false, false));
+                    if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SHULKER_BUFF.get(), 5, 0, false, false));
                 }
             } else {
-                if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_PEEK_TIME, (int) (peekTime - 1));
-                LivingEntity _entity = (LivingEntity) this;
+                this.getEntityData().set(DATA_PEEK_TIME, (int) (peekTime - 1));
+                LivingEntity _entity = this;
                 _entity.removeEffect(CaerulaArborModMobEffects.SHULKER_BUFF.get());
             }
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            enemy = this.getTarget();
             if (shootDelay <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 24) {
-                        if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SHOOT_DELAY, Mth.nextInt(RandomSource.create(), 40, 60));
-                        if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_PEEK_TIME, 20);
+                        this.getEntityData().set(DATA_SHOOT_DELAY, Mth.nextInt(RandomSource.create(), 40, 60));
+                        this.getEntityData().set(DATA_PEEK_TIME, 20);
                         if (isAttached) {
                             if (Math.random() < 0.5) {
-                                if (this instanceof OceanizedShulkerEntity) {
-                                    ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.attack1");
-                                }
+                                this.setAnimation("animation.oceanized_shulker.attack1");
                             } else {
-                                if (this instanceof OceanizedShulkerEntity) {
-                                    ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.attack2");
-                                }
+                                this.setAnimation("animation.oceanized_shulker.attack2");
                             }
                         } else {
-                            if (this instanceof OceanizedShulkerEntity) {
-                                ((OceanizedShulkerEntity) this).setAnimation("animation.oceanized_shulker.attack_withfeet");
-                            }
-                            LivingEntity _entity = (LivingEntity) this;
+                            this.setAnimation("animation.oceanized_shulker.attack_withfeet");
+                            LivingEntity _entity = this;
                             if (!_entity.level().isClientSide())
                                 _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20, 9, false, false));
                         }
@@ -584,8 +526,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
             } else {
-                if ((Entity) this instanceof OceanizedShulkerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SHOOT_DELAY, (int) (shootDelay - 1));
+                this.getEntityData().set(DATA_SHOOT_DELAY, (int) (shootDelay - 1));
             }
         }
         this.refreshDimensions();
@@ -610,7 +551,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.oceanized_shulker.die"));
 		}
@@ -634,7 +575,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -662,7 +603,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double z = this.getZ();
             double v = 0;
             if (world.getLevelData().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT)) {
-                v = (Entity) this instanceof OceanizedShulkerEntity _datEntI ? _datEntI.getEntityData().get(DATA_VARIANT) : 0;
+                v = this.getEntityData().get(DATA_VARIANT);
                 if (v == 2) {
                     if (world instanceof ServerLevel _level) {
                         ItemEntity entityToSpawn = new ItemEntity(_level, x, y, z, new ItemStack(CaerulaArborModItems.COMPLEX_CHITIN.get()));
@@ -741,9 +682,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		}
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
-				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.shoot")), SoundSource.HOSTILE, 1, 1);
+				_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE, 1, 1);
 			} else {
-				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.shulker.shoot")), SoundSource.HOSTILE, 1, 1, false);
+				_level.playLocalSound(x, y, z, SoundEvents.SHULKER_SHOOT, SoundSource.HOSTILE, 1, 1, false);
 			}
 		}
 	}

@@ -28,7 +28,7 @@ public class PenalBatallionCrossbowmanModel extends GeoModel<PenalBatallionCross
 	}
 
 	@Override
-	public void setCustomAnimations(PenalBatallionCrossbowmanEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(PenalBatallionCrossbowmanEntity animatable, long instanceId, AnimationState<PenalBatallionCrossbowmanEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.entity.projectile.FishShootEntity;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -83,7 +84,6 @@ public class ChieslerPetEntity extends TamableAnimal implements RangedAttackMob,
 	public static final EntityDataAccessor<Boolean> DATA_SITTING = SynchedEntityData.defineId(ChieslerPetEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -226,7 +226,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -326,18 +326,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.turtle.hurt_baby"));
+		return SoundEvents.TURTLE_HURT_BABY;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.turtle.death"));
+		return SoundEvents.TURTLE_DEATH;
 	}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if ((Entity) this instanceof ChieslerPetEntity _datEntSetL)
-            _datEntSetL.getEntityData().set(DATA_SITTING, false);
+                    this.getEntityData().set(DATA_SITTING, false);
         if (source.is(DamageTypes.CACTUS))
 			return false;
 		if (source.is(DamageTypes.DROWN))
@@ -404,26 +403,24 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
-        if ((entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+        if (this.getOwner() == sourceentity) {
             if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
                     && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
-                if (entity instanceof ChieslerPetEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_SITTING, (!(entity instanceof ChieslerPetEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_SITTING))));
+                this.getEntityData().set(DATA_SITTING, (!(this.getEntityData().get(DATA_SITTING))));
                 return InteractionResult.SUCCESS;
             } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem().isEdible()) {
-LivingEntity _livEnt = (LivingEntity) entity;
+LivingEntity _livEnt = this;
 if (_livEnt.getHealth() < _livEnt.getMaxHealth()) {
-LivingEntity _entity = (LivingEntity) entity;
+LivingEntity _entity = this;
 _entity.setHealth(_entity.getMaxHealth());
 if ((LevelAccessor) world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.FOX_EAT, SoundSource.PLAYERS, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.FOX_EAT, SoundSource.PLAYERS, 1, 1, false);
                         }
                     }
                     if ((LevelAccessor) world instanceof ServerLevel _level)
@@ -441,12 +438,12 @@ if ((LevelAccessor) world instanceof Level _level) {
 		super.baseTick();
         Entity owner = null;
         Entity enemy = null;
-        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-        if ((Entity) this instanceof ChieslerPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SITTING)) {
-            if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                if (!_datEntL2.level().isClientSide())
-                    _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+        owner = this.getOwner();
+        enemy = this.getTarget();
+        if (this.getEntityData().get(DATA_SITTING)) {
+            if (!this.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
             }
             setShiftKeyDown(true);
             RemoveTargetProcedure.execute(this);
@@ -457,7 +454,7 @@ if ((LevelAccessor) world instanceof Level _level) {
             RemoveTargetProcedure.execute(this);
         }
         if (!(enemy == null) && enemy.isAlive()) {
-            LivingEntity _entity = (LivingEntity) this;
+            LivingEntity _entity = this;
             if (!_entity.level().isClientSide())
                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 10, 9, false, false));
         }
@@ -508,7 +505,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -526,10 +523,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -546,7 +540,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -566,7 +560,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(ChieslerPetEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

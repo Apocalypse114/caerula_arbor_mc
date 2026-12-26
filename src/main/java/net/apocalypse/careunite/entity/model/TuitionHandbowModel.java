@@ -28,7 +28,7 @@ public class TuitionHandbowModel extends GeoModel<TuitionHandbowEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(TuitionHandbowEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(TuitionHandbowEntity animatable, long instanceId, AnimationState<TuitionHandbowEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("axis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

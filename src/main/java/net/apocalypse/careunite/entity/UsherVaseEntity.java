@@ -60,7 +60,6 @@ public class UsherVaseEntity extends AlchemyCreation implements RangedAttackMob,
 	public static final EntityDataAccessor<Integer> DATA_TARGET_ID = SynchedEntityData.defineId(UsherVaseEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -150,7 +149,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -282,24 +281,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             Entity enemy = null;
             double sklp = 0;
             if (isAlive()) {
-                sklp = (Entity) this instanceof UsherVaseEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILLP) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                sklp = this.getEntityData().get(DATA_SKILLP);
+                enemy = this.getTarget();
                 if (sklp > -420) {
                     if (sklp > 0) {
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
                         if (!world.isClientSide()) {
                             if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 16) {
-                                if ((Entity) this instanceof UsherVaseEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_TARGET_ID, enemy.getId());
+                                                                    this.getEntityData().set(DATA_TARGET_ID, enemy.getId());
                                 if (sklp % 20 == 10) {
                                     if (!_entity.level().isClientSide())
                                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 30, 0, false, false));
                                     if (!_entity.level().isClientSide())
                                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 5, 4, false, false));
                                     enemy.invulnerableTime = 0;
-                                    LivingEntity _livingEntity12 = (LivingEntity) this;
+                                    LivingEntity _livingEntity12 = this;
                                     enemy.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this),
                                             (float) ((_livingEntity12.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity12.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
                                                     * 0.5));
@@ -309,12 +307,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             }
                         }
                     }
-                    if ((Entity) this instanceof UsherVaseEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
+                                            this.getEntityData().set(DATA_SKILLP, (int) (sklp - 1));
                 } else {
                     if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 12) {
-                        if ((Entity) this instanceof UsherVaseEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILLP, 200);
+                                                    this.getEntityData().set(DATA_SKILLP, 200);
                     }
                 }
             }
@@ -357,7 +353,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.inSkill()) return event.setAndContinue(RawAnimation.begin().thenLoop("skill"));
 			if (this.isStunned()) return event.setAndContinue(RawAnimation.begin().thenLoop("as_item"));
@@ -370,10 +366,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -391,7 +384,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

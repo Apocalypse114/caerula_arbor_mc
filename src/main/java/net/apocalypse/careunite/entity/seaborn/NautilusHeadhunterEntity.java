@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -58,7 +60,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
-public class NautilusHeadhunterEntity extends Animal implements IMCRSyncable {
+public class NautilusHeadhunterEntity extends Animal implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(NautilusHeadhunterEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(NautilusHeadhunterEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(NautilusHeadhunterEntity.class, EntityDataSerializers.STRING);
@@ -66,7 +68,6 @@ public class NautilusHeadhunterEntity extends Animal implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_BONUS = SynchedEntityData.defineId(NautilusHeadhunterEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -158,14 +159,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 		});
 		this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Drowned.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Evoker.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Drowned.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Evoker.class, true, false));
 		this.goalSelector.addGoal(11, new RandomSwimmingGoal(this, 1, 40));
 		this.goalSelector.addGoal(12, new RandomLookAroundGoal(this));
 	}
@@ -182,22 +183,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.turtle.ambient_land"));
+		return SoundEvents.TURTLE_AMBIENT_LAND;
 	}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.turtle.swim")), 0.15f, 1);
+		this.playSound(SoundEvents.TURTLE_SWIM, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.turtle.hurt_baby"));
+		return SoundEvents.TURTLE_HURT_BABY;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.turtle.death_baby"));
+		return SoundEvents.TURTLE_DEATH_BABY;
 	}
 
 	@Override
@@ -231,13 +232,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
 		super.awardKillScore(entity, score, damageSource);
         double bonus = 0;
-        bonus = (Entity) this instanceof NautilusHeadhunterEntity _datEntI ? _datEntI.getEntityData().get(DATA_BONUS) : 0;
+        bonus = this.getEntityData().get(DATA_BONUS);
         if (bonus < 10) {
-            if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE))
-                _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE)
-                        .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) + 1));
-            if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_BONUS, (int) (bonus + 1));
+            if (this.getAttribute(Attributes.ATTACK_DAMAGE) != null)
+                this.getAttribute(Attributes.ATTACK_DAMAGE)
+                        .setBaseValue(((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getBaseValue() : 0) + 1));
+            this.getEntityData().set(DATA_BONUS, (int) (bonus + 1));
         }
     }
 
@@ -253,19 +253,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity enemy = null;
         Entity vehicle = null;
         if (isAlive()) {
-            dryTick = (Entity) this instanceof NautilusHeadhunterEntity _datEntI ? _datEntI.getEntityData().get(DATA_DRY_TICK) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            dryTick = this.getEntityData().get(DATA_DRY_TICK);
+            enemy = this.getTarget();
             isMounting = isPassenger();
             if (isInWaterRainOrBubble() || isMounting) {
-                if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DRY_TICK, 0);
+                this.getEntityData().set(DATA_DRY_TICK, 0);
             } else {
-                if ((Entity) this instanceof NautilusHeadhunterEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DRY_TICK, (int) (dryTick + 1));
+                this.getEntityData().set(DATA_DRY_TICK, (int) (dryTick + 1));
             }
             if (tickCount % 20 == 5) {
                 if (dryTick > 300) {
-                    LivingEntity _livEnt = (LivingEntity) this;
+                    LivingEntity _livEnt = this;
                     hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)), (float) (_livEnt.getMaxHealth() * 0.05));
                 }
                 if (isMounting) {
@@ -274,14 +272,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         if (!world.isClientSide()) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.HOSTILE, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.DOLPHIN_EAT, SoundSource.HOSTILE, 1, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.dolphin.eat")), SoundSource.HOSTILE, 1, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.DOLPHIN_EAT, SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
                         }
                         vehicle.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.IN_WALL), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                         DeductPlayerSanityProcedure.execute(vehicle, 2.5);
                     }
                 } else {
@@ -290,9 +288,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             if (!world.isClientSide()) {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.strider.saddle")), SoundSource.HOSTILE, 1, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.STRIDER_SADDLE, SoundSource.HOSTILE, 1, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.strider.saddle")), SoundSource.HOSTILE, 1, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.STRIDER_SADDLE, SoundSource.HOSTILE, 1, 1, false);
                                     }
                                 }
                             }
@@ -364,7 +362,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -384,7 +382,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -404,7 +402,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(NautilusHeadhunterEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

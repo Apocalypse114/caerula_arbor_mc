@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.AlchemyCreation;
@@ -66,7 +67,6 @@ public class ShakingBellEntity extends AlchemyCreation implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_ATTACK_DURATION = SynchedEntityData.defineId(ShakingBellEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -181,20 +181,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double z = this.getZ();
         if (pEntity != null) {
             double atkp = 0;
-            if (((Entity) this instanceof ShakingBellEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_DURATION) : 0) <= 0) {
-                if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_ATTACK_DURATION, 17);
-                atkp = (Entity) this instanceof ShakingBellEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_P) : 0;
+            if (this.getEntityData().get(DATA_ATTACK_DURATION) <= 0) {
+                                    this.getEntityData().set(DATA_ATTACK_DURATION, 17);
+                atkp = this.getEntityData().get(DATA_ATTACK_P);
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.bell.resonate")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.BELL_RESONATE, SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.bell.resonate")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                        _level.playLocalSound(x, y, z, SoundEvents.BELL_RESONATE, SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                     }
                 }
                 if (atkp <= 0) {
-                    if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_ATTACK_P, 3);
+                                            this.getEntityData().set(DATA_ATTACK_P, 3);
                     CaerulaArborMod.queueServerWork(4, () -> {
                         if (isAlive()) {
                             bellRangedRIng(world, getX(), getY(), getZ(), this, 2);
@@ -211,12 +209,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     });
                 } else {
-                    if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_ATTACK_P, (int) (atkp - 1));
+                                            this.getEntityData().set(DATA_ATTACK_P, (int) (atkp - 1));
                     CaerulaArborMod.queueServerWork(10, () -> {
                         if (isAlive() && pEntity.distanceTo(this) <= 2.5) {
                             pEntity.invulnerableTime = 0;
-                            LivingEntity _livingEntity25 = (LivingEntity) this;
+                            LivingEntity _livingEntity25 = this;
                             pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this),
                                     (float) (_livingEntity25.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity25.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                         }
@@ -250,10 +247,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         double atkp = 0;
-        atkp = (Entity) this instanceof ShakingBellEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_DURATION) : 0;
+        atkp = this.getEntityData().get(DATA_ATTACK_DURATION);
         if (atkp > 0) {
-            if ((Entity) this instanceof ShakingBellEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_ATTACK_DURATION, (int) (atkp - 1));
+                            this.getEntityData().set(DATA_ATTACK_DURATION, (int) (atkp - 1));
         }
         this.refreshDimensions();
 	}
@@ -282,7 +278,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isStunned()) return event.setAndContinue(RawAnimation.begin().thenLoop("is_item"));
 			if (entityData.get(DATA_ATTACK_DURATION) <= 0 || entityData.get(DATA_ATTACK_P) != 3) return event.setAndContinue(RawAnimation.begin().thenLoop("idle"));
@@ -290,10 +286,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -313,7 +306,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -333,7 +326,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 2) {
+		if (this.deathTime >= 2) {
 			this.setBlockorDrop(Blocks.BELL, Blocks.BELL);
 			this.remove(ShakingBellEntity.RemovalReason.KILLED);
 			this.dropExperience();

@@ -70,7 +70,6 @@ public class XantisEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_TAP_TICK = SynchedEntityData.defineId(XantisEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -243,29 +242,24 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
         double tapTick = 0;
         boolean isNiubi = false;
-        tapTick = entity instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(DATA_TAP_TICK) : 0;
+        tapTick = this.getEntityData().get(DATA_TAP_TICK);
         if ((Entity) sourceentity instanceof LivingEntity _entity && _entity.isHolding(CaerulaArborModItems.BANNED_ITEM.get())) {
-            isNiubi = entity instanceof XantisEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_NIUBI);
+            isNiubi = this.getEntityData().get(DATA_NIUBI);
             if (isNiubi) {
-                if (entity instanceof XantisEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_NIUBI, false);
+                this.getEntityData().set(DATA_NIUBI, false);
                 if ((LevelAccessor) world instanceof ServerLevel _level)
                     _level.sendParticles(ParticleTypes.LARGE_SMOKE, x, (y + 0.5), z, 32, 0.5, 0.5, 0.5, 0.1);
                 return InteractionResult.SUCCESS;
             }
         }
         if (tapTick <= 0) {
-            if (entity instanceof XantisEntity) {
-                ((XantisEntity) entity).setAnimation("animation.xantis.tap");
-            }
-            if (entity instanceof XantisEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_TAP_TICK, 9);
+            this.setAnimation("animation.xantis.tap");
+            this.getEntityData().set(DATA_TAP_TICK, 9);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -284,14 +278,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (entityiterator instanceof XantisEntity) {
                     continue;
                 }
-                if (entityiterator instanceof Mob _entity && (Entity) this instanceof LivingEntity _ent)
-                    _entity.setTarget(_ent);
+                if (entityiterator instanceof Mob _entity)
+                    _entity.setTarget(this);
             }
         }
-        tapTick = (Entity) this instanceof XantisEntity _datEntI ? _datEntI.getEntityData().get(DATA_TAP_TICK) : 0;
+        tapTick = this.getEntityData().get(DATA_TAP_TICK);
         if (tapTick > 0) {
-            if ((Entity) this instanceof XantisEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_TAP_TICK, (int) (tapTick - 1));
+                            this.getEntityData().set(DATA_TAP_TICK, (int) (tapTick - 1));
         }
         AttributeInstance MAX_H = this.getAttribute(Attributes.MAX_HEALTH);
         if (MAX_H != null && MAX_H.getValue() != 10){
@@ -361,7 +354,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -376,10 +369,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -396,7 +386,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

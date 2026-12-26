@@ -92,7 +92,6 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_Charge = SynchedEntityData.defineId(OpForFinEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 	private final ServerBossEvent bossInfo = new ServerBossEvent(this.getDisplayName(), ServerBossEvent.BossBarColor.BLUE, ServerBossEvent.BossBarOverlay.NOTCHED_6);
@@ -370,8 +369,7 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 		ItemStack itemstack = sourceentity.getItemInHand(hand);
 		InteractionResult retval = InteractionResult.sidedSuccess(this.level().isClientSide());
 		super.mobInteract(sourceentity, hand);
-		Entity entity = this;
-		return setApocata(entity, sourceentity);
+		return setApocata(this, sourceentity);
 	}
 
 	@Override
@@ -518,7 +516,7 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -534,7 +532,7 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		double d1 = this.getX() - this.xOld;
 		double d0 = this.getZ() - this.zOld;
 		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
@@ -555,7 +553,7 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		return event.setAndContinue(RawAnimation.begin().thenLoop("shield"));
 	}
 	
@@ -572,7 +570,7 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 		}
 		if (this.level() instanceof ServerLevel){
 			ServerLevel sss = (ServerLevel) this.level();
-			if (this.deathTime == 9){
+			if (this.deathTime >= 9){
 				if (prevWeather <= 0) sss.setWeatherParameters(getDuration(sss, ServerLevel.RAIN_DELAY), 0, false, false);
 				else if (prevWeather == 1) sss.setWeatherParameters(0, getDuration(sss, ServerLevel.RAIN_DURATION), true, false);
 				else sss.setWeatherParameters(0, getDuration(sss, ServerLevel.THUNDER_DURATION), true, true);
@@ -643,10 +641,10 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 					if (!world.isClientSide()) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
-								_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, (float) 1.5,
+								_level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.RUNVOLUTION_RELEASE.get(), SoundSource.HOSTILE, (float) 1.5,
 										(float) Mth.nextDouble(RandomSource.create(), 1, 1.3));
 							} else {
-								_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 1, 1.3),
+								_level.playLocalSound(x, y, z, CaerulaArborModSounds.RUNVOLUTION_RELEASE.get(), SoundSource.HOSTILE, (float) 1.5, (float) Mth.nextDouble(RandomSource.create(), 1, 1.3),
 										false);
 							}
 						}
@@ -697,7 +695,7 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 				entity.setDeltaMovement(new Vec3(0, 0, 0));
 			}
 		} else {
-			if (entity.deathTime  == 9) {
+			if (entity.deathTime >= 9) {
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
 						_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.HOSTILE, (float) 1.6,
@@ -707,8 +705,8 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 					}
 				}
 			}
-			if (entity.deathTime == 20 || entity.deathTime == 25 || entity.deathTime == 30
-					|| entity.deathTime == 35) {
+			if (entity.deathTime >= 20 || entity.deathTime >= 25 || entity.deathTime >= 30
+					|| entity.deathTime >= 35) {
 				dropLoot(world, x, y, z);
 				if (world instanceof ServerLevel _level)
 					_level.sendParticles(ParticleTypes.EXPLOSION, x, y, z, 3, 0.75, 0.75, 0.75, 0);
@@ -880,10 +878,10 @@ public class OpForFinEntity extends Monster implements IMCRSyncable {
 			previousLinked = entity;
 			if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
-					_level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_attack")), SoundSource.HOSTILE, (float) 1.2,
+					_level.playSound(null, BlockPos.containing(entity.getX(), entity.getY(), entity.getZ()), CaerulaArborModSounds.RUNVOLUTION_ATTACK.get(), SoundSource.HOSTILE, (float) 1.2,
 							(float) Mth.nextDouble(RandomSource.create(), 0.9, 1.15));
 				} else {
-					_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_attack")), SoundSource.HOSTILE, (float) 1.2,
+					_level.playLocalSound((entity.getX()), (entity.getY()), (entity.getZ()), CaerulaArborModSounds.RUNVOLUTION_ATTACK.get(), SoundSource.HOSTILE, (float) 1.2,
 							(float) Mth.nextDouble(RandomSource.create(), 0.9, 1.15), false);
 				}
 			}

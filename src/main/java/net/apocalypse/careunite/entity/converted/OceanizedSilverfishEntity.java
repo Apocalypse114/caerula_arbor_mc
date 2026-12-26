@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
@@ -47,7 +49,12 @@ import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class OceanizedSilverfishEntity extends Monster implements IMCRSyncable {
+public class OceanizedSilverfishEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedSilverfishEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedSilverfishEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedSilverfishEntity.class, EntityDataSerializers.STRING);
@@ -55,7 +62,6 @@ public class OceanizedSilverfishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_DIVING = SynchedEntityData.defineId(OceanizedSilverfishEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -105,12 +111,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 		});
 		this.targetSelector.addGoal(3, new RunFishEntity.AttackPlayerGoal(this));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Evoker.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Evoker.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
 		this.goalSelector.addGoal(10, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(11, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(12, new FloatGoal(this));
@@ -123,22 +129,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.silverfish.ambient"));
+		return SoundEvents.SILVERFISH_AMBIENT;
 	}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.silverfish.step")), 0.15f, 1);
+		this.playSound(SoundEvents.SILVERFISH_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.silverfish.hurt"));
+		return SoundEvents.SILVERFISH_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.silverfish.death"));
+		return SoundEvents.SILVERFISH_DEATH;
 	}
 
 	@Override
@@ -212,21 +218,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double z = this.getZ();
         double ddtt = 0;
         double ding = 0;
-        ddtt = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVE_TICK) : 0;
-        ding = (Entity) this instanceof OceanizedSilverfishEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIVING) : 0;
+        ddtt = this.getEntityData().get(DATA_DIVE_TICK);
+        ding = this.getEntityData().get(DATA_DIVING);
         if (ddtt <= 0 && ding < 0) {
             if ((world.getBlockState(BlockPos.containing(x, y - 1, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get() || (world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
-                if (this instanceof OceanizedSilverfishEntity) {
-                    ((OceanizedSilverfishEntity) this).setAnimation("animation.oceanized_silverfish.dive");
-                }
-                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DIVING, 17);
-                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DIVE_TICK, 200);
+                this.setAnimation("animation.oceanized_silverfish.dive");
+                this.getEntityData().set(DATA_DIVING, 17);
+                this.getEntityData().set(DATA_DIVE_TICK, 200);
             }
         } else {
-            if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_DIVE_TICK, (int) (ddtt - 1));
+            this.getEntityData().set(DATA_DIVE_TICK, (int) (ddtt - 1));
         }
         if (ding == 0) {
             if ((world.getBlockState(BlockPos.containing(x, y, z))).getBlock() == CaerulaArborModBlocks.TRAIL_STONE.get()) {
@@ -240,14 +241,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (!level().isClientSide())
                     discard();
             } else {
-                if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DIVING, -1);
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
+                this.getEntityData().set(DATA_DIVING, -1);
+                if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 40, 0, false, false));
             }
         } else if (ding > 0) {
-            if ((Entity) this instanceof OceanizedSilverfishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_DIVING, (int) (ding - 1));
+            this.getEntityData().set(DATA_DIVING, (int) (ding - 1));
         }
         this.refreshDimensions();
 	}
@@ -270,7 +268,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.oceanized_silverfish.idle"));
 		}
@@ -279,7 +277,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -299,7 +297,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedSilverfishEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

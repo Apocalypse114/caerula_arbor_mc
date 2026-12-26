@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.projectile;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.core.EnemyTargets;
 import net.apocalypse.careunite.init.CaerulaArborModMobEffects;
@@ -105,15 +106,12 @@ public class AnchorFlyEntity extends AbstractArrow implements ItemSupplier {
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, x, y, z, 72, 3, 3, 3, 0.5);
 final Vec3 _center = new Vec3(x, y, z);
-List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-for (Entity entityiterator : _entfound) {
+List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+for (LivingEntity entityiterator : _entfound) {
 if (entityiterator == sourceentity) {
 continue;
 }
-if ((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
-continue;
-}
-if (!(entityiterator instanceof LivingEntity)) {
+if ((entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null) == sourceentity) {
 continue;
 }
 if (entityiterator instanceof Player) {
@@ -123,8 +121,8 @@ if (new Vec3((entityiterator.getX()), (entityiterator.getY()), (entityiterator.g
 entityiterator.hurt(
 new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:anchor_smash"))), sourceentity),
 (float) ((sourceentity instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
-if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
-_entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 120, 0, false, false));
+if (!entityiterator.level().isClientSide())
+entityiterator.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 120, 0, false, false));
 }
 }
 Entity _ent = sourceentity;
@@ -139,9 +137,9 @@ if (sourceentity instanceof LivingEntity _entity)
                 _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_skill")), SoundSource.PLAYERS, 3, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.ANCHOR_SKILL.get(), SoundSource.PLAYERS, 3, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_skill")), SoundSource.PLAYERS, 3, 1, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.ANCHOR_SKILL.get(), SoundSource.PLAYERS, 3, 1, false);
                 }
             }
             if (!level().isClientSide())
@@ -173,7 +171,7 @@ if (sourceentity instanceof LivingEntity _entity)
             if (entityiterator == entity) {
                 continue;
             }
-            if ((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == entity) {
+            if ((entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null) == entity) {
                 continue;
             }
             if (!(entityiterator instanceof Mob entity1)) {
@@ -197,9 +195,9 @@ if (sourceentity instanceof LivingEntity _entity)
             _entity.removeEffect(MobEffects.DIG_SLOWDOWN);
         if (world instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_skill")), SoundSource.PLAYERS, 3, 1);
+                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.ANCHOR_SKILL.get(), SoundSource.PLAYERS, 3, 1);
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_skill")), SoundSource.PLAYERS, 3, 1, false);
+                _level.playLocalSound(x, y, z, CaerulaArborModSounds.ANCHOR_SKILL.get(), SoundSource.PLAYERS, 3, 1, false);
             }
         }
     }
@@ -228,7 +226,7 @@ if (sourceentity instanceof LivingEntity _entity)
                     if (entityiterator == entity) {
                         continue;
                     }
-                    if ((entityiterator instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == entity) {
+                    if ((entityiterator instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null) == entity) {
                         continue;
                     }
                     if (!(entityiterator instanceof Mob entity1)) {
@@ -251,9 +249,9 @@ if (sourceentity instanceof LivingEntity _entity)
                     discard();
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_skill")), SoundSource.PLAYERS, (float) 2.5, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.ANCHOR_SKILL.get(), SoundSource.PLAYERS, (float) 2.5, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_skill")), SoundSource.PLAYERS, (float) 2.5, 1, false);
+                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.ANCHOR_SKILL.get(), SoundSource.PLAYERS, (float) 2.5, 1, false);
                     }
                 }
             }
@@ -278,7 +276,7 @@ if (sourceentity instanceof LivingEntity _entity)
 		entityarrow.setBaseDamage(damage);
 		entityarrow.setKnockback(knockback);
 		world.addFreshEntity(entityarrow);
-		world.playSound(null, entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_throw")), SoundSource.PLAYERS, 1, 1f / (random.nextFloat() * 0.5f + 1) + (power / 2));
+		world.playSound(null, entity.getX(), entity.getY(), entity.getZ(), CaerulaArborModSounds.ANCHOR_THROW.get(), SoundSource.PLAYERS, 1, 1f / (random.nextFloat() * 0.5f + 1) + (power / 2));
 		return entityarrow;
 	}
 
@@ -293,7 +291,7 @@ if (sourceentity instanceof LivingEntity _entity)
 		entityarrow.setKnockback(0);
 		entityarrow.setCritArrow(false);
 		entity.level().addFreshEntity(entityarrow);
-		entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:anchor_throw")), SoundSource.PLAYERS, 1,
+		entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), CaerulaArborModSounds.ANCHOR_THROW.get(), SoundSource.PLAYERS, 1,
 				1f / (RandomSource.create().nextFloat() * 0.5f + 1));
 		return entityarrow;
 	}

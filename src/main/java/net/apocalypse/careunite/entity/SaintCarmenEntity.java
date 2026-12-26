@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -67,7 +69,6 @@ public class SaintCarmenEntity extends Animal implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_reloadP = SynchedEntityData.defineId(SaintCarmenEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -147,7 +148,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 		});
 		this.targetSelector.addGoal(2, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
@@ -205,12 +206,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
@@ -263,34 +264,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             if (tickCount % 40 == 20) {
                 IreneBurnBrandAroundProcedure.execute(world, x, y, z);
             }
-            sklp1 = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP1) : 0;
-            sklp2 = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillP2) : 0;
-            shootCooldown = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_shootP) : 0;
-            bullet = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_bullet) : 0;
-            reloadP = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_reloadP) : 0;
-            dura = (Entity) this instanceof SaintCarmenEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = this.getEntityData().get(DATA_skillP1);
+            sklp2 = this.getEntityData().get(DATA_skillP2);
+            shootCooldown = this.getEntityData().get(DATA_shootP);
+            bullet = this.getEntityData().get(DATA_bullet);
+            reloadP = this.getEntityData().get(DATA_reloadP);
+            dura = this.getEntityData().get(DATA_duration);
+            enemy = this.getTarget();
             if (dura > 0) {
-                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                                    this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             if (shootCooldown > 0) {
-                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_shootP, (int) (shootCooldown - 1));
+                                    this.getEntityData().set(DATA_shootP, (int) (shootCooldown - 1));
             }
             if (sklp1 > 0) {
-                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillP1, (int) (sklp1 - 1));
+                                    this.getEntityData().set(DATA_skillP1, (int) (sklp1 - 1));
             } else if (dura <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 24) {
-                        if (this instanceof SaintCarmenEntity) {
-                            ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.melee_skill");
-                        }
-                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillP1, 240);
-                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 33);
+                        this.setAnimation("animation.saint_carmen.melee_skill");
+                                                    this.getEntityData().set(DATA_skillP1, 240);
+                                                    this.getEntityData().set(DATA_duration, 33);
                         dura = 33;
                         CaerulaArborMod.queueServerWork(10, () -> {
                             if (isAlive()) {
@@ -299,7 +293,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 double yy = 0;
                                 double zz = 0;
                                 double dama = 0;
-                                enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                enemy1 = this.getTarget();
                                 if (enemy1 == null) {
                                     return;
                                 }
@@ -312,15 +306,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 xx = enemy1.getX();
                                 yy = enemy1.getY();
                                 zz = enemy1.getZ();
-                                LivingEntity _livingEntity7 = (LivingEntity) this;
+                                LivingEntity _livingEntity7 = this;
                                 dama = _livingEntity7.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity7.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
                                 Entity _ent = this;
                                 _ent.teleportTo((xx + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)), yy, (zz + Mth.nextDouble(RandomSource.create(), -0.5, 0.5)));
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, 3, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CARMEN_MELEE.get(), SoundSource.NEUTRAL, 3, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, 3, 1, false);
+                                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.CARMEN_MELEE.get(), SoundSource.NEUTRAL, 3, 1, false);
                                     }
                                 }
                                 enemy1.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), this),
@@ -337,20 +331,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             canShoot = bullet > 0 && shootCooldown <= 0;
             if (sklp2 > 0) {
-                if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillP2, (int) (sklp2 - 1));
+                                    this.getEntityData().set(DATA_skillP2, (int) (sklp2 - 1));
             } else if (dura <= 0 && canShoot) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 24) {
-                        if (this instanceof SaintCarmenEntity) {
-                            ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.gun_skill");
-                        }
-                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillP2, 480);
-                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 50);
-                        if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_shootP, 50);
+                        this.setAnimation("animation.saint_carmen.gun_skill");
+                                                    this.getEntityData().set(DATA_skillP2, 480);
+                                                    this.getEntityData().set(DATA_duration, 50);
+                                                    this.getEntityData().set(DATA_shootP, 50);
                         shootCooldown = 50;
                         dura = 50;
                         push((getLookAngle().x * (-1.5)), 0, (getLookAngle().z * (-1.5)));
@@ -377,15 +365,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (dura <= 0) {
                     if (!(enemy == null) && enemy.isAlive()) {
                         if (distanceTo(enemy) <= 6) {
-                            if (this instanceof SaintCarmenEntity) {
-                                ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.gun");
-                            }
-                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_duration, 20);
-                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_shootP, 80);
-                            if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_bullet, (int) (bullet - 1));
+                            this.setAnimation("animation.saint_carmen.gun");
+                                                            this.getEntityData().set(DATA_duration, 20);
+                                                            this.getEntityData().set(DATA_shootP, 80);
+                                                            this.getEntityData().set(DATA_bullet, (int) (bullet - 1));
                             shootCooldown = 80;
                             dura = 20;
                             lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (getY() + 1.8), (enemy.getZ())));
@@ -399,25 +382,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             } else {
                 if (reloadP > 0) {
-                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_reloadP, (int) (reloadP - 1));
+                                            this.getEntityData().set(DATA_reloadP, (int) (reloadP - 1));
                 } else if (dura <= 0) {
-                    if (this instanceof SaintCarmenEntity) {
-                        ((SaintCarmenEntity) this).setAnimation("animation.saint_carmen.reload");
-                    }
-                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_bullet, 3);
-                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, 20);
-                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_reloadP, 600);
-                    if ((Entity) this instanceof SaintCarmenEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_shootP, 20);
+                    this.setAnimation("animation.saint_carmen.reload");
+                                            this.getEntityData().set(DATA_bullet, 3);
+                                            this.getEntityData().set(DATA_duration, 20);
+                                            this.getEntityData().set(DATA_reloadP, 600);
+                                            this.getEntityData().set(DATA_shootP, 20);
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_reload")), SoundSource.NEUTRAL, 2, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.IRENE_RELOAD.get(), SoundSource.NEUTRAL, 2, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:irene_reload")), SoundSource.NEUTRAL, 2, 1, false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.IRENE_RELOAD.get(), SoundSource.NEUTRAL, 2, 1, false);
                         }
                     }
                 }
@@ -443,14 +419,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     if (distanceTo(pEntity) <= 3) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, (float) 2.33,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CARMEN_MELEE.get(), SoundSource.NEUTRAL, (float) 2.33,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_melee")), SoundSource.NEUTRAL, (float) 2.33, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.CARMEN_MELEE.get(), SoundSource.NEUTRAL, (float) 2.33, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
                         pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:generic_warrior_attack"))), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                     }
                 }
             });
@@ -495,7 +471,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -513,10 +489,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -533,7 +506,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -553,7 +526,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(SaintCarmenEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}
@@ -598,9 +571,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		Entity enemy = null;
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
-				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_big_shoot")), SoundSource.NEUTRAL, 3, 1);
+				_level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CARMEN_BIG_SHOOT.get(), SoundSource.NEUTRAL, 3, 1);
 			} else {
-				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_big_shoot")), SoundSource.NEUTRAL, 3, 1, false);
+				_level.playLocalSound(x, y, z, CaerulaArborModSounds.CARMEN_BIG_SHOOT.get(), SoundSource.NEUTRAL, 3, 1, false);
 			}
 		}
 		dama = entity instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
@@ -661,9 +634,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				(float) (dama * rate));
 		if (world instanceof Level _level) {
 			if (!_level.isClientSide()) {
-				_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_shoot")), SoundSource.NEUTRAL, 3, 1);
+				_level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CARMEN_SHOOT.get(), SoundSource.NEUTRAL, 3, 1);
 			} else {
-				_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carmen_shoot")), SoundSource.NEUTRAL, 3, 1, false);
+				_level.playLocalSound(x, y, z, CaerulaArborModSounds.CARMEN_SHOOT.get(), SoundSource.NEUTRAL, 3, 1, false);
 			}
 		}
 		if (world instanceof ServerLevel _level)

@@ -29,7 +29,7 @@ public class SliderBallModel extends GeoModel<SliderBallEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(SliderBallEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(SliderBallEntity animatable, long instanceId, AnimationState<SliderBallEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("stem");
 		if (head != null) {
 			Vec3 v = animatable.getDeltaMovement();

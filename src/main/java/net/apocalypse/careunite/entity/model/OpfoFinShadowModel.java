@@ -31,7 +31,7 @@ public class OpfoFinShadowModel extends GeoModel<OpfoFinShadowEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(OpfoFinShadowEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OpfoFinShadowEntity animatable, long instanceId, AnimationState<OpfoFinShadowEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("shield");
 		if (head != null) {
 			head.setHidden(true);

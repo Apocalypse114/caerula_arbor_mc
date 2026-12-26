@@ -24,11 +24,14 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -66,10 +69,10 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 	public static final EntityDataAccessor<Integer> DATA_skillp = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
 	public static final EntityDataAccessor<Integer> REV_T = SynchedEntityData.defineId(AbstractTidelinkedEntity.class, EntityDataSerializers.INT);
+	private static final ResourceKey<DamageType> REPELLER_ATTACK = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"));
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 	protected final ServerBossEvent bossInfo;
@@ -114,22 +117,12 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this) {
 			@Override
 			public boolean canUse() {
-				double x = AbstractTidelinkedEntity.this.getX();
-				double y = AbstractTidelinkedEntity.this.getY();
-				double z = AbstractTidelinkedEntity.this.getZ();
-				Entity entity = AbstractTidelinkedEntity.this;
-				Level world = AbstractTidelinkedEntity.this.level();
-				return super.canUse() && FakingMobProcedure.execute(entity);
+				return super.canUse() && FakingMobProcedure.execute(AbstractTidelinkedEntity.this);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = AbstractTidelinkedEntity.this.getX();
-				double y = AbstractTidelinkedEntity.this.getY();
-				double z = AbstractTidelinkedEntity.this.getZ();
-				Entity entity = AbstractTidelinkedEntity.this;
-				Level world = AbstractTidelinkedEntity.this.level();
-				return super.canContinueToUse() && FakingMobProcedure.execute(entity);
+				return super.canContinueToUse() && FakingMobProcedure.execute(AbstractTidelinkedEntity.this);
 			}
 		});
 		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 0.8, true) {
@@ -140,55 +133,34 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 
 			@Override
 			public boolean canUse() {
-				double x = AbstractTidelinkedEntity.this.getX();
-				double y = AbstractTidelinkedEntity.this.getY();
-				double z = AbstractTidelinkedEntity.this.getZ();
-				Entity entity = AbstractTidelinkedEntity.this;
-				Level world = AbstractTidelinkedEntity.this.level();
-				return super.canUse() && FakingMobProcedure.execute(entity);
+				return super.canUse() && FakingMobProcedure.execute(AbstractTidelinkedEntity.this);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = AbstractTidelinkedEntity.this.getX();
-				double y = AbstractTidelinkedEntity.this.getY();
-				double z = AbstractTidelinkedEntity.this.getZ();
-				Entity entity = AbstractTidelinkedEntity.this;
-				Level world = AbstractTidelinkedEntity.this.level();
-				return super.canContinueToUse() && FakingMobProcedure.execute(entity);
+				return super.canContinueToUse() && FakingMobProcedure.execute(AbstractTidelinkedEntity.this);
 			}
-
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false) {
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false) {
 			@Override
 			public boolean canUse() {
-				double x = AbstractTidelinkedEntity.this.getX();
-				double y = AbstractTidelinkedEntity.this.getY();
-				double z = AbstractTidelinkedEntity.this.getZ();
-				Entity entity = AbstractTidelinkedEntity.this;
-				Level world = AbstractTidelinkedEntity.this.level();
-				return super.canUse() && FakingMobProcedure.execute(entity);
+				return super.canUse() && FakingMobProcedure.execute(AbstractTidelinkedEntity.this);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = AbstractTidelinkedEntity.this.getX();
-				double y = AbstractTidelinkedEntity.this.getY();
-				double z = AbstractTidelinkedEntity.this.getZ();
-				Entity entity = AbstractTidelinkedEntity.this;
-				Level world = AbstractTidelinkedEntity.this.level();
-				return super.canContinueToUse() && FakingMobProcedure.execute(entity);
+				return super.canContinueToUse() && FakingMobProcedure.execute(AbstractTidelinkedEntity.this);
 			}
 		});
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.targetSelector.addGoal(13, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(15, new RandomStrollGoal(this, 0.8));
 		this.goalSelector.addGoal(16, new RandomLookAroundGoal(this));
@@ -217,75 +189,70 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        LevelAccessor world = this.level();
-        double x = this.getX();
-        double y = this.getY();
-        double z = this.getZ();
-        Entity sourceentity = source.getEntity();
-        if (sourceentity != null) {
-            double num = 0;
-            if (isAlive() && !((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))
-                    && !((Entity) this instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get()))) {
-                if (distanceTo(sourceentity) <= 6) {
-                    num = 0;
-                    {
-                        final Vec3 _center = new Vec3(x, y, z);
-                        List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                        for (Entity entityiterator : _entfound) {
-                            if (!(entityiterator == this) && (entityiterator instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) >= 10) {
-                                num = num + 1;
-                            }
-                        }
-                    }
-                    if (num >= 2 || ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
-                        this.setAnimation(anim("enchantattack"));
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 60, 0, false, false));
-                        lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
-                        CaerulaArborMod.queueServerWork(12, () -> {
-                            if (world instanceof Level _level) {
-                                if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.HOSTILE, 2, 1);
-                                } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.player.attack.sweep")), SoundSource.HOSTILE, 2, 1, false);
-                                }
-                            }
-                            final Vec3 _center = new Vec3((x + 1.8 * getLookAngle().x), (y + 1.5), (z + 1.8 * getLookAngle().z));
-                            List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(5 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                            for (Entity entityiterator : _entfound) {
-                                if (EnemyTargets.forSeaborn(entityiterator, this)) {
-                                    entityiterator.hurt(
-                                            new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), this),
-                                            (float) (((Entity) this instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity18.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
-                                                    * 2.5));
-                                    for (int index0 = 0; index0 < 2; index0++) {
-                                        GiveLessArmorProcedure.execute(entityiterator, 11);
-                                    }
-                                }
-                            }
-                        });
-                    }
-                }
-            }
-        }
-        if (source.is(DamageTypes.DROWN))
+		LevelAccessor world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+		Entity sourceentity = source.getEntity();
+		if (sourceentity != null && isAlive()
+				&& !this.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())
+				&& !this.hasEffect(CaerulaArborModMobEffects.FAKE_DEATH.get())
+				&& distanceTo(sourceentity) <= 6) {
+			int num = 0;
+			Vec3 center = new Vec3(x, y, z);
+			List<LivingEntity> nearbyLiving = world.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(8 / 2d), e -> true).stream()
+					.sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(center))).toList();
+			for (LivingEntity nearby : nearbyLiving) {
+				if (nearby != this && nearby.getMaxHealth() >= 10) {
+					num++;
+				}
+			}
+			if (num >= 2 || this.getHealth() < this.getMaxHealth() * 0.5) {
+				this.setAnimation(anim("enchantattack"));
+				if (!this.level().isClientSide())
+					this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 60, 0, false, false));
+				lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3(sourceentity.getX(), sourceentity.getY(), sourceentity.getZ()));
+				CaerulaArborMod.queueServerWork(12, () -> {
+					if (world instanceof Level _level) {
+						if (!_level.isClientSide()) {
+							_level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2, 1);
+						} else {
+							_level.playLocalSound(x, y, z, SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 2, 1, false);
+						}
+					}
+					Vec3 sweepCenter = new Vec3(x + 1.8 * getLookAngle().x, y + 1.5, z + 1.8 * getLookAngle().z);
+					List<Entity> nearbyEntities = world.getEntitiesOfClass(Entity.class, new AABB(sweepCenter, sweepCenter).inflate(5 / 2d), e -> true).stream()
+							.sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(sweepCenter))).toList();
+					AttributeInstance attackDamage = this.getAttribute(Attributes.ATTACK_DAMAGE);
+					float damage = attackDamage != null ? (float) (attackDamage.getValue() * 2.5) : 0.0f;
+					for (Entity nearby : nearbyEntities) {
+						if (EnemyTargets.forSeaborn(nearby, this)) {
+							nearby.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(REPELLER_ATTACK), this), damage);
+							for (int index0 = 0; index0 < 2; index0++) {
+								GiveLessArmorProcedure.execute(nearby, 11);
+							}
+						}
+					}
+				});
+			}
+		}
+		if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
 	}
 
 	@Override
-	public boolean doHurtTarget(Entity pEntity){
-        LevelAccessor world = this.level();
-        CaerulaArborMod.queueServerWork(12, () -> {
-            if (isAlive()) {
-                if (distanceTo(pEntity) <= 3) {
-                    pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:repeller_attack"))), this),
-                            (float) ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity2.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                    GiveLessArmorProcedure.execute(pEntity, 4);
-                }
-            }
-        });
-        return true;
+	public boolean doHurtTarget(Entity pEntity) {
+		LevelAccessor world = this.level();
+		CaerulaArborMod.queueServerWork(12, () -> {
+			if (isAlive() && distanceTo(pEntity) <= 3) {
+				AttributeInstance attackDamage = this.getAttribute(Attributes.ATTACK_DAMAGE);
+				float damage = attackDamage != null ? (float) attackDamage.getValue() : 0.0f;
+				pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(REPELLER_ATTACK), this), damage);
+				GiveLessArmorProcedure.execute(pEntity, 4);
+			}
+		});
+		return true;
 	}
 
 	protected String getEntityPath() {
@@ -323,7 +290,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 
 	@Override
 	public void die(DamageSource source) {
-		if(!OnTindelinkedDeathProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this))
+		if (!OnTindelinkedDeathProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this))
 			super.die(source);
 		else this.entityData.set(REV_T, 200);
 	}
@@ -384,7 +351,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
 	}
 
-	public PlayState movementPredicate(AnimationState event) {
+	public PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay(anim("die")));
 		}
@@ -402,10 +369,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 		return PlayState.STOP;
 	}
 
-	public PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	public PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -422,7 +386,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 
 	String prevAnim = "empty";
 
-	public PlayState procedurePredicate(AnimationState event) {
+	public PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -442,7 +406,7 @@ public abstract class AbstractTidelinkedEntity extends Monster implements IMCRSy
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 22) {
+		if (this.deathTime >= 22) {
 			this.remove(RemovalReason.KILLED);
 			this.dropExperience();
 		}

@@ -28,7 +28,7 @@ public class LumenModel extends GeoModel<LumenEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(LumenEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(LumenEntity animatable, long instanceId, AnimationState<LumenEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("HeadAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

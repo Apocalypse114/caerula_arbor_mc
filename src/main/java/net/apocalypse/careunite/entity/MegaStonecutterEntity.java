@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.entity.projectile.FishShootEntity;
@@ -73,7 +74,6 @@ public class MegaStonecutterEntity extends Monster implements RangedAttackMob, G
 	public static final EntityDataAccessor<Boolean> DATA_SHOOTINGGG = SynchedEntityData.defineId(MegaStonecutterEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -119,7 +119,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Mob.class, false, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Mob.class, false, false));
 		this.goalSelector.addGoal(3, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 		this.goalSelector.addGoal(5, new FloatGoal(this));
@@ -131,7 +131,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final MegaStonecutterEntity mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -282,10 +282,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(44.4);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(88);
+        AttributeInstance a = this.getAttribute(BabelAttributes.DEFENSE.get());
+if (a != null)
+    a.setBaseValue(44.4);
+        AttributeInstance a1 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+if (a1 != null)
+    a1.setBaseValue(88);
         return retval;
 	}
 
@@ -318,38 +320,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double sklp = 0;
             double cooldown = 0;
             Entity enemy = null;
-            sklp = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_TICk) : 0;
-            cooldown = (Entity) this instanceof MegaStonecutterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp = this.getEntityData().get(DATA_SKILL_TICk);
+            cooldown = this.getEntityData().get(DATA_SKILL_COOLDOWN);
+            enemy = this.getTarget();
             if (sklp >= 1) {
-                if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILL_TICk, (int) (sklp - 1));
-                Mob _mobEnt = (Mob) this;
+                                    this.getEntityData().set(DATA_SKILL_TICk, (int) (sklp - 1));
+                Mob _mobEnt = this;
                 enemy = _mobEnt.getTarget();
                 if (!(enemy == null) && enemy.isAlive()) {
-                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, distanceTo(enemy) <= 24);
+                                            this.getEntityData().set(DATA_SHOOTINGGG, distanceTo(enemy) <= 24);
                     if (enemy instanceof LivingEntity _entity && !_entity.level().isClientSide())
                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_KNOCKACK_RESISTANVCE.get(), 20, 9, false, false));
                     lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                 } else {
-                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
+                                            this.getEntityData().set(DATA_SHOOTINGGG, false);
                 }
             } else {
                 if (cooldown >= 1) {
-                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (cooldown - 1));
-                    if ((Entity) this instanceof MegaStonecutterEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_SHOOTINGGG, false);
+                                            this.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (cooldown - 1));
+                                            this.getEntityData().set(DATA_SHOOTINGGG, false);
                 } else {
                     if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) <= 20) {
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         _entity.removeAllEffects();
-                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, 300);
-                        if ((Entity) this instanceof MegaStonecutterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_TICk, 820);
+                                                    this.getEntityData().set(DATA_SKILL_COOLDOWN, 300);
+                                                    this.getEntityData().set(DATA_SKILL_TICk, 820);
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SUPER_DESTRUCTIVE_MODE.get(), 820, 0, false, false));
                     }
@@ -431,7 +426,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -448,10 +443,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -468,7 +460,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

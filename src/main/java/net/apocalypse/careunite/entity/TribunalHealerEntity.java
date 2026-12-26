@@ -1,5 +1,8 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -72,7 +75,6 @@ public class TribunalHealerEntity extends TamableAnimal implements RangedAttackM
 	public static final EntityDataAccessor<Integer> DATA_skillp2 = SynchedEntityData.defineId(TribunalHealerEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -116,7 +118,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Monster.class, (float) 6));
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(5, new OpenDoorGoal(this, false));
@@ -131,7 +133,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -236,19 +238,20 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(50);
+        AttributeInstance a = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+if (a != null)
+    a.setBaseValue(50);
         return retval;
 	}
 
@@ -314,11 +317,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
-        if (EmployWildInquisitionProcedure.execute(world, x, y, z, entity, sourceentity, new ItemStack(CaerulaArborModItems.EMERALD_TREATY.get()))) {
+        if (EmployWildInquisitionProcedure.execute(world, x, y, z, this, sourceentity, new ItemStack(CaerulaArborModItems.EMERALD_TREATY.get()))) {
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -334,37 +336,31 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp1 = 0;
         double sklp2 = 0;
         if (isAlive()) {
-            sklp1 = (Entity) this instanceof TribunalHealerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-            sklp2 = (Entity) this instanceof TribunalHealerEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
+            sklp1 = this.getEntityData().get(DATA_skillp1);
+            sklp2 = this.getEntityData().get(DATA_skillp2);
             if (sklp1 > 0) {
-                if ((Entity) this instanceof TribunalHealerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                                    this.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
             } else {
                 if (tickCount % 5 == 0) {
-                    if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)) {
-                        _livingEntity5.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
-                    }
+                    this.getAttribute(Attributes.ATTACK_DAMAGE).getValue();
                     final Vec3 _center = new Vec3(x, y, z);
                     List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(16 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                     for (Entity entityiterator : _entfound) {
                         if (entityiterator instanceof Player && IsInquisitionSuitProcedure.execute(entityiterator) > 0.5 || entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:homo_sapiens")))
                                 || entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:hunters")))) {
                             if (!(this == entityiterator)) {
-                                if ((Entity) this instanceof TribunalHealerEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_skillp1, 100);
-                                if (this instanceof TribunalHealerEntity) {
-                                    ((TribunalHealerEntity) this).setAnimation("animation.tribunal_healer.concentratedheal");
-                                }
+                                                                    this.getEntityData().set(DATA_skillp1, 100);
+                                this.setAnimation("animation.tribunal_healer.concentratedheal");
                                 CaerulaArborMod.queueServerWork(20, () -> {
                                     if (isAlive()) {
                                         double atk = 0;
                                         double count = 0;
-                                        atk = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                                        atk = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
                                         if (world instanceof Level _level) {
                                             if (!_level.isClientSide()) {
-                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_strong")), SoundSource.NEUTRAL, 2, 1);
+                                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MEDIC_STRONG.get(), SoundSource.NEUTRAL, 2, 1);
                                             } else {
-                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_strong")), SoundSource.NEUTRAL, 2, 1, false);
+                                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MEDIC_STRONG.get(), SoundSource.NEUTRAL, 2, 1, false);
                                             }
                                         }
                                         final Vec3 _center1 = new Vec3(x, y, z);
@@ -401,8 +397,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             if (sklp2 > 0) {
-                if ((Entity) this instanceof TribunalHealerEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                                    this.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
             } else {
                 if (tickCount % 5 == 0) {
                     boolean result = false;
@@ -411,18 +406,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         List<Entity> _entfound1 = world.getEntitiesOfClass(Entity.class, new AABB(_center1, _center1).inflate(8 / 2d), e1 -> true).stream().sorted(Comparator.comparingDouble(_entcnd1 -> _entcnd1.distanceToSqr(_center1))).toList();
                         for (Entity entityiterator1 : _entfound1) {
                             if ((entityiterator1 != null ? distanceTo(entityiterator1) : -1) <= 4
-                                    && ((entityiterator1 instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == this || entityiterator1 == (((Entity) this instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null))) {
+                                    && ((entityiterator1 instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == this || entityiterator1 == (this.getLastHurtByMob()))) {
                                 result = true;
                                 break;
                             }
                         }
                     }
                     if (result) {
-                        if ((Entity) this instanceof TribunalHealerEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp2, 240);
-                        if (this instanceof TribunalHealerEntity) {
-                            ((TribunalHealerEntity) this).setAnimation("animation.tribunal_healer.shockwave");
-                        }
+                                                    this.getEntityData().set(DATA_skillp2, 240);
+                        this.setAnimation("animation.tribunal_healer.shockwave");
                         CaerulaArborMod.queueServerWork(40, () -> {
                             if (isAlive()) {
                                 double vx = 0;
@@ -430,9 +422,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 double dist = 0;
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_blast")), SoundSource.PLAYERS, 2, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MEDIC_BLAST.get(), SoundSource.PLAYERS, 2, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_blast")), SoundSource.PLAYERS, 2, 1, false);
+                                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.MEDIC_BLAST.get(), SoundSource.PLAYERS, 2, 1, false);
                                     }
                                 }
                                 final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));
@@ -463,7 +455,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                         CaerulaArborMod.queueServerWork(8, () -> {
                                             if (isAlive()) {
                                                 entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.INDIRECT_MAGIC), this),
-                                                        (float) (((Entity) this instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                                                        (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
                                             }
                                         });
                                     }
@@ -472,9 +464,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                     if (isAlive()) {
                                         if (world instanceof Level _level) {
                                             if (!_level.isClientSide()) {
-                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_attack")), SoundSource.PLAYERS, (float) 1.25, 1);
+                                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MEDIC_ATTACK.get(), SoundSource.PLAYERS, (float) 1.25, 1);
                                             } else {
-                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:medic_attack")), SoundSource.PLAYERS, (float) 1.25, 1, false);
+                                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MEDIC_ATTACK.get(), SoundSource.PLAYERS, (float) 1.25, 1, false);
                                             }
                                         }
                                         new Object() {
@@ -545,7 +537,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -560,10 +552,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -580,7 +569,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

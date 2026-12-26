@@ -57,7 +57,6 @@ public class ChemistWashbasinEntity extends AlchemyCreation implements IMCRSynca
 	public static final EntityDataAccessor<Integer> DATA_DURA = SynchedEntityData.defineId(ChemistWashbasinEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -262,25 +261,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double dura = 0;
         if (!world.isClientSide()) {
             base = GetBaseHeldProcedure.execute(this, false, 0);
-            if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_BASE_HELD, (int) base);
+            this.getEntityData().set(DATA_BASE_HELD, (int) base);
         }
         if (isAlive()) {
             if (base > 0) {
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (base - 1), false, false));
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 5, (int) (base * 2 - 1), false, false));
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.STRENGTH_OF_CROWD.get(), 5, (int) (base - 1), false, false));
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_TINY.get(), 5, (int) (base * 2 - 1), false, false));
             }
-            atk = (Entity) this instanceof ChemistWashbasinEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
+            atk = this.getEntityData().get(DATA_ATTACK_ANIM);
             if (atk > 0) {
-                if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atk - 1));
+                this.getEntityData().set(DATA_ATTACK_ANIM, (int) (atk - 1));
             }
-            dura = (Entity) this instanceof ChemistWashbasinEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
+            dura = this.getEntityData().get(DATA_DURA);
             if (dura > 0) {
-                if ((Entity) this instanceof ChemistWashbasinEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURA, (int) (dura - 1));
+                this.getEntityData().set(DATA_DURA, (int) (dura - 1));
             }
         }
         this.refreshDimensions();
@@ -305,7 +301,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -320,7 +316,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		double d1 = this.getX() - this.xOld;
 		double d0 = this.getZ() - this.zOld;
 		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
@@ -340,7 +336,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -360,7 +356,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		super.tickDeath();
-		if (deathTime == 15){
+		if (deathTime >= 15){
 			lostBase(8, true);
 		}
 	}

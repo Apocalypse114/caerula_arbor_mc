@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.EntitySpawnHelper;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -70,7 +71,6 @@ public class IzumikOffspringEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(IzumikOffspringEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -149,17 +149,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.squid.ambient"));
+		return SoundEvents.SQUID_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.squid.hurt"));
+		return SoundEvents.SQUID_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.squid.death"));
+		return SoundEvents.SQUID_DEATH;
 	}
 
 	@Override
@@ -235,11 +235,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }.compareDistOf(x, y, z)).findFirst().orElse(null);
             if (!(owner == null)) {
-                if (((Entity) this instanceof Mob _entity) && (owner.getEntityData().get(IzumikEntity.DATA_phase) == 0))
-                    _entity.getNavigation().moveTo((owner.getX()), (owner.getY() + 4), (owner.getZ()), 0.75);
+                if (owner.getEntityData().get(IzumikEntity.DATA_phase) == 0)
+                    this.getNavigation().moveTo((owner.getX()), (owner.getY() + 4), (owner.getZ()), 0.75);
             } else {
-                if ((Entity) this instanceof Mob _entity)
-                    _entity.getNavigation().stop();
+                                    this.getNavigation().stop();
             }
             final Vec3 _center = new Vec3(x, y, z);
             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(4 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -330,7 +329,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.izumik_offspring.die"));
@@ -342,7 +341,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -362,7 +361,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(IzumikOffspringEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

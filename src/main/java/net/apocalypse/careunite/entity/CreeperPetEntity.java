@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
@@ -63,7 +64,6 @@ public class CreeperPetEntity extends TamableAnimal implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_DEAL = SynchedEntityData.defineId(CreeperPetEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -249,29 +249,26 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.hurt"));
+		return SoundEvents.CREEPER_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.creeper.death"));
+		return SoundEvents.CREEPER_DEATH;
 	}
 
 	@Override
 	public void thunderHit(ServerLevel serverWorld, LightningBolt lightningBolt) {
 		super.thunderHit(serverWorld, lightningBolt);
-        if ((Entity) this instanceof CreeperPetEntity _datEntSetL)
-            _datEntSetL.getEntityData().set(DATA_CHARGED, true);
+        this.getEntityData().set(DATA_CHARGED, true);
         clearFire();
-        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0));
+        if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20, 0));
         this.clearFire();
 	}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if ((Entity) this instanceof CreeperPetEntity _datEntSetL)
-            _datEntSetL.getEntityData().set(DATA_SIT, false);
+        this.getEntityData().set(DATA_SIT, false);
         if (source.is(DamageTypes.DROWN))
 			return false;
 		if (source.is(DamageTypes.EXPLOSION))
@@ -349,39 +346,34 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
-		Level world = this.level();
-        if (entity == null || sourceentity == null)
+		LevelAccessor world = this.level();
+        if (sourceentity == null)
             return InteractionResult.PASS;
         boolean sitting = false;
-        if ((entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+        if (this.getOwner() == sourceentity) {
             if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
                     && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
-                sitting = entity instanceof CreeperPetEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_SIT);
-                if (sourceentity.isShiftKeyDown() && !sitting && (entity instanceof CreeperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_ANIM_TICK) : 0) <= 0) {
-                    if (entity instanceof CreeperPetEntity) {
-                        ((CreeperPetEntity) entity).setAnimation("animation.explosivefish.jump");
-                    }
-                    if (entity instanceof CreeperPetEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_ANIM_TICK, 40);
+                sitting = this.getEntityData().get(DATA_SIT);
+                if (sourceentity.isShiftKeyDown() && !sitting && this.getEntityData().get(DATA_ANIM_TICK) <= 0) {
+                    this.setAnimation("animation.explosivefish.jump");
+                    this.getEntityData().set(DATA_ANIM_TICK, 40);
                 } else {
-                    if (entity instanceof CreeperPetEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_SIT, (!sitting));
+                    this.getEntityData().set(DATA_SIT, (!sitting));
                 }
                 return InteractionResult.SUCCESS;
             } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem().isEdible()) {
-LivingEntity _livEnt = (LivingEntity) entity;
+LivingEntity _livEnt = this;
 if (_livEnt.getHealth() < _livEnt.getMaxHealth()) {
-LivingEntity _entity = (LivingEntity) entity;
+LivingEntity _entity = this;
 _entity.setHealth(_entity.getMaxHealth());
-if ((LevelAccessor) world instanceof Level _level) {
+if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.FOX_EAT, SoundSource.PLAYERS, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.FOX_EAT, SoundSource.PLAYERS, 1, 1, false);
                         }
                     }
-                    if ((LevelAccessor) world instanceof ServerLevel _level)
+                    if (world instanceof ServerLevel _level)
                         _level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 8, 0.6, 0.6, 0.6, 0.1);
                     _livEnt.getMainHandItem().shrink(1);
                     return InteractionResult.SUCCESS;
@@ -397,12 +389,12 @@ if ((LevelAccessor) world instanceof Level _level) {
         Entity owner = null;
         Entity enemy = null;
         double at = 0;
-        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-        if ((Entity) this instanceof CreeperPetEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_SIT)) {
-            if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                if (!_datEntL2.level().isClientSide())
-                    _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+        owner = this.getOwner();
+        enemy = this.getTarget();
+        if (this.getEntityData().get(DATA_SIT)) {
+            if (!this.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
             }
             setShiftKeyDown(true);
             RemoveTargetProcedure.execute(this);
@@ -412,10 +404,9 @@ if ((LevelAccessor) world instanceof Level _level) {
         if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
             RemoveTargetProcedure.execute(this);
         }
-        at = (Entity) this instanceof CreeperPetEntity _datEntI ? _datEntI.getEntityData().get(DATA_ANIM_TICK) : 0;
+        at = this.getEntityData().get(DATA_ANIM_TICK);
         if (at > 0) {
-            if ((Entity) this instanceof CreeperPetEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_ANIM_TICK, (int) (at - 1));
+            this.getEntityData().set(DATA_ANIM_TICK, (int) (at - 1));
         }
         this.refreshDimensions();
 	}
@@ -457,7 +448,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -475,10 +466,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -495,7 +483,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -515,7 +503,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(CreeperPetEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

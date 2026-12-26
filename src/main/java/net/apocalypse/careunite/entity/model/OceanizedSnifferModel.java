@@ -28,7 +28,7 @@ public class OceanizedSnifferModel extends GeoModel<OceanizedSnifferEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(OceanizedSnifferEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanizedSnifferEntity animatable, long instanceId, AnimationState<OceanizedSnifferEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("realHead");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

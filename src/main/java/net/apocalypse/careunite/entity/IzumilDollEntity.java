@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -54,7 +55,6 @@ public class IzumilDollEntity extends PathfinderMob implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_TransformTick = SynchedEntityData.defineId(IzumilDollEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -118,12 +118,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.axolotl.hurt"));
+		return SoundEvents.AXOLOTL_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.axolotl.idle_water"));
+		return SoundEvents.AXOLOTL_IDLE_WATER;
 	}
 
 	@Override
@@ -176,13 +176,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null)
-            return InteractionResult.PASS;
-        if ((entity instanceof IzumilDollEntity _datEntI ? _datEntI.getEntityData().get(DATA_TransformTick) : 0) < 0) {
-            if (entity instanceof IzumilDollEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_TransformTick, 0);
+        if (this.getEntityData().get(DATA_TransformTick) < 0) {
+            this.getEntityData().set(DATA_TransformTick, 0);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
@@ -197,9 +193,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double z = this.getZ();
         double ttt = 0;
         Entity followee = null;
-        ttt = (Entity) this instanceof IzumilDollEntity _datEntI ? _datEntI.getEntityData().get(DATA_TransformTick) : 0;
+        ttt = this.getEntityData().get(DATA_TransformTick);
         stopRiding();
-        if (ttt >= 0 && (Entity) this instanceof IzumilDollEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_CanLoot)) {
+        if (ttt >= 0 && this.getEntityData().get(DATA_CanLoot)) {
             setDeltaMovement(new Vec3(0, 0, 0));
             if (ttt >= 40) {
                 if (!world.isClientSide() && world.getServer() != null) {
@@ -215,8 +211,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (!level().isClientSide())
                     discard();
             }
-            if ((Entity) this instanceof IzumilDollEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_TransformTick, (int) (ttt + 1));
+            this.getEntityData().set(DATA_TransformTick, (int) (ttt + 1));
         } else {
             if (tickCount % 5 == 0) {
                 followee = world.getEntitiesOfClass(Player.class, AABB.ofSize(new Vec3(x, y, z), 96, 96, 96), e -> true).stream().sorted(new Object() {
@@ -233,8 +228,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
                 if (!(followee == null)) {
                     if (distanceTo(followee) > 2.5) {
-                        if ((Entity) this instanceof Mob _entity)
-                            _entity.getNavigation().moveTo((followee.getX()), (followee.getY() + 1), (followee.getZ()), 1);
+                        this.getNavigation().moveTo((followee.getX()), (followee.getY() + 1), (followee.getZ()), 1);
                     }
                 }
             }
@@ -305,7 +299,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if(this.entityData.get(DATA_TransformTick) > 0)
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.izumik_doll.change"));
 		if (this.animationprocedure.equals("empty")) {
@@ -316,7 +310,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

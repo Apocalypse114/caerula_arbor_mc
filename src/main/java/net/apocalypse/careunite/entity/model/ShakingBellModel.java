@@ -26,7 +26,7 @@ public class ShakingBellModel extends GeoModel<ShakingBellEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(ShakingBellEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(ShakingBellEntity animatable, long instanceId, AnimationState<ShakingBellEntity> animationState) {
 		CoreGeoBone h1 = getAnimationProcessor().getBone("helicopter1");
 		CoreGeoBone h2 = getAnimationProcessor().getBone("helicopter2");
 		if (h1 != null) {

@@ -28,7 +28,7 @@ public class UlpiansModel extends GeoModel<UlpiansEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(UlpiansEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(UlpiansEntity animatable, long instanceId, AnimationState<UlpiansEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("Head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

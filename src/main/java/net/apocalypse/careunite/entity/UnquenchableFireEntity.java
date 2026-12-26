@@ -43,7 +43,6 @@ public class UnquenchableFireEntity extends PathfinderMob implements IMCRSyncabl
 	public static final EntityDataAccessor<Integer> DATA_TIME = SynchedEntityData.defineId(UnquenchableFireEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -208,9 +207,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             final Vec3 _center = new Vec3(this.getX(), this.getY(), this.getZ());
                             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                             for (Entity entityiterator : _entfound) {
-                                if (((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == sourceentity) {
+                                if (this.getTarget() == sourceentity) {
                                     if (entityiterator instanceof Mob _entity) {
-                                        LivingEntity _ent = (LivingEntity) this;
+                                        LivingEntity _ent = this;
                                         _entity.setTarget(_ent);
                                     }
                                 }
@@ -242,7 +241,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
@@ -253,13 +252,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState signAnim(AnimationState event){
+	private PlayState signAnim(AnimationState<?> event){
 		return event.setAndContinue(RawAnimation.begin().thenLoop("sign"));
 	}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -279,7 +278,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 15) {
+		if (this.deathTime >= 15) {
 			this.remove(UnquenchableFireEntity.RemovalReason.KILLED);
 		}
 	}

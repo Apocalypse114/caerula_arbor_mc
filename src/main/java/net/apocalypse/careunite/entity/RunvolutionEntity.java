@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.entity.seaborn.RunFishEntity;
@@ -79,7 +80,6 @@ public class RunvolutionEntity extends Monster implements RangedAttackMob, GeoEn
 	public static final EntityDataAccessor<Integer> DATA_DURATION = SynchedEntityData.defineId(RunvolutionEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	private int coolDownTime = 0;
 	private int PHASE = 0;
@@ -132,16 +132,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	protected void registerGoals() {
 		super.registerGoals();
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.targetSelector.addGoal(12, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(13, new RandomLookAroundGoal(this) {
 			@Override
@@ -172,7 +172,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		});
 	}
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -337,9 +337,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this instanceof RunvolutionEntity) {
-            ((RunvolutionEntity) this).setAnimation("animation.runvolution.merge");
-        }
+        this.setAnimation("animation.runvolution.merge");
         return retval;
 	}
 
@@ -385,7 +383,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double dura = 0;
         double sklp1 = 0;
         double deadTime = 0;
-        deadTime = (Entity) this instanceof LivingEntity _livEnt ? _livEnt.deathTime : 0;
+        deadTime = this.deathTime;
         if (deadTime == 20 || deadTime == 25 || deadTime == 30 || deadTime == 35) {
             if (deadTime == 35) {
                 DedonateTrialProcedure.execute(world, x, y, z);
@@ -474,12 +472,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             stopRiding();
-            sklp1 = (Entity) this instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-            dura = (Entity) this instanceof RunvolutionEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = this.getEntityData().get(DATA_SKILL_P);
+            dura = this.getEntityData().get(DATA_DURATION);
+            enemy = this.getTarget();
             if (dura > 0) {
-                if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                                    this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
             }
             if (GetSeabornNumProcedure.execute(world, x, y, z) < (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT)) * 3) {
                 if (isRunvoltuionInPhase(this) && tickCount % 40 == 15) {
@@ -489,37 +486,30 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             if (sklp1 > 0) {
-                if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
+                                    this.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
             } else if (dura <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
-                    if (this instanceof RunvolutionEntity) {
-                        ((RunvolutionEntity) this).setAnimation("animation.runvolution.skill");
-                    }
+                    this.setAnimation("animation.runvolution.skill");
                     if (isRunvoltuionInPhase(this)) {
-                        if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 140);
+                                                    this.getEntityData().set(DATA_SKILL_P, 140);
                         if (GetHealthPercProcedure.execute(this) > 0.05) {
-                            LivingEntity _entity = (LivingEntity) this;
+                            LivingEntity _entity = this;
                             _entity.setHealth((float) (_entity.getMaxHealth() * (GetHealthPercProcedure.execute(this) - 0.05)));
                         }
                     } else if (GetHealthPercProcedure.execute(this) <= 0.5) {
-                        if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
+                                                    this.getEntityData().set(DATA_SKILL_P, 240);
                     } else {
-                        if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 440);
+                                                    this.getEntityData().set(DATA_SKILL_P, 440);
                     }
-                    if ((Entity) this instanceof RunvolutionEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, 22);
+                                            this.getEntityData().set(DATA_DURATION, 22);
                     dura = 22;
                     CaerulaArborMod.queueServerWork(10, () -> {
                         if (isAlive()) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, 3, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.RUNVOLUTION_RELEASE.get(), SoundSource.HOSTILE, 3, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_release")), SoundSource.HOSTILE, 3, 1, false);
+                                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.RUNVOLUTION_RELEASE.get(), SoundSource.HOSTILE, 3, 1, false);
                                 }
                             }
 								for (int index0 = 0; index0 < 8; index0++) {
@@ -567,14 +557,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity anotherTarget0 = null;
         Entity anothertarget1 = null;
         Entity anotherTarget2 = null;
-        dada = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+        dada = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
         linkDensePtcToEntity(world, x, y, z, target);
         if (world instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_attack")), SoundSource.HOSTILE, (float) 2.5,
+                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.RUNVOLUTION_ATTACK.get(), SoundSource.HOSTILE, (float) 2.5,
                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_attack")), SoundSource.HOSTILE, (float) 2.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                _level.playLocalSound(x, y, z, CaerulaArborModSounds.RUNVOLUTION_ATTACK.get(), SoundSource.HOSTILE, (float) 2.5, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
             }
         }
         target.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:runvolution_attack"))), this), (float) dada);
@@ -708,7 +698,7 @@ anotherTarget0 = result;
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.runvolution.die"));
 		}
@@ -720,7 +710,7 @@ anotherTarget0 = result;
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -740,7 +730,7 @@ anotherTarget0 = result;
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 40) {
+		if (this.deathTime >= 40) {
 			this.remove(RunvolutionEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

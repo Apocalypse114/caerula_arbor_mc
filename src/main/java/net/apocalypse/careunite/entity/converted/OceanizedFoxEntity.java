@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -51,7 +53,12 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
-public class OceanizedFoxEntity extends Monster implements IMCRSyncable {
+public class OceanizedFoxEntity extends Monster implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.STRING);
@@ -61,7 +68,6 @@ public class OceanizedFoxEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(OceanizedFoxEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -134,12 +140,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Chicken.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, Rabbit.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Turtle.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Salmon.class, true, true));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, TropicalFish.class, true, true));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Pufferfish.class, true, true));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Chicken.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Rabbit.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Turtle.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Salmon.class, true, true));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, TropicalFish.class, true, true));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Pufferfish.class, true, true));
 		//this.goalSelector.addGoal(9, new TemptGoal(this, 1, Ingredient.of(CaerulaArborModItems.CANNED_CHERRY.get()), false));
 		this.goalSelector.addGoal(10, new RemoveBlockGoal(Blocks.SWEET_BERRY_BUSH, this, 1, 3));
 		this.goalSelector.addGoal(11, new RandomStrollGoal(this, 1) {
@@ -199,24 +205,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.ambient"));
+		return SoundEvents.FOX_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.hurt"));
+		return SoundEvents.FOX_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.death"));
+		return SoundEvents.FOX_DEATH;
 	}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
         setShiftKeyDown(false);
-        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetL)
-            _datEntSetL.getEntityData().set(DATA_sleeping, false);
+        this.getEntityData().set(DATA_sleeping, false);
         if (source.is(DamageTypes.CACTUS))
 			return false;
 		if (source.is(DamageTypes.DROWN))
@@ -259,8 +264,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
 		super.awardKillScore(entity, score, damageSource);
-        if ((Entity) this instanceof LivingEntity _entity)
-			_entity.setHealth(((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + 2);
+        this.setHealth(this.getHealth() + 2);
     }
 
 	@Override
@@ -277,67 +281,55 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity enemy = null;
         if (isAlive()) {
             if (tickCount % 10 == 0) {
-                time_stamp = (Entity) this instanceof OceanizedFoxEntity _datEntI ? _datEntI.getEntityData().get(DATA_action_time) : 0;
-                sneak = (Entity) this instanceof OceanizedFoxEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_sleeping);
+                time_stamp = this.getEntityData().get(DATA_action_time);
+                sneak = this.getEntityData().get(DATA_sleeping);
                 if (time_stamp > 0) {
-                    if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_action_time, (int) (time_stamp - 1));
+                    this.getEntityData().set(DATA_action_time, (int) (time_stamp - 1));
                 } else if (Math.random() < 0.02) {
                     if (sneak) {
-                        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_sleeping, false);
-                        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_action_time, 200);
-                    } else if (!((Entity) this instanceof Mob _mobEnt7 && _mobEnt7.isAggressive())) {
-                        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetL)
-                            _datEntSetL.getEntityData().set(DATA_sleeping, true);
-                        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_action_time, 200);
+                        this.getEntityData().set(DATA_sleeping, false);
+                        this.getEntityData().set(DATA_action_time, 200);
+                    } else if (!this.isAggressive()) {
+                        this.getEntityData().set(DATA_sleeping, true);
+                        this.getEntityData().set(DATA_action_time, 200);
                     }
                 }
                 setShiftKeyDown(sneak);
             }
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            enemy = this.getTarget();
             if (!(enemy == null) && enemy.isAlive()) {
                 setShiftKeyDown(false);
-                if ((Entity) this instanceof OceanizedFoxEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_sleeping, false);
+                this.getEntityData().set(DATA_sleeping, false);
             }
-            skillp = (Entity) this instanceof OceanizedFoxEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-            dura = (Entity) this instanceof OceanizedFoxEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            skillp = this.getEntityData().get(DATA_skillp);
+            dura = this.getEntityData().get(DATA_duration);
             if (dura > 0) {
-                if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             if (skillp > 0) {
-                if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (skillp - 1));
+                this.getEntityData().set(DATA_skillp, (int) (skillp - 1));
             } else {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 4) {
-                        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 45);
-                        if ((Entity) this instanceof OceanizedFoxEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 200);
-                        if (this instanceof OceanizedFoxEntity) {
-                            ((OceanizedFoxEntity) this).setAnimation("animation.oceanized_fox.jump");
-                        }
-                        LivingEntity _entity = (LivingEntity) this;
+                        this.getEntityData().set(DATA_duration, 45);
+                        this.getEntityData().set(DATA_skillp, 200);
+                        this.setAnimation("animation.oceanized_fox.jump");
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 25, 9, false, false));
                         push((getLookAngle().x * 0.25), 0.25, (getLookAngle().z * 0.25));
                         CaerulaArborMod.queueServerWork(20, () -> {
-                            if (isAlive() && !(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null)) {
+                            if (isAlive() && !((this.getTarget()) == null)) {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.teleport")), SoundSource.HOSTILE, 1, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.FOX_TELEPORT, SoundSource.HOSTILE, 1, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.teleport")), SoundSource.HOSTILE, 1, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.FOX_TELEPORT, SoundSource.HOSTILE, 1, 1, false);
                                     }
                                 }
                                 Entity _ent = this;
-                                _ent.teleportTo((((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).getX()), (((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).getY() + 0.25),
-                                        (((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null).getZ()));
+                                _ent.teleportTo(((this.getTarget()).getX()), ((this.getTarget()).getY() + 0.25),
+                                        ((this.getTarget()).getZ()));
                             }
                         });
                         CaerulaArborMod.queueServerWork(30, () -> {
@@ -346,19 +338,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 double damage = 0;
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.aggro")), SoundSource.HOSTILE, 2, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.FOX_AGGRO, SoundSource.HOSTILE, 2, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.aggro")), SoundSource.HOSTILE, 2, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.FOX_AGGRO, SoundSource.HOSTILE, 2, 1, false);
                                     }
                                 }
-                                damage = (Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                                enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                                damage = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
+                                enemy1 = this.getTarget();
                                 final Vec3 _center = new Vec3((getX()), (getY()), (getZ()));
-                                List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
-                                for (Entity entityiterator : _entfound) {
-                                    if (!(entityiterator instanceof LivingEntity)) {
-                                        continue;
-                                    }
+                                List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(6 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
+                                for (LivingEntity entityiterator : _entfound) {
                                     if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
                                         if (!(entityiterator == enemy1)) {
                                             continue;
@@ -369,8 +358,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                     }
                                     if (distanceTo(entityiterator) <= 3) {
                                         entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MOB_ATTACK), this), (float) (damage * 1.5));
-                                        if ((Entity) this instanceof LivingEntity _entity1)
-                                            _entity1.setHealth(((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + 1);
+                                        this.setHealth(this.getHealth() + 1);
                                     }
                                 }
                             }
@@ -401,7 +389,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -421,7 +409,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -441,7 +429,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedFoxEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

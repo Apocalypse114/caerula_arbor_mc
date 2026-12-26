@@ -28,7 +28,7 @@ public class ConfessionCenserModel extends GeoModel<ConfessionCenserEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(ConfessionCenserEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(ConfessionCenserEntity animatable, long instanceId, AnimationState<ConfessionCenserEntity> animationState) {
 		CoreGeoBone c1 = getAnimationProcessor().getBone("chain1");
 		CoreGeoBone c2 = getAnimationProcessor().getBone("chain2");
 		if (c1 != null) {

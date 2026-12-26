@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
 
 import net.apocalypse.careunite.entity.projectile.ElectShootEntity;
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
@@ -59,7 +60,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 import javax.annotation.Nullable;
 import java.util.EnumSet;
 
-public class OceanizedLlamaEntity extends Monster implements RangedAttackMob, GeoEntity {
+public class OceanizedLlamaEntity extends Monster implements RangedAttackMob, GeoEntity , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedLlamaEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedLlamaEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedLlamaEntity.class, EntityDataSerializers.STRING);
@@ -355,16 +361,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklP = 0;
         Entity eee = null;
         if (isAlive()) {
-            charged = (Entity) this instanceof OceanizedLlamaEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_CHARGED);
-            sklP = (Entity) this instanceof OceanizedLlamaEntity _datEntI ? _datEntI.getEntityData().get(DATA_POUR_P) : 0;
+            charged = this.getEntityData().get(DATA_CHARGED);
+            sklP = this.getEntityData().get(DATA_POUR_P);
             if (charged) {
                 if (world instanceof ServerLevel _level)
                     _level.sendParticles(CaerulaArborModParticleTypes.ELECT_SPARK.get(), x, (y + 0.8), z, 1, 0.75, 0.8, 0.75, 0.1);
-                if ((Entity) this instanceof OceanizedLlamaEntity animatable)
-                    animatable.setTexture("oceanized_llama_charged");
+                this.setTexture("oceanized_llama_charged");
             } else {
-                if ((Entity) this instanceof OceanizedLlamaEntity animatable)
-                    animatable.setTexture("oceanized_llama");
+                this.setTexture("oceanized_llama");
             }
             if (sklP > 0) {
                 if (sklP == 60) {
@@ -381,8 +385,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (!(eee == null)) {
                     lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((eee.getX()), (eee.getY()), (eee.getZ())));
                 }
-                if ((Entity) this instanceof OceanizedLlamaEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_POUR_P, (int) (sklP - 1));
+                this.getEntityData().set(DATA_POUR_P, (int) (sklP - 1));
                 if (sklP > 10 && sklP <= 50 && sklP % 2 == 0) {
                     llamaSpit(this);
                 }
@@ -425,7 +428,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -439,7 +442,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -459,7 +462,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedLlamaEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

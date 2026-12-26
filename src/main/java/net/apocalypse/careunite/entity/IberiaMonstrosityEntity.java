@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -36,6 +38,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -85,7 +88,6 @@ public class IberiaMonstrosityEntity extends AbstractGolem implements IMCRSyncab
 	public static final EntityDataAccessor<Integer> DATA_RANGED_SKILL_TICK = SynchedEntityData.defineId(IberiaMonstrosityEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -172,7 +174,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.goalSelector.addGoal(7, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
@@ -221,13 +223,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		if (HURT == null) HURT = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_hit"));
+		if (HURT == null) HURT = CaerulaArborModSounds.MONS_HIT.get();
 		return HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		if (DIE == null) DIE = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_die"));
+		if (DIE == null) DIE = CaerulaArborModSounds.MONS_DIE.get();
 		return DIE;
 	}
 
@@ -255,10 +257,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             if (isMonstrosityDurative(this)) {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_attack_pre")), SoundSource.NEUTRAL, 2,
+                        _level.playSound(null, BlockPos.containing(getX(), getY(), getZ()), CaerulaArborModSounds.MONS_ATTACK_PRE.get(), SoundSource.NEUTRAL, 2,
                                 (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                     } else {
-                        _level.playLocalSound((getX()), (getY()), (getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_attack_pre")), SoundSource.NEUTRAL, 2,
+                        _level.playLocalSound((getX()), (getY()), (getZ()), CaerulaArborModSounds.MONS_ATTACK_PRE.get(), SoundSource.NEUTRAL, 2,
                                 (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                     }
                 }
@@ -270,13 +272,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         double damage = 0;
                         double r = 0;
                         r = 4;
-                        damage = ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity1.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate;
+                        damage = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate;
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_attack")), SoundSource.NEUTRAL, 2,
+                                _level.playSound(null, BlockPos.containing(pEntity.getX(), pEntity.getY(), pEntity.getZ()), CaerulaArborModSounds.MONS_ATTACK.get(), SoundSource.NEUTRAL, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound((pEntity.getX()), (pEntity.getY()), (pEntity.getZ()), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_attack")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1),
+                                _level.playLocalSound((pEntity.getX()), (pEntity.getY()), (pEntity.getZ()), CaerulaArborModSounds.MONS_ATTACK.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1),
                                         false);
                             }
                         }
@@ -296,8 +298,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     }
                 });
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (pEntity instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0) + 40);
+                this.getEntityData().set(DATA_DURATION, (pEntity instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0) + 40);
             }
         }
         return true;
@@ -306,16 +307,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity1.getAttribute(BabelAttributes.DEFENSE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                            ? _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                            : 0) + 15));
-        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity3.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                            ? _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
-                            : 0) + 25));
+        AttributeInstance defense = this.getAttribute(BabelAttributes.DEFENSE.get());
+        if (defense != null) defense.setBaseValue(defense.getBaseValue() + 15);
+        AttributeInstance magicResistance = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+        if (magicResistance != null) magicResistance.setBaseValue(magicResistance.getBaseValue() + 25);
         this.setGunPos((float)this.getX(), (float)(this.getY()+2.375), (float)this.getZ());
 		return retval;
 	}
@@ -356,14 +351,13 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
-		Level world = this.level();
+		LevelAccessor world = this.level();
 
         InteractionResult res = InteractionResult.PASS;
-        if (entity != null && sourceentity != null) {
+        if (sourceentity != null) {
             double scale = 0;
             ItemStack itemmain = ItemStack.EMPTY;
-            if (!((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1))) {
+            if (!(this.getHealth() >= this.getMaxHealth())) {
                 itemmain = ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
                 if (itemmain.getItem() == Items.COPPER_INGOT || itemmain.getItem() == Items.IRON_INGOT) {
                     scale = 0.05;
@@ -375,13 +369,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     scale = 1;
                 }
                 if (scale > 0) {
-                    if (entity instanceof LivingEntity _entity)
-                        _entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * scale));
-                    if ((LevelAccessor) world instanceof Level _level) {
+                    this.setHealth((float) (this.getHealth() + this.getMaxHealth() * scale));
+                    if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1, false);
+                            _level.playLocalSound(x, y, z, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1, false);
                         }
                     }
                     if (!(new Object() {
@@ -425,32 +418,29 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double rangedT = 0;
         double shootP = 0;
         if (isAlive()) {
-            sklp1 = (Entity) this instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_MELEE_SKILL_P) : 0;
-            sklp2 = (Entity) this instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_RANGED_SKILL_P) : 0;
-            dura = (Entity) this instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-            meleeT = (Entity) this instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_MELEE_SKILL_TICK) : 0;
-            rangedT = (Entity) this instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_RANGED_SKILL_TICK) : 0;
-            shootP = (Entity) this instanceof IberiaMonstrosityEntity _datEntI ? _datEntI.getEntityData().get(DATA_SHOOT_P) : 0;
+            sklp1 = this.getEntityData().get(DATA_MELEE_SKILL_P);
+            sklp2 = this.getEntityData().get(DATA_RANGED_SKILL_P);
+            dura = this.getEntityData().get(DATA_DURATION);
+            meleeT = this.getEntityData().get(DATA_MELEE_SKILL_TICK);
+            rangedT = this.getEntityData().get(DATA_RANGED_SKILL_TICK);
+            shootP = this.getEntityData().get(DATA_SHOOT_P);
             clearFire();
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            enemy = this.getTarget();
             if (dura > 0) {
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
             }
             if (shootP > 0) {
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SHOOT_P, (int) (shootP - 1));
+                this.getEntityData().set(DATA_SHOOT_P, (int) (shootP - 1));
             } else if (meleeT <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 32) {
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SHOOT_P, Mth.nextInt(RandomSource.create(), 60, 80));
+                        this.getEntityData().set(DATA_SHOOT_P, Mth.nextInt(RandomSource.create(), 60, 80));
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_shoot")), SoundSource.NEUTRAL, 2,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MONS_SHOOT.get(), SoundSource.NEUTRAL, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_shoot")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MONS_SHOOT.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
                         shootRocketTo(this, enemy);
@@ -458,81 +448,72 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             if (sklp1 > 0) {
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_MELEE_SKILL_P, (int) (sklp1 - 1));
+                this.getEntityData().set(DATA_MELEE_SKILL_P, (int) (sklp1 - 1));
             } else if (rangedT <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 5) {
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_MELEE_SKILL_P, 375);
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_MELEE_SKILL_TICK, 75);
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 75);
+                        this.getEntityData().set(DATA_MELEE_SKILL_P, 375);
+                        this.getEntityData().set(DATA_MELEE_SKILL_TICK, 75);
+                        this.getEntityData().set(DATA_DURATION, 75);
                         dura = 75;
                         meleeT = 75;
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_DEF_PERCLY_TINY.get(), 75, 9, false, false));
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_pre")), SoundSource.NEUTRAL, 2,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MONS_SKILL_PRE.get(), SoundSource.NEUTRAL, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_pre")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MONS_SKILL_PRE.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_charge")), SoundSource.NEUTRAL, 2,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MONS_SKILL_CHARGE.get(), SoundSource.NEUTRAL, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_charge")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MONS_SKILL_CHARGE.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
                     }
                 }
             }
             if (sklp2 > 0) {
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_RANGED_SKILL_P, (int) (sklp2 - 1));
+                this.getEntityData().set(DATA_RANGED_SKILL_P, (int) (sklp2 - 1));
             } else if (meleeT <= 0) {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) <= 32) {
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_RANGED_SKILL_TICK, 70);
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_RANGED_SKILL_P, 405);
-                        if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 70);
+                        this.getEntityData().set(DATA_RANGED_SKILL_TICK, 70);
+                        this.getEntityData().set(DATA_RANGED_SKILL_P, 405);
+                        this.getEntityData().set(DATA_DURATION, 70);
                         dura = 70;
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ADD_ATTACK_PERCLY.get(), 70, 1, false, false));
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_pre")), SoundSource.NEUTRAL, 2,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MONS_SKILL_PRE.get(), SoundSource.NEUTRAL, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_pre")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MONS_SKILL_PRE.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
                     }
                 }
             }
             if (meleeT > 0) {
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_MELEE_SKILL_TICK, (int) (meleeT - 1));
+                this.getEntityData().set(DATA_MELEE_SKILL_TICK, (int) (meleeT - 1));
                 if (!(enemy == null) && enemy.isAlive()) {
                     lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                 }
                 if (meleeT == 25) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_hit")), SoundSource.NEUTRAL, 2,
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MONS_SKILL_HIT.get(), SoundSource.NEUTRAL, 2,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_skill_hit")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.MONS_SKILL_HIT.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                         }
                     }
                     monstrosityAimlessRanged(world, x, y, z, this, 2.25);
@@ -545,16 +526,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             if (rangedT > 0) {
-                if ((Entity) this instanceof IberiaMonstrosityEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_RANGED_SKILL_TICK, (int) (rangedT - 1));
+                this.getEntityData().set(DATA_RANGED_SKILL_TICK, (int) (rangedT - 1));
                 if (rangedT >= 20 && rangedT <= 50) {
                     if ((70 - rangedT) % 4 == 2) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_shoot")), SoundSource.NEUTRAL, 2,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.MONS_SHOOT.get(), SoundSource.NEUTRAL, 2,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:mons_shoot")), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.MONS_SHOOT.get(), SoundSource.NEUTRAL, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                             }
                         }
                         shootRocketTo(this, GetRandomEnemyForIshmaelProcedure.execute(world, this));
@@ -650,7 +630,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.iberia_monstrosity.die"));
 		}
@@ -674,10 +654,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -700,7 +677,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

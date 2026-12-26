@@ -26,7 +26,7 @@ public class TidelinkedBishopModel extends GeoModel<TidelinkedBishopEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(TidelinkedBishopEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(TidelinkedBishopEntity animatable, long instanceId, AnimationState<TidelinkedBishopEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("Head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

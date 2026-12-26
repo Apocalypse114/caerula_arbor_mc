@@ -28,7 +28,7 @@ public class PromotedGlowSquidModel extends GeoModel<PromotedGlowSquidEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(PromotedGlowSquidEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(PromotedGlowSquidEntity animatable, long instanceId, AnimationState<PromotedGlowSquidEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("axis");
 		if (head != null) {
 			if (!animatable.isInWaterOrBubble()){

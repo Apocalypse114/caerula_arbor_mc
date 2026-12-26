@@ -79,7 +79,7 @@ public class InquisitionFireEntity extends Entity implements GeoEntity {
 		data.add(new AnimationController<>(this, "idle", 0, this::movementPredicate));
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (getAge() <= 3) return event.setAndContinue(RawAnimation.begin().thenLoop("lifecycle_3s"));
 		if (getAge() <= 5) return event.setAndContinue(RawAnimation.begin().thenLoop("lifecycle_3s"));
 		return event.setAndContinue(RawAnimation.begin().thenLoop("lifecycle_10s"));

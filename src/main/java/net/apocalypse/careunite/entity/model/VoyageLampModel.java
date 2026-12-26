@@ -28,7 +28,7 @@ public class VoyageLampModel extends GeoModel<VoyageLampEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(VoyageLampEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(VoyageLampEntity animatable, long instanceId, AnimationState<VoyageLampEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("axis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

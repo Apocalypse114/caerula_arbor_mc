@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.init.CaerulaArborModAttributes;
 import net.apocalypse.careunite.init.CaerulaArborModBlocks;
@@ -42,7 +44,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 import javax.annotation.Nullable;
 import java.util.Comparator;
 
-public class OceanizedSnifferEggEntity extends PathfinderMob {
+public class OceanizedSnifferEggEntity extends PathfinderMob implements Seaborn {
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Integer> DATA_HATCH_TIME = SynchedEntityData.defineId(OceanizedSnifferEggEntity.class, EntityDataSerializers.INT);
 	public final AnimationState animationState0 = new AnimationState();
 
@@ -87,12 +94,12 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.crack"));
+		return SoundEvents.SNIFFER_EGG_CRACK;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.break_wooden_door"));
+		return SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR;
 	}
 
 	@Override
@@ -101,7 +108,6 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
 		double y = this.getY();
 		double z = this.getZ();
 		Level world = this.level();
-		Entity entity = this;
 		Entity sourceentity = damagesource.getEntity();
 		Entity immediatesourceentity = damagesource.getDirectEntity();
         boolean result = true;
@@ -144,13 +150,12 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if ((Entity) this instanceof OceanizedSnifferEggEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_HATCH_TIME, Mth.nextInt(RandomSource.create(), 100, 240));
-        if ((LevelAccessor) world instanceof Level _level) {
+        this.getEntityData().set(DATA_HATCH_TIME, Mth.nextInt(RandomSource.create(), 100, 240));
+        if (world instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.plop")), SoundSource.HOSTILE, 2, 1);
+                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_EGG_PLOP, SoundSource.HOSTILE, 2, 1);
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.plop")), SoundSource.HOSTILE, 2, 1, false);
+                _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_EGG_PLOP, SoundSource.HOSTILE, 2, 1, false);
             }
         }
         return retval;
@@ -187,10 +192,9 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
         double h = 0;
         Entity animal = null;
         Entity sniffer = null;
-        h = (Entity) this instanceof OceanizedSnifferEggEntity _datEntI ? _datEntI.getEntityData().get(DATA_HATCH_TIME) : 0;
+        h = this.getEntityData().get(DATA_HATCH_TIME);
         if (h > 0) {
-            if ((Entity) this instanceof OceanizedSnifferEggEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_HATCH_TIME, (int) (h - 1));
+            this.getEntityData().set(DATA_HATCH_TIME, (int) (h - 1));
         } else {
             animal = summonRandonAnimal(world, x, y, z);
             if (!(animal == null)) {
@@ -204,9 +208,9 @@ public class OceanizedSnifferEggEntity extends PathfinderMob {
                 discard();
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.hatch")), SoundSource.NEUTRAL, 2, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SNIFFER_EGG_HATCH, SoundSource.NEUTRAL, 2, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.sniffer_egg.hatch")), SoundSource.NEUTRAL, 2, 1, false);
+                    _level.playLocalSound(x, y, z, SoundEvents.SNIFFER_EGG_HATCH, SoundSource.NEUTRAL, 2, 1, false);
                 }
             }
             world.levelEvent(2001, BlockPos.containing(x, y, z), Block.getId(CaerulaArborModBlocks.PHLOEM_BLOCK.get().defaultBlockState()));

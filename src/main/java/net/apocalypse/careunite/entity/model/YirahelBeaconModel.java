@@ -25,7 +25,7 @@ public class YirahelBeaconModel extends GeoModel<YirahelBeaconEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(YirahelBeaconEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(YirahelBeaconEntity animatable, long instanceId, AnimationState<YirahelBeaconEntity> animationState) {
 		CoreGeoBone laser = getAnimationProcessor().getBone("laser");
 		CoreGeoBone bullet = getAnimationProcessor().getBone("bullet");
 		CoreGeoBone b1 = getAnimationProcessor().getBone("base1");

@@ -49,7 +49,6 @@ public class ShieldOfHonourEntity extends AlchemyCreation implements IMCRSyncabl
 	public static final EntityDataAccessor<Integer> DATA_DURA = SynchedEntityData.defineId(ShieldOfHonourEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -177,10 +176,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void baseTick() {
 		super.baseTick();
         double ddd = 0;
-        ddd = (Entity) this instanceof ShieldOfHonourEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURA) : 0;
+        ddd = this.getEntityData().get(DATA_DURA);
         if (ddd > 0) {
-            if ((Entity) this instanceof ShieldOfHonourEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_DURA, (int) (ddd - 1));
+                            this.getEntityData().set(DATA_DURA, (int) (ddd - 1));
         }
         this.refreshDimensions();
 	}
@@ -204,7 +202,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isStunned()) return event.setAndContinue(RawAnimation.begin().thenLoop("as_item"));
 
@@ -220,10 +218,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -241,7 +236,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -261,7 +256,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 2) {
+		if (this.deathTime >= 2) {
 			this.remove(ShieldOfHonourEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

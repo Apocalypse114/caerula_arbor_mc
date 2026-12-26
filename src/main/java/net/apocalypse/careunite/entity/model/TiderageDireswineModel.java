@@ -28,7 +28,7 @@ public class TiderageDireswineModel extends GeoModel<TiderageDireswineEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(TiderageDireswineEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(TiderageDireswineEntity animatable, long instanceId, AnimationState<TiderageDireswineEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("HeadAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

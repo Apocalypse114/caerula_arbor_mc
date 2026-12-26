@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.core.AlchemyCreation;
 import net.apocalypse.careunite.core.EnemyTargets;
@@ -67,7 +68,6 @@ public class PumpkinCarriageEntity extends AlchemyCreation implements IMCRSyncab
 	public static final EntityDataAccessor<Integer> DATA_SPRINT_T = SynchedEntityData.defineId(PumpkinCarriageEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -262,20 +262,19 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double sprT = 0;
             Entity enemy = null;
             if (isAlive()) {
-                sprT = (Entity) this instanceof PumpkinCarriageEntity _datEntI ? _datEntI.getEntityData().get(DATA_SPRINT_T) : 0;
+                sprT = this.getEntityData().get(DATA_SPRINT_T);
             }
             if (sprT > 0) {
-                if ((Entity) this instanceof PumpkinCarriageEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SPRINT_T, (int) (sprT - 1));
-                Mob _mobEnt = (Mob) this;
+                                    this.getEntityData().set(DATA_SPRINT_T, (int) (sprT - 1));
+                Mob _mobEnt = this;
                 enemy = _mobEnt.getTarget();
                 if (sprT == 19) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75,
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CARRIAGE_BACK.get(), SoundSource.NEUTRAL, (float) 0.75,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_back")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.CARRIAGE_BACK.get(), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                         }
                     }
                 }
@@ -286,14 +285,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 } else if (sprT == 13) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75,
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CARRIAGE_SPRINT.get(), SoundSource.NEUTRAL, (float) 0.75,
                                     (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:carriage_sprint")), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.CARRIAGE_SPRINT.get(), SoundSource.NEUTRAL, (float) 0.75, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                         }
                     }
-                    if (this instanceof Mob) {
-                        Mob mob = (Mob) this;
+                    {
+                        Mob mob = this;
                         Entity enemy1 = mob.getTarget();
                         double dx;
                         double dz;
@@ -312,11 +311,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             push(dx, 0, dz);
                         }
                     }
-                    LivingEntity _livingEntity15 = (LivingEntity) this;
+                    LivingEntity _livingEntity15 = this;
                     carriageRanged(world, x, y, z, this,
                             _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
                 } else if (sprT >= 5) {
-                    LivingEntity _livingEntity16 = (LivingEntity) this;
+                    LivingEntity _livingEntity16 = this;
                     carriageRanged(world, x, y, z, this,
                             _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0, 2.5);
                 }
@@ -374,7 +373,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
 		}
@@ -389,10 +388,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -409,7 +405,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

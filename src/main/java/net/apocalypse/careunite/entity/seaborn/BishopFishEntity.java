@@ -1,5 +1,8 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -65,7 +68,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import javax.annotation.Nullable;
 
-public class BishopFishEntity extends Monster implements IMCRSyncable {
+public class BishopFishEntity extends Monster implements IMCRSyncable , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.STRING);
@@ -78,7 +81,6 @@ public class BishopFishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(BishopFishEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -155,16 +157,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.targetSelector.addGoal(13, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(14, new RandomLookAroundGoal(this));
 	}
@@ -215,29 +217,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double dz = 0;
             double yfnl = 0;
             if (isAlive()) {
-                if (((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_sklp) : 0) <= 0) {
-                    if (this instanceof BishopFishEntity) {
-                        ((BishopFishEntity) this).setAnimation("animation.bishop.skill");
-                    }
-                    if ((Entity) this instanceof LivingEntity _livEnt28 && _livEnt28.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get())) {
-                        if (((Entity) this instanceof LivingEntity _livEnt && _livEnt.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()) ? _livEnt.getEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()).getAmplifier() : 0) >= 1) {
-                            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_sklp, 100);
+                if ((this.getEntityData().get(DATA_sklp)) <= 0) {
+                    this.setAnimation("animation.bishop.skill");
+                    if (this.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get())) {
+                        if ((this.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()) ? this.getEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()).getAmplifier() : 0) >= 1) {
+                            this.getEntityData().set(DATA_sklp, 100);
                         } else {
-                            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_sklp, 300);
+                            this.getEntityData().set(DATA_sklp, 300);
                         }
                     } else {
-                        if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_sklp, 500);
+                        this.getEntityData().set(DATA_sklp, 500);
                     }
-                    if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0) + 20);
+                    this.getEntityData().set(DATA_duration, (this.getEntityData().get(DATA_duration)) + 20);
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_flap")), SoundSource.HOSTILE, 3, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.BISHOPFISH_FLAP.get(), SoundSource.HOSTILE, 3, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_flap")), SoundSource.HOSTILE, 3, 1, false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.BISHOPFISH_FLAP.get(), SoundSource.HOSTILE, 3, 1, false);
                         }
                     }
                     new Object() {
@@ -288,11 +284,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             }
                             entityiterator.push((1.5 / dx), 0.25, (1.5 / dz));
                             entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic")))),
-                                    (float) (((Entity) this instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity21.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
+                                    (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 1.5));
                             DeductPlayerSanityProcedure.execute(entityiterator,
-                                    ((Entity) this instanceof LivingEntity _livingEntity24 && _livingEntity24.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity24.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
-                                            * ((Entity) this instanceof LivingEntity _livingEntity25 && _livingEntity25.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                                            ? _livingEntity25.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getValue()
+                                    (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                            * (this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()) != null
+                                            ? this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getValue()
                                             : 0)
                                             * 0.075);
                             if (entityiterator instanceof LivingEntity _entity && !_entity.level().isClientSide())
@@ -300,7 +296,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     }
                 }
-                if (((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_summonp) : 0) <= 0) {
+                if ((this.getEntityData().get(DATA_summonp)) <= 0) {
                     for (Entity entityiterator : world.getEntities(this, new AABB((x - 32), (y - 16), (z - 32), (x + 32), (y + 16), (z + 32)))) {
                         if (entityiterator instanceof SonsEntity) {
                             if (distanceTo(entityiterator) <= 6) {
@@ -328,18 +324,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 _level.sendParticles(ParticleTypes.SMOKE, (x + dx), (yfnl + 0.5), (z + dz), 16, 0.5, 0.5, 0.5, 0.2);
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x + dx, yfnl, z + dz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.flop")), SoundSource.HOSTILE, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x + dx, yfnl, z + dz), SoundEvents.GUARDIAN_FLOP, SoundSource.HOSTILE, 1, 1);
                                 } else {
-                                    _level.playLocalSound((x + dx), yfnl, (z + dz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.guardian.flop")), SoundSource.HOSTILE, 1, 1, false);
+                                    _level.playLocalSound((x + dx), yfnl, (z + dz), SoundEvents.GUARDIAN_FLOP, SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
                         }
-                        if ((Entity) this instanceof LivingEntity _livEnt45 && _livEnt45.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get())) {
-                            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_summonp, 360);
+                        if (this.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get())) {
+                            this.getEntityData().set(DATA_summonp, 360);
                         } else {
-                            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_summonp, 600);
+                            this.getEntityData().set(DATA_summonp, 600);
                         }
                     }
                 }
@@ -354,8 +348,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_duration, ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0) + 40);
+        this.getEntityData().set(DATA_duration, (this.getEntityData().get(DATA_duration)) + 40);
         CaerulaArborMod.queueServerWork(12, () -> {
             for (int index0 = 0; index0 < 120; index0++) {
                 if (world instanceof ServerLevel _level)
@@ -364,9 +357,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_attack")), SoundSource.HOSTILE, (float) 2.5, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.BISHOPFISH_ATTACK.get(), SoundSource.HOSTILE, (float) 2.5, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_attack")), SoundSource.HOSTILE, (float) 2.5, 1, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.BISHOPFISH_ATTACK.get(), SoundSource.HOSTILE, (float) 2.5, 1, false);
                 }
             }
             for (Entity entityiterator : world.getEntities(this,
@@ -375,7 +368,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     if (distanceTo(entityiterator) <= 13 && EnemyTargets.forSeaborn(entityiterator, this)) {
                         entityiterator.hurt(
                                 new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"))), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity15.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                     }
                 }
             }
@@ -389,32 +382,27 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_locx, (int) Math.round(x));
-        if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_locy, (int) Math.round(y));
-        if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_locz, (int) Math.round(z));
-        if ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-            _livingEntity4.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                            ? _livingEntity3.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
+        this.getEntityData().set(DATA_locx, (int) Math.round(x));
+        this.getEntityData().set(DATA_locy, (int) Math.round(y));
+        this.getEntityData().set(DATA_locz, (int) Math.round(z));
+        if (this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()) != null)
+            this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
+                    .setBaseValue(((this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()) != null
+                            ? this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
                             : 0) + 10));
-        if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(24);
+        if (this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null)
+            this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(24);
         setNoGravity(true);
-        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 1, false, false));
-        if ((LevelAccessor) world instanceof Level _level) {
+        if (!this.level().isClientSide())
+            this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 80, 1, false, false));
+        if (world instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.emerge")), SoundSource.HOSTILE, 3, 1);
+                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 3, 1);
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.emerge")), SoundSource.HOSTILE, 3, 1, false);
+                _level.playLocalSound(x, y, z, SoundEvents.WARDEN_EMERGE, SoundSource.HOSTILE, 3, 1, false);
             }
         }
-        if (this instanceof BishopFishEntity) {
-            ((BishopFishEntity) this).setAnimation("animation.bishop.start1");
-        }
+        this.setAnimation("animation.bishop.start1");
         return retval;
 	}
 
@@ -463,51 +451,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double end = 0;
         double smm = 0;
         double d = 0;
-        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.67) {
-            if (!((Entity) this instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()))) {
-                if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) <= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.33) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get(), 20, 1));
+        if ((this.getHealth()) <= (this.getMaxHealth()) * 0.67) {
+            if (!(this.hasEffect(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get()))) {
+                if ((this.getHealth()) <= (this.getMaxHealth()) * 0.33) {
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get(), 20, 1));
                 } else {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get(), 20, 0));
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ANGER_OF_BISHOP.get(), 20, 0));
                 }
             }
         }
-        skl = (Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_sklp) : 0;
-        smm = (Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_summonp) : 0;
-        end = (Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_endp) : 0;
-        d = (Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+        skl = this.getEntityData().get(DATA_sklp);
+        smm = this.getEntityData().get(DATA_summonp);
+        end = this.getEntityData().get(DATA_endp);
+        d = this.getEntityData().get(DATA_duration);
         if (d > 0) {
-            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_duration, (int) (d - 1));
+            this.getEntityData().set(DATA_duration, (int) (d - 1));
         }
         if (skl > 0) {
-            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_sklp, (int) (skl - 1));
+            this.getEntityData().set(DATA_sklp, (int) (skl - 1));
         }
         if (smm > 0) {
-            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_summonp, (int) (smm - 1));
+            this.getEntityData().set(DATA_summonp, (int) (smm - 1));
         }
         if (end <= 0) {
             if (GetSeabornAroundProcedure.execute(world, x, y, z, this) < 32) {
-                if (this instanceof BishopFishEntity) {
-                    ((BishopFishEntity) this).setAnimation("animation.bishop.blast");
-                }
-                if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (d + 40));
+                this.setAnimation("animation.bishop.blast");
+                this.getEntityData().set(DATA_duration, (int) (d + 40));
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_blast")), SoundSource.HOSTILE, 4, 1);
+                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.BISHOPFISH_BLAST.get(), SoundSource.HOSTILE, 4, 1);
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:bishopfish_blast")), SoundSource.HOSTILE, 4, 1, false);
+                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.BISHOPFISH_BLAST.get(), SoundSource.HOSTILE, 4, 1, false);
                     }
                 }
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 0));
-                if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_endp, 2400);
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 40, 0));
+                this.getEntityData().set(DATA_endp, 2400);
                 new Object() {
                     void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                         double dx = 0;
@@ -529,9 +510,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             _level.sendParticles(ParticleTypes.CLOUD, (x + dx), (yfnl + 1), (z + dz), 64, 1, 1, 1, 0.1);
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x + dx, yfnl + 1, z + dz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.underwater.enter")), SoundSource.NEUTRAL, (float) 1.5, 1);
+                                _level.playSound(null, BlockPos.containing(x + dx, yfnl + 1, z + dz), SoundEvents.AMBIENT_UNDERWATER_ENTER, SoundSource.NEUTRAL, (float) 1.5, 1);
                             } else {
-                                _level.playLocalSound((x + dx), (yfnl + 1), (z + dz), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("ambient.underwater.enter")), SoundSource.NEUTRAL, (float) 1.5, 1, false);
+                                _level.playLocalSound((x + dx), (yfnl + 1), (z + dz), SoundEvents.AMBIENT_UNDERWATER_ENTER, SoundSource.NEUTRAL, (float) 1.5, 1, false);
                             }
                         }
                         if (ModGriefSettingsProcedure.execute(world)) {
@@ -542,7 +523,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             if (EnemyTargets.forSeaborn(entityiterator, BishopFishEntity.this) && distanceTo(entityiterator) <= 20) {
                                 entityiterator.hurt(
                                         new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), BishopFishEntity.this),
-                                        (float) (((Entity) BishopFishEntity.this instanceof LivingEntity _livingEntity20 && _livingEntity20.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity20.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3));
+                                        (float) ((BishopFishEntity.this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? BishopFishEntity.this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 3));
                             }
                         }
                         final int tick2 = ticks;
@@ -555,18 +536,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }.timedLoop(0, 16, 5);
             }
         } else {
-            if ((Entity) this instanceof BishopFishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_endp, (int) (end - 1));
+            this.getEntityData().set(DATA_endp, (int) (end - 1));
         }
-        if (tickCount % 10 == 0 && new Vec3(x, y, z).distanceTo(new Vec3(((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locx) : 0),
-                ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locy) : 0), ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locz) : 0))) >= 3) {
+        if (tickCount % 10 == 0 && new Vec3(x, y, z).distanceTo(new Vec3((this.getEntityData().get(DATA_locx)),
+                (this.getEntityData().get(DATA_locy)), (this.getEntityData().get(DATA_locz)))) >= 3) {
             setDeltaMovement(new Vec3(0, 0, 0));
             Entity _ent = this;
-            _ent.teleportTo(((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locx) : 0),
-                    ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locy) : 0), ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locz) : 0));
+            _ent.teleportTo((this.getEntityData().get(DATA_locx)),
+                    (this.getEntityData().get(DATA_locy)), (this.getEntityData().get(DATA_locz)));
             if (_ent instanceof ServerPlayer _serverPlayer) {
-                _serverPlayer.connection.teleport(((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locx) : 0),
-                        ((Entity) this instanceof BishopFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_locy) : 0), 0,
+                _serverPlayer.connection.teleport((this.getEntityData().get(DATA_locx)),
+                        (this.getEntityData().get(DATA_locy)), 0,
                         _ent.getYRot(), _ent.getXRot());
             }
         }
@@ -635,7 +615,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()) {
 			return event.setAndContinue(RawAnimation.begin().thenPlay("animation.bishop.die"));
 		}
@@ -645,10 +625,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -665,7 +642,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -685,7 +662,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 40) {
+		if (this.deathTime >= 40) {
 			this.remove(BishopFishEntity.RemovalReason.KILLED);
 			this.dropExperience();
         }

@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.configuration.CaerulaConfigsConfiguration;
@@ -50,6 +52,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.network.NetworkHooks;
 import net.minecraftforge.network.PlayMessages;
 import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.NotNull;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
 import software.bernie.geckolib.core.animation.AnimationController;
@@ -68,10 +71,9 @@ public class TideutantRockSpiderEntity extends Monster implements IMCRSyncable, 
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(TideutantRockSpiderEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
-public void setAnimationProcedure(String an) {animationprocedure = an;}
+	public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public TideutantRockSpiderEntity(PlayMessages.SpawnEntity packet, Level world) {
 		this(CaerulaArborModEntities.TIDUTANT_ROCK_SPIDER.get(), world);
@@ -111,7 +113,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public Packet<ClientGamePacketListener> getAddEntityPacket() {
+	public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 
@@ -121,61 +123,45 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1, true) {
 			@Override
-			protected double getAttackReachSqr(LivingEntity entity) {
+			protected double getAttackReachSqr(@NotNull LivingEntity entity) {
 				return 12.25;
 			}
 
 			@Override
 			public boolean canUse() {
-				double x = TideutantRockSpiderEntity.this.getX();
-				double y = TideutantRockSpiderEntity.this.getY();
-				double z = TideutantRockSpiderEntity.this.getZ();
-				Entity entity = TideutantRockSpiderEntity.this;
-				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canUse() && isRockSpiderDurative(entity);
+                Entity entity = TideutantRockSpiderEntity.this;
+                return super.canUse() && isRockSpiderDurative(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = TideutantRockSpiderEntity.this.getX();
-				double y = TideutantRockSpiderEntity.this.getY();
-				double z = TideutantRockSpiderEntity.this.getZ();
-				Entity entity = TideutantRockSpiderEntity.this;
-				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canContinueToUse() && isRockSpiderDurative(entity);
+                Entity entity = TideutantRockSpiderEntity.this;
+                return super.canContinueToUse() && isRockSpiderDurative(entity);
 			}
 
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
-		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal(this, Villager.class, true, false));
-		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal(this, Illusioner.class, true, false));
-		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal(this, Pillager.class, true, false));
-		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal(this, Vindicator.class, true, false));
-		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal(this, Witch.class, true, false));
-		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal(this, Piglin.class, true, false));
-		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal(this, PiglinBrute.class, true, false));
-		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal(this, ZombifiedPiglin.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Villager.class, true, false));
+		this.targetSelector.addGoal(6, new NearestAttackableTargetGoal<>(this, Illusioner.class, true, false));
+		this.targetSelector.addGoal(7, new NearestAttackableTargetGoal<>(this, Pillager.class, true, false));
+		this.targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Vindicator.class, true, false));
+		this.targetSelector.addGoal(9, new NearestAttackableTargetGoal<>(this, Witch.class, true, false));
+		this.targetSelector.addGoal(10, new NearestAttackableTargetGoal<>(this, Piglin.class, true, false));
+		this.targetSelector.addGoal(11, new NearestAttackableTargetGoal<>(this, PiglinBrute.class, true, false));
+		this.targetSelector.addGoal(12, new NearestAttackableTargetGoal<>(this, ZombifiedPiglin.class, true, false));
 		this.targetSelector.addGoal(13, new RunFishEntity.AttackPlayerGoal(this));
 		this.goalSelector.addGoal(15, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
-				double x = TideutantRockSpiderEntity.this.getX();
-				double y = TideutantRockSpiderEntity.this.getY();
-				double z = TideutantRockSpiderEntity.this.getZ();
-				Entity entity = TideutantRockSpiderEntity.this;
-				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canUse() && isRockSpiderDurative(entity);
+                Entity entity = TideutantRockSpiderEntity.this;
+                return super.canUse() && isRockSpiderDurative(entity);
 			}
 
 			@Override
 			public boolean canContinueToUse() {
-				double x = TideutantRockSpiderEntity.this.getX();
-				double y = TideutantRockSpiderEntity.this.getY();
-				double z = TideutantRockSpiderEntity.this.getZ();
-				Entity entity = TideutantRockSpiderEntity.this;
-				Level world = TideutantRockSpiderEntity.this.level();
-				return super.canContinueToUse() && isRockSpiderDurative(entity);
+                Entity entity = TideutantRockSpiderEntity.this;
+                return super.canContinueToUse() && isRockSpiderDurative(entity);
 			}
 		});
 		this.goalSelector.addGoal(16, new RandomLookAroundGoal(this));
@@ -183,7 +169,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public MobType getMobType() {
+	public @NotNull MobType getMobType() {
 		return MobType.WATER;
 	}
 
@@ -193,18 +179,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.spider.ambient")), 0.15f, 1);
+	public void playStepSound(@NotNull BlockPos pos, @NotNull BlockState blockIn) {
+		this.playSound(SoundEvents.SPIDER_AMBIENT, 0.15f, 1);
 	}
 
 	@Override
-	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+	public @NotNull SoundEvent getHurtSound(@NotNull DamageSource ds) {
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
-	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_death"));
+	public @NotNull SoundEvent getDeathSound() {
+		return CaerulaArborModSounds.SEABORN_DEATH.get();
 	}
 
 	@Override
@@ -232,7 +218,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	public int lastAttackTick = 0;
 	@Override
-	public boolean doHurtTarget(Entity entity){
+	public boolean doHurtTarget(@NotNull Entity entity){
 		if (this.tickCount > lastAttackTick && this.tickCount < lastAttackTick + 16) return false;
 		lastAttackTick = this.tickCount;
 		CaerulaArborMod.queueServerWork(9, () -> {
@@ -251,14 +237,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public static final ResourceKey<DamageType> atk = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:general_seaborn_attack"));
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag compound) {
+	public void addAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.addAdditionalSaveData(compound);
 		compound.putString("Texture", this.getTexture());
 		compound.putInt("Dataduration", this.entityData.get(DATA_duration));
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag compound) {
+	public void readAdditionalSaveData(@NotNull CompoundTag compound) {
 		super.readAdditionalSaveData(compound);
 		if (compound.contains("Texture"))
 			this.setTexture(compound.getString("Texture"));
@@ -275,10 +261,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double z = this.getZ();
         double dura = 0;
         if (isAlive()) {
-            dura = (Entity) this instanceof TideutantRockSpiderEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            dura = this.getEntityData().get(DATA_duration);
             if (dura > 0) {
-                if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+				this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             double count = 0;
             final Vec3 _center = new Vec3(x, y, z);
@@ -290,19 +275,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             if (!(count > 32)) {
                 if (tickCount % 120 == 75
-                        && GetSeabornNumProcedure.execute(world, x, y, z) < Math.min(CaerulaConfigsConfiguration.CLONE_NUM.get(), (world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
-                    if (this instanceof TideutantRockSpiderEntity) {
-                        ((TideutantRockSpiderEntity) this).setAnimation("animation.tidutant_rock_spider.skill");
-                    }
-                    if ((Entity) this instanceof TideutantRockSpiderEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_duration, 20);
+                        && GetSeabornNumProcedure.execute(world, x, y, z) < Math.min(
+								CaerulaConfigsConfiguration.CLONE_NUM.get(),
+								(world.getLevelData().getGameRules().getInt(CaerulaArborModGameRules.CLONE_NUMBER_LIMIT))) * 2) {
+                    this.setAnimation("animation.tidutant_rock_spider.skill");
+					this.getEntityData().set(DATA_duration, 20);
                     CaerulaArborMod.queueServerWork(11, () -> {
                         if (isAlive()) {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.ZOMBIE_DESTROY_EGG, SoundSource.HOSTILE, 1, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.zombie.destroy_egg")), SoundSource.HOSTILE, 1, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.ZOMBIE_DESTROY_EGG, SoundSource.HOSTILE, 1, 1, false);
                                 }
                             }
                             if (world instanceof ServerLevel _level) {
@@ -323,7 +307,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	public EntityDimensions getDimensions(Pose p_33597_) {
+	public @NotNull EntityDimensions getDimensions(@NotNull Pose p_33597_) {
 		return super.getDimensions(p_33597_).scale((float) 1);
 	}
 
@@ -333,7 +317,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 	@Override
-	protected void doPush(Entity entityIn) {
+	protected void doPush(@NotNull Entity entityIn) {
 	}
 
 	@Override
@@ -355,7 +339,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -370,10 +354,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -390,7 +371,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -410,7 +391,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 15) {
+		if (this.deathTime >= 15) {
 			this.remove(TideutantRockSpiderEntity.RemovalReason.KILLED);
 			this.dropExperience();
             LevelAccessor world = this.level();

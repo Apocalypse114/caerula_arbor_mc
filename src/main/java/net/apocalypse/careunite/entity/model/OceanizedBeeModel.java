@@ -26,7 +26,7 @@ public class OceanizedBeeModel extends GeoModel<OceanizedBeeEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(OceanizedBeeEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanizedBeeEntity animatable, long instanceId, AnimationState<OceanizedBeeEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("wings");
 		if (head != null) {
 			float t = animatable.tickCount + animationState.getPartialTick();

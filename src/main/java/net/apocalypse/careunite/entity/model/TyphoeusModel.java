@@ -28,7 +28,7 @@ public class TyphoeusModel extends GeoModel<TyphoeusEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(TyphoeusEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(TyphoeusEntity animatable, long instanceId, AnimationState<TyphoeusEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

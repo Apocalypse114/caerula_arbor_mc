@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -85,7 +87,7 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementProgress;
 import java.util.ArrayList;
 
-public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
+public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM , Seaborn{
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IzumikEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(IzumikEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(IzumikEntity.class, EntityDataSerializers.STRING);
@@ -100,7 +102,6 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 	public int attackCooldown = 0;
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 	public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -159,12 +160,11 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 
 	@Override
 	public boolean canBeCollidedWith() {
-		Entity entity = this;
-		Level world = entity.level();
-		double x = entity.getX();
-		double y = entity.getY();
-		double z = entity.getZ();
-        return entity !=null && entity.isAlive();
+		Level world = this.level();
+		double x = this.getX();
+		double y = this.getY();
+		double z = this.getZ();
+        return this.isAlive();
 	}
 
 	@Override
@@ -242,17 +242,17 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_ambient"));
+		return CaerulaArborModSounds.IZUMIK_AMBIENT.get();
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_hit"));
+		return CaerulaArborModSounds.IZUMIK_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_die"));
+		return CaerulaArborModSounds.IZUMIK_DIE.get();
 	}
 
 	@Override
@@ -297,29 +297,29 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
             CaerulaArborMod.queueServerWork(16, () -> {
                 if (world instanceof Level _level) {
                     if (!_level.isClientSide()) {
-                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_attack")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 0.15));
+                        _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.IZUMIK_ATTACK.get(), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 0.15));
                     } else {
-                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_attack")), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 0.15), false);
+                        _level.playLocalSound(x, y, z, CaerulaArborModSounds.IZUMIK_ATTACK.get(), SoundSource.HOSTILE, 1, (float) Mth.nextDouble(RandomSource.create(), 0.85, 0.15), false);
                     }
                 }
                 if (isAlive()) {
                     if (distanceTo(pEntity) <= 13) {
                         pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_normal_attack"))), this),
-                                (float) ((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity4.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
-                        if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 1) {
+                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                        if ((this.getEntityData().get(DATA_phase)) >= 1) {
                             if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
-                                LivingEntity _livingEntity8 = (LivingEntity) this;
+                                LivingEntity _livingEntity8 = this;
                                 pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
                                         (float) ((_livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
                                                 * 1.5));
                             } else {
-                                LivingEntity _livingEntity11 = (LivingEntity) this;
+                                LivingEntity _livingEntity11 = this;
                                 pEntity.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
                                         (float) (_livingEntity11.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity11.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                             }
-                            if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2 && Math.random() < 0.15) {
+                            if ((this.getEntityData().get(DATA_phase)) >= 2 && Math.random() < 0.15) {
                                 if (pEntity instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
-                                    _livingEntity16.getAttribute(CaerulaArborModAttributes.NUMB.get())
+                                    IzumikEntity.this.getAttribute(CaerulaArborModAttributes.NUMB.get())
                                             .setBaseValue(((pEntity instanceof LivingEntity _livingEntity15 && _livingEntity15.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get())
                                                     ? _livingEntity15.getAttribute(CaerulaArborModAttributes.NUMB.get()).getBaseValue()
                                                     : 0) + 1));
@@ -354,23 +354,21 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if (this instanceof IzumikEntity) {
-            ((IzumikEntity) this).setAnimation("animation.izumik.start");
-        }
-        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 1, false, false));
-        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity3.getAttribute(BabelAttributes.DEFENSE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                            ? _livingEntity2.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+        this.setAnimation("animation.izumik.start");
+        if (!this.level().isClientSide())
+            this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 30, 1, false, false));
+        if (this.getAttribute(BabelAttributes.DEFENSE.get()) != null)
+            this.getAttribute(BabelAttributes.DEFENSE.get())
+                    .setBaseValue(((this.getAttribute(BabelAttributes.DEFENSE.get()) != null
+                            ? this.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
                             : 0) + 10));
-        if ((Entity) this instanceof LivingEntity _livingEntity5 && _livingEntity5.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity4 && _livingEntity4.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
-                            ? _livingEntity4.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
+        if (this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null)
+            this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
+                    .setBaseValue(((this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null
+                            ? this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).getBaseValue()
                             : 0) + 50));
-        if ((Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-            _livingEntity6.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
+        if (this.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()) != null)
+            this.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.01);
         return retval;
 	}
 
@@ -416,7 +414,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 		if (!world.isClientSide()) {
             if (sourceentity == null)
                 return InteractionResult.PASS;
-            if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) == 0) {
+            if ((this.getEntityData().get(DATA_phase)) == 0) {
                 if (new Object() {
                     public boolean checkGamemode(Entity _ent) {
                         if (_ent instanceof ServerPlayer _serverPlayer) {
@@ -432,8 +430,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                         _player.displayClientMessage(Component.literal((Component.translatable("izumik.fastlearn").getString())), false);
                     if ((Entity) sourceentity instanceof Player _player && !_player.level().isClientSide())
                         _player.displayClientMessage(Component.literal((Component.translatable("izumik.saying").getString())), false);
-                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_growth_p, 20);
+                    this.getEntityData().set(DATA_growth_p, 20);
                 }
             }
             return InteractionResult.PASS;
@@ -460,20 +457,18 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
         double waves = 0;
         double amplifi = 0;
         if (isAlive()) {
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-            sklp = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-            sklp1 = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp_1) : 0;
-            grow = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_growth_p) : 0;
-            phase = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
-            waves = (Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_wave) : 0;
-            if (GetSpeedProcedure.execute(this) > ((Entity) this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity9.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
+            this.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+            this.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
+            sklp = this.getEntityData().get(DATA_skillp);
+            sklp1 = this.getEntityData().get(DATA_skillp_1);
+            grow = this.getEntityData().get(DATA_growth_p);
+            phase = this.getEntityData().get(DATA_phase);
+            waves = this.getEntityData().get(DATA_wave);
+            if (GetSpeedProcedure.execute(this) > (this.getAttribute(Attributes.MOVEMENT_SPEED) != null ? this.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
                     * 1.2) {
                 setDeltaMovement(new Vec3(0, 0, 0));
             }
-            if (!((Entity) this instanceof LivingEntity _livEnt11 && _livEnt11.hasEffect(CaerulaArborModMobEffects.IZUMIK_LEARN.get()))) {
+            if (!(this.hasEffect(CaerulaArborModMobEffects.IZUMIK_LEARN.get()))) {
                 amplifi = Math.floor(grow / 5);
                 if (CaerulaArborModVariables.MapVariables.get(world).strategy_silence > 3) {
                     amplifi = amplifi * 4;
@@ -483,16 +478,15 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                     amplifi = amplifi * 2;
                 }
                 if (amplifi > 0) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_LEARN.get(), 20, (int) (amplifi - 1), false, false));
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_LEARN.get(), 20, (int) (amplifi - 1), false, false));
                 }
             }
             if (phase == 0) {
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(MobEffects.REGENERATION);
-                if (!((Entity) this instanceof LivingEntity _livEnt14 && _livEnt14.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 2, false, false));
+                this.removeEffect(MobEffects.REGENERATION);
+                if (!(this.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 35, 2, false, false));
                 }
                 if (grow < 20) {
                     final Vec3 _center = new Vec3(x, y, z);
@@ -501,27 +495,21 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                         if (entityiterator instanceof IzumikOffspringEntity && distanceTo(entityiterator) <= 7) {
                             if (!entityiterator.level().isClientSide())
                                 entityiterator.discard();
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_growth_p, (int) (grow + 1));
-                            if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                            this.getEntityData().set(DATA_growth_p, (int) (grow + 1));
+                            this.getEntityData().set(DATA_skillp, (int) (sklp - 1));
                             if (world instanceof ServerLevel _level)
                                 _level.sendParticles(ParticleTypes.CLOUD, (entityiterator.getX()), (entityiterator.getY()), (entityiterator.getZ()), 32, 0.6, 0.6, 0.6, 0.1);
                             break;
                         }
                     }
                 } else {
-                    if (this instanceof IzumikEntity) {
-                        ((IzumikEntity) this).setAnimation("animation.izumik.revive");
-                    }
-                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_phase, 1);
-                    LivingEntity _entity = (LivingEntity) this;
+                    this.setAnimation("animation.izumik.revive");
+                    this.getEntityData().set(DATA_phase, 1);
+                    LivingEntity _entity = this;
                     _entity.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
                     if (!_entity.level().isClientSide())
                         _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
-                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                    this.getEntityData().set(DATA_skillp, 300);
                     final Vec3 _center = new Vec3(x, y, z);
                     List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                     for (Entity entityiterator : _entfound) {
@@ -530,21 +518,18 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                     }
                 }
                 if (sklp <= 0) {
-                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, 5);
+                    this.getEntityData().set(DATA_skillp, 5);
                     if (grow + 1 < 20) {
-                        if (this instanceof IzumikEntity) {
-                            ((IzumikEntity) this).setAnimation("animation.izumik.grow");
-                        }
+                        this.setAnimation("animation.izumik.grow");
                     }
                     CaerulaArborMod.queueServerWork(25, () -> {
                         double rate = 0;
                         double range = 0;
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_learn")), SoundSource.HOSTILE, (float) 2.5, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.IZUMIK_LEARN.get(), SoundSource.HOSTILE, (float) 2.5, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_learn")), SoundSource.HOSTILE, (float) 2.5, 1, false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.IZUMIK_LEARN.get(), SoundSource.HOSTILE, (float) 2.5, 1, false);
                             }
                         }
                         rate = 1;
@@ -561,7 +546,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * range) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                         for (Entity entityiterator : _entfound) {
                             if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                if (!(entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null))) {
+                                if (!(entityiterator == this.getTarget())) {
                                     continue;
                                 }
                             }
@@ -570,24 +555,20 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                             }
                             if (distanceTo(entityiterator) <= range) {
                                 entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))),
-                                        (float) (((Entity) this instanceof LivingEntity _livingEntity8 && _livingEntity8.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity8.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
+                                        (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
                             }
                         }
                     });
                     shocking = true;
                 } else {
                     if (waves <= 0) {
-                        if (this instanceof IzumikEntity) {
-                            ((IzumikEntity) this).setAnimation("animation.izumik.revive");
-                        }
-                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_phase, 1);
-                        LivingEntity _entity = (LivingEntity) this;
+                        this.setAnimation("animation.izumik.revive");
+                        this.getEntityData().set(DATA_phase, 1);
+                        LivingEntity _entity = this;
                         _entity.removeEffect(CaerulaArborModMobEffects.INVULNERABLE.get());
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 300, 1, false, false));
-                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 300);
+                        this.getEntityData().set(DATA_skillp, 300);
                         final Vec3 _center = new Vec3(x, y, z);
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(72 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                         for (Entity entityiterator : _entfound) {
@@ -612,9 +593,9 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                                 double y_found = 0;
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.azalea.hit")), SoundSource.NEUTRAL, 0, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.AZALEA_HIT, SoundSource.NEUTRAL, 0, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.azalea.hit")), SoundSource.NEUTRAL, 0, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.AZALEA_HIT, SoundSource.NEUTRAL, 0, 1, false);
                                     }
                                 }
                                 y_found = y + 4;
@@ -646,56 +627,49 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                                 }
                             }
                         }
-                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_wave, (int) (waves - 1));
-                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp_1, 600);
+                        this.getEntityData().set(DATA_wave, (int) (waves - 1));
+                        this.getEntityData().set(DATA_skillp_1, 600);
                     } else {
-                        if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp_1, (int) (sklp1 - 1));
+                        this.getEntityData().set(DATA_skillp_1, (int) (sklp1 - 1));
                     }
                 }
             } else if (sklp <= 0) {
-                Mob _mobEnt = (Mob) this;
+                Mob _mobEnt = this;
                 if (!((Entity) _mobEnt.getTarget() == null)) {
                     if (((Entity) _mobEnt.getTarget()).isAlive()) {
                         if (((Entity) _mobEnt.getTarget() != null ? distanceTo((Entity) _mobEnt.getTarget()) : -1) <= 24) {
                             if (phase >= 2) {
-                                if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_skillp, 400);
+                                this.getEntityData().set(DATA_skillp, 400);
                             } else {
-                                if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_skillp, 600);
+                                this.getEntityData().set(DATA_skillp, 600);
                             }
-                            LivingEntity _entity = (LivingEntity) this;
+                            LivingEntity _entity = this;
                             if (!_entity.level().isClientSide())
                                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 50, 0, false, false));
-                            if (this instanceof IzumikEntity) {
-                                ((IzumikEntity) this).setAnimation("animation.izumik.skill");
-                            }
+                            this.setAnimation("animation.izumik.skill");
                             CaerulaArborMod.queueServerWork(35, () -> {
                                 if (isAlive()) {
-                                    _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + _entity.getMaxHealth() * 0.03));
-                                    LivingEntity _livingEntity65 = (LivingEntity) this;
+                                    _entity.setHealth((float) ((this.getHealth()) + _entity.getMaxHealth() * 0.03));
+                                    LivingEntity _livingEntity65 = this;
                                     if (_livingEntity65.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())) {
                                         _livingEntity65.getAttribute(BabelAttributes.DEFENSE.get())
-                                                .setBaseValue(Math.min(((Entity) this instanceof LivingEntity _livingEntity63 && _livingEntity63.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                                        ? _livingEntity63.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                                .setBaseValue(Math.min((this.getAttribute(BabelAttributes.DEFENSE.get()) != null
+                                                        ? this.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
                                                         : 0) + 1, _livingEntity65.getMaxHealth() * 0.05));
                                     }
                                     double range = 0;
                                     if (world instanceof Level _level) {
                                         if (!_level.isClientSide()) {
-                                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_shock")), SoundSource.HOSTILE, (float) 3.5, 1);
+                                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.IZUMIK_SHOCK.get(), SoundSource.HOSTILE, (float) 3.5, 1);
                                         } else {
-                                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:izumik_shock")), SoundSource.HOSTILE, (float) 3.5, 1, false);
+                                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.IZUMIK_SHOCK.get(), SoundSource.HOSTILE, (float) 3.5, 1, false);
                                         }
                                     }
                                     range = 11;
                                     if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
                                         range = 14;
                                     }
-                                    if (((Entity) this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
+                                    if ((this.getEntityData().get(DATA_phase)) >= 2) {
                                         range = range + 3;
                                     }
                                     new Object() {
@@ -713,7 +687,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                                             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate((2 * (double) ((timedloopiterator + 1) * 2)) / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                                             for (Entity entityiterator : _entfound) {
                                                 if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                                                    if (!(entityiterator == ((Entity) IzumikEntity.this instanceof Mob _mobEnt1 ? (Entity) _mobEnt1.getTarget() : null))) {
+                                                    if (!(entityiterator == IzumikEntity.this.getTarget())) {
                                                         continue;
                                                     }
                                                 }
@@ -751,7 +725,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                                                 }
                                                 if (distanceTo(entityiterator) <= (double) ((timedloopiterator + 1) * 2)) {
                                                     entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:izumik_skill")))),
-                                                            (float) (((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity9 && _livingEntity9.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity9.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
+                                                            (float) ((IzumikEntity.this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? IzumikEntity.this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * rate));
                                                     if (!(entityiterator instanceof LivingEntity _livEnt12 && _livEnt12.hasEffect(CaerulaArborModMobEffects.IZUMIK_SHOCK.get()))) {
                                                         if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
                                                             _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.IZUMIK_SHOCK.get(), 160, 0, false, false));
@@ -760,12 +734,12 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                                                         if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
                                                             _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.DIZZY.get(), 160, 0, false, false));
                                                     }
-                                                    if ((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-                                                        _livingEntity18.getAttribute(BabelAttributes.DEFENSE.get())
-                                                                .setBaseValue(Math.min(((Entity) IzumikEntity.this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get())
-                                                                        ? _livingEntity16.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
-                                                                        : 0) + 0.25, ((Entity) IzumikEntity.this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.05));
-                                                    if (((Entity) IzumikEntity.this instanceof IzumikEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0) >= 2) {
+                                                    if (IzumikEntity.this.getAttribute(BabelAttributes.DEFENSE.get()) != null)
+                                                        IzumikEntity.this.getAttribute(BabelAttributes.DEFENSE.get())
+                                                                .setBaseValue(Math.min((IzumikEntity.this.getAttribute(BabelAttributes.DEFENSE.get()) != null
+                                                                        ? IzumikEntity.this.getAttribute(BabelAttributes.DEFENSE.get()).getBaseValue()
+                                                                        : 0) + 0.25, (IzumikEntity.this.getMaxHealth()) * 0.05));
+                                                    if ((IzumikEntity.this.getEntityData().get(DATA_phase)) >= 2) {
                                                         if (Math.random() < 0.33) {
                                                             if (CaerulaArborModVariables.MapVariables.get(world).strategy_grow >= 4) {
                                                                 if (entityiterator instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
@@ -782,7 +756,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                                                             }
                                                         }
                                                         LivingEntity _entity1 = (LivingEntity) IzumikEntity.this;
-                                                        _entity1.setHealth((float) (((Entity) IzumikEntity.this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + _entity1.getMaxHealth() * 0.01));
+                                                        _entity1.setHealth((float) ((IzumikEntity.this.getHealth()) + _entity1.getMaxHealth() * 0.01));
                                                     }
                                                 }
                                             }
@@ -801,13 +775,11 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
                     }
                 }
             } else {
-                LivingEntity _livEnt = (LivingEntity) this;
+                LivingEntity _livEnt = this;
                 if (_livEnt.getHealth() < _livEnt.getMaxHealth() * 0.33) {
-                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 2));
+                    this.getEntityData().set(DATA_skillp, (int) (sklp - 2));
                 } else {
-                    if ((Entity) this instanceof IzumikEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp, (int) (sklp - 1));
+                    this.getEntityData().set(DATA_skillp, (int) (sklp - 1));
                 }
             }
         }
@@ -891,7 +863,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.izumik.die1"));
@@ -901,10 +873,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -921,7 +890,7 @@ public class IzumikEntity extends Monster implements IMCRSyncable, BossWithBGM {
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

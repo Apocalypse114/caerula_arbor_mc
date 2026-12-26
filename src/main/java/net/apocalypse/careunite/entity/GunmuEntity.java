@@ -28,6 +28,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
@@ -101,12 +102,12 @@ public class GunmuEntity extends Monster {
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
@@ -115,7 +116,6 @@ public class GunmuEntity extends Monster {
 		double y = this.getY();
 		double z = this.getZ();
 		Level world = this.level();
-		Entity entity = this;
 		Entity sourceentity = damagesource.getEntity();
 		Entity immediatesourceentity = damagesource.getDirectEntity();
         if (immediatesourceentity == null || sourceentity == null)
@@ -165,10 +165,10 @@ public class GunmuEntity extends Monster {
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(100);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-            _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0);
+        AttributeInstance a1 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+        if (a1 != null) a1.setBaseValue(100);
+        AttributeInstance a2 = this.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get());
+        if (a2 != null) a2.setBaseValue(0);
         return retval;
 	}
 
@@ -203,12 +203,10 @@ public class GunmuEntity extends Monster {
 		super.baseTick();
         if (tickCount % 10 == 0) {
             clearFire();
-            if ((Entity) this instanceof LivingEntity _entity) {
-                _entity.removeAllEffects();
-                EPUtils.healSanity(_entity, 499.95);
-            }
-            if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.NUMB.get()))
-                _livingEntity3.getAttribute(CaerulaArborModAttributes.NUMB.get()).setBaseValue(0);
+            this.removeAllEffects();
+            EPUtils.healSanity(this, 499.95);
+            AttributeInstance a3 = this.getAttribute(CaerulaArborModAttributes.NUMB.get());
+            if (a3 != null) a3.setBaseValue(0);
         }
     }
 
@@ -218,7 +216,6 @@ public class GunmuEntity extends Monster {
 		double y = this.getY();
 		double z = this.getZ();
 		Level world = this.level();
-		Entity entity = this;
 		return false;
 	}
 

@@ -51,7 +51,6 @@ public class AbsorberLimbEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(AbsorberLimbEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -112,7 +111,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
@@ -161,11 +160,8 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _entity)
-            _entity.setHealth((((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 2) / 3);
-        if (this instanceof AbsorberLimbEntity) {
-            ((AbsorberLimbEntity) this).setAnimation("animation.absorber_limb.start");
-        }
+        this.setHealth((this.getMaxHealth() * 2) / 3);
+        this.setAnimation("animation.absorber_limb.start");
         return retval;
 	}
 
@@ -187,7 +183,7 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 		super.baseTick();
         LevelAccessor world = this.level();
         setDeltaMovement(new Vec3(0, 0, 0));
-        if (tickCount >= 16 && ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) >= ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
+        if (tickCount >= 16 && this.getHealth() >= this.getMaxHealth()) {
             hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.GENERIC_KILL)), 999999);
         }
         this.refreshDimensions();
@@ -231,7 +227,7 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 		return super.canBeAffected(pEffectInstance);
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.absorber_limb.die"));
@@ -243,7 +239,7 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -263,7 +259,7 @@ _livingEntity5.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get())
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(AbsorberLimbEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

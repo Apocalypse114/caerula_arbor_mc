@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.core.EnemyTargets;
@@ -72,7 +74,6 @@ public class ReaperFishEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> DATA_IS_CHARGING = SynchedEntityData.defineId(ReaperFishEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -121,8 +122,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return 4;
 			}
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
-		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal(this, SnowGolem.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, SnowGolem.class, true, false));
 		this.goalSelector.addGoal(5, new RandomSwimmingGoal(this, 1, 40));
 		this.goalSelector.addGoal(6, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -204,9 +205,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     if (once) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.NEUTRAL, 1, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.NEUTRAL, 1, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wither.break_block")), SoundSource.NEUTRAL, 1, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.WITHER_BREAK_BLOCK, SoundSource.NEUTRAL, 1, 1, false);
                             }
                         }
                     }
@@ -221,13 +222,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(40);
-        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-            _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                            ? _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                            : 0) + 6));
+        AttributeInstance a = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+if (a != null)
+    a.setBaseValue(40);
+        AttributeInstance a1 = this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get());
+if (a1 != null)
+    a1.setBaseValue(((this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()) != null ? this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue() : 0) + 6));
         return retval;
 	}
 
@@ -260,8 +260,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double angle;
         double cTick;
         boolean isCharging;
-        if (!(((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null) == null) && tickCount % 20 == 0) {
-            if ((Entity) this instanceof Mob _mobEnt3 && _mobEnt3.isAggressive() && isAlive()) {
+        if (!(this.getTarget() == null) && tickCount % 20 == 0) {
+            if (this.isAggressive() && isAlive()) {
                 for (int index0 = 0; index0 < 120; index0++) {
                     angle = Mth.nextDouble(RandomSource.create(), 0, 6.283);
                     if (world instanceof ServerLevel _level)
@@ -273,39 +273,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     if (EnemyTargets.forSeaborn(entityiterator, this) && distanceTo(entityiterator) < 5) {
                         if (!(entityiterator == this)) {
                             DeductPlayerSanityProcedure.execute(entityiterator,
-                                    (_mobEnt3.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _mobEnt3.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.6);
+                                    (this.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 0.6);
                         }
                     }
                 }
                 hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.DRY_OUT)),
-                        (float) ((_mobEnt3.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? _mobEnt3.getAttribute(Attributes.MAX_HEALTH).getValue() : 0) * 0.01));
+                        (float) ((this.getAttributes().hasAttribute(Attributes.MAX_HEALTH) ? this.getAttribute(Attributes.MAX_HEALTH).getValue() : 0) * 0.01));
             }
         }
-        isCharging = (Entity) this instanceof ReaperFishEntity _datEntL14 && _datEntL14.getEntityData().get(DATA_IS_CHARGING);
-        cTick = (Entity) this instanceof ReaperFishEntity _datEntI ? _datEntI.getEntityData().get(DATA_CHARGE_TICK) : 0;
+        isCharging = this.getEntityData().get(DATA_IS_CHARGING);
+        cTick = this.getEntityData().get(DATA_CHARGE_TICK);
         if (cTick > 0) {
-            if ((Entity) this instanceof ReaperFishEntity _datEntSetI)
-                _datEntSetI.getEntityData().set(DATA_CHARGE_TICK, (int) (cTick - 1));
+                            this.getEntityData().set(DATA_CHARGE_TICK, (int) (cTick - 1));
         }
-        if ((Entity) this instanceof Mob _mobEnt17 && _mobEnt17.isAggressive()) {
+        if (this.isAggressive()) {
             if (!isCharging && cTick <= 0) {
-                if ((Entity) this instanceof ReaperFishEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_CHARGE_TICK, 200);
-                if ((Entity) this instanceof ReaperFishEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_IS_CHARGING, true);
+                                    this.getEntityData().set(DATA_CHARGE_TICK, 200);
+                                    this.getEntityData().set(DATA_IS_CHARGING, true);
                 if (!world.isClientSide()) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:reaper_angry")), SoundSource.HOSTILE, (float) 1.5, 1);
+                            _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.REAPER_ANGRY.get(), SoundSource.HOSTILE, (float) 1.5, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:reaper_angry")), SoundSource.HOSTILE, (float) 1.5, 1, false);
+                            _level.playLocalSound(x, y, z, CaerulaArborModSounds.REAPER_ANGRY.get(), SoundSource.HOSTILE, (float) 1.5, 1, false);
                         }
                     }
                 }
             }
         } else {
-            if ((Entity) this instanceof ReaperFishEntity _datEntSetL)
-                _datEntSetL.getEntityData().set(DATA_IS_CHARGING, false);
+                            this.getEntityData().set(DATA_IS_CHARGING, false);
         }
         this.refreshDimensions();
 	}
@@ -335,7 +331,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -356,10 +352,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -376,7 +369,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -396,7 +389,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(ReaperFishEntity.RemovalReason.KILLED);
 			this.dropExperience();
 			FishDropTombProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ(), this);

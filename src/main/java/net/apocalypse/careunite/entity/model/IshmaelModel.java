@@ -28,7 +28,7 @@ public class IshmaelModel extends GeoModel<IshmaelEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(IshmaelEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(IshmaelEntity animatable, long instanceId, AnimationState<IshmaelEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("HeadAnim");
 		CoreGeoBone hair = getAnimationProcessor().getBone("HairAxis");
 		EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

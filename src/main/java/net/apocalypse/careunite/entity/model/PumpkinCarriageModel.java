@@ -31,7 +31,7 @@ public class PumpkinCarriageModel extends GeoModel<PumpkinCarriageEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(PumpkinCarriageEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(PumpkinCarriageEntity animatable, long instanceId, AnimationState<PumpkinCarriageEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null && !animatable.isStunned()) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

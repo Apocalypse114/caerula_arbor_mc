@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -49,7 +50,6 @@ public class RunvolutionWaveEntity extends Mob implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_EXIST_TICK = SynchedEntityData.defineId(RunvolutionWaveEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -142,15 +142,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             _entity.yHeadRotO = _entity.getYRot();
         }
         clearFire();
-        ttt = (Entity) this instanceof RunvolutionWaveEntity _datEntI ? _datEntI.getEntityData().get(DATA_EXIST_TICK) : 0;
-        if ((Entity) this instanceof RunvolutionWaveEntity _datEntSetI)
-            _datEntSetI.getEntityData().set(DATA_EXIST_TICK, (int) (ttt + 1));
+        ttt = this.getEntityData().get(DATA_EXIST_TICK);
+                    this.getEntityData().set(DATA_EXIST_TICK, (int) (ttt + 1));
         if (ttt == 35) {
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 1.15);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.RUNVOLUTION_SKILL.get(), SoundSource.HOSTILE, 3, (float) 1.15);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 1.15, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.RUNVOLUTION_SKILL.get(), SoundSource.HOSTILE, 3, (float) 1.15, false);
                 }
             }
             runvolutionMatrixAttack(world, x, y, z, this, 16, 10, 2);
@@ -158,9 +157,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (ttt == 45) {
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.RUNVOLUTION_SKILL.get(), SoundSource.HOSTILE, 3, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, 1, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.RUNVOLUTION_SKILL.get(), SoundSource.HOSTILE, 3, 1, false);
                 }
             }
             runvolutionMatrixAttack(world, x, y, z, this, 10, 4, 3);
@@ -168,9 +167,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (ttt == 55) {
             if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 0.85);
+                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.RUNVOLUTION_SKILL.get(), SoundSource.HOSTILE, 3, (float) 0.85);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:runvolution_skill")), SoundSource.HOSTILE, 3, (float) 0.85, false);
+                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.RUNVOLUTION_SKILL.get(), SoundSource.HOSTILE, 3, (float) 0.85, false);
                 }
             }
             runvolutionMatrixAttack(world, x, y, z, this, 4, 0, 4);
@@ -235,7 +234,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.runvolution_wave.idle"));
 		}
@@ -244,7 +243,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -264,7 +263,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 1) {
+		if (this.deathTime >= 1) {
 			this.remove(RunvolutionWaveEntity.RemovalReason.KILLED);
 		}
 	}

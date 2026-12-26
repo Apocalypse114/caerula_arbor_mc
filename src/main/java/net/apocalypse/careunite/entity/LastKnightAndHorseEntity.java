@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -77,7 +79,6 @@ public class LastKnightAndHorseEntity extends Animal implements IMCRSyncable {
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(LastKnightAndHorseEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -170,7 +171,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Monster.class, true, false) {
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Monster.class, true, false) {
 			@Override
 			public boolean canUse() {
 				double x = LastKnightAndHorseEntity.this.getX();
@@ -248,12 +249,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:last_knight_hit"));
+		return CaerulaArborModSounds.LAST_KNIGHT_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:last_knight_hit"));
+		return CaerulaArborModSounds.LAST_KNIGHT_HIT.get();
 	}
 
 	@Override
@@ -330,9 +331,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public void awardKillScore(Entity entity, int score, DamageSource damageSource) {
 		super.awardKillScore(entity, score, damageSource);
         LevelAccessor world = this.level();
-        if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1)) {
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.setHealth((float) (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.03));
+        if (this.getHealth() < this.getMaxHealth()) {
+            this.setHealth((float) (this.getHealth() + this.getMaxHealth() * 0.03));
             if (world instanceof ServerLevel _level)
                 _level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), (this.getY() + 0.75), this.getZ(), 32, 1, 2, 1, 0.1);
         }
@@ -351,15 +351,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double skillp = 0;
         if (isAlive()) {
             if (tickCount % 10 == 0) {
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-                if ((Entity) this instanceof LivingEntity _entity)
-                    _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-                if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                    _entity.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0, false, false));
-                if (((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) > ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5) {
+                this.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+                this.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
+                this.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20, 0, false, false));
+                if (this.getHealth() > this.getMaxHealth() * 0.5) {
                     final Vec3 _center = new Vec3(x, y, z);
                     List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(48 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                     for (Entity entityiterator : _entfound) {
@@ -370,54 +366,44 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }
                     }
                 }
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                enemy = this.getTarget();
                 if (!(enemy == null) && enemy.isAlive()) {
-                    add = (Entity) this instanceof LastKnightAndHorseEntity _datEntI ? _datEntI.getEntityData().get(DATA_addiiton) : 0;
+                    add = this.getEntityData().get(DATA_addiiton);
                     if (add < 20) {
-                        if ((Entity) this instanceof LastKnightAndHorseEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_addiiton, (int) (add + 1));
+                        this.getEntityData().set(DATA_addiiton, (int) (add + 1));
                     }
                 }
             }
-            if (GetSpeedProcedure.execute(this) > ((Entity) this instanceof LivingEntity _livingEntity18 && _livingEntity18.getAttributes().hasAttribute(Attributes.MOVEMENT_SPEED) ? _livingEntity18.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
+            if (GetSpeedProcedure.execute(this) > (this.getAttribute(Attributes.MOVEMENT_SPEED) != null ? this.getAttribute(Attributes.MOVEMENT_SPEED).getValue() : 0)
                     * 1.25) {
                 setDeltaMovement(new Vec3(0, 0, 0));
             }
             setTicksFrozen(0);
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
-            if ((Entity) this instanceof LivingEntity _entity)
-                _entity.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
-            skillp = (Entity) this instanceof LastKnightAndHorseEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp) : 0;
-            duration = (Entity) this instanceof LastKnightAndHorseEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
+            this.removeEffect(CaerulaArborModMobEffects.FROZEN.get());
+            this.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+            this.removeEffect(CaerulaArborModMobEffects.DIZZY.get());
+            skillp = this.getEntityData().get(DATA_skillp);
+            duration = this.getEntityData().get(DATA_duration);
             if (duration > 0) {
-                if ((Entity) this instanceof LastKnightAndHorseEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (duration - 1));
+                this.getEntityData().set(DATA_duration, (int) (duration - 1));
             }
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            enemy = this.getTarget();
             if (skillp > 0) {
-                if ((Entity) this instanceof LastKnightAndHorseEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp, (int) (skillp - 1));
+                this.getEntityData().set(DATA_skillp, (int) (skillp - 1));
             } else {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (distanceTo(enemy) < 4) {
-                        if ((Entity) this instanceof LastKnightAndHorseEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 40);
-                        if ((Entity) this instanceof LastKnightAndHorseEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp, 240);
-                        LivingEntity _entity = (LivingEntity) this;
+                        this.getEntityData().set(DATA_duration, 40);
+                        this.getEntityData().set(DATA_skillp, 240);
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 32, 0, false, false));
-                        if (this instanceof LastKnightAndHorseEntity) {
-                            ((LastKnightAndHorseEntity) this).setAnimation("animation.last_knight_horse.skill");
-                        }
+                        this.setAnimation("animation.last_knight_horse.skill");
                         CaerulaArborMod.queueServerWork(13, () -> {
                             Entity enemy1 = null;
                             double damage = 0;
-                            damage = (Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity0.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                            enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                            damage = (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0);
+                            enemy1 = this.getTarget();
                             final Vec3 _center = new Vec3((x + 2 * getLookAngle().x), y, (z + 2 * getLookAngle().z));
                             List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(8 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                             for (Entity entityiterator : _entfound) {
@@ -440,16 +426,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                         }
                                         if (world instanceof Level _level) {
                                             if (!_level.isClientSide()) {
-                                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.shield.break")), SoundSource.HOSTILE, 1, 1);
+                                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SHIELD_BREAK, SoundSource.HOSTILE, 1, 1);
                                             } else {
-                                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("item.shield.break")), SoundSource.HOSTILE, 1, 1, false);
+                                                _level.playLocalSound(x, y, z, SoundEvents.SHIELD_BREAK, SoundSource.HOSTILE, 1, 1, false);
                                             }
                                         }
                                     }
                                     CaerulaArborMod.queueServerWork(7, () -> {
                                         entityiterator.hurt(
                                                 new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:last_knight_attack"))), this),
-                                                (float) (((Entity) this instanceof LivingEntity _livingEntity17 && _livingEntity17.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity17.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
+                                                (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0) * 2));
                                         if (entityiterator instanceof LivingEntity _entity1 && !_entity1.level().isClientSide())
                                             _entity1.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.ROCK_BREAK.get(), 150, 0, false, false));
                                         entityiterator.push(0, (-1), 0);
@@ -538,7 +524,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -553,10 +539,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -573,7 +556,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -593,7 +576,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 40) {
+		if (this.deathTime >= 40) {
 			this.remove(LastKnightAndHorseEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

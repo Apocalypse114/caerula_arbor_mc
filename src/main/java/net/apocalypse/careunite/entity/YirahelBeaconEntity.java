@@ -88,7 +88,6 @@ public class YirahelBeaconEntity extends AlchemyCreation implements RangedAttack
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -296,7 +295,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	}
 
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final Mob mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -502,38 +501,36 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             double enemyCount = 0;
             double pp = 0;
             if (isAlive()) {
-                atkAnim = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_ATTACK_ANIM) : 0;
-                laserT = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_LASER_T) : 0;
-                laserCooldown = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_LASER_COOLDOWN) : 0;
-                skillT = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_T) : 0;
-                skillCooldown = (Entity) this instanceof YirahelBeaconEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_COOLDOWN) : 0;
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                atkAnim = this.getEntityData().get(DATA_ATTACK_ANIM);
+                laserT = this.getEntityData().get(DATA_LASER_T);
+                laserCooldown = this.getEntityData().get(DATA_LASER_COOLDOWN);
+                skillT = this.getEntityData().get(DATA_SKILL_T);
+                skillCooldown = this.getEntityData().get(DATA_SKILL_COOLDOWN);
+                enemy = this.getTarget();
                 mayRelease = !world.isClientSide() && !(enemy == null) && enemy.isAlive();
                 if (atkAnim > 0) {
-                    if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_ATTACK_ANIM, (int) (atkAnim - 1));
+                                            this.getEntityData().set(DATA_ATTACK_ANIM, (int) (atkAnim - 1));
                     mayRelease = false;
                 }
                 if (laserT > 0) {
-                    if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_LASER_T, (int) (laserT - 1));
+                                            this.getEntityData().set(DATA_LASER_T, (int) (laserT - 1));
                     if (laserT == 45) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser_pre")), SoundSource.NEUTRAL, 1,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.BEACON_LASER_PRE.get(), SoundSource.NEUTRAL, 1,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser_pre")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.BEACON_LASER_PRE.get(), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                             }
                         }
                     }
                     if (laserT == 28) {
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser")), SoundSource.NEUTRAL, 1,
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.BEACON_LASER.get(), SoundSource.NEUTRAL, 1,
                                         (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2));
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:beacon_laser")), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.BEACON_LASER.get(), SoundSource.NEUTRAL, 1, (float) Mth.nextDouble(RandomSource.create(), 0.8, 1.2), false);
                             }
                         }
                     }
@@ -544,18 +541,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         double tickInSkill = laserT;
                         tickInSkill = 45 - tickInSkill;
                         double t = tickInSkill - 18;
-                        double beamLookX = ((Entity) this).getLookAngle().x;
-                        double beamLookZ = ((Entity) this).getLookAngle().z;
+                        double beamLookX = this.getLookAngle().x;
+                        double beamLookZ = this.getLookAngle().z;
                         double beamLookLen = Math.sqrt(beamLookX * beamLookX + beamLookZ * beamLookZ);
                         if (beamLookLen > 0.001) {
                             beamLookX = beamLookX / beamLookLen;
                             beamLookZ = beamLookZ / beamLookLen;
                             double beamDist = 1 + t * 1.5;
-                            double beamAtk = ((LivingEntity) this).getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? ((LivingEntity) this).getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
-                            beamAtk = beamAtk * (1 + 0.3 * Math.max(GetBaseHeldProcedure.execute((Entity) this, false, 0), 0));
-                            for (Entity beamTarget : world.getEntities((Entity) this, new AABB((x + beamLookX * beamDist + 2.4), (y + 3), (z + beamLookZ * beamDist + 2.4), (x + beamLookX * beamDist - 2.4), (y - 8), (z + beamLookZ * beamDist - 2.4)))) {
-                                if (EnemyTargets.forAlchemy(beamTarget, (Entity) this)) {
-                                    beamTarget.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), (Entity) this), (float) beamAtk);
+                            double beamAtk = this.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0;
+                            beamAtk = beamAtk * (1 + 0.3 * Math.max(GetBaseHeldProcedure.execute(this, false, 0), 0));
+                            for (Entity beamTarget : world.getEntities(this, new AABB((x + beamLookX * beamDist + 2.4), (y + 3), (z + beamLookZ * beamDist + 2.4), (x + beamLookX * beamDist - 2.4), (y - 8), (z + beamLookZ * beamDist - 2.4)))) {
+                                if (EnemyTargets.forAlchemy(beamTarget, this)) {
+                                    beamTarget.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.MAGIC), this), (float) beamAtk);
                                 }
                             }
                         }
@@ -563,15 +560,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     mayRelease = false;
                 } else {
                     if (laserCooldown > 0) {
-                        if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_LASER_COOLDOWN, (int) (laserCooldown - 1));
+                                                    this.getEntityData().set(DATA_LASER_COOLDOWN, (int) (laserCooldown - 1));
                     } else if (skillT <= 0) {
                         if (mayRelease && distanceTo(enemy) < 10) {
-                            if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_LASER_COOLDOWN, 300);
-                            if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                                _datEntSetI.getEntityData().set(DATA_LASER_T, 45);
-                            LivingEntity _entity = (LivingEntity) this;
+                                                            this.getEntityData().set(DATA_LASER_COOLDOWN, 300);
+                                                            this.getEntityData().set(DATA_LASER_T, 45);
+                            LivingEntity _entity = this;
                             if (!_entity.level().isClientSide())
                                 _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 9, 0, false, false));
                             if (!_entity.level().isClientSide())
@@ -581,8 +575,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
                 if (skillT > 0) {
-                    if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_T, (int) (skillT - 1));
+                                            this.getEntityData().set(DATA_SKILL_T, (int) (skillT - 1));
                     setDeltaMovement(new Vec3(0, 0, 0));
                     if (skillT == 85) {
                         if (mayRelease) {
@@ -594,8 +587,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     mayRelease = false;
                 } else {
                     if (skillCooldown > 0) {
-                        if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (skillCooldown - 1));
+                                                    this.getEntityData().set(DATA_SKILL_COOLDOWN, (int) (skillCooldown - 1));
                         setDeltaMovement(new Vec3(0, 0, 0));
                     } else if (laserT <= 0) {
                         if (mayRelease && tickCount % 5 == 0 && distanceTo(enemy) < 24) {
@@ -613,11 +605,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                 }
                             }
                             if (pp <= 0.6 || enemyCount >= 3) {
-                                if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_SKILL_T, 85);
-                                if ((Entity) this instanceof YirahelBeaconEntity _datEntSetI)
-                                    _datEntSetI.getEntityData().set(DATA_SKILL_COOLDOWN, 480);
-                                LivingEntity _entity = (LivingEntity) this;
+                                                                    this.getEntityData().set(DATA_SKILL_T, 85);
+                                                                    this.getEntityData().set(DATA_SKILL_COOLDOWN, 480);
+                                LivingEntity _entity = this;
                                 if (!_entity.level().isClientSide())
                                     _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 85, 9, false, false));
                                 if (!_entity.level().isClientSide())
@@ -715,7 +705,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return entityData.get(SHOOT);
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.isDeadOrDying()){
 			if (this.isStunned()) return event.setAndContinue(RawAnimation.begin().thenPlay("die_stun"));
 			return event.setAndContinue(RawAnimation.begin().thenPlay("die"));
@@ -729,10 +719,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -749,7 +736,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -774,7 +761,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		this.entityData.set(ANIMATION, animation);
 	}
 
-	private PlayState rims(AnimationState event){
+	private PlayState rims(AnimationState<?> event){
 		return event.setAndContinue(RawAnimation.begin().thenLoop("test"));
 	}
 

@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.CaerulaArborMod;
 import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
@@ -68,7 +70,12 @@ import javax.annotation.Nullable;
 import java.util.Comparator;
 import java.util.List;
 
-public class OceanizedWardenisEntity extends Monster implements IMCRSyncable, BossWithBGM {
+public class OceanizedWardenisEntity extends Monster implements IMCRSyncable, BossWithBGM , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.STRING);
@@ -77,7 +84,6 @@ public class OceanizedWardenisEntity extends Monster implements IMCRSyncable, Bo
 	public static final EntityDataAccessor<Integer> DATA_duration = SynchedEntityData.defineId(OceanizedWardenisEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -150,7 +156,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 			}
 
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, IronGolem.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true, false));
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1) {
 			@Override
 			public boolean canUse() {
@@ -208,22 +214,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wardenis_idle"));
+		return CaerulaArborModSounds.WARDENIS_IDLE.get();
 	}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.step")), 0.15f, 1);
+		this.playSound(SoundEvents.WARDEN_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wardenis_hurt"));
+		return CaerulaArborModSounds.WARDENIS_HURT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:wardenis_die"));
+		return CaerulaArborModSounds.WARDENIS_DIE.get();
 	}
 
 	@Override
@@ -330,65 +336,53 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
             }
-            sklp1 = (Entity) this instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-            sklp2 = (Entity) this instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-            dura = (Entity) this instanceof OceanizedWardenisEntity _datEntI ? _datEntI.getEntityData().get(DATA_duration) : 0;
-            enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+            sklp1 = this.getEntityData().get(DATA_skillp1);
+            sklp2 = this.getEntityData().get(DATA_skillp2);
+            dura = this.getEntityData().get(DATA_duration);
+            enemy = this.getTarget();
             if (dura > 0) {
-                if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_duration, (int) (dura - 1));
+                this.getEntityData().set(DATA_duration, (int) (dura - 1));
             }
             if (sklp1 > 0) {
-                if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                this.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
             } else {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (!((enemy != null ? distanceTo(enemy) : -1) > 32 || dura > 0)) {
-                        if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 45);
-                        if (this instanceof OceanizedWardenisEntity) {
-                            ((OceanizedWardenisEntity) this).setAnimation("animation.oceanized_wardenis.sonic");
-                        }
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 45, 0, false, false));
-                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                            _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 9, false, false));
+                        this.getEntityData().set(DATA_duration, 45);
+                        this.setAnimation("animation.oceanized_wardenis.sonic");
+                        if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 45, 0, false, false));
+                        if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 45, 9, false, false));
                         lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1, false);
+                                _level.playLocalSound(x, y, z, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2, 1, false);
                             }
                         }
                         CaerulaArborMod.queueServerWork(30, () -> {
                             if (isAlive()) {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1, false);
                                     }
                                 }
-                                WardenSonicBoomProcedure.execute(world, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null);
+                                WardenSonicBoomProcedure.execute(world, this, this.getTarget());
                             }
                         });
-                        if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp1, 200);
+                        this.getEntityData().set(DATA_skillp1, 200);
                     }
                 }
             }
             if (sklp2 > 0) {
-                if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                this.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
             } else {
                 if (!(enemy == null) && enemy.isAlive()) {
                     if (!((enemy != null ? distanceTo(enemy) : -1) > 4 || dura > 0)) {
-                        if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_duration, 45);
-                        if (this instanceof OceanizedWardenisEntity) {
-                            ((OceanizedWardenisEntity) this).setAnimation("animation.oceanized_wardenis.combo");
-                        }
+                        this.getEntityData().set(DATA_duration, 45);
+                        this.setAnimation("animation.oceanized_wardenis.combo");
                         lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((enemy.getX()), (enemy.getY()), (enemy.getZ())));
                         CaerulaArborMod.queueServerWork(12, () -> {
                             WardenThrowFlyProcedure.execute(world, this);
@@ -396,26 +390,24 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         CaerulaArborMod.queueServerWork(20, () -> {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_charge")), SoundSource.HOSTILE, 2, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2, 1, false);
                                 }
                             }
-                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 9, false, false));
+                            if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 9, false, false));
                         });
                         CaerulaArborMod.queueServerWork(27, () -> {
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1);
+                                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1);
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.sonic_boom")), SoundSource.HOSTILE, 2, 1, false);
+                                    _level.playLocalSound(x, y, z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2, 1, false);
                                 }
                             }
-                            WardenLightBoomProcedure.execute(world, this, (Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null);
+                            WardenLightBoomProcedure.execute(world, this, this.getTarget());
                         });
-                        if ((Entity) this instanceof OceanizedWardenisEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp2, 300);
+                        this.getEntityData().set(DATA_skillp2, 300);
                     }
                 }
             }
@@ -433,9 +425,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (tickCount % gap == 0) {
                     if (world instanceof Level _level) {
                         if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.heartbeat")), SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05));
+                            _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05));
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.warden.heartbeat")), SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05), false);
+                            _level.playLocalSound(x, y, z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 2, Mth.nextInt(RandomSource.create(), (int) 0.9, (int) 1.05), false);
                         }
                     }
                 }
@@ -487,7 +479,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -505,10 +497,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -527,7 +516,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -547,7 +536,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 50) {
+		if (this.deathTime >= 50) {
 			this.remove(OceanizedWardenisEntity.RemovalReason.KILLED);
 			this.dropExperience();
 			WardenDropExpProcedure.execute(this.level(), this.getX(), this.getY(), this.getZ());

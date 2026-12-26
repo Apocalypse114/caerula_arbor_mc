@@ -9,6 +9,8 @@ import net.apocalypse.careunite.block.display.*;
 import net.apocalypse.careunite.item.*;
 import net.apocalypse.careunite.item.OilAndCreamItem;
 import net.apocalypse.careunite.item.TulipMedicineItem;
+import net.apocalypse.careunite.item.collectible.HandOfBarrenItem;
+import net.apocalypse.careunite.item.collectible.PathfinderFinsItem;
 import net.apocalypse.careunite.item.collectible.cursed.BishopsResearchItem;
 import net.apocalypse.careunite.item.collectible.cursed.CaerulaAnimusItem;
 import net.apocalypse.careunite.item.collectible.cursed.EmergencyLightItem;

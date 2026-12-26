@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.sounds.SoundEvents;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -31,6 +32,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
@@ -72,7 +74,6 @@ public class ChitinGolemEntity extends IronGolem implements IMCRSyncable {
 	public static final EntityDataAccessor<Boolean> DATA_rooted = SynchedEntityData.defineId(ChitinGolemEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -123,7 +124,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 				return 12.25;
 			}
 		});
-		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal(this, Monster.class, true, false));
+		this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Monster.class, true, false));
 		this.goalSelector.addGoal(4, new RandomStrollGoal(this, 1));
 		this.goalSelector.addGoal(5, new RandomLookAroundGoal(this));
 	}
@@ -140,17 +141,17 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public void playStepSound(BlockPos pos, BlockState blockIn) {
-		this.playSound(ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.step")), 0.15f, 1);
+		this.playSound(SoundEvents.IRON_GOLEM_STEP, 0.15f, 1);
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.hurt"));
+		return SoundEvents.IRON_GOLEM_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.death"));
+		return SoundEvents.IRON_GOLEM_DEATH;
 	}
 
 	@Override
@@ -163,7 +164,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (sourceentity != null) {
             double num = 0;
             if (isAlive()) {
-                if (!((Entity) this instanceof LivingEntity _livEnt1 && _livEnt1.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get()))) {
+                if (!this.hasEffect(CaerulaArborModMobEffects.COOLDOWN_SINAL.get())) {
                     num = 0;
                     {
                         final Vec3 _center = new Vec3(x, y, z);
@@ -176,18 +177,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                     if (distanceTo(sourceentity) <= 5) {
                         if (num >= 2) {
-                            if (this instanceof ChitinGolemEntity) {
-                                ((ChitinGolemEntity) this).setAnimation("animation.chitgolem.smash");
-                            }
-                            if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                                _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 60, 0, false, false));
+                            this.setAnimation("animation.chitgolem.smash");
+                            if (!this.level().isClientSide()) this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.COOLDOWN_SINAL.get(), 60, 0, false, false));
                             lookAt(EntityAnchorArgument.Anchor.EYES, new Vec3((sourceentity.getX()), (sourceentity.getY()), (sourceentity.getZ())));
                             CaerulaArborMod.queueServerWork(13, () -> {
                                 if (world instanceof Level _level) {
                                     if (!_level.isClientSide()) {
-                                        _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.damage")), SoundSource.HOSTILE, 2, 1);
+                                        _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.HOSTILE, 2, 1);
                                     } else {
-                                        _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.damage")), SoundSource.HOSTILE, 2, 1, false);
+                                        _level.playLocalSound(x, y, z, SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.HOSTILE, 2, 1, false);
                                     }
                                 }
                                 final Vec3 _center = new Vec3((x + 2 * getLookAngle().x), (y + 2), (z + 2 * getLookAngle().z));
@@ -196,12 +194,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                     if (entityiterator instanceof Monster) {
                                         entityiterator.hurt(
                                                 new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:golem_attack"))), this),
-                                                (float) (((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
                                                         * 3.5));
-                                    } else if (entityiterator == ((Entity) this instanceof Mob _mobEnt ? (Entity) _mobEnt.getTarget() : null)) {
+                                    } else if (entityiterator == (this.getTarget())) {
                                         entityiterator.hurt(
                                                 new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:golem_attack"))), this),
-                                                (float) (((Entity) this instanceof LivingEntity _livingEntity21 && _livingEntity21.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity21.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
+                                                (float) ((this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0)
                                                         * 3.5));
                                     }
                                 }
@@ -219,12 +217,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()))
-            _livingEntity0.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get()).setBaseValue(0.05);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-            _livingEntity1.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).setBaseValue(10);
-        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()))
-            _livingEntity2.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get()).setBaseValue(33);
+        AttributeInstance a1 = this.getAttribute(CaerulaArborModAttributes.SANITY_MODIFIER.get());
+        if (a1 != null) a1.setBaseValue(0.05);
+        AttributeInstance a2 = this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get());
+        if (a2 != null) a2.setBaseValue(10);
+        AttributeInstance a3 = this.getAttribute(BabelAttributes.PHYSICAL_MISS_RATE.get());
+        if (a3 != null) a3.setBaseValue(33);
         return retval;
 	}
 
@@ -258,15 +256,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
-		Level world = this.level();
-        if (entity == null || sourceentity == null)
+		LevelAccessor world = this.level();
+        if (sourceentity == null)
             return InteractionResult.PASS;
         ItemStack mainHand = ItemStack.EMPTY;
         boolean isLowHealth = false;
         boolean isCreative = false;
         mainHand = ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).copy();
-        isLowHealth = (entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) < (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+        isLowHealth = this.getHealth() < this.getMaxHealth();
         isCreative = new Object() {
             public boolean checkGamemode(Entity _ent) {
                 if (_ent instanceof ServerPlayer _serverPlayer) {
@@ -278,13 +275,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
         }.checkGamemode((Entity) sourceentity);
         if (mainHand.getItem() == CaerulaArborModItems.OCEAN_CHITIN.get() && isLowHealth) {
-            if (entity instanceof LivingEntity _entity)
-                _entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.25));
-            if ((LevelAccessor) world instanceof Level _level) {
+            this.setHealth((float) (this.getHealth() + this.getMaxHealth() * 0.25));
+            if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1, false);
+                    _level.playLocalSound(x, y, z, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1, false);
                 }
             }
             if (!isCreative) {
@@ -292,13 +288,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             return InteractionResult.SUCCESS;
         } else if (mainHand.getItem() == CaerulaArborModItems.CHITIN_INGOT.get() && isLowHealth) {
-            if (entity instanceof LivingEntity _entity)
-                _entity.setHealth((float) ((entity instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) + (entity instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1) * 0.5));
-            if ((LevelAccessor) world instanceof Level _level) {
+            this.setHealth((float) (this.getHealth() + this.getMaxHealth() * 0.5));
+            if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.iron_golem.repair")), SoundSource.PLAYERS, 1, 1, false);
+                    _level.playLocalSound(x, y, z, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.PLAYERS, 1, 1, false);
                 }
             }
             if (!isCreative) {
@@ -306,22 +301,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             return InteractionResult.SUCCESS;
         } else if (mainHand.getItem() == CaerulaArborModBlocks.COMPLEX_CHITIN_BLOCK.get().asItem() && mainHand.getCount() >= 3) {
-            if ((LevelAccessor) world instanceof Level _level) {
+            if (world instanceof Level _level) {
                 if (!_level.isClientSide()) {
-                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.PLAYERS, (float) 1.5, 1);
+                    _level.playSound(null, BlockPos.containing(x, y, z), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, (float) 1.5, 1);
                 } else {
-                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("block.smithing_table.use")), SoundSource.PLAYERS, (float) 1.5, 1, false);
+                    _level.playLocalSound(x, y, z, SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, (float) 1.5, 1, false);
                 }
             }
-            if (!entity.level().isClientSide())
-                entity.discard();
-            if ((LevelAccessor) world instanceof ServerLevel _level) {
+            if (!this.level().isClientSide())
+                this.discard();
+            if (world instanceof ServerLevel _level) {
                 Entity entityToSpawn = CaerulaArborModEntities.COMPLEX_CHITIN_GOLEM.get().spawn(_level, BlockPos.containing(x, y, z), MobSpawnType.MOB_SUMMONED);
                 if (entityToSpawn != null) {
-                    entityToSpawn.setYRot(entity.getYRot());
-                    entityToSpawn.setYBodyRot(entity.getYRot());
-                    entityToSpawn.setYHeadRot(entity.getYRot());
-                    entityToSpawn.setXRot(entity.getXRot());
+                    entityToSpawn.setYRot(this.getYRot());
+                    entityToSpawn.setYBodyRot(this.getYRot());
+                    entityToSpawn.setYHeadRot(this.getYRot());
+                    entityToSpawn.setXRot(this.getXRot());
                 }
             }
             if (!isCreative) {
@@ -343,42 +338,35 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double dist = 0;
         double dist1 = 0;
         double perc = 0;
-        perc = ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getHealth() : -1) / ((Entity) this instanceof LivingEntity _livEnt ? _livEnt.getMaxHealth() : -1);
+        perc = this.getHealth() / this.getMaxHealth();
         if (perc < 0.25) {
-            if ((Entity) this instanceof ChitinGolemEntity animatable)
-                animatable.setTexture("chitin_golem_3");
+            this.setTexture("chitin_golem_3");
         } else if (perc < 0.5) {
-            if ((Entity) this instanceof ChitinGolemEntity animatable)
-                animatable.setTexture("chitin_golem_2");
+            this.setTexture("chitin_golem_2");
         } else if (perc < 0.75) {
-            if ((Entity) this instanceof ChitinGolemEntity animatable)
-                animatable.setTexture("chitin_golem_1");
+            this.setTexture("chitin_golem_1");
         } else {
-            if ((Entity) this instanceof ChitinGolemEntity animatable)
-                animatable.setTexture("chitin_golem_0");
+            this.setTexture("chitin_golem_0");
         }
         if (isAlive()) {
-            root = (Entity) this instanceof ChitinGolemEntity _datEntL1 && _datEntL1.getEntityData().get(DATA_rooted);
+            root = this.getEntityData().get(DATA_rooted);
             if (!root) {
                 if (!(getDisplayName().getString()).equals(getType().getDescription().getString())) {
-                    if ((Entity) this instanceof ChitinGolemEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_rootX, (int) Math.round(x));
-                    if ((Entity) this instanceof ChitinGolemEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_rootZ, (int) Math.round(z));
-                    if ((Entity) this instanceof ChitinGolemEntity _datEntSetL)
-                        _datEntSetL.getEntityData().set(DATA_rooted, true);
+                    this.getEntityData().set(DATA_rootX, (int) Math.round(x));
+                    this.getEntityData().set(DATA_rootZ, (int) Math.round(z));
+                    this.getEntityData().set(DATA_rooted, true);
                     CaerulaArborMod.LOGGER.info(("Chitin Golem " + getDisplayName().getString() + "has recognize x:" + Math.round(x) + " z:" + Math.round(z) + " as base"));
                 }
             } else {
                 if (Math.random() < 0.01) {
-                    Mob _mobEnt9 = (Mob) this;
+                    Mob _mobEnt9 = this;
                     if (!_mobEnt9.isAggressive()) {
-                        rx = x - ((Entity) this instanceof ChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_rootX) : 0);
-                        rz = z - ((Entity) this instanceof ChitinGolemEntity _datEntI ? _datEntI.getEntityData().get(DATA_rootZ) : 0);
+                        rx = x - (this.getEntityData().get(DATA_rootX));
+                        rz = z - (this.getEntityData().get(DATA_rootZ));
                         dist = new Vec3(0, 0, 0).distanceTo(new Vec3(rx, 0, rz));
                         if (dist >= 24) {
                             dist1 = Mth.nextDouble(RandomSource.create(), 4, 16);
-                            Mob _entity = (Mob) this;
+                            Mob _entity = this;
                             _entity.getNavigation().moveTo(x - rx * dist1 / dist, this.getY(), z - rz * dist1 / dist, 1);
                         }
                     }
@@ -413,7 +401,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -428,10 +416,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -448,7 +433,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -468,7 +453,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 30) {
+		if (this.deathTime >= 30) {
 			this.remove(ChitinGolemEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

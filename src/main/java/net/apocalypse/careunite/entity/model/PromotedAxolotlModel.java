@@ -28,7 +28,7 @@ public class PromotedAxolotlModel extends GeoModel<PromotedAxolotlEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(PromotedAxolotlEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(PromotedAxolotlEntity animatable, long instanceId, AnimationState<PromotedAxolotlEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

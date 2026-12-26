@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity.converted;
+import net.apocalypse.careunite.core.Seaborn;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.init.CaerulaArborModEntities;
@@ -49,14 +51,18 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
-public class OceanizedDogEntity extends TamableAnimal implements IMCRSyncable {
+public class OceanizedDogEntity extends TamableAnimal implements IMCRSyncable , Seaborn{
+	@Override
+	public Seaborn.Type getSeabornType() {
+		return Seaborn.Type.CONVERTED;
+	}
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(OceanizedDogEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(OceanizedDogEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(OceanizedDogEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<Boolean> DATA_sitting = SynchedEntityData.defineId(OceanizedDogEntity.class, EntityDataSerializers.BOOLEAN);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -199,23 +205,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getAmbientSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wolf.ambient"));
+		return SoundEvents.WOLF_AMBIENT;
 	}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wolf.hurt"));
+		return SoundEvents.WOLF_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.wolf.death"));
+		return SoundEvents.WOLF_DEATH;
 	}
 
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
-        if ((Entity) this instanceof OceanizedDogEntity _datEntSetL)
-            _datEntSetL.getEntityData().set(DATA_sitting, false);
+        this.getEntityData().set(DATA_sitting, false);
         if (source.is(DamageTypes.DROWN))
 			return false;
 		return super.hurt(source, amount);
@@ -280,29 +285,25 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		double x = this.getX();
 		double y = this.getY();
 		double z = this.getZ();
-		Entity entity = this;
 		Level world = this.level();
-        if (entity == null || sourceentity == null)
+        if (sourceentity == null)
             return InteractionResult.PASS;
-        if ((entity instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == sourceentity) {
+        if (this.getOwner() == sourceentity) {
             if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()
                     && ((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getOffhandItem() : ItemStack.EMPTY).getItem() == Blocks.AIR.asItem()) {
-                if (entity instanceof OceanizedDogEntity _datEntSetL)
-                    _datEntSetL.getEntityData().set(DATA_sitting, (!(entity instanceof OceanizedDogEntity _datEntL3 && _datEntL3.getEntityData().get(DATA_sitting))));
+                this.getEntityData().set(DATA_sitting, (!(this.getEntityData().get(DATA_sitting))));
                 return InteractionResult.SUCCESS;
             } else if (((Entity) sourceentity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).getItem().isEdible()) {
-LivingEntity _livEnt = (LivingEntity) entity;
+LivingEntity _livEnt = this;
 if (_livEnt.getHealth() < _livEnt.getMaxHealth()) {
-LivingEntity _entity = (LivingEntity) entity;
+LivingEntity _entity = this;
 _entity.setHealth(_entity.getMaxHealth());
-if ((LevelAccessor) world instanceof Level _level) {
-                        if (!_level.isClientSide()) {
-                            _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1);
+                        if (!world.isClientSide()) {
+                            world.playSound(null, BlockPos.containing(x, y, z), SoundEvents.FOX_EAT, SoundSource.PLAYERS, 1, 1);
                         } else {
-                            _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.fox.eat")), SoundSource.PLAYERS, 1, 1, false);
+                            world.playLocalSound(x, y, z, SoundEvents.FOX_EAT, SoundSource.PLAYERS, 1, 1, false);
                         }
-                    }
-                    if ((LevelAccessor) world instanceof ServerLevel _level)
+                    if (world instanceof ServerLevel _level)
                         _level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 8, 0.6, 0.6, 0.6, 0.1);
                     ((Entity) sourceentity instanceof LivingEntity _livEnt2 ? _livEnt2.getMainHandItem() : ItemStack.EMPTY).shrink(1);
                     return InteractionResult.SUCCESS;
@@ -317,21 +318,20 @@ if ((LevelAccessor) world instanceof Level _level) {
 		super.baseTick();
         Entity owner = null;
         Entity enemy = null;
-        owner = (Entity) this instanceof TamableAnimal _tamEnt ? _tamEnt.getOwner() : null;
-        enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-        if ((Entity) this instanceof OceanizedDogEntity _datEntL2 && _datEntL2.getEntityData().get(DATA_sitting)) {
+        owner = this.getOwner();
+        enemy = this.getTarget();
+        if (this.getEntityData().get(DATA_sitting)) {
             setShiftKeyDown(true);
-            if (!_datEntL2.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
-                if (!_datEntL2.level().isClientSide())
-                    _datEntL2.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
+            if (!this.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)) {
+                if (!this.level().isClientSide())
+                    this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5, 9, false, false));
             }
-            _datEntL2.setTarget(null);
+            this.setTarget(null);
         } else {
             setShiftKeyDown(false);
         }
         if (enemy == owner || (enemy instanceof TamableAnimal _tamEnt ? (Entity) _tamEnt.getOwner() : null) == owner) {
-            if ((Entity) this instanceof Mob _entity)
-                _entity.setTarget(null);
+            this.setTarget(null);
         }
         this.refreshDimensions();
 	}
@@ -373,7 +373,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -393,7 +393,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -413,7 +413,7 @@ if ((LevelAccessor) world instanceof Level _level) {
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(OceanizedDogEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

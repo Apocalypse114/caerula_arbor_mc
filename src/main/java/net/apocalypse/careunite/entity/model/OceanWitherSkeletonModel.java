@@ -28,7 +28,7 @@ public class OceanWitherSkeletonModel extends GeoModel<OceanWitherSkeletonEntity
 	}
 
 	@Override
-	public void setCustomAnimations(OceanWitherSkeletonEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(OceanWitherSkeletonEntity animatable, long instanceId, AnimationState<OceanWitherSkeletonEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("Head");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

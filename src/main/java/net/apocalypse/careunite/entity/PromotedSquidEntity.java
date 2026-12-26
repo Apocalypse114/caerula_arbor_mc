@@ -81,7 +81,6 @@ public class PromotedSquidEntity extends Animal implements RangedAttackMob, GeoE
 	private static final TagKey<EntityType<?>> OCEAN_OFFSPRING = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring"));
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -185,7 +184,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
       }
    }
 
-	public class RangedAttackGoal extends Goal {
+	public static class RangedAttackGoal extends Goal {
 		private final PromotedSquidEntity mob;
 		private final RangedAttackMob rangedAttackMob;
 		@Nullable
@@ -346,30 +345,23 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         Entity enemy = null;
         if (isAlive()) {
             this.emitAmbientParticles();
-            skillP = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-            transT = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_TRANS_T) : 0;
-            dura = (Entity) this instanceof PromotedSquidEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
+            skillP = this.getEntityData().get(DATA_SKILL_P);
+            transT = this.getEntityData().get(DATA_TRANS_T);
+            dura = this.getEntityData().get(DATA_DURATION);
             if (dura > 0) {
-                if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                                    this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
             }
             if (transT > 0) {
-                if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_TRANS_T, (int) (transT - 1));
+                                    this.getEntityData().set(DATA_TRANS_T, (int) (transT - 1));
             }
             if (skillP > 0) {
-                if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                    _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
+                                    this.getEntityData().set(DATA_SKILL_P, (int) (skillP - 1));
             } else if (transT <= 0) {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                enemy = this.getTarget();
                 if (!(enemy == null) && enemy.isAlive() && distanceTo(enemy) < 6) {
-                    if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, 240);
-                    if ((Entity) this instanceof PromotedSquidEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, 25);
-                    if (this instanceof PromotedSquidEntity) {
-                        ((PromotedSquidEntity) this).setAnimation("blast");
-                    }
+                                            this.getEntityData().set(DATA_SKILL_P, 240);
+                                            this.getEntityData().set(DATA_DURATION, 25);
+                    this.setAnimation("blast");
                     CaerulaArborMod.queueServerWork(13, () -> {
 	                    if (isAlive()) {
 	                        double x = this.getX();
@@ -384,7 +376,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(this.getSquirtSound()), SoundSource.HOSTILE, (float) 2.5, 1, false);
 	                            }
 	                        }
-	                        Entity enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+	                        Entity enemy1 = this.getTarget();
 	                        final Vec3 _center = new Vec3(x, y, z);
 	                        List<LivingEntity> _entfound = world.getEntitiesOfClass(LivingEntity.class, new AABB(_center, _center).inflate(12 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
 	                        for (LivingEntity entityiterator : _entfound) {
@@ -415,8 +407,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	                                }
 	                            }
 	                        }
-	                        if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-	                            _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get(), 400, 0, false, false));
+	                        if (!this.level().isClientSide())
+	                            this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.SANITY_COUNTER_BACK.get(), 400, 0, false, false));
 	                    }
                     });
                 }
@@ -587,7 +579,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.01F && event.getLimbSwingAmount() < 0.01F))
 ) {
@@ -604,10 +596,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -625,7 +614,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();

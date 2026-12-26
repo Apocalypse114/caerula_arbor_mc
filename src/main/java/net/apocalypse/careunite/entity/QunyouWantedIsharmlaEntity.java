@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.minecraft.resources.ResourceLocation;
@@ -65,7 +67,6 @@ public class QunyouWantedIsharmlaEntity extends Monster implements IMCRSyncable 
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(QunyouWantedIsharmlaEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -165,18 +166,18 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double x = this.getX();
         double y = this.getY();
         double z = this.getZ();
-        if (this instanceof QunyouWantedIsharmlaEntity) {
-            ((QunyouWantedIsharmlaEntity) this).setAnimation("animation.isharmla.to_monster");
-        }
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity1.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(1656);
-        if ((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity2.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(90);
-        if ((LevelAccessor) world instanceof Level _level) {
+        this.setAnimation("animation.isharmla.to_monster");
+        AttributeInstance a = this.getAttribute(BabelAttributes.DEFENSE.get());
+if (a != null)
+    a.setBaseValue(1656);
+        AttributeInstance a1 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+if (a1 != null)
+    a1.setBaseValue(90);
+        if (world instanceof Level _level) {
             if (!_level.isClientSide()) {
-                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 2, 1);
+                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.ISHARMLA_TO_MONSTERR.get(), SoundSource.HOSTILE, 2, 1);
             } else {
-                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:isharmla_to_monsterr")), SoundSource.HOSTILE, 2, 1, false);
+                _level.playLocalSound(x, y, z, CaerulaArborModSounds.ISHARMLA_TO_MONSTERR.get(), SoundSource.HOSTILE, 2, 1, false);
             }
         }
         return retval;
@@ -271,7 +272,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.isharmla.idle_monster"));
 		}
@@ -280,7 +281,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -300,7 +301,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(QunyouWantedIsharmlaEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

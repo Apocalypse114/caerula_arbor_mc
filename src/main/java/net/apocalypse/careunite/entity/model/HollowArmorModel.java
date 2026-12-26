@@ -32,7 +32,7 @@ public class HollowArmorModel extends GeoModel<HollowArmorEntity> {
 	}
 
 	@Override
-	public void setCustomAnimations(HollowArmorEntity animatable, long instanceId, AnimationState animationState) {
+	public void setCustomAnimations(HollowArmorEntity animatable, long instanceId, AnimationState<HollowArmorEntity> animationState) {
 		CoreGeoBone head = getAnimationProcessor().getBone("headAxis");
 		if (head != null) {
 			EntityModelData entityData = (EntityModelData) animationState.getData(DataTickets.ENTITY_MODEL_DATA);

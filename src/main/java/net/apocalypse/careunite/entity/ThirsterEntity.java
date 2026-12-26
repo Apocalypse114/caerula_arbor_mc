@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 
 import com.susen36.babel.init.BabelAttributes;
 import net.apocalypse.careunite.CaerulaArborMod;
@@ -76,7 +77,6 @@ public class ThirsterEntity extends Monster implements IMCRSyncable {
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -185,8 +185,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return false;
 	}
 
-	public SoundEvent HURT = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
-	public SoundEvent DIE = ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_death"));
+	public SoundEvent HURT = CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
+	public SoundEvent DIE = CaerulaArborModSounds.SEABORN_DEATH.get();
 	
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
@@ -221,15 +221,15 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(10);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(95);
-        if ((Entity) this instanceof LivingEntity _livingEntity3 && _livingEntity3.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get()))
-            _livingEntity3.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                    .setBaseValue((((Entity) this instanceof LivingEntity _livingEntity2 && _livingEntity2.getAttributes().hasAttribute(CaerulaArborModAttributes.SANITY_RATE.get())
-                            ? _livingEntity2.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue()
-                            : 0) + 50));
+        AttributeInstance a = this.getAttribute(BabelAttributes.DEFENSE.get());
+if (a != null)
+    a.setBaseValue(10);
+        AttributeInstance a1 = this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get());
+if (a1 != null)
+    a1.setBaseValue(95);
+        AttributeInstance a3 = this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get());
+if (a3 != null)
+    a3.setBaseValue(((this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()) != null ? this.getAttribute(CaerulaArborModAttributes.SANITY_RATE.get()).getBaseValue() : 0) + 50));
         return retval;
 	}
 
@@ -271,28 +271,22 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double dura = 0;
         if (!world.isClientSide()) {
             if (isAlive()) {
-                sklp1 = (Entity) this instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(DATA_SKILL_P) : 0;
-                dura = (Entity) this instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(DATA_DURATION) : 0;
-                if ((Entity) this instanceof ThirsterEntity _datEntI) {
-                    _datEntI.getEntityData().get(DATA_INTEGRATION);
-                }
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
-                barr = (Entity) this instanceof LivingEntity _livingEntity6 && _livingEntity6.getAttributes().hasAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get())
-                        ? _livingEntity6.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()).getBaseValue()
-                        : 0;
+                sklp1 = this.getEntityData().get(DATA_SKILL_P);
+                dura = this.getEntityData().get(DATA_DURATION);
+                this.getEntityData().get(DATA_INTEGRATION);
+                enemy = this.getTarget();
+                barr = (this.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()) != null ? this.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()).getBaseValue() : 0);
                 if (dura > 0) {
-                    if ((Entity) this instanceof ThirsterEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_DURATION, (int) (dura - 1));
+                                            this.getEntityData().set(DATA_DURATION, (int) (dura - 1));
                     if (barr <= 0) {
-                        if ((Entity) this instanceof ThirsterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DURATION, 0);
-                        if ((Entity) this instanceof ThirsterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DIZZY_NUM, 2);
+                                                    this.getEntityData().set(DATA_DURATION, 0);
+                                                    this.getEntityData().set(DATA_DIZZY_NUM, 2);
                     }
                 } else {
                     if (barr > 0) {
-                        if ((Entity) this instanceof LivingEntity _livingEntity10 && _livingEntity10.getAttributes().hasAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()))
-                            _livingEntity10.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get()).setBaseValue(0);
+                        AttributeInstance a2 = this.getAttribute(CaerulaArborModAttributes.LIVING_BARRIER.get());
+if (a2 != null)
+    a2.setBaseValue(0);
                         new Object() {
                             void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                                 ThirsterRimedParticleProcedure.execute(world, x, y, z, timedloopiterator * 4);
@@ -306,13 +300,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         }.timedLoop(0, 5, 1);
                         if (world instanceof Level _level) {
                             if (!_level.isClientSide()) {
-                                _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:thirster_shield_blast")), SoundSource.HOSTILE, 3, 1);
+                                _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.THIRSTER_SHIELD_BLAST.get(), SoundSource.HOSTILE, 3, 1);
                             } else {
-                                _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:thirster_shield_blast")), SoundSource.HOSTILE, 3, 1, false);
+                                _level.playLocalSound(x, y, z, CaerulaArborModSounds.THIRSTER_SHIELD_BLAST.get(), SoundSource.HOSTILE, 3, 1, false);
                             }
                         }
-                        if ((Entity) this instanceof ThirsterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_DIZZY_NUM, ((Entity) this instanceof ThirsterEntity _datEntI ? _datEntI.getEntityData().get(DATA_DIZZY_NUM) : 0) + 1);
+                                                    this.getEntityData().set(DATA_DIZZY_NUM, this.getEntityData().get(DATA_DIZZY_NUM) + 1);
                         final Vec3 _center = new Vec3(x, y, z);
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
                         for (Entity entityiterator : _entfound) {
@@ -329,15 +322,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
                 if (sklp1 > 0) {
-                    if ((Entity) this instanceof ThirsterEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
+                                            this.getEntityData().set(DATA_SKILL_P, (int) (sklp1 - 1));
                 } else {
                     if (!(enemy == null) && enemy.isAlive()) {
-                        if ((Entity) this instanceof ThirsterEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_SKILL_P, 600);
-                        if (this instanceof ThirsterEntity) {
-                            ((ThirsterEntity) this).setAnimation("animation.thirster.skill");
-                        }
+                                                    this.getEntityData().set(DATA_SKILL_P, 600);
+                        this.setAnimation("animation.thirster.skill");
                         CaerulaArborMod.queueServerWork(5, () -> {
                             Entity enemy1 = null;
                             double num = 0;
@@ -345,12 +334,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             double tZ = 0;
                             double tY = 0;
                             num = 2;
-                            enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                            enemy1 = this.getTarget();
                             if (world instanceof Level _level) {
                                 if (!_level.isClientSide()) {
-                                    _level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:thirster_spit")), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+                                    _level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.THIRSTER_SPIT.get(), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
                                 } else {
-                                    _level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:thirster_spit")), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+                                    _level.playLocalSound(x, y, z, CaerulaArborModSounds.THIRSTER_SPIT.get(), SoundSource.HOSTILE, 2, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
                                 }
                             }
                             final Vec3 _center = new Vec3(x, y, z);
@@ -397,7 +386,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                                         _level.sendParticles(CaerulaArborModParticleTypes.MOIST_BOOM.get(), (entityiterator.getX()), (entityiterator.getY() + 0.75), (entityiterator.getZ()), 8, 0.75, 0.75, 0.75, 0.1);
                                     CaerulaArborMod.queueServerWork(15, () -> {
                                         entityiterator.hurt(new DamageSource(world.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("caerula_arbor_reunite:ocean_magic"))), this),
-                                                (float) ((Entity) this instanceof LivingEntity _livingEntity16 && _livingEntity16.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE) ? _livingEntity16.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
+                                                (float) (this.getAttribute(Attributes.ATTACK_DAMAGE) != null ? this.getAttribute(Attributes.ATTACK_DAMAGE).getValue() : 0));
                                     });
                                     if (num <= 0) {
                                         break;
@@ -429,7 +418,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             new AABB(_center1, _center1).inflate(48 / 2d), AbsorberLimbEntity::isAlive);
                     result = _entfound1.size();
                     num = result;
-                    enemy1 = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                    enemy1 = this.getTarget();
                     if (num > 0) {
                         final Vec3 _center = new Vec3(x, y, z);
                         List<Entity> _entfound = world.getEntitiesOfClass(Entity.class, new AABB(_center, _center).inflate(40 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(_entcnd -> _entcnd.distanceToSqr(_center))).toList();
@@ -529,7 +518,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))
 
@@ -544,10 +533,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -564,7 +550,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -584,7 +570,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(ThirsterEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

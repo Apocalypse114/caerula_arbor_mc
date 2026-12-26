@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
 
 import net.apocalypse.careunite.procedures.IsSeabornBossProcedure;
 import net.apocalypse.careunite.core.IMCRSyncable;
@@ -56,7 +57,6 @@ public class TombstoneLivingEntity extends Monster implements IMCRSyncable {
 	public static final EntityDataAccessor<String> DATA_chasingEntity = SynchedEntityData.defineId(TombstoneLivingEntity.class, EntityDataSerializers.STRING);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -119,12 +119,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_generic_hit"));
+		return CaerulaArborModSounds.SEABORN_GENERIC_HIT.get();
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:seaborn_death"));
+		return CaerulaArborModSounds.SEABORN_DEATH.get();
 	}
 
 	@Override
@@ -185,7 +185,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 }
             }
             if (tickCount % 5 == 0) {
-                uuidd = (Entity) this instanceof TombstoneLivingEntity _datEntS ? _datEntS.getEntityData().get(DATA_chasingEntity) : "";
+                uuidd = this.getEntityData().get(DATA_chasingEntity);
                 if (!(uuidd).isEmpty()) {
                     chasing = new Object() {
                         Entity entityFromStringUUID(String uuid1, Level world) {
@@ -221,8 +221,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                             continue;
                         }
                         if (entityiterator.getType().is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("caerula_arbor_reunite:oceanoffspring")))) {
-                            if ((Entity) this instanceof TombstoneLivingEntity _datEntSetS)
-                                _datEntSetS.getEntityData().set(DATA_chasingEntity, (entityiterator.getStringUUID()));
+                                                            this.getEntityData().set(DATA_chasingEntity, (entityiterator.getStringUUID()));
                             break;
                         }
                     }
@@ -293,7 +292,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.tombstone_living.idle"));
 		}
@@ -302,7 +301,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -322,7 +321,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 20) {
+		if (this.deathTime >= 20) {
 			this.remove(TombstoneLivingEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

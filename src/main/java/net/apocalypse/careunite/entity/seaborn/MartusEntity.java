@@ -1,5 +1,6 @@
 
 package net.apocalypse.careunite.entity.seaborn;
+import net.apocalypse.careunite.core.Seaborn;
 
 import com.susen36.babel.init.BabelEntityTypeTags;
 import net.apocalypse.careunite.client.boss_bgm.BossBgmHandler;
@@ -85,7 +86,7 @@ import java.util.UUID;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.server.level.ServerLevel;
 
-public class MartusEntity extends Monster implements IMCRSyncable, BossWithBGM {
+public class MartusEntity extends Monster implements IMCRSyncable, BossWithBGM , Seaborn{
 	private int releaseTime = 0;
 
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(MartusEntity.class, EntityDataSerializers.BOOLEAN);
@@ -96,7 +97,6 @@ public class MartusEntity extends Monster implements IMCRSyncable, BossWithBGM {
 	public static final EntityDataAccessor<Integer> DATA_skillp2 = SynchedEntityData.defineId(MartusEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -309,10 +309,10 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData livingdata, @Nullable CompoundTag tag) {
 		SpawnGroupData retval = super.finalizeSpawn(world, difficulty, reason, livingdata, tag);
         LevelAccessor world1 = this.level();
-        if ((Entity) this instanceof LivingEntity _livingEntity0 && _livingEntity0.getAttributes().hasAttribute(BabelAttributes.DEFENSE.get()))
-            _livingEntity0.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(16384);
-        if ((Entity) this instanceof LivingEntity _livingEntity1 && _livingEntity1.getAttributes().hasAttribute(BabelAttributes.MAGIC_RESISTANCE.get()))
-            _livingEntity1.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(100);
+        if (this.getAttribute(BabelAttributes.DEFENSE.get()) != null)
+            this.getAttribute(BabelAttributes.DEFENSE.get()).setBaseValue(16384);
+        if (this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()) != null)
+            this.getAttribute(BabelAttributes.MAGIC_RESISTANCE.get()).setBaseValue(100);
         new Object() {
             void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                 double r = 0;
@@ -410,9 +410,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         double sklp2 = 0;
         double phase = 0;
         if (isAlive()) {
-            sklp1 = (Entity) this instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp1) : 0;
-            sklp2 = (Entity) this instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(DATA_skillp2) : 0;
-            phase = (Entity) this instanceof MartusEntity _datEntI ? _datEntI.getEntityData().get(DATA_phase) : 0;
+            sklp1 = this.getEntityData().get(DATA_skillp1);
+            sklp2 = this.getEntityData().get(DATA_skillp2);
+            phase = this.getEntityData().get(DATA_phase);
             if (tickCount % 100 == 0) {
                 if (DistFromGroundProcedure.execute(world, x, y, z)) {
                     push(0, (-0.64), 0);
@@ -422,16 +422,14 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                 if (tickCount % 2 == 0) {
                     martusParticleRim(world, x, y, z);
                 }
-                if (!((Entity) this instanceof LivingEntity _livEnt7 && _livEnt7.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
-                    if ((Entity) this instanceof LivingEntity _entity && !_entity.level().isClientSide())
-                        _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 10000, 9, false, false));
+                if (!(this.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get()))) {
+                    if (!this.level().isClientSide())
+                        this.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 10000, 9, false, false));
                 }
                 if (sklp1 > 0) {
-                    if ((Entity) this instanceof MartusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                    this.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
                     if (CaerulaArborModVariables.MapVariables.get(world).strategy_subsisting > 3) {
-                        if ((Entity) this instanceof MartusEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                        this.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
                     }
                 } else {
                     if (tickCount % 10 == 0) {
@@ -472,9 +470,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                         result = tgt_ent;
                         tgt = result;
 							if (tgt != null) {
-								if (tgt.isAlive() && !tgt.getPersistentData().getBoolean("blessed") && (Entity) this instanceof MartusEntity _datEntSetI && tgt instanceof LivingEntity _livEnt) {
-									_datEntSetI.getEntityData().set(DATA_skillp1, 400);
-									_datEntSetI.setAnimation("animation.martus.buff");
+								if (tgt.isAlive() && !tgt.getPersistentData().getBoolean("blessed") && tgt instanceof LivingEntity _livEnt) {
+									this.getEntityData().set(DATA_skillp1, 400);
+									this.setAnimation("animation.martus.buff");
 									tgt.getPersistentData().putBoolean("blessed", true);
 									float perc = _livEnt.getHealth() / _livEnt.getMaxHealth();
 									AttributeInstance ai2 = _livEnt.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -492,7 +490,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 									}
 									_livEnt.setHealth(_livEnt.getMaxHealth() * perc);
 									_livEnt.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.GUIDED_EVO.get(), -1, 0));
-									_datEntSetI.tryLinkEntity(tgt);
+									this.tryLinkEntity(tgt);
 								}
 							}
 						}
@@ -501,11 +499,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     martusTimedSpawn(world, x, y, z, this);
                 }
             } else {
-                LivingEntity _livEnt = (LivingEntity) this;
+                LivingEntity _livEnt = this;
                 if (_livEnt.getHealth() > _livEnt.getMaxHealth() * 0.33) {
-                    LivingEntity _livEnt15 = (LivingEntity) this;
+                    LivingEntity _livEnt15 = this;
                     if (!_livEnt15.hasEffect(CaerulaArborModMobEffects.INVULNERABLE.get())) {
-                        LivingEntity _entity = (LivingEntity) this;
+                        LivingEntity _entity = this;
                         if (!_entity.level().isClientSide())
                             _entity.addEffect(new MobEffectInstance(CaerulaArborModMobEffects.INVULNERABLE.get(), 20, 9, false, false));
                     }
@@ -514,15 +512,11 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
                 if (sklp1 > 0) {
-                    if ((Entity) this instanceof MartusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
+                    this.getEntityData().set(DATA_skillp1, (int) (sklp1 - 1));
                 } else {
                     if (tickCount % 10 == 0 && GetSeabornAroundProcedure.execute(world, x, y, z, this) > 0) {
-                        if ((Entity) this instanceof MartusEntity _datEntSetI)
-                            _datEntSetI.getEntityData().set(DATA_skillp1, 1000);
-                        if (this instanceof MartusEntity) {
-                            ((MartusEntity) this).setAnimation("animation.martus.cure");
-                        }
+                        this.getEntityData().set(DATA_skillp1, 1000);
+                        this.setAnimation("animation.martus.cure");
                         new Object() {
                             void timedLoop(int timedloopiterator, int timedlooptotal, int ticks) {
                                 LivingEntity _livEnt = (LivingEntity) MartusEntity.this;
@@ -563,20 +557,16 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
                 if (sklp2 > 0) {
-                    if ((Entity) this instanceof MartusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
+                    this.getEntityData().set(DATA_skillp2, (int) (sklp2 - 1));
                 } else {
-                    if ((Entity) this instanceof MartusEntity _datEntSetI)
-                        _datEntSetI.getEntityData().set(DATA_skillp2, 600);
-                    if (this instanceof MartusEntity) {
-                        ((MartusEntity) this).setAnimation("animation.martus.reject");
-                    }
+                    this.getEntityData().set(DATA_skillp2, 600);
+                    this.setAnimation("animation.martus.reject");
                     CaerulaArborMod.queueServerWork(15, () -> {
                         Entity tgt_ent = null;
                         double max_h = 0;
-                        tgt_ent = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                        tgt_ent = this.getTarget();
                         if (tgt_ent == null || tgt_ent instanceof LivingEntity _livEnt2 && _livEnt2.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get())) {
-                            tgt_ent = ((Entity) this instanceof LivingEntity _entity) ? _entity.getLastHurtByMob() : null;
+                            tgt_ent = this.getLastHurtByMob();
                         }
                         if (tgt_ent == null || tgt_ent instanceof LivingEntity _livEnt5 && _livEnt5.hasEffect(CaerulaArborModMobEffects.SUB_HAEMO.get())) {
                             for (Entity entityiterator : world.getEntities(this, new AABB((x + 32), (y + 32), (z + 32), (x - 32), (y - 32), (z - 32)))) {
@@ -688,7 +678,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			if (this.isDeadOrDying()) {
 				return event.setAndContinue(RawAnimation.begin().thenPlay("animation.martus.die"));
@@ -698,10 +688,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return PlayState.STOP;
 	}
 
-	private PlayState attackingPredicate(AnimationState event) {
-		double d1 = this.getX() - this.xOld;
-		double d0 = this.getZ() - this.zOld;
-		float velocity = (float) Math.sqrt(d1 * d1 + d0 * d0);
+	private PlayState attackingPredicate(AnimationState<?> event) {
 		if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
 			this.swinging = true;
 			this.lastSwing = level().getGameTime();
@@ -718,7 +705,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -738,7 +725,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 25) {
+		if (this.deathTime >= 25) {
 			this.remove(MartusEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}

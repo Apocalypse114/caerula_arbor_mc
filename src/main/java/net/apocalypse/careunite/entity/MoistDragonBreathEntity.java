@@ -1,5 +1,7 @@
 
 package net.apocalypse.careunite.entity;
+import net.apocalypse.careunite.init.CaerulaArborModSounds;
+import net.minecraft.sounds.SoundEvents;
 
 import net.apocalypse.careunite.core.IMCRSyncable;
 import net.apocalypse.careunite.entity.converted.OceanizedEnderinaEntity;
@@ -64,7 +66,6 @@ public class MoistDragonBreathEntity extends PathfinderMob implements IMCRSyncab
 	public static final EntityDataAccessor<Integer> DATA_TYPE = SynchedEntityData.defineId(MoistDragonBreathEntity.class, EntityDataSerializers.INT);
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private boolean swinging;
-	private boolean lastloop;
 	private long lastSwing;
 	public String animationprocedure = "empty";
 public void setAnimationProcedure(String an) {animationprocedure = an;}
@@ -123,12 +124,12 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	@Override
 	public SoundEvent getHurtSound(DamageSource ds) {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.hurt"));
+		return SoundEvents.GENERIC_HURT;
 	}
 
 	@Override
 	public SoundEvent getDeathSound() {
-		return ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("entity.generic.death"));
+		return SoundEvents.GENERIC_DEATH;
 	}
 
 	@Override
@@ -175,8 +176,8 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
         if (isAlive()) {
             clearFire();
             setAirSupply(20);
-            uuid2 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_TARGET) : "";
-            uuid1 = (Entity) this instanceof MoistDragonBreathEntity _datEntS ? _datEntS.getEntityData().get(DATA_OWNER) : "";
+            uuid2 = this.getEntityData().get(DATA_TARGET);
+            uuid1 = this.getEntityData().get(DATA_OWNER);
             enemy = new Object() {
                 Entity entityFromStringUUID(String uuid3, Level world) {
                     Entity _uuidentity = null;
@@ -222,10 +223,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
                     }
                 }
             } else {
-                enemy = (Entity) this instanceof Mob _mobEnt ? _mobEnt.getTarget() : null;
+                enemy = this.getTarget();
                 if (!(enemy == null) && enemy.isAlive()) {
-                    if ((Entity) this instanceof MoistDragonBreathEntity _datEntSetS)
-                        _datEntSetS.getEntityData().set(DATA_TARGET, (enemy.getStringUUID()));
+                                            this.getEntityData().set(DATA_TARGET, (enemy.getStringUUID()));
                 } else {
                     dragonBreathExplode(world, x, y, z, this);
                 }
@@ -284,7 +284,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 		return builder;
 	}
 
-	private PlayState movementPredicate(AnimationState event) {
+	private PlayState movementPredicate(AnimationState<?> event) {
 		if (this.animationprocedure.equals("empty")) {
 			return event.setAndContinue(RawAnimation.begin().thenLoop("animation.moist_dragon_breath.idle"));
 		}
@@ -293,7 +293,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 
 	String prevAnim = "empty";
 
-	private PlayState procedurePredicate(AnimationState event) {
+	private PlayState procedurePredicate(AnimationState<?> event) {
 		if (!animationprocedure.equals("empty") && event.getController().getAnimationState() == AnimationController.State.STOPPED || (!this.animationprocedure.equals(prevAnim) && !this.animationprocedure.equals("empty"))) {
 			if (!this.animationprocedure.equals(prevAnim))
 				event.getController().forceAnimationReset();
@@ -313,7 +313,7 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
 	@Override
 	protected void tickDeath() {
 		++this.deathTime;
-		if (this.deathTime == 5) {
+		if (this.deathTime >= 5) {
 			this.remove(MoistDragonBreathEntity.RemovalReason.KILLED);
 			this.dropExperience();
 		}
@@ -469,9 +469,9 @@ public void setAnimationProcedure(String an) {animationprocedure = an;}
             }
             if (world instanceof Level _level) {
 				if (!_level.isClientSide()) {
-					_level.playSound(null, BlockPos.containing(x, y, z), ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_explode")), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
+					_level.playSound(null, BlockPos.containing(x, y, z), CaerulaArborModSounds.CASTER_EXPLODE.get(), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1));
 				} else {
-					_level.playLocalSound(x, y, z, ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("caerula_arbor_reunite:caster_explode")), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
+					_level.playLocalSound(x, y, z, CaerulaArborModSounds.CASTER_EXPLODE.get(), SoundSource.HOSTILE, 3, (float) Mth.nextDouble(RandomSource.create(), 0.9, 1.1), false);
 				}
 			}
 			if (world instanceof ServerLevel _level)
